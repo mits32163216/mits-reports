@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>財務整理 2026年</title>
+<style>
+:root {
+  --bg: #f7f4ed;
+  --panel: #ffffff;
+  --ink: #1a1a1a;
+  --sub: #666;
+  --navy: #1e3a5f;
+  --gold: #b8860b;
+  --green: #2e7d32;
+  --red: #c62828;
+  --yellow: #e6b800;
+  --gray: #9a9a9a;
+  --line: #e0dcd0;
+  --hover: #f0ede4;
+  --done-bg: #eef5ee;
+  --hold-bg: #fdf7dc;
+  --keep-bg: #ececec;
+  --handled: #4a9cd9;
+  --handled-bg: #eaf4fb;
+  --above80: #fff7d6;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; font-size: 13px; line-height: 1.55; }
+body { padding: 12px; max-width: 1980px; margin: 0 auto; }
+
+/* 上部サマリー */
+.summary { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 16px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.summary h1 { margin: 0 0 12px; font-size: 18px; color: var(--navy); }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.metric { border: 1px solid var(--line); border-radius: 6px; padding: 10px; background: #fafaf7; }
+.metric .label { font-size: 11px; color: var(--sub); margin-bottom: 4px; }
+.metric .value { font-size: 20px; font-weight: bold; color: var(--navy); }
+.metric.big .value { font-size: 22px; }
+.metric.now .value { color: var(--red); }
+.metric.left .value { color: var(--gold); }
+.metric.left.done .value { color: var(--green); }
+.metric.p80 .value { color: var(--yellow); font-weight: 700; }
+.metric.p80.done .value { color: var(--green); }
+.metric .yen { font-size: 12px; margin-left: 2px; color: var(--sub); font-weight: normal; }
+.metric .sub-line { font-size: 11px; color: var(--sub); margin-top: 4px; }
+/* 上部の式並び（Before − 借入 ＝ 出発点 − 継続 ＝ サーカス対象） */
+.eq-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 4px; margin-bottom: 12px; }
+.eq-row .metric { flex: 1 1 130px; min-width: 130px; }
+.eq-op { display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: var(--navy); padding: 0 4px; flex: 0 0 22px; }
+.eq-row .metric .value { font-size: 18px; }
+.eq-row .metric .src { font-size: 10px; color: var(--sub); margin-top: 3px; line-height: 1.35; }
+.metric.eq-before { background:#f6f6f6; border-color:#c8c8c8; }
+.metric.eq-loan { background:#f5efe0; border-color:#c9a54a; }
+.metric.eq-loan .value { color: var(--gold); }
+.metric.eq-start { background:#f0f7f0; border-color:#a8c9a8; }
+.metric.eq-start .value { color: var(--green); }
+.metric.eq-keep-decided { background:#ececec; border-color:var(--gray); }
+.metric.eq-keep-decided .value { color: #555; }
+.metric.eq-target { background:#fbeaea; border-color:var(--red); border-width:2px; box-shadow: 0 0 0 3px rgba(198,40,40,0.08); }
+.metric.eq-target .label { color: var(--red); font-weight: bold; }
+.metric.eq-target .value { color: var(--red); font-size: 22px; }
+.metric.eq-target .value::after { content:" ← 削減対象"; font-size: 11px; color: var(--red); font-weight: 500; margin-left: 4px; }
+.metric.eq-cut { background:#fef7e0; border-color:#e6c65b; }
+.metric.eq-cut .value { color: #a66f0d; }
+.metric.eq-now { background:#fdf3ec; border-color:#e0a878; }
+.metric.eq-now .value { color: #c85a12; }
+.metric.eq-outside { background:#eef4fb; border-color:#8fb4e0; cursor:pointer; }
+.metric.eq-outside .value { color:#204a80; }
+/* 2026-09-18 時点で固定（ロックした雰囲気）*/
+.metric.frozen { background:#e9ebee !important; border-color:#c8ccd3 !important; border-width:1px !important; box-shadow:none !important; }
+.metric.frozen .label { color:#6b7280 !important; font-weight:normal !important; }
+.metric.frozen .value { color:#6b7280 !important; font-size:18px !important; }
+.metric.frozen .value::after { content:none !important; }
+.metric.frozen .src { color:#9ca3af !important; }
+.metric.frozen .lock-note { display:block; font-size:9px; color:#9ca3af; margin-top:3px; font-style:italic; }
+/* 出発点とゴールは同じ色の太枠（2026-09-19 Mits様指示） */
+.metric.frozen.eq-pair { background:#f0f7f0 !important; border-color:#4a8a4a !important; border-width:3px !important; border-style:solid !important; }
+.metric.frozen.eq-pair .label { color:#2e5e2e !important; font-weight:bold !important; }
+.metric.frozen.eq-pair .value { color:var(--green) !important; }
+.metric.eq-target-a { background:#fef7e0; border-color:#c9a54a; }
+.metric.eq-target-a .label { color:var(--gold); font-weight:bold; }
+.metric.eq-target-a .value { color:var(--gold); }
+.metric.eq-remaining { background:#fbeaea; border-color:var(--red); border-width:2px; box-shadow: 0 0 0 3px rgba(198,40,40,0.08); }
+.metric.eq-remaining .label { color:var(--red); font-weight:bold; }
+.metric.eq-remaining .value { color:var(--red); font-size:22px; }
+.metric.eq-remaining .value::after { content:" ← 削減対象"; font-size:11px; color:var(--red); font-weight:500; margin-left:4px; }
+.eq-row-4 { margin-bottom: 0; }
+.eq-row-3 { margin-bottom: 14px; }
+.eq-row-3 .loan-note { flex: 1 1 auto; padding: 6px 10px; background: #f5efe0; border: 1px solid #c9a54a; border-radius: 6px; font-size: 11px; color: var(--sub); }
+.eq-row-3 .loan-note b { color: var(--gold); font-size: 14px; }
+@media (max-width: 900px) {
+  .eq-row .metric { min-width: 100px; flex-basis: calc(50% - 26px); }
+  .eq-op { font-size: 18px; }
+}
+
+/* 進捗バー */
+.bar-wrap { margin: 10px 0 4px; position: relative; }
+.bar-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--sub); margin-bottom: 4px; }
+.bar-outer { position: relative; height: 16px; background: #eee; border-radius: 8px; overflow: visible; }
+.bar-plan { position: absolute; top: 0; height: 100%; background: repeating-linear-gradient(45deg, #9b7fd1, #9b7fd1 6px, #b9a3e3 6px, #b9a3e3 12px); border-radius: 0 8px 8px 0; transition: width 0.3s; }
+.bar-inner { position: relative; height: 100%; background: linear-gradient(90deg, #4a7c59, #2e7d32); border-radius: 8px; transition: width 0.3s; }
+.bar-inner.over { background: linear-gradient(90deg, #b8860b, #d4a017); }
+.bar-mark-80 { position: absolute; top: -4px; bottom: -4px; left: 80%; width: 2px; background: var(--yellow); pointer-events: none; }
+.bar-mark-80-lbl { position: absolute; top: -18px; left: 80%; transform: translateX(-50%); font-size: 10px; color: var(--yellow); font-weight: bold; white-space: nowrap; }
+
+.dual-summary { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; margin-bottom: 8px; }
+.pane { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: #fafaf7; }
+.pane-a { border-left: 4px solid var(--green); background: #f7fbf7; }
+.pane-b { border-left: 4px solid var(--gold); background: #faf8f0; }
+.pane-title { font-weight: bold; font-size: 13px; margin-bottom: 8px; color: var(--navy); }
+.pane-a .pane-title { color: var(--green); }
+.pane-b .pane-title { color: var(--gold); }
+.pane-note { font-size: 11px; margin-top: 8px; padding: 6px 0; border-top: 1px dashed var(--line); }
+.total-summary-line { padding: 8px 10px; background: #eeeae0; border-radius: 6px; font-size: 12px; margin: 6px 0 4px; color: var(--sub); }
+.borrow-divider { margin: 40px 0 12px; padding-top: 20px; border-top: 2px dashed var(--gold); }
+.bottom-total { margin: 16px 0; padding: 12px 14px; background: #eeeae0; border-radius: 6px; font-size: 13px; text-align: center; }
+.bottom-total b { color: var(--navy); font-weight: 700; font-size: 15px; }
+.total-summary-line b { color: var(--ink); font-weight: 600; }
+.total-summary-line .tot-label { color: var(--navy); font-weight: bold; margin-right: 6px; }
+@media (max-width: 900px) { .dual-summary { grid-template-columns: 1fr; } }
+.count-line { font-size: 12px; color: var(--sub); margin-top: 10px; }
+.count-line b { color: var(--ink); font-weight: 600; }
+.count-line .keep-yen { color: var(--navy); font-weight: bold; margin-left: 8px; }
+
+/* 区分見出し */
+.section { margin-bottom: 28px; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; padding: 10px 4px 6px; border-bottom: 2px solid var(--navy); margin-bottom: 6px; }
+.section-head h2 { margin: 0; font-size: 15px; color: var(--navy); }
+.section-sub { font-size: 12px; color: var(--sub); }
+.section-sub .done-sub { color: var(--green); font-weight: bold; }
+.section-sub .p80-sub { color: var(--yellow); font-weight: bold; margin-left: 8px; }
+
+/* テーブル */
+table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+th, td { padding: 5px 6px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; font-size: 12px; }
+th { background: #f0ede4; font-size: 11px; color: var(--sub); font-weight: normal; }
+tr:last-child td { border-bottom: none; }
+
+/* 状態別の背景 */
+tr.st-done { background: var(--done-bg); }
+tr.st-done td.name, tr.st-done td.amount { text-decoration: line-through; color: var(--sub); }
+tr.st-hold { background: var(--hold-bg); }
+tr.st-keep { background: var(--keep-bg); color: var(--sub); }
+tr.st-keep td.name { color: var(--gray); }
+tr.st-handled { background: var(--handled-bg); }
+tr.st-handled td.name { color: var(--navy); }
+tr.st-excluded { background: #f5f5f5; color: #999; }
+tr.st-excluded td.name, tr.st-excluded td.amount { text-decoration: line-through; color: #999; }
+tr.st-excluded td.bar-cell .row-bar-inner { background: #ccc; }
+.badge-excluded { display:inline-block; padding:2px 6px; font-size:10px; background:#e0e0e0; color:#666; border-radius:3px; margin-left:4px; }
+
+/* 8割の線より上（累計が対象額 80% に達するまで）— border-left で強調 */
+tr.above80 td:first-child { border-left: 4px solid var(--yellow); }
+
+/* 8割の線 */
+tr.p80-line td { border-bottom: 3px double var(--yellow); position: relative; }
+tr.p80-line td:first-child::after {
+  content: "▲ ここまでで小計の8割";
+  position: absolute; left: 0; bottom: -20px;
+  font-size: 10px; color: var(--yellow); font-weight: bold;
+  white-space: nowrap; background: var(--panel); padding: 0 4px;
+}
+tr.p80-line + tr td { padding-top: 22px; }
+
+/* 列 */
+td.actions { width: 230px; white-space: nowrap; }
+td.actions button {
+  border: 1px solid var(--line);
+  background: #fafaf7;
+  color: var(--sub);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  cursor: pointer;
+  margin-right: 2px;
+  min-width: 44px;
+}
+td.actions button:hover { background: var(--hover); }
+td.actions button.on-done { background: var(--green); color: #fff; border-color: var(--green); }
+td.actions button.on-hold { background: var(--yellow); color: #fff; border-color: var(--yellow); }
+td.actions button.on-keep { background: var(--gray); color: #fff; border-color: var(--gray); }
+td.actions button.on-handled { background: var(--handled); color: #fff; border-color: var(--handled); }
+
+td.name { min-width: 140px; font-weight: 500; }
+td.amount { text-align: right; font-family: "SF Mono", Menlo, monospace; white-space: nowrap; width: 90px; }
+td.bar-cell { width: 110px; }
+td.bar-cell .row-bar-outer { height: 8px; background: #f0ede4; border-radius: 4px; overflow: hidden; }
+td.bar-cell .row-bar-inner { height: 100%; background: var(--navy); border-radius: 4px; }
+tr.st-keep td.bar-cell .row-bar-inner { background: var(--gray); }
+td.cum { text-align: right; font-family: "SF Mono", Menlo, monospace; white-space: nowrap; width: 90px; color: var(--sub); font-size: 12px; }
+td.card { font-size: 11px; color: var(--sub); min-width: 90px; max-width: 130px; }
+td.memo { font-size: 11px; color: var(--ink); min-width: 320px; max-width: 480px; white-space: normal; line-height: 1.4; padding: 4px 6px; cursor: text; outline: none; }
+td.memo:hover { background: #fffbea; }
+td.memo:focus { background: #fff7d6; box-shadow: inset 0 0 0 2px var(--gold); }
+td.memo:empty::before { content: "＋ メモ・備考（クリックで書き込み）"; color: var(--gray); font-style: italic; }
+td.memo.user-note { color: var(--navy); }
+td.date { font-size: 11px; color: var(--sub); width: 90px; }
+td.paydate { font-size: 11px; color: var(--sub); width: 90px; white-space: nowrap; }
+td.paydate.stale { color: var(--gray); font-style: italic; }
+td.paydate.stale::after { content: " ⚠"; color: var(--red); }
+.badge-annual { display:inline-block; margin-left:4px; font-size:9px; color:var(--gold); border:1px solid var(--gold); border-radius:3px; padding:0 3px; vertical-align:middle; }
+td.annual-amt { font-size: 11px; color: var(--gold); white-space: nowrap; text-align: right; font-family: "SF Mono", Menlo, monospace; width: 150px; }
+.notion-link { display: inline-block; margin-left: 6px; font-size: 10px; color: var(--sub); text-decoration: none; padding: 1px 4px; border: 1px solid var(--line); border-radius: 3px; background: #f5f2eb; }
+.notion-link:hover { background: var(--hover); color: var(--navy); }
+
+/* エクスポート */
+.actions-bar { margin: 16px 0; text-align: right; }
+.actions-bar button { background: var(--navy); color: #fff; border: none; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+.actions-bar button:hover { background: #2c4d7d; }
+.export-out { margin-top: 8px; padding: 8px; background: #f5f2eb; border: 1px solid var(--line); border-radius: 4px; font-family: monospace; font-size: 10px; max-height: 200px; overflow: auto; display: none; white-space: pre-wrap; text-align: left; }
+
+.footer-note { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 11px; color: var(--sub); }
+.footer-note a { color: var(--navy); }
+.legend { font-size: 11px; color: var(--sub); margin: 4px 0 12px; }
+.legend span { display: inline-block; margin-right: 12px; }
+.legend .box { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: 4px; }
+
+@media (max-width: 700px) {
+  body { padding: 8px; font-size: 13px; }
+  .summary { padding: 12px; }
+  th, td { padding: 4px 5px; }
+  td.card, td.memo { display: none; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+  td.actions { width: auto; }
+  td.actions button { padding: 4px 6px; min-width: 40px; margin-bottom: 2px; }
+  td.bar-cell { width: 60px; }
+  td.cum { font-size: 11px; }
+}
+.topnav { position:sticky; top:0; z-index:100; background:#fff; border-bottom:2px solid var(--line); padding:8px 12px; margin:-12px -12px 12px -12px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; font-size:13px; }
+.topnav .btn-reload { padding:5px 12px; background:var(--gold); color:#fff; border:none; border-radius:4px; cursor:pointer; font-weight:bold; }
+.topnav .btn-reload:hover { background:#a68738; }
+.topnav .last-update { color:var(--sub); font-size:11px; }
+.topnav .nav-links { display:flex; gap:8px; margin-left:auto; }
+.topnav .nav-links a { padding:4px 10px; color:var(--navy); text-decoration:none; border-radius:4px; border:1px solid var(--line); font-size:12px; }
+.topnav .nav-links a:hover { background:var(--ivory); }
+.topnav .nav-links a.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+
+.correction { color:#c62828 !important; font-size:11px !important; margin-top:4px !important; font-weight:bold !important; }
+
+/* 2・3・4段目：列ごとに同じ色（左＝分母・青／真ん中＝継続・緑） */
+.summary .eq-row-2 > .metric:nth-child(1), .summary .eq-row-3 > .metric:nth-child(1), .summary .eq-row-4 > .metric:nth-child(1) { background:#e3eefb !important; border-color:#7fa8d8 !important; }
+.summary .eq-row-2 > .metric:nth-child(3), .summary .eq-row-3 > .metric:nth-child(3), .summary .eq-row-4 > .metric:nth-child(3) { background:#e4f3e5 !important; border-color:#7dbb82 !important; }
+.summary .eq-row-2 > .metric:nth-child(5), .summary .eq-row-3 > .metric:nth-child(5), .summary .eq-row-4 > .metric:nth-child(5) { background:#fdecec !important; border-color:#e08a8a !important; }
+.summary .eq-row-6 > .metric:nth-child(3) { background:#e4f3e5 !important; border-color:#7dbb82 !important; }
+.summary .eq-row-5 > .metric:nth-child(1), .summary .eq-row-6 > .metric:nth-child(1) { background:#efe7f8 !important; border-color:#a88bd2 !important; }
+</style>
+<style>
+.y26 table { width:100%; border-collapse:collapse; background:#fff; font-size:13px; }
+.y26 th, .y26 td { border-bottom:1px solid var(--line); padding:6px 8px; }
+.y26 th { background:#eeeae0; font-size:12px; text-align:right; white-space:nowrap; }
+.y26 th:first-child, .y26 td:first-child { text-align:left; }
+.y26 td.n { text-align:right; font-family:"SF Mono",Menlo,monospace; white-space:nowrap; }
+.y26 tr.sub td { color:var(--sub); font-size:12px; }
+.y26 tr.sum td { font-weight:bold; border-top:2px solid var(--navy); }
+.y26 tr.grand td { font-weight:bold; font-size:15px; background:#f0f7f0; border-top:3px solid #4a8a4a; }
+.y26 .note { font-size:11px; color:var(--sub); line-height:1.7; margin-top:8px; }
+.y26-boxes { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:12px 0; }
+.y26-box { background:#fff; border:1px solid var(--line); border-radius:6px; padding:10px; text-align:center; }
+.y26-box .l { font-size:12px; color:var(--sub); }
+.y26-box .v { font-family:"SF Mono",Menlo,monospace; font-size:22px; font-weight:bold; color:var(--navy); margin-top:4px; }
+.y26-box .s { font-size:11px; color:var(--sub); margin-top:2px; }
+.y26-box.main { border:3px solid #4a8a4a; background:#f0f7f0; }
+.y26-box.main .v { color:var(--green); font-size:26px; }
+@media (max-width:900px){ .y26-boxes { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="topnav">
+  <button class="btn-reload" onclick="location.reload()">↻ 更新</button>
+  <span class="last-update">最終更新 <span id="topnav-time">-</span></span>
+  <span class="nav-links">
+    <a href="財務整理_TOP.html">TOP</a>
+    <a href="財務整理_TOP_年額.html">年額</a>
+    <a href="財務整理_2026年.html" class="active">2026年</a>
+    <a href="財務整理_進捗表.html">サブスク整理</a>
+    <a href="継続経費.html">継続経費</a>
+    <a href="借入の返済.html">借入の返済</a>
+    <a href="一覧外_上限と判定.html">サブスク外の判定</a>
+  </span>
+</div>
+
+<div class="summary y26">
+  <h1>2026年の支出 <span style="font-size:11px;color:var(--sub);font-weight:normal;">（1〜7月は実績、8〜12月は「削った・対応済み・削る・一回性・削る予定額」を引いた見込み）</span></h1>
+
+  <div class="y26-boxes">
+    <div class="y26-box main"><div class="l">2026年の支出（見込み）</div><div class="v"><span id="y-total">-</span>円</div><div class="s">ランニング ＋ 借入の返済</div></div>
+    <div class="y26-box"><div class="l">何もしなかった場合</div><div class="v"><span id="y-nothing">-</span>円</div><div class="s">1〜7月のペースのまま12か月</div></div>
+    <div class="y26-box"><div class="l">減らせる額（見込み）</div><div class="v" style="color:var(--green);"><span id="y-saved">-</span>円</div><div class="s">何もしなかった場合 − 見込み</div></div>
+    <div class="y26-box"><div class="l">半分経営のゴールの年額</div><div class="v"><span id="y-goal">-</span>円</div><div class="s">ゴール <span id="y-goal-m">-</span> × 12 ＋ 借入の返済</div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>項目</th><th>1〜7月 実績</th><th>8〜12月 月額（見込み）</th><th>8〜12月 計</th><th>2026年 計</th></tr></thead>
+    <tbody id="y-body"></tbody>
+  </table>
+  <div class="note" id="y-note"></div>
+</div>
+
+<script src="zaimu_seiri_data.js?v=1789823008"></script>
+<script src="zaimu_seiri_state.js?v=1789823008"></script>
+<script src="zaimu_seiri_sync.js?v=1789823008"></script>
+<script src="zaimu_seiri_ichirangai_meisai.js?v=1789823008"></script>
+<script src="zaimu_seiri_kijun.js?v=1789823008"></script>
+<script>
+(function(){
+  const K = (typeof ZS_KIJUN !== "undefined") ? ZS_KIJUN : null;
+  if (!K) return;
+  const f = n => Math.round(n).toLocaleString("ja-JP");
+  const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const M1 = K.months || 7, M2 = 12 - M1;   // 実績の月数・見込みの月数
+  const rows = [];
+  // サブスク整理（一覧 A）：1〜7月＝月平均 × 7／8〜12月＝月平均 − 完了 − 対応済み
+  const aNext = K.a - K.aDone - K.aHandled;
+  rows.push({ name: "サブスク整理（一覧 A）", sub: `月 ${f(K.a)} − 完了 ${f(K.aDone)} − 対応済み ${f(K.aHandled)}`, h1: K.a * M1, m2: aNext });
+  // サブスク外（一覧外 B）：大分類ごと。1〜7月＝明細の総額／8〜12月＝月平均 − 削る − 一回性 − 削る予定額
+  let bH1 = 0, bM2 = 0;
+  Object.keys(K.byCat).forEach(c => {
+    const x = K.byCat[c], plan = (K.plans && K.plans[c]) || 0;
+    const m2 = Math.max(0, x.actual - x.cut - x.once - plan);
+    bH1 += x.total; bM2 += m2;
+    rows.push({ name: "サブスク外：" + c, sub: `月 ${f(x.actual)} − 削る ${f(x.cut)} − 一回性 ${f(x.once)} − 削る予定額 ${f(plan)}`, h1: x.total, m2: m2, indent: true });
+  });
+  const runH1 = K.a * M1 + bH1, runM2 = aNext + bM2;
+  // 借入の返済：1〜7月＝実額の月平均 × 7／8〜12月＝借入の返済ページの月ごとの見込み
+  const LOAN = [ ["8月", 139450, "①〜④ 全部"], ["9月", 131738, "④-1 8WEEKS.AI の分割を止めた後"], ["10月", K.LOAN_LATEST + 35671, "今の月々 ＋ 8WEEKS.AI 一括 35,671（10/10）"], ["11月", K.LOAN_LATEST, "今の月々"], ["12月", K.LOAN_LATEST, "今の月々"] ];
+  const loanH1 = K.LOAN_BEFORE * M1, loanH2 = LOAN.reduce((t, x) => t + x[1], 0);
+
+  const tr = (r) => `<tr class="${r.cls || ""}"><td>${r.indent ? "　" : ""}${esc(r.name)}${r.sub ? `<div style="font-size:10px;color:var(--sub);font-weight:normal;">${esc(r.sub)}</div>` : ""}</td><td class="n">${f(r.h1)}</td><td class="n">${r.m2 == null ? "―" : f(r.m2)}</td><td class="n">${f(r.h2 != null ? r.h2 : r.m2 * M2)}</td><td class="n">${f(r.h1 + (r.h2 != null ? r.h2 : r.m2 * M2))}</td></tr>`;
+  let html = rows.map(tr).join("");
+  html += tr({ name: "ランニングコスト 計", h1: runH1, m2: runM2, cls: "sum" });
+  html += tr({ name: "借入の返済", sub: LOAN.map(x => `${x[0]} ${f(x[1])}（${x[2]}）`).join("／"), h1: loanH1, m2: null, h2: loanH2 });
+  const total = runH1 + runM2 * M2 + loanH1 + loanH2;
+  html += `<tr class="grand"><td>2026年の支出（見込み）</td><td class="n">${f(runH1 + loanH1)}</td><td class="n">―</td><td class="n">${f(runM2 * M2 + loanH2)}</td><td class="n">${f(total)}</td></tr>`;
+  document.getElementById("y-body").innerHTML = html;
+
+  const nothing = (K.start + K.LOAN_BEFORE) * 12;
+  document.getElementById("y-total").textContent = f(total);
+  document.getElementById("y-nothing").textContent = f(nothing);
+  document.getElementById("y-saved").textContent = f(nothing - total);
+  document.getElementById("y-goal-m").textContent = f(K.goal);
+  document.getElementById("y-goal").textContent = f(K.goal * 12 + loanH1 + loanH2);
+  document.getElementById("y-note").innerHTML =
+    `・1〜7月：サブスク整理は月平均 × ${M1}（年払いは1〜7月の実額に直した差を含む）、サブスク外は明細の総額、借入は実額の月平均 ${f(K.LOAN_BEFORE)} × ${M1}。<br>` +
+    `・8〜12月：押した状態（完了・対応済み・削る・一回性）と、サブスク外の判定で入れた「削る予定額」を引いた月額 × ${M2}。「続ける」と未判定はそのまま残る。<br>` +
+    `・何もしなかった場合：出発点 ${f(K.start)} ＋ 借入 ${f(K.LOAN_BEFORE)} の × 12。ゴールの年額：ゴール ${f(K.goal)} × 12 ＋ 2026年の借入の返済。<br>` +
+    `・押した状態・削る予定額を変えると、ここも一緒に変わる（ローカルと web は自動で同期）。`;
+  const d = new Date(); document.getElementById("topnav-time").textContent = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0") + " " + String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+})();
+</script>
+</body>
+</html>
