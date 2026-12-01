@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<title>アルケミー整理の下案</title>
+<style>
+:root{--bg:#fff;--fg:#222;--sub:#666;--line:#e3e3e3;--head:#f5f5f2;--accent:#1f4e79;--mark:#fff6d6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Hiragino Sans",sans-serif;font-size:15px;line-height:1.65}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line)}h3{font-size:16px;margin:20px 0 6px}
+.sub{color:var(--sub);font-size:13px}
+table{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--head);color:var(--sub);font-size:13px}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.k{display:inline-block;font-size:12px;padding:0 6px;border-radius:3px;border:1px solid #ccc;color:#444;white-space:nowrap}
+.box{background:var(--mark);padding:10px 14px;border-radius:4px;margin:8px 0}
+ul{margin:4px 0 8px 1.2em;padding:0}li{margin:2px 0}
+a{color:var(--accent)}code{font-size:13px}
+</style></head><body><div class="wrap">
+<h1>アルケミー講座の整理の下案</h1>
+<p class="sub">2026-12-01 作成（AI-Mits-チューニング）。先生タイプの AI-Mits の材料にするための整理の下案。期の違う3本を書き起こし、教材（Powered by DMC のテキスト）と突き合わせた結果から作った。</p>
+
+<h2>1. 下案の骨</h2>
+<div class="box">
+<ul>
+<li><b>整理の単位は「動画1本」ではなく「話題の区切り（何分〜何分）」にする。</b>根拠：3本とも1本の中で教材の別の番号を2〜5つ扱っていた（下の表）。</li>
+<li><b>区切りごとに、テキストの番号（0000〜1204）と回（#01〜#12）を付ける。テキストを背骨にする。</b>根拠：テキストは12回の目次（0001_目次2.00）に沿った番号で、頭の2桁が回、後ろの2桁が回の中の順番。第6期の回は、0003_会計チェック毎月版の16項目を上から順に話していた。</li>
+<li><b>区切りの種類を4つに分ける：講義／ワーク／参加者の報告と西田さんの助言／連絡・雑談。</b>先生タイプに入れるのは講義とワーク。報告と助言は相談の形なので、相談の AI-Mits の材料の候補に回す。連絡・雑談は入れない。</li>
+<li><b>言葉の意味（定義）は教材から取り、講義の書き起こしは説明と例として使う。</b>根拠：用語の意味は原典だけを出典にする決まり（memory feedback_genten_only_ai_sensei_kinshi）。</li>
+<li><b>期の講座の番号は、教材の回と一致しない。番号は中身で付ける。</b>根拠：第1期 第二講座（2014）の1本の中に #02・#03・#04 の中身が入っていた。</li>
+</ul>
+</div>
+
+<h2>2. 書き起こした3本と、区切りの試し</h2>
+<p class="sub">書き起こしは YouTube の自動字幕から取った（1分ごと）。置き場所：/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/02_AI-MITS/_wip/alchemy_shiken_20261201/</p>
+
+<h3>第1期 第二講座（3/4） 2014-06-26・49分 <a href="https://youtu.be/xoBeuXGg_dE" target="_blank">xoBeuXGg_dE</a></h3>
+<table><tr><th>分</th><th>中身</th><th>種類</th><th>教材</th></tr>
+<tr><td class="n">0〜10</td><td>税金を払うお金を残す計算シート。毎月売上の15%を触らない口座へ移す理屈</td><td><span class="k">講義</span></td><td class="n">0303_税計算（#03）</td></tr>
+<tr><td class="n">11〜12</td><td>役員報酬を立てた瞬間に立つ源泉所得税（預かり金）</td><td><span class="k">講義</span></td><td class="n">#03</td></tr>
+<tr><td class="n">12〜16</td><td>CPF の確認と、参加者が CPF で決算書を理想に近づけた話（字幕が崩れて中身が読めない所が多い）</td><td><span class="k">報告と助言</span></td><td class="n">0201（#02）</td></tr>
+<tr><td class="n">17〜23</td><td>経費の使い方が自分の軸（C・P・F）に合っているか。カメラの例・研究費・P の人の価格アップ</td><td><span class="k">講義</span></td><td class="n">0201（#02）／#04 軸ブレ販管費</td></tr>
+<tr><td class="n">24〜36</td><td>軸ブレの「やめるリスト」：PLチェック・業務フローチェック・商品構成チェック。1/400、サーバントモデル（F）</td><td><span class="k">講義</span><span class="k">ワーク</span></td><td class="n">#04 軸ブレのカット／#06</td></tr>
+<tr><td class="n">36〜41</td><td>グループで共有・@と売上総利益の確認（字幕が崩れている）</td><td><span class="k">ワーク</span></td><td class="n">#01 @</td></tr>
+<tr><td class="n">41〜49</td><td>作り変えたマトリックス（金のなる木）と、止め方・人に渡す止め方</td><td><span class="k">講義</span></td><td class="n">0101_マトリックス／0404_捨てる絞る（#04）</td></tr>
+</table>
+
+<h3>第3期 第四講座（1部） 59分 <a href="https://youtu.be/2C2HrE0e2P0" target="_blank">2C2HrE0e2P0</a></h3>
+<table><tr><th>分</th><th>中身</th><th>種類</th><th>教材</th></tr>
+<tr><td class="n">0〜11</td><td>参加者の報告：治療院の回数券・次回予約、営業の手順のマニュアル化、チラシと口コミ</td><td><span class="k">報告と助言</span></td><td class="n">—</td></tr>
+<tr><td class="n">11〜17</td><td>参加者の報告：メルマガで少人数ずつ案内→セミナー→高額商品（やずやの型）</td><td><span class="k">報告と助言</span></td><td class="n">0503_やずやチェック（#05）</td></tr>
+<tr><td class="n">18〜45</td><td>参加者の報告：やる気のタイプ、ブログ動画からの申込み、厚生年金、ブログ記事づくりを売る仕組み</td><td><span class="k">報告と助言</span></td><td class="n">—</td></tr>
+<tr><td class="n">45〜53</td><td>仕組みにする・販売の機会（次回予約の言い方・二者択一）</td><td><span class="k">報告と助言</span><span class="k">講義</span></td><td class="n">—</td></tr>
+<tr><td class="n">53〜59</td><td>改善と改革のワーク：現状→改善→改革→得たい結果→得たい感情（事務所・椅子の例）</td><td><span class="k">講義</span><span class="k">ワーク</span></td><td class="n">0701_改善改革（#07）</td></tr>
+</table>
+
+<h3>第6期 アルケミー① 2016-11-18 公開・58分 <a href="https://youtu.be/c-CxvYHDQHU" target="_blank">c-CxvYHDQHU</a></h3>
+<table><tr><th>分</th><th>中身</th><th>種類</th><th>教材</th></tr>
+<tr><td class="n">0〜8</td><td>2017年5月末で会場型をやめ、Zoom のオンライン型に作り替える知らせ</td><td><span class="k">連絡</span></td><td class="n">—</td></tr>
+<tr><td class="n">8〜13</td><td>「テキストの0101」から。4つのジャンル（会計・経営戦略・マーケティング・業務分解）。会計の書類はガーミンの時計と同じで、読めないと役に立たない</td><td><span class="k">講義</span></td><td class="n">#01</td></tr>
+<tr><td class="n">13〜52</td><td>月次の試算表を5日まで／請求書は25日まで（暫定でよい）／貸借対照表の繰越利益剰余金／個人と法人の財務諸表／予実管理／領収書／戦略／変形損益計算書／未来費用／CPF の軸に沿った節約／給料は@から／銀行口座を目的別に／変動費と固定費／付加価値の実感／見たくない現実・年間計画／資本金ベースの成長率</td><td><span class="k">講義</span></td><td class="n">0003_会計チェック毎月版（16項目を上から順に）</td></tr>
+<tr><td class="n">52〜58</td><td>今月やるアクションを最大3つ決める。ヒゲの例（よくなったと気づく回数）</td><td><span class="k">ワーク</span></td><td class="n">0003</td></tr>
+</table>
+
+<h2>3. テキスト（Powered by DMC）の見つかった姿</h2>
+<ul>
+<li><b>12回の目次</b>（0001_目次2.00・0002_目次副）：#01 現状認識/@の算出とSTRAC〜GOAL設定／#02 強烈な反省と軸の決定／#03 お金と数字の流れ／#04 儲からない事業・商品の見極め／#05 利益の出るお客様の可視化／#06 儲からない全てを捨てる・やめる／#07 儲かる事業構造と超外注活用／#08 金のなる木の発見〜選択と集中／#09 軸に沿った事業と商品の構築／#10 コアモデルと見たくない現実／#11 高額商品と新たなる目的地／#12 整えた計器と仕組みの確認</li>
+<li><b>番号</b>：0000〜1204 の54番号・56題。1102 は2つの題（成長カーブ／顧客のモードとバックエンド）。1001 は DMC の印と4桁の番号で引いて当たらなかった</li>
+<li><b>散らばり</b>：00_TOP_仕事 の中の13のフォルダに分かれている（DMC の印で数えた docx）。①経営戦略 24本・②マーケティング 15本・④業務改善 8本・③お金・会計 4本・⑤コンサルティングブック 3本・②CPF・E_財務・会計・K_思想・哲学・G_クライアント/やずや 各1本、PDF は ②CPF・②CPF・USP・差別化・⑤経営原則・哲学・L_執筆・コンテンツ ほか。同じ番号が2〜3か所に重なっているもの：0105・0201・0202・0303・0403・0405・0501・0801・0902・1204</li>
+<li><b>中身は画像</b>：開いた3本（0003・0404・0701）は、docx の中が画像1枚だけで、文字の層が無い。Knowledge に入れるには、画像を読んで文字にする手順が要る</li>
+<li><b>フッターの DMC が外された分がある</b>：③お金・会計/_控え_20261026_DMC削除前/ に 0203_STRACワーク・0204_STRACサンプルほかの控えがある。今の 0203・0204 には DMC の印が無いので、印だけで集めると漏れる。番号と印の両方で集める</li>
+<li>名前に「#1」を含むフォルダは、My Drive を引いて0件だった</li>
+</ul>
+
+<h2>4. やってみて分かった難しい所</h2>
+<ul>
+<li><b>字幕の質</b>：2014〜2016年の自動字幕は、用語が崩れる（CPF→「cdf」「ptf」、マトリックスの話は文になっていない所が多い）。第3期の回は参加者の声が多く、読めない所が多い。区切りを付けるには足りるが、Knowledge の本文にするには書き起こし直し（コンサル動画台帳の道具）が要る</li>
+<li><b>字幕の無い動画がある</b>：第6期 lx-Oh8XVxcU は字幕が付いていなかった。148本のうち何本が該当するかは数えていない</li>
+<li><b>報告と助言の多い回がある</b>：第3期の回は59分のうち約50分が参加者の報告と助言だった。先生タイプに入る分は、本数ではなく区切りの時間で見積もる</li>
+</ul>
+
+<h2>5. 案と判断</h2>
+<ul>
+<li><b>案A：テキストのファイルは動かさず、番号順の一覧（番号・題・置き場所・重なり・DMC の有無）を1枚作る。</b>判断：こちらを先にする。根拠：区切りに番号を付けるのに要るのは一覧で、ファイルの置き場所を変えなくても使える。フォルダの並べ直しは Mits様の物の形なので、案を出すまでにとどめる</li>
+<li><b>案B：テキストを番号順のフォルダ（#01〜#12）に集め直す。</b>根拠：AI のフォルダ整理で中身の分野ごとに散ったのを、元の回の並びに戻せる。重なっている分をどれを残すかを決める必要がある</li>
+<li>148本全部に区切りを付ける順番：①字幕を全部取る（無い分を数える）②区切りと番号・種類を付ける ③講義の区切りだけ書き起こし直す。①②は字幕だけでできる</li>
+</ul>
+</div></body></html>
