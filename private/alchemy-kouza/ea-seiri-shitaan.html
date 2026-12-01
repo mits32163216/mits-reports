@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<title>EA整理の下案</title>
+<style>
+:root{--bg:#fff;--fg:#222;--sub:#666;--line:#e3e3e3;--head:#f5f5f2;--accent:#1f4e79;--mark:#fff6d6;--jirei:#e8f1fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Hiragino Sans",sans-serif;font-size:15px;line-height:1.65}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line)}h3{font-size:16px;margin:20px 0 6px}
+.sub{color:var(--sub);font-size:13px}
+table{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--head);color:var(--sub);font-size:13px}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.j td{background:var(--jirei)}
+.k{display:inline-block;font-size:12px;padding:0 6px;border-radius:3px;border:1px solid #ccc;color:#444;white-space:nowrap}
+.k.j{border-color:var(--accent);color:var(--accent);font-weight:600}
+.box{background:var(--mark);padding:10px 14px;border-radius:4px;margin:8px 0}
+ul{margin:4px 0 8px 1.2em;padding:0}li{margin:2px 0}
+a{color:var(--accent)}code{font-size:13px}
+</style></head><body><div class="wrap">
+<h1>EA（エスコートアルケミー）講座の整理の下案</h1>
+<p class="sub">2026-12-01 作成（AI-Mits-チューニング）。アルケミー講座の整理の下案と同じ進め方で、年の違う CPF の回3本を字幕で読み、区切りを付けた。EA を使う目的は、同じ単元（CPF）で受講生の実績・事例が出てくること。事例を探して出どころつきで取り出し、Gemini（NotebookLM）と AI先生に正しい素材として渡すための整理。</p>
+
+<h2>1. 下案の骨</h2>
+<div class="box">
+<ul>
+<li><b>EA は、もう単元ごとに分けてある。整理の単位は「テーマ別の1本＝1単元」を基本にする。</b>根拠：動画の一覧（スプレッドシート「011 ZOOM録画一覧」のシート「エスコート」）は、回まるごとの「インストール無編集」223本・単元ごとに切った「テーマ別」271本・冒頭の話の「いつもの」168本に分かれている。テーマ別の題は単元の名前そのまま（例「【戦略】差別化の軸、CPF(250227)」）なので、題から教材の番号（CPF なら 0201）が付く。回まるごとの分だけ、区切り（何分〜何分）で番号を付ける。</li>
+<li><b>区切りの種類に「受講生の事例」を足して5つにする：講義／受講生の事例（実績・取り組みの報告）／講師の助言／ワーク・グループでの共有／連絡・雑談。</b>根拠：3本とも、受講生が自分の商売で軸をどう決め、何をして、どうなったかを話す区切りがあった（下の表で青い行）。2025年の回は64分のうち約45分がこの区切りだった。</li>
+<li><b>事例は教材の番号ごとに「事例の一覧」に積み、Gemini と AI先生に渡す素材にする。</b>出どころを分ける：言葉の意味は原典（0201 ほか）、説明は講義、例は EA の受講生の事例。根拠：CPF の動画で Gemini が 7,000円の美容室を「P軸」として例を作ったのは、まとめに本当の事例が無かったから。本当の事例を渡せば、例を作らせずに済む。</li>
+<li><b>講師が西田さんだけではない。区切りごとに講師を書く。</b>CPF の回19本のうち、題に講師が書いてあるのは勇川さん5本・酒井さん2本・熱海さん1本。2022年11月より前の題には講師が書かれていない（2020-10-07 の回は西田さんの講義）。</li>
+<li><b>受講生の名前は素材に入れない。業種と中身だけを書く。</b>根拠：字幕に受講生の名前がそのまま出てくる。</li>
+</ul>
+</div>
+
+<h2>2. 読んだ3本と、区切りの試し</h2>
+<p class="sub">YouTube の自動字幕から取った（1分ごと）。青い行が受講生の事例。</p>
+
+<h3>2020-10-07 インストール無編集「CPF20201007ECGアルケミ」・137分・講義は西田さん <a href="https://youtu.be/JxVbeMZ-Yzc" target="_blank">JxVbeMZ-Yzc</a></h3>
+<table><tr><th>分</th><th>中身</th><th>種類</th><th>教材</th></tr>
+<tr><td class="n">0〜13</td><td>開始前の入室・雑談</td><td><span class="k">連絡</span></td><td>—</td></tr>
+<tr><td class="n">14〜34</td><td>進め方の案内。エスコートの生まれ、2週間ごとに振り返る学び方</td><td><span class="k">連絡</span></td><td>—</td></tr>
+<tr><td class="n">35〜56</td><td>正統の成功ロジック・@2000万。分かりやすい事は儲かるが儲かり続けない。差別化を回す目的は差異を作ること。価格.com・ブックオフの最低価格の例。ダイヤモンドマトリックス、人生ゲーム</td><td><span class="k">講義</span></td><td class="n">0101（#01）</td></tr>
+<tr><td class="n">57〜64</td><td>経産省の付加価値利益の数字。まず1,000万、次は2,000万ではなく1,400万くらいを目指す</td><td><span class="k">講義</span></td><td class="n">#01 @</td></tr>
+<tr><td class="n">65〜77</td><td>CPF の講義。コンビニ・プロ・フレンドリー、それなり・こだわり・いたわり。元は佐藤義則さんの本。1人でやるなら C の軸を選ぶことはほぼ無い。P は同業の5倍から10倍取れないなら職人崩れ（税理士の例）。密着は関係性</td><td><span class="k">講義</span></td><td class="n">0201（#02）</td></tr>
+<tr><td class="n">78〜94</td><td>グループに分かれる・Zoom の設定の不具合</td><td><span class="k">連絡</span></td><td>—</td></tr>
+<tr><td class="n">95〜103</td><td>サーバント（お手伝いさん A・B・C）。お礼をもらう、元に戻す値上げ</td><td><span class="k">講義</span></td><td class="n">0201（F）</td></tr>
+<tr><td class="n">104〜116</td><td>CPF のチューニング。会社は6つの要素でできている。2週間の行動を全部書き出して、1枚ずつ C・P・F を付けるワーク</td><td><span class="k">講義</span><span class="k">ワーク</span></td><td class="n">0201・CPF チューニング</td></tr>
+<tr class="j"><td class="n">117〜133</td><td>ワークの結果を受講生が報告し、西田さんが助言。「15枚中 C が9枚」「20枚中 C が7枚」。市役所から受ける仕事は C、教室の仕事は F。C の仕事は辞めるか自分の軸に寄せる。言われてからやる便利か、こちらから便利になってあげるか</td><td><span class="k j">受講生の事例</span><span class="k">講師の助言</span></td><td class="n">0201</td></tr>
+<tr><td class="n">134〜137</td><td>お手伝いさん A・B・C の振り返り。CPF の実践編の予告</td><td><span class="k">講義</span></td><td class="n">0201</td></tr>
+</table>
+
+<h3>2022-12-14 インストール無編集「【経営戦略】ビジネスの差別化・CPFの軸」・89分・進行は酒井さん、講義は勇川さん <a href="https://youtu.be/mnVU7FA5jUE" target="_blank">mnVU7FA5jUE</a></h3>
+<table><tr><th>分</th><th>中身</th><th>種類</th><th>教材</th></tr>
+<tr><td class="n">0〜4</td><td>進行役の自己紹介・近況</td><td><span class="k">連絡</span></td><td>—</td></tr>
+<tr><td class="n">4〜33</td><td>いつもの話。EA がどういう場か、分かりやすい事・分かりにくい事、真似しづらいものが長期で儲かる、ダイヤモンドマトリックスの中の CPF の位置</td><td><span class="k">講義</span></td><td class="n">0101（#01）</td></tr>
+<tr class="j"><td class="n">34〜46</td><td>グループでの共有を全体に報告。CPF を学んで「ビジネスでの動き方の基準ができて動きやすくなった」。P軸の受講生は売りづらさを感じている。迷ったとき「これは F かな」と考えられるようになった。医療機器・食品機器のメンテナンスの仕事の受講生の自己紹介</td><td><span class="k j">受講生の事例</span><span class="k">ワーク</span></td><td class="n">0201</td></tr>
+<tr class="j"><td class="n">47〜62</td><td>CPF の講義（佐藤義則さんの本、軸は仮でも決める、取り組む順番の表）。F軸に決めた受講生の例：自分は F なのにお客様が C の扱いで来るので、C の対応に引っ張られる。F が伝わると「コンビニのような扱いじゃない」と感じて離れなくなる。専門家なので P に見えるが値段は上げていない</td><td><span class="k">講義</span><span class="k j">受講生の事例</span></td><td class="n">0201</td></tr>
+<tr class="j"><td class="n">63〜67</td><td>グループでの共有。C の対応をしているといつまでも C の扱いをされる。「C はお客様に言われてからやる、F は言われる前にやる」が分かりやすかった。現場の要望に応えたくても元の会社の決まりでできない</td><td><span class="k j">受講生の事例</span><span class="k">ワーク</span></td><td class="n">0201</td></tr>
+<tr><td class="n">68〜82</td><td>講師のまとめ。F ができるから P をやらなくてよいわけではない。言われる前にやる＝ペルソナさんを知る。ページの見方を先に提案する例、メールに一言足す例。お金の使い方・セミナーに出るのも軸ブレになる。CPF をやるから新規を集めなくてよいわけではない</td><td><span class="k">講義</span><span class="k">講師の助言</span></td><td class="n">0201</td></tr>
+<tr><td class="n">83〜88</td><td>やることの宣言・事務の連絡</td><td><span class="k">ワーク</span><span class="k">連絡</span></td><td>—</td></tr>
+</table>
+
+<h3>2025-02-27 テーマ別「【戦略】差別化の軸、CPF」・64分・勇川さん <a href="https://youtu.be/ZZH4fTaRRIM" target="_blank">ZZH4fTaRRIM</a></h3>
+<table><tr><th>分</th><th>中身</th><th>種類</th><th>教材</th></tr>
+<tr class="j"><td class="n">0〜6</td><td>理容室の受講生：CPF の回は4回以上聞いている。開店してから4回ほど値上げした。そのたびに「C イン F アウト」で、最初 C で来たお客様が入れ替わった。開店の頃は安く早く仕上げる形だったが、F に寄せて取り組んでいて、そちらの方がやりやすい</td><td><span class="k j">受講生の事例</span></td><td class="n">0201</td></tr>
+<tr class="j"><td class="n">7〜16</td><td>別の受講生（美容の仕事）：丁寧にやるのが当然だと思っていたが、成約まで時間がかかるようになった所を調べると、説明を省いていた。お客様とのやりとりが無意識に減っていた。安い店とは戦わない、高級店・カリスマ美容室とは比べられない。カットに12〜15分かかってしまう</td><td><span class="k j">受講生の事例</span></td><td class="n">0201</td></tr>
+<tr><td class="n">17〜27</td><td>講師の助言：仮決めでよいので方針と基準を決めて試す。3つあると知ることが最初で、それが「CPF の眼鏡」になる（スタバは F かな、と見える）。お客様の対応を細かく分けて、どこが F に見えるかを考える。F が伝われば単価も上がる</td><td><span class="k">講師の助言</span><span class="k">講義</span></td><td class="n">0201</td></tr>
+<tr class="j"><td class="n">28〜37</td><td>受講生の質問：取り組む順番の表（F は顧客維持が1番、回数が2番…）をどう使うか。講師：お客様全員ではなく、ペルソナさんかどうか（28）で分けて考える</td><td><span class="k j">受講生の事例</span><span class="k">講師の助言</span></td><td class="n">0201・28</td></tr>
+<tr><td class="n">38〜46</td><td>嫌なお客様・クレーム対応に力を使いすぎない。社員にも CPF を伝える</td><td><span class="k">講師の助言</span></td><td class="n">0201</td></tr>
+<tr class="j"><td class="n">47〜51</td><td>理容室の続き：カット何分・洗う何分・マッサージ何分と書いておくと、10分やってくれたと伝わり F に見える</td><td><span class="k j">受講生の事例</span><span class="k">講師の助言</span></td><td class="n">0201</td></tr>
+<tr><td class="n">52〜63</td><td>別の受講生：ペルソナさんでない人に時間を使ってしまう。中途半端な所でやるから苦しくなる</td><td><span class="k">講師の助言</span></td><td class="n">0201・ペルソナ</td></tr>
+</table>
+
+<h2>3. EA の動画の見つかった姿</h2>
+<ul>
+<li><b>動画の一覧</b>：Google スプレッドシート「011 ZOOM録画一覧」のシート「エスコート」（1,786行）。contents が「エスコートアルケミー」の行が692本（2020-10〜2026-11）。YouTube に上がっていて、題・日付・区分・URL がそろっている。一覧のページ：<a href="ea-douga-ichiran.html">EA講座 動画一覧</a></li>
+<li><b>年ごと</b>：2020年 16本・2021年 178本・2022年 189本・2023年 158本・2024年 68本・2025年 68本・2026年 15本（2026年はインストール無編集だけ）</li>
+<li><b>講師</b>：テーマ別271本で題から分かる分は、勇川さん84本・熱海さん18本・西田さん15本・酒井さん7本。残り147本は題に書かれていない</li>
+<li><b>CPF の回</b>：題に「CPF」「差別化」が入るのが19本（2020-10〜2025-07）。字幕は19本とも取れた</li>
+<li><b>単元の数</b>：テーマ別の題を、日付と講師を外して数えると約200種。同じ単元が名前を少し変えて繰り返されている（例「差別化の軸CPF」「ライバルは決して追いつけない 差別化の軸CPF」「CPFの軸」）</li>
+</ul>
+
+<h2>4. やってみて分かった難しい所</h2>
+<ul>
+<li><b>字幕の質</b>：2020年の回は崩れが大きい（CPF という言葉も拾えていない所がある）。2022年・2025年の回は読める</li>
+<li><b>事例の話が長い</b>：2025年のテーマ別は、ほとんどが受講生の報告と講師の助言。講義そのものは短い。事例を取るには向いているが、言葉の意味の出どころにはならない</li>
+<li><b>受講生の名前・事業が分かる</b>：字幕に名前が出る。事例の一覧は業種と中身だけにする。書き起こしと事例の一覧は、合言葉つきの入口だけに置く</li>
+<li><b>講師ごとに言い方が違う</b>：「C イン F アウト」「CPF の眼鏡」など、講師の言い回しがある。原典の言葉と講師の言い回しは分けて書く</li>
+</ul>
+
+<h2>5. 案と判断</h2>
+<ul>
+<li><b>案：CPF の19本から、受講生の事例を全部取り出して「CPF の事例の一覧」を作る。</b>1件ごとに、業種・軸（C・P・F のどれに決めたか）・何をしたか・どうなったか・動画の何分か・講師、を書く。判断：先にこれをやる。根拠：Gemini と AI先生に渡す素材で、いま欠けているのが本当の事例。上の3本だけでも、理容室の値上げ（C イン F アウト）・F に決めたのに C の扱いで来るお客様・2週間の行動を C・P・F に分けたら C が多かった、の3つが取れた</li>
+<li><b>案：取り出した事例をまとめに「4. 受講生の事例」として足し、Gemini にもう一度動画を頼む。</b>頼む文に「例は事例の一覧から選び、新しい例を作らない」と書く</li>
+<li>CPF のあとに広げる順番：①テーマ別の題に教材の番号を付ける（題だけでできる）②単元ごとに事例を取り出す ③講義の区切りの書き起こし直しは要る分だけ</li>
+</ul>
+</div></body></html>
