@@ -60,7 +60,7 @@
   .gnav a:hover{background:var(--blue-bg)}
   .gnav span[aria-current]{color:var(--tx);font-weight:700;background:var(--gold-bg);border-bottom-color:var(--gold);cursor:default}
   @media (max-width:720px){.gnav-in{padding:0 8px}.gnav a,.gnav span{padding:10px 10px;font-size:13px}}
-  /* 「2」の見出しの下の「現在」と更新のボタン */
+  /* 「1」の見出しの下の「現在」と更新のボタン（2026-12-06 Mits様「スクショの部分を一番先頭にして」で図の節を先頭へ）*/
   .genzai{margin:0 0 6px;font-size:14px}
   .genzai .note{margin-left:6px}
   .koushin{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 10px}
@@ -79,132 +79,14 @@
 
 <h1>運転台 ── 森田さんとの協力体制になってから、大きく変わった版</h1>
 <!-- AUTO:lead:start -->
-<p class="lead">2026-12-06 13:44 時点の実測（版を作るたびに道具が実物から取り直す）。始まりは 2026-10-14 の森田さんの指摘（v1.76.4）。いまの西田統合版は v2.1.13、正式版は v2.1.10。<br>
+<p class="lead">2026-12-06 13:46 時点の実測（版を作るたびに道具が実物から取り直す）。始まりは 2026-10-14 の森田さんの指摘（v1.76.4）。いまの西田統合版は v2.1.13、正式版は v2.1.10。<br>
 （運転台＝社内名。お客様向けの名前は「AI-Mits＆経営アプリ」）</p>
 <!-- AUTO:lead:end -->
 
 <!-- ============================================================ -->
-<h2>1. いまの状況 ── どの版が何番で、誰に届いているか</h2>
-
-<!-- AUTO:genjou:start -->
-<div class="scroll">
-<table class="stack">
-<tr><th>版の呼び方</th><th>アイコンの色</th><th>いまの版</th><th>誰に届いているか</th><th>ひとこと</th></tr>
-<tr data-row="morita">
-  <td data-l="版の呼び方"><b>森田さんの開発版</b></td>
-  <td data-l="アイコンの色"><span class="dot" style="background:var(--c-morita)"></span>マゼンタ</td>
-  <td data-l="いまの版"><span class="ver" data-ban="morita">2.1.10</span><br><span class="note">西田の Mac に確認用として入っている版（untendai-morita.app を実測）</span></td>
-  <td data-l="誰に届いているか"><span class="tag t-gray">森田さん</span><br>自分の版で作る。森田さんの Mac の版は森田さん自身が進める</td>
-  <td data-l="ひとこと">西田統合版に取り込まれて初めて、西田の版に入る</td>
-</tr>
-<tr data-row="dev">
-  <td data-l="版の呼び方"><b>西田の開発版（ダッシュボード版）</b></td>
-  <td data-l="アイコンの色"><span class="dot" style="background:var(--c-dev)"></span>若草</td>
-  <td data-l="いまの版"><span class="ver" data-ban="dev">2.1.13</span> ＋ 西田統合版にまだ無いアプリの直し <b data-ban="dev-sa">55ファイル（+1,698行）</b><br><span class="note">untendai-dashboard.app を実測（12-06 13:41 に入れた）。直しの量は、ページを書くたびに git diff --numstat main hajime-settei-1202 -- src src-tauri/src で数え直す（記録・写真・実験のファイルは数えない）</span></td>
-  <td data-l="誰に届いているか"><span class="tag t-gray">西田の Mac だけ</span></td>
-  <td data-l="ひとこと">開発して、叩いて、検収する所。検収したら西田統合版に入れる</td>
-</tr>
-<tr data-row="tougou">
-  <td data-l="版の呼び方"><b>西田統合版</b><br><span class="note">旧称：製品版</span></td>
-  <td data-l="アイコンの色"><span class="dot" style="background:var(--c-navy)"></span>紺</td>
-  <td data-l="いまの版"><span class="ver" data-ban="tougou">2.1.13</span><br><span class="note">untendai.app を実測（12-06 06:53 に入れた）</span></td>
-  <td data-l="誰に届いているか"><span class="tag t-navy">西田だけ</span><br>実データで使う。森田さんにも見せない・外にも出ない</td>
-  <td data-l="ひとこと">世に出していない（正式版は v2.1.10）</td>
-</tr>
-<tr data-row="client-mkt">
-  <td data-l="版の呼び方"><b>freee版・マーケ版</b><br><span class="note">クライアント版（freee）・マーケ版</span></td>
-  <td data-l="アイコンの色"><span class="dot" style="background:var(--c-client)"></span>黄　<span class="dot" style="background:var(--c-mkt)"></span>橙</td>
-  <td data-l="いまの版"><span class="ver" data-ban="client">2.1.13</span> ／ <span class="ver" data-ban="mkt">2.1.13</span><br><span class="note">untendai-client.app ／ untendai-mkt.app を実測</span></td>
-  <td data-l="誰に届いているか"><span class="tag t-gray">西田の Mac だけ</span></td>
-  <td data-l="ひとこと">西田統合版と同じ番号で組み直した（freee版 12-06 06:56・マーケ版 12-06 06:56 に入れた）</td>
-</tr>
-<tr data-row="kakunin">
-  <td data-l="版の呼び方"><b>確認版</b></td>
-  <td data-l="アイコンの色"><span class="dot" style="background:var(--c-kakunin)"></span>紫</td>
-  <td data-l="いまの版"><span class="ver" data-ban="kakunin">2.1.13</span><br><span class="note">確認版の配信（kakunin.json）が返す版を実測</span></td>
-  <td data-l="誰に届いているか"><span class="tag t-kakunin">西田＋森田さん</span><br>設定で「確認版を受け取る」を入れたアプリだけ</td>
-  <td data-l="ひとこと">Mits様の OK のあとに作る。GitHub の公開前のリリースで出す。お客様には届かない</td>
-</tr>
-<tr data-row="demo">
-  <td data-l="版の呼び方"><b>デモデータ版</b><br><span class="note">確認版と並ぶ版</span></td>
-  <td data-l="アイコンの色"><span class="dot" style="background:var(--c-demo)"></span>深い赤</td>
-  <td data-l="いまの版"><span class="ver" data-ban="demo">2.1.13</span><br><span class="note">untendai-demo.app を実測（12-06 06:55 に入れた）</span></td>
-  <td data-l="誰に届いているか"><span class="tag t-demo">西田の Mac だけ</span><br>説明会・動画・写真で見せる</td>
-  <td data-l="ひとこと">機能は確認版と同じ・データはデモデータ</td>
-</tr>
-<tr data-row="web">
-  <td data-l="版の呼び方"><b>WEB版</b><br><span class="note">アプリと同じ画面を Chrome で開く</span></td>
-  <td data-l="アイコンの色"><span class="note">アイコンは無い（ブラウザで開く）</span></td>
-  <td data-l="いまの版"><span data-ban="web">正式版と同じ番号（いまなら v2.1.10）</span><br><span class="note">自分の番号は持たない</span></td>
-  <td data-l="誰に届いているか"><span class="tag t-gray">公開中・どなたでも</span><br><a href="https://app.7years.life/" target="_blank" rel="noopener">https://app.7years.life/ ↗</a><br>見込みのお客様に「そういう機能があるのか」と見てもらう入口。個人の情報をつなぐのはアプリだけ</td>
-  <td data-l="ひとこと"><b>正式版を世に出すときに、同じコミットから立てる</b>（版の表示は正式版と同じ）。開発中の直しは正式版に入るまで出ない。いまの実物は手元だけ：枝 web-ban-v1.83.10・コミット 08d0b2f3（2026-11-06）・土台は v1.83.10 の頃の main・公開先：https://app.7years.life/。正式版 v2.1.10 の中身とはまだ揃っていない</td>
-</tr>
-<tr data-row="seishiki">
-  <td data-l="版の呼び方"><b>正式版</b><br><span class="note">世に出す版</span></td>
-  <td data-l="アイコンの色"><span class="dot" style="background:var(--c-navy)"></span>紺<br><span class="note">左上に（〜版）は付かない</span></td>
-  <td data-l="いまの版"><span class="ver" data-ban="seishiki">2.1.10</span><br><span class="note">2026-12-06 に出した版（latest.json が返す版を実測）</span></td>
-  <td data-l="誰に届いているか"><span class="tag t-out">お客様全員</span></td>
-  <td data-l="ひとこと">WEB版も、この版を世に出すときに同じ中身・同じ番号で立てる</td>
-</tr>
-</table>
-</div>
-
-<div class="card">
-<b>正式版 v2.1.10 のあとに積んだ変更の記録は、西田統合版 v2.1.13 までで 23 件</b>（記録だけの変更も含む・まだ世に出していない）。<br>
-そのうち、画面で見て分かる大きな変わり目だけを、このあと「3」に並べる。
-</div>
-<!-- AUTO:genjou:end -->
-
-<!-- ============================================================ -->
-<!-- 今のステージを閉じる段取り（2026-11-13・手で書く節。道具 han_page_koushin.py は AUTO の印の外を書き換えない）。済んだら ☑＋取消線＋グレー（tr に class="sumi"） -->
-<h2>今のステージを閉じる段取り（2026-11-13）</h2>
-<div class="quote">Mits様（2026-11-13）「開発版、二次統合版、確認版、正式版っていう流れを全て今いろいろなセッションでやっている改善を集約してアップデートして次のステージに行く。今のステージとしては完了させたい。」</div>
-<p class="note">発注書：02_AI-MITS/_wip/stage_kanryou_20261113/hachusho_4hon.md（決定台帳 2026-11-13 12:43）。アプリの中身は開発版と main で差 0行（集約は済んでいる）。残りはエンジン・ヘルプ・版を出すの3つ。</p>
-<h3>A. エンジンを固める</h3>
-<div class="card scroll"><table class="stack dandori">
-<tr><th></th><th>受け持ち</th><th>中身</th></tr>
-<tr class="sumi"><td class="mark" data-l="済み">☑</td><td data-l="受け持ち">AI-Mits-チューニング</td><td class="naiyou" data-l="中身">A1 質問分類器の試験（実際の相談の入口74・発言326を物差しの写し 25e356ae に流す）。結果は「改善か改悪か」を先に<br><span class="note">11-13 13:00 済み：横ばい（決定台帳 13:00・AI-Mits-チューニング）</span></td></tr>
-<tr class="sumi"><td class="mark" data-l="済み">☑</td><td data-l="受け持ち">AI-Mits-チューニング</td><td class="naiyou" data-l="中身">A2 改悪でなければ、0ebb0dab の下書き（s6＋答えの指示文 v7 u2b＋Knowledge e6470ac9）を公開<br><span class="note">11-13 13:00 済み：公開版＝下書き（版の名前「1113 v7 e6470ac9」）</span></td></tr>
-<tr class="sumi"><td class="mark" data-l="済み">☑</td><td data-l="受け持ち">AI-Mits-チューニング</td><td class="naiyou" data-l="中身">A3 本番用のアプリ「AI-MITS NORMAL v7（本番）」を 0ebb0dab から写して作る（43d47f25 は触らない）<br><span class="note">11-13 13:00 済み：e74120fb を作って公開・Service API で1往復</span></td></tr>
-<tr class="sumi"><td class="mark" data-l="済み">☑</td><td data-l="受け持ち">AI-Mits-チューニング</td><td class="naiyou" data-l="中身">A4 新しいアプリの id と鍵の入れ方を、決定台帳に宛先：運転台改善で書く（鍵の値は書かない）<br><span class="note">11-13 12:56 済み：決定台帳に id と鍵の置き場</span></td></tr>
-</table></div>
-<h3>B. 確認版・正式版の AI-Mits を新しいエンジンへ</h3>
-<div class="card scroll"><table class="stack dandori">
-<tr><th></th><th>受け持ち</th><th>中身</th></tr>
-<tr class="sumi"><td class="mark" data-l="済み">☑</td><td data-l="受け持ち">運転台改善</td><td class="naiyou" data-l="中身">B1 全部の版で NORMAL を「相談の文＝query・前置き＝inputs.maeoki（削ってから）・名前＝inputs.call_name」で送る<br><span class="note">11-13 13:0x 済み：sanbo.rs の NORMAL_V7_APP_ID に e74120fb を入れた（試験 415件合格）。お客様に届くのは D の版から</span></td></tr>
-<tr class="sumi"><td class="mark" data-l="済み">☑</td><td data-l="受け持ち">運転台改善</td><td class="naiyou" data-l="中身">B2 中継に新しい送り先（新しいアプリの鍵を入れる。Worker のコードは変えない）<br><span class="note">11-13 13:0x 済み：本番の中継に鍵 DIFY_APP_KEY_E74120FB を入れ、/dify/e74120fb/ が届くのを確かめた（43d47f25 は今のまま）</span></td></tr>
-<tr class="sumi"><td class="mark" data-l="済み">☑</td><td data-l="受け持ち">運転台改善</td><td class="naiyou" data-l="中身">B3 西田統合版は ~/.untendai/tougou_aimits_url がある間は Mac の中の中継のまま<br><span class="note">11-13 12:54 済み</span></td></tr>
-<tr class="sumi"><td class="mark" data-l="済み">☑</td><td data-l="受け持ち">運転台改善</td><td class="naiyou" data-l="中身">B4 試験用の中継で1往復・Dify の記録で inputs.maeoki を確かめる<br><span class="note">11-13 13:0x 済み：e74120fb で1往復 200・Dify の記録で inputs.maeoki＝送った前置き・無い会話番号は 404（shiken_normal_v7.py）</span></td></tr>
-</table></div>
-<h3>C. ヘルプと資料</h3>
-<div class="card scroll"><table class="stack dandori">
-<tr><th></th><th>受け持ち</th><th>中身</th></tr>
-<tr class="sumi"><td class="mark" data-l="済み">☑</td><td data-l="受け持ち">運転台改善</td><td class="naiyou" data-l="中身">C1 ヘルプを出す版に合わせて作り直す（BS-jikki-kenshu の合格まで）<br><span class="note">11-13 14:1x 済み：1.83.19 に合わせて AI-Mits・はじめにやることのページを実機で撮り直し・突き合わせ（BS-jikki-kenshu・合わない行 0・17本で旧語 0）。help_han.txt を 1.83.19 に</span></td></tr>
-<tr class="sumi"><td class="mark" data-l="済み">☑</td><td data-l="受け持ち">運転台改善</td><td class="naiyou" data-l="中身">C2 資料の鮮度・食い違い16件（決定台帳 11-13 07:23）を直す<br><span class="note">11-13 13:0x 済み：2本は書いた日の値と注記し、版の番号の印16を外した。今の番号はこのページが持ち、毎朝の点検で図と表の食い違いを数える。食い違い 0件</span></td></tr>
-<tr class="sumi"><td class="mark" data-l="済み">☑</td><td data-l="受け持ち">運転台改善</td><td class="naiyou" data-l="中身">C3 現状表の「latest.json が 1.73.28 のまま」は古い（今 1.83.10）と決定台帳に書く<br><span class="note">11-13 12:54 決定台帳に書いた（宛先：司令塔）</span></td></tr>
-</table></div>
-<h3>D. 版を出す（A・B・C のあと・始めは AI-Mits-チューニングの合図）</h3>
-<div class="card scroll"><table class="stack dandori">
-<tr><th></th><th>受け持ち</th><th>中身</th></tr>
-<tr class="sumi"><td class="mark" data-l="済み">☑</td><td data-l="受け持ち">運転台改善</td><td class="naiyou" data-l="中身">D1 西田統合版（release.sh --自分だけ）→ Mits様が実データで AI-Mits と画面を確かめる<br><span class="note">11-13 14:0x 西田統合版 1.83.19 を入れた。16:12 Mits様「版の管理、整理、統一、を進めて」（AI-Mits-チューニング経由）を合図として確認版へ</span></td></tr>
-<tr><td class="mark" data-l="済み">☐</td><td data-l="受け持ち">運転台改善</td><td class="naiyou" data-l="中身">D2 確認版（release.sh --確認版）：Windows に署名が付く初めての版。Windows の実機で、落として開いたときに止められないか確かめる<br><span class="note">11-13 16:2x 確認版 1.83.20（中身は 1.83.19 と同じ・違いは版の数字だけ）を出した：Release は公開前・kakunin.json が v1.83.20・latest.json は v1.83.10 のまま／Drive「確認版受け渡し」に Mac 用 zip・Windows 用 exe／Discord「確認版」／受け取る4人にメール。Mac の西田統合版・デモデータ版・freee版・マーケ版が 1.83.20 に。Windows の実機の確かめは、正式版を出すときに Mits様の指示で（11-13 Mits様「正式版出す時に、確認しながら指示出す」）。整理：作業場を 13→7 に畳んだ（枝は消していない）</span></td></tr>
-<tr><td class="mark" data-l="済み">☐</td><td data-l="受け持ち">運転台改善</td><td class="naiyou" data-l="中身">D3 Mits様の「出して」のあと正式版<br><span class="note">11-13 西田統合版 1.83.22 に、はじめにやることの画面の下の設定サポーターの欄を足した（Mits様「これで入れて」・1.83.21 の見た目を見本どおりに直した版・ヘルプ合格）。1.83.20 より新しい中身なので、正式版はこの分を確認版に通してから（確認版を通っていない中身を正式版に出さない・D の順番どおり）</span></td></tr>
-<tr><td class="mark" data-l="済み">☐</td><td data-l="受け持ち">運転台改善</td><td class="naiyou" data-l="中身">D4 正式版のあと WEB版の枝 web-ban-v&lt;その版&gt; を立て、WEB版の AI-Mits の送り先もそろえる</td></tr>
-<tr><td class="mark" data-l="済み">☐</td><td data-l="受け持ち">運転台改善</td><td class="naiyou" data-l="中身">D5 Windows の警告（青い画面「WindowsによってPCが保護されました」）の案内は、出ている間だけ載せ、出なくなったら外す（2026-11-13 Mits様）<br><span class="note">11-13 確認版 1.83.23 を試験機（Windows 11 Pro・Smart App Control は切）で開いた：警告は出ず、すぐセットアップが開いた。案内の下書きは _mock/windows_hakkoumoto_chuuki_20261112.html。版を出すたびに実機で見る。決まりは 経営の運転台/CLAUDE.md の 11</span></td></tr>
-</table></div>
-<h3>この段に入れないもの（残して、次の段で扱う）</h3>
-<div class="card"><ul>
-<li>道2（決済とアカウント）：本番の決済＝お金が動く。本番の中継に /intent-mail を載せる所が Mits様の合図待ち</li>
-<li>方針2（分野ごとに要る分だけ前置きを渡す）：Mits様が保留（11-12 17:16）</li>
-<li>前置きを短い版にする（改善策3）：go が出ていない</li>
-<li>設定サポーターの実験の枝（settei-jikken）：「この枝は世に出さない」の枝</li>
-<li>答えがチャンクと食い違う文の直し（u2 で 3.6%→8.6%）：次のステージの最初の直し</li>
-</ul></div>
-
-<!-- ============================================================ -->
-<h2>2. 版の段と、段ごとの受け持ち</h2>
+<h2>1. 版の段と、段ごとの受け持ち</h2>
 <!-- AUTO:genzai:start -->
-<p class="genzai" id="han-genzai" data-at="2026-12-06T13:44:27+09:00"><b>2026年12月6日 13:44 現在</b><span class="note">（図と表の数字は、この時刻に実物から取り直したもの）</span></p>
+<p class="genzai" id="han-genzai" data-at="2026-12-06T13:46:53+09:00"><b>2026年12月6日 13:46 現在</b><span class="note">（図と表の数字は、この時刻に実物から取り直したもの）</span></p>
 <!-- AUTO:genzai:end -->
 <div class="koushin"><button type="button" id="han-koushin-btn">いまの版で更新する</button><span class="note" id="han-koushin-msg" role="status" aria-live="polite">押すと、西田の Mac が実物から番号を取り直して公開し直します（1分ほど）。</span></div>
 
@@ -336,6 +218,125 @@
 <p class="note">確認版は西田の OK のあとに作る。西田統合版で直しを繰り返している間は、確認版を上げない。WEB版は自分の番号を持たず、正式版を世に出すときに同じコミットから立てる。<br>
 版の色はアプリのアイコンの色に合わせた：<span class="dot" style="background:var(--c-dev)"></span>西田の開発版（ダッシュボード版）（若草）　<span class="dot" style="background:var(--c-morita)"></span>森田さんの開発版（マゼンタ）　<span class="dot" style="background:var(--c-navy)"></span>西田統合版・正式版（紺）　<span class="dot" style="background:var(--c-client)"></span>freee版（黄）　<span class="dot" style="background:var(--c-mkt)"></span>マーケ版（橙）　<span class="dot" style="background:var(--c-kakunin)"></span>確認版（紫）　<span class="dot" style="background:var(--c-demo)"></span>デモデータ版（深い赤）</p>
 <!-- AUTO:hanrei:end -->
+
+
+<!-- ============================================================ -->
+<h2>2. いまの状況 ── どの版が何番で、誰に届いているか</h2>
+
+<!-- AUTO:genjou:start -->
+<div class="scroll">
+<table class="stack">
+<tr><th>版の呼び方</th><th>アイコンの色</th><th>いまの版</th><th>誰に届いているか</th><th>ひとこと</th></tr>
+<tr data-row="morita">
+  <td data-l="版の呼び方"><b>森田さんの開発版</b></td>
+  <td data-l="アイコンの色"><span class="dot" style="background:var(--c-morita)"></span>マゼンタ</td>
+  <td data-l="いまの版"><span class="ver" data-ban="morita">2.1.10</span><br><span class="note">西田の Mac に確認用として入っている版（untendai-morita.app を実測）</span></td>
+  <td data-l="誰に届いているか"><span class="tag t-gray">森田さん</span><br>自分の版で作る。森田さんの Mac の版は森田さん自身が進める</td>
+  <td data-l="ひとこと">西田統合版に取り込まれて初めて、西田の版に入る</td>
+</tr>
+<tr data-row="dev">
+  <td data-l="版の呼び方"><b>西田の開発版（ダッシュボード版）</b></td>
+  <td data-l="アイコンの色"><span class="dot" style="background:var(--c-dev)"></span>若草</td>
+  <td data-l="いまの版"><span class="ver" data-ban="dev">2.1.13</span> ＋ 西田統合版にまだ無いアプリの直し <b data-ban="dev-sa">55ファイル（+1,698行）</b><br><span class="note">untendai-dashboard.app を実測（12-06 13:41 に入れた）。直しの量は、ページを書くたびに git diff --numstat main hajime-settei-1202 -- src src-tauri/src で数え直す（記録・写真・実験のファイルは数えない）</span></td>
+  <td data-l="誰に届いているか"><span class="tag t-gray">西田の Mac だけ</span></td>
+  <td data-l="ひとこと">開発して、叩いて、検収する所。検収したら西田統合版に入れる</td>
+</tr>
+<tr data-row="tougou">
+  <td data-l="版の呼び方"><b>西田統合版</b><br><span class="note">旧称：製品版</span></td>
+  <td data-l="アイコンの色"><span class="dot" style="background:var(--c-navy)"></span>紺</td>
+  <td data-l="いまの版"><span class="ver" data-ban="tougou">2.1.13</span><br><span class="note">untendai.app を実測（12-06 06:53 に入れた）</span></td>
+  <td data-l="誰に届いているか"><span class="tag t-navy">西田だけ</span><br>実データで使う。森田さんにも見せない・外にも出ない</td>
+  <td data-l="ひとこと">世に出していない（正式版は v2.1.10）</td>
+</tr>
+<tr data-row="client-mkt">
+  <td data-l="版の呼び方"><b>freee版・マーケ版</b><br><span class="note">クライアント版（freee）・マーケ版</span></td>
+  <td data-l="アイコンの色"><span class="dot" style="background:var(--c-client)"></span>黄　<span class="dot" style="background:var(--c-mkt)"></span>橙</td>
+  <td data-l="いまの版"><span class="ver" data-ban="client">2.1.13</span> ／ <span class="ver" data-ban="mkt">2.1.13</span><br><span class="note">untendai-client.app ／ untendai-mkt.app を実測</span></td>
+  <td data-l="誰に届いているか"><span class="tag t-gray">西田の Mac だけ</span></td>
+  <td data-l="ひとこと">西田統合版と同じ番号で組み直した（freee版 12-06 06:56・マーケ版 12-06 06:56 に入れた）</td>
+</tr>
+<tr data-row="kakunin">
+  <td data-l="版の呼び方"><b>確認版</b></td>
+  <td data-l="アイコンの色"><span class="dot" style="background:var(--c-kakunin)"></span>紫</td>
+  <td data-l="いまの版"><span class="ver" data-ban="kakunin">2.1.13</span><br><span class="note">確認版の配信（kakunin.json）が返す版を実測</span></td>
+  <td data-l="誰に届いているか"><span class="tag t-kakunin">西田＋森田さん</span><br>設定で「確認版を受け取る」を入れたアプリだけ</td>
+  <td data-l="ひとこと">Mits様の OK のあとに作る。GitHub の公開前のリリースで出す。お客様には届かない</td>
+</tr>
+<tr data-row="demo">
+  <td data-l="版の呼び方"><b>デモデータ版</b><br><span class="note">確認版と並ぶ版</span></td>
+  <td data-l="アイコンの色"><span class="dot" style="background:var(--c-demo)"></span>深い赤</td>
+  <td data-l="いまの版"><span class="ver" data-ban="demo">2.1.13</span><br><span class="note">untendai-demo.app を実測（12-06 06:55 に入れた）</span></td>
+  <td data-l="誰に届いているか"><span class="tag t-demo">西田の Mac だけ</span><br>説明会・動画・写真で見せる</td>
+  <td data-l="ひとこと">機能は確認版と同じ・データはデモデータ</td>
+</tr>
+<tr data-row="web">
+  <td data-l="版の呼び方"><b>WEB版</b><br><span class="note">アプリと同じ画面を Chrome で開く</span></td>
+  <td data-l="アイコンの色"><span class="note">アイコンは無い（ブラウザで開く）</span></td>
+  <td data-l="いまの版"><span data-ban="web">正式版と同じ番号（いまなら v2.1.10）</span><br><span class="note">自分の番号は持たない</span></td>
+  <td data-l="誰に届いているか"><span class="tag t-gray">公開中・どなたでも</span><br><a href="https://app.7years.life/" target="_blank" rel="noopener">https://app.7years.life/ ↗</a><br>見込みのお客様に「そういう機能があるのか」と見てもらう入口。個人の情報をつなぐのはアプリだけ</td>
+  <td data-l="ひとこと"><b>正式版を世に出すときに、同じコミットから立てる</b>（版の表示は正式版と同じ）。開発中の直しは正式版に入るまで出ない。いまの実物は手元だけ：枝 web-ban-v1.83.10・コミット 08d0b2f3（2026-11-06）・土台は v1.83.10 の頃の main・公開先：https://app.7years.life/。正式版 v2.1.10 の中身とはまだ揃っていない</td>
+</tr>
+<tr data-row="seishiki">
+  <td data-l="版の呼び方"><b>正式版</b><br><span class="note">世に出す版</span></td>
+  <td data-l="アイコンの色"><span class="dot" style="background:var(--c-navy)"></span>紺<br><span class="note">左上に（〜版）は付かない</span></td>
+  <td data-l="いまの版"><span class="ver" data-ban="seishiki">2.1.10</span><br><span class="note">2026-12-06 に出した版（latest.json が返す版を実測）</span></td>
+  <td data-l="誰に届いているか"><span class="tag t-out">お客様全員</span></td>
+  <td data-l="ひとこと">WEB版も、この版を世に出すときに同じ中身・同じ番号で立てる</td>
+</tr>
+</table>
+</div>
+
+<div class="card">
+<b>正式版 v2.1.10 のあとに積んだ変更の記録は、西田統合版 v2.1.13 までで 23 件</b>（記録だけの変更も含む・まだ世に出していない）。<br>
+そのうち、画面で見て分かる大きな変わり目だけを、このあと「3」に並べる。
+</div>
+<!-- AUTO:genjou:end -->
+
+<!-- ============================================================ -->
+<!-- 今のステージを閉じる段取り（2026-11-13・手で書く節。道具 han_page_koushin.py は AUTO の印の外を書き換えない）。済んだら ☑＋取消線＋グレー（tr に class="sumi"） -->
+<h2>今のステージを閉じる段取り（2026-11-13）</h2>
+<div class="quote">Mits様（2026-11-13）「開発版、二次統合版、確認版、正式版っていう流れを全て今いろいろなセッションでやっている改善を集約してアップデートして次のステージに行く。今のステージとしては完了させたい。」</div>
+<p class="note">発注書：02_AI-MITS/_wip/stage_kanryou_20261113/hachusho_4hon.md（決定台帳 2026-11-13 12:43）。アプリの中身は開発版と main で差 0行（集約は済んでいる）。残りはエンジン・ヘルプ・版を出すの3つ。</p>
+<h3>A. エンジンを固める</h3>
+<div class="card scroll"><table class="stack dandori">
+<tr><th></th><th>受け持ち</th><th>中身</th></tr>
+<tr class="sumi"><td class="mark" data-l="済み">☑</td><td data-l="受け持ち">AI-Mits-チューニング</td><td class="naiyou" data-l="中身">A1 質問分類器の試験（実際の相談の入口74・発言326を物差しの写し 25e356ae に流す）。結果は「改善か改悪か」を先に<br><span class="note">11-13 13:00 済み：横ばい（決定台帳 13:00・AI-Mits-チューニング）</span></td></tr>
+<tr class="sumi"><td class="mark" data-l="済み">☑</td><td data-l="受け持ち">AI-Mits-チューニング</td><td class="naiyou" data-l="中身">A2 改悪でなければ、0ebb0dab の下書き（s6＋答えの指示文 v7 u2b＋Knowledge e6470ac9）を公開<br><span class="note">11-13 13:00 済み：公開版＝下書き（版の名前「1113 v7 e6470ac9」）</span></td></tr>
+<tr class="sumi"><td class="mark" data-l="済み">☑</td><td data-l="受け持ち">AI-Mits-チューニング</td><td class="naiyou" data-l="中身">A3 本番用のアプリ「AI-MITS NORMAL v7（本番）」を 0ebb0dab から写して作る（43d47f25 は触らない）<br><span class="note">11-13 13:00 済み：e74120fb を作って公開・Service API で1往復</span></td></tr>
+<tr class="sumi"><td class="mark" data-l="済み">☑</td><td data-l="受け持ち">AI-Mits-チューニング</td><td class="naiyou" data-l="中身">A4 新しいアプリの id と鍵の入れ方を、決定台帳に宛先：運転台改善で書く（鍵の値は書かない）<br><span class="note">11-13 12:56 済み：決定台帳に id と鍵の置き場</span></td></tr>
+</table></div>
+<h3>B. 確認版・正式版の AI-Mits を新しいエンジンへ</h3>
+<div class="card scroll"><table class="stack dandori">
+<tr><th></th><th>受け持ち</th><th>中身</th></tr>
+<tr class="sumi"><td class="mark" data-l="済み">☑</td><td data-l="受け持ち">運転台改善</td><td class="naiyou" data-l="中身">B1 全部の版で NORMAL を「相談の文＝query・前置き＝inputs.maeoki（削ってから）・名前＝inputs.call_name」で送る<br><span class="note">11-13 13:0x 済み：sanbo.rs の NORMAL_V7_APP_ID に e74120fb を入れた（試験 415件合格）。お客様に届くのは D の版から</span></td></tr>
+<tr class="sumi"><td class="mark" data-l="済み">☑</td><td data-l="受け持ち">運転台改善</td><td class="naiyou" data-l="中身">B2 中継に新しい送り先（新しいアプリの鍵を入れる。Worker のコードは変えない）<br><span class="note">11-13 13:0x 済み：本番の中継に鍵 DIFY_APP_KEY_E74120FB を入れ、/dify/e74120fb/ が届くのを確かめた（43d47f25 は今のまま）</span></td></tr>
+<tr class="sumi"><td class="mark" data-l="済み">☑</td><td data-l="受け持ち">運転台改善</td><td class="naiyou" data-l="中身">B3 西田統合版は ~/.untendai/tougou_aimits_url がある間は Mac の中の中継のまま<br><span class="note">11-13 12:54 済み</span></td></tr>
+<tr class="sumi"><td class="mark" data-l="済み">☑</td><td data-l="受け持ち">運転台改善</td><td class="naiyou" data-l="中身">B4 試験用の中継で1往復・Dify の記録で inputs.maeoki を確かめる<br><span class="note">11-13 13:0x 済み：e74120fb で1往復 200・Dify の記録で inputs.maeoki＝送った前置き・無い会話番号は 404（shiken_normal_v7.py）</span></td></tr>
+</table></div>
+<h3>C. ヘルプと資料</h3>
+<div class="card scroll"><table class="stack dandori">
+<tr><th></th><th>受け持ち</th><th>中身</th></tr>
+<tr class="sumi"><td class="mark" data-l="済み">☑</td><td data-l="受け持ち">運転台改善</td><td class="naiyou" data-l="中身">C1 ヘルプを出す版に合わせて作り直す（BS-jikki-kenshu の合格まで）<br><span class="note">11-13 14:1x 済み：1.83.19 に合わせて AI-Mits・はじめにやることのページを実機で撮り直し・突き合わせ（BS-jikki-kenshu・合わない行 0・17本で旧語 0）。help_han.txt を 1.83.19 に</span></td></tr>
+<tr class="sumi"><td class="mark" data-l="済み">☑</td><td data-l="受け持ち">運転台改善</td><td class="naiyou" data-l="中身">C2 資料の鮮度・食い違い16件（決定台帳 11-13 07:23）を直す<br><span class="note">11-13 13:0x 済み：2本は書いた日の値と注記し、版の番号の印16を外した。今の番号はこのページが持ち、毎朝の点検で図と表の食い違いを数える。食い違い 0件</span></td></tr>
+<tr class="sumi"><td class="mark" data-l="済み">☑</td><td data-l="受け持ち">運転台改善</td><td class="naiyou" data-l="中身">C3 現状表の「latest.json が 1.73.28 のまま」は古い（今 1.83.10）と決定台帳に書く<br><span class="note">11-13 12:54 決定台帳に書いた（宛先：司令塔）</span></td></tr>
+</table></div>
+<h3>D. 版を出す（A・B・C のあと・始めは AI-Mits-チューニングの合図）</h3>
+<div class="card scroll"><table class="stack dandori">
+<tr><th></th><th>受け持ち</th><th>中身</th></tr>
+<tr class="sumi"><td class="mark" data-l="済み">☑</td><td data-l="受け持ち">運転台改善</td><td class="naiyou" data-l="中身">D1 西田統合版（release.sh --自分だけ）→ Mits様が実データで AI-Mits と画面を確かめる<br><span class="note">11-13 14:0x 西田統合版 1.83.19 を入れた。16:12 Mits様「版の管理、整理、統一、を進めて」（AI-Mits-チューニング経由）を合図として確認版へ</span></td></tr>
+<tr><td class="mark" data-l="済み">☐</td><td data-l="受け持ち">運転台改善</td><td class="naiyou" data-l="中身">D2 確認版（release.sh --確認版）：Windows に署名が付く初めての版。Windows の実機で、落として開いたときに止められないか確かめる<br><span class="note">11-13 16:2x 確認版 1.83.20（中身は 1.83.19 と同じ・違いは版の数字だけ）を出した：Release は公開前・kakunin.json が v1.83.20・latest.json は v1.83.10 のまま／Drive「確認版受け渡し」に Mac 用 zip・Windows 用 exe／Discord「確認版」／受け取る4人にメール。Mac の西田統合版・デモデータ版・freee版・マーケ版が 1.83.20 に。Windows の実機の確かめは、正式版を出すときに Mits様の指示で（11-13 Mits様「正式版出す時に、確認しながら指示出す」）。整理：作業場を 13→7 に畳んだ（枝は消していない）</span></td></tr>
+<tr><td class="mark" data-l="済み">☐</td><td data-l="受け持ち">運転台改善</td><td class="naiyou" data-l="中身">D3 Mits様の「出して」のあと正式版<br><span class="note">11-13 西田統合版 1.83.22 に、はじめにやることの画面の下の設定サポーターの欄を足した（Mits様「これで入れて」・1.83.21 の見た目を見本どおりに直した版・ヘルプ合格）。1.83.20 より新しい中身なので、正式版はこの分を確認版に通してから（確認版を通っていない中身を正式版に出さない・D の順番どおり）</span></td></tr>
+<tr><td class="mark" data-l="済み">☐</td><td data-l="受け持ち">運転台改善</td><td class="naiyou" data-l="中身">D4 正式版のあと WEB版の枝 web-ban-v&lt;その版&gt; を立て、WEB版の AI-Mits の送り先もそろえる</td></tr>
+<tr><td class="mark" data-l="済み">☐</td><td data-l="受け持ち">運転台改善</td><td class="naiyou" data-l="中身">D5 Windows の警告（青い画面「WindowsによってPCが保護されました」）の案内は、出ている間だけ載せ、出なくなったら外す（2026-11-13 Mits様）<br><span class="note">11-13 確認版 1.83.23 を試験機（Windows 11 Pro・Smart App Control は切）で開いた：警告は出ず、すぐセットアップが開いた。案内の下書きは _mock/windows_hakkoumoto_chuuki_20261112.html。版を出すたびに実機で見る。決まりは 経営の運転台/CLAUDE.md の 11</span></td></tr>
+</table></div>
+<h3>この段に入れないもの（残して、次の段で扱う）</h3>
+<div class="card"><ul>
+<li>道2（決済とアカウント）：本番の決済＝お金が動く。本番の中継に /intent-mail を載せる所が Mits様の合図待ち</li>
+<li>方針2（分野ごとに要る分だけ前置きを渡す）：Mits様が保留（11-12 17:16）</li>
+<li>前置きを短い版にする（改善策3）：go が出ていない</li>
+<li>設定サポーターの実験の枝（settei-jikken）：「この枝は世に出さない」の枝</li>
+<li>答えがチャンクと食い違う文の直し（u2 で 3.6%→8.6%）：次のステージの最初の直し</li>
+</ul></div>
 
 <!-- ============================================================ -->
 <h2>3. 大きく変わった版の一覧（古い順）</h2>
