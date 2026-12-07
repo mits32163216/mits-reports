@@ -20,66 +20,65 @@ hr{border:none;border-top:1px solid var(--line);margin:32px 0}
 <li>並び：手順の一覧を一番上に置く（12-07 11:0x Mits様「手順書は手順の一覧を一番上にして、すぐに今の手順がどうなってるのか、消し込みがどうなってるのかを見たいから」）。その下に目的とゴール・日程・決まり・手順ごとの節</li>
 <li>型の元：ダッシュボード開発の作業手順書 /Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/経営の運転台/sagyou_tejunsho_release_20261125.md（目的とゴール → 線の決まり → 進め方 → 手順の一覧 → 手順ごとの節）</li>
 </ul>
-<h2>手順の一覧（4段階で整理・34件）</h2>
+<h2>手順の一覧（必要の判定の順・同じ判定の中はやる順・34件）</h2>
 <ul>
 <li>4段階：必要不可欠／必要／あればいい／なくてもいい（Mits様の判断基準）</li>
+<li>並び：上から手順1・2・3…の順にやる。必要の判定の順（必要不可欠 → 必要 → あればいい → なくてもいい）に並べ、同じ判定の中は日程と前後の関係でやる順に並べた（12-07 Mits様「必要の判定でかつやる順番に手順にするんだよ」）。済んだ手順は、やった位置に取消線で残す</li>
+<li>前の番号との対応（12-07 11:2x 版 → 今）：1→1・2→12・3→13・4→14・5→15・6→16・7→17・8→2・9→10・10→21・11→4・12→31・13→9・14→22・15→23・16→24・17→25・18→33・19→26・20→5・21→27・22→28・23→29・24→18・25→20・26→30・27→34・28→11・29→3・30→7・31→19・32→8・33→32・34→6</li>
 <li>「確定」は Mits様が決めた物（12-07 11:2x「カード決済の手続きは必要不可欠」）。「案」は FHL 2026 Notes の案で、<b>判定は Mits様</b>（12-07 11:2x「そういうのは全部判定を私に求めて」）</li>
 <li>各行の頭の【 】は、その手順が入っている部（部の決まりは下の「部ごとの決まり」）</li>
 </ul>
 <h3>必要不可欠</h3>
 <ul>
-<li class="todo"><span class="chip bu">【第4部 本番の決済】</span>手順2：Mits様の合図「本番へ移す」（道2の手順書 P0-7）── <span class="chip big">重要 大</span>・<span class="chip p1">優先 先</span>・担当 <span class="chip mits">Mits様の番</span>　<span class="chip kakutei">〔確定〕</span></li>
-<li class="todo"><span class="chip bu">【第4部 本番の決済】</span>手順3：本番の Stripe のお客様用の画面を決まりどおりに（解約はできない・切り替え先を置く。手順書 P1）── <span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>・担当 道2　<span class="chip kakutei">〔確定〕</span></li>
-<li class="todo"><span class="chip bu">【第4部 本番の決済】</span>手順4：本番の中継に申し込みの受け口を載せる（PLAN_PRICES を aimits_* で。手順書 P2）（P3-7 の有料契約のページを竹に直す手順と組で進める。P2 だけ先に載せると、アプリの「竹にする」から premium のページが開く・決定台帳 12-07 11:03 の続き）── <span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>・担当 道2　<span class="chip kakutei">〔確定〕</span></li>
-<li class="todo"><span class="chip bu">【第4部 本番の決済】</span>手順5：本番の申し込みのページ・意思表示のページ（手順書 P3）── <span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>・担当 道2　<span class="chip kakutei">〔確定〕</span></li>
-<li class="todo"><span class="chip bu">【第4部 本番の決済】</span>手順6：アプリが本番の中継で申し込みを受けてプランを付ける（手順書 P4）── <span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>・担当 道2・ダッシュボード全体　<span class="chip kakutei">〔確定〕</span></li>
-<li class="todo"><span class="chip bu">【第4部 本番の決済】</span>手順7：本番での確かめ（手順書 P5）── <span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>・担当 道2　<span class="chip kakutei">〔確定〕</span></li>
 <li class="todo"><span class="chip bu">【第1部 土台】</span>手順1：正式版 2.1.22 を出す（12-06 の直し入り）・WEB版を同じ中身で立てる ── <span class="chip big">重要 大</span>・<span class="chip p1">優先 先</span>・担当 ダッシュボード全体　<span class="chip an">〔案：売る物そのもの〕</span></li>
-<li class="todo"><span class="chip bu">【第1部 土台】</span>手順28：テスト決済で、申し込み → カード → 決済 → アプリにプランが付く までを今の正式版で通す（試験の中継 aimits-report-proxy-test・試験の値段の商品 dou2_shiken_*。11-21 に通した道を 2.1.22 で通し直す）── <span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>（手順1のあと）・担当 道2　<span class="chip an">〔案：本番に出す前の確かめ〕</span></li>
-<li class="todo"><span class="chip bu">【第1部 土台】</span>手順29：今の決まりと違う値段で本当に請求される、公開中の申し込みのページ2枚を閉じるか作り直す（有料契約のページ 6VLQVfQ5Hwfj＝premium 月3,300円・お試し90日／試験のファネルのページ TimnrFxXOnu1＝正価の竹_お試し 9,700円）── <span class="chip big">重要 大</span>・<span class="chip p1">優先 先</span>・担当 道2（本番のページなので Mits様の合図のあと）　<span class="chip an">〔案：決まりと違う値段で本当に請求される〕</span></li>
-<li class="todo"><span class="chip bu">【第2部 ファネル】</span>手順13：レターの言葉を今の画面の名前にそろえる（8か所）── <span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>・担当 FHL 2026 Notes（UTAGE に入れるのは Mits様の合図のあと）　<span class="chip an">〔案：売る文が今の製品に無い名前を約束している〕</span></li>
-<li class="todo"><span class="chip bu">【第2部 ファネル】</span>手順11：LEVEL 1 のオプトインのページを決める（今は動画とレターがファネル HIWWNQDQnDwl の1ステップに5ページ）── <span class="chip big">重要 大</span>・<span class="chip p1">優先 先</span>・担当 <span class="chip mits">Mits様の番</span>（案は FHL 2026 Notes）　<span class="chip an">〔案：メルマガから来た人の入口〕</span></li>
-<li class="todo"><span class="chip bu">【第2部 ファネル】</span>手順9：ダウンロードのページ nPC0MfBNagSy を「オプトインのあとでダウンロード」の作りにする ── <span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>・担当 UTAGE 入口の集約 → FS-utage-pm（直すのは Mits様の合図のあと）　<span class="chip an">〔案：11-25「必ずオプトイン→ダウンロード」の決まりと違う作り〕</span></li>
-<li class="todo"><span class="chip bu">【第2部の2 ファネルの外】</span>手順20：お試しの30日のメール：新しい設定7通と登録シナリオ XU7G の 3日・11日・12日の下書きの重なりを決める ── <span class="chip mid">重要 中</span>・<span class="chip p1">優先 先</span>・担当 <span class="chip mits">Mits様の番</span>　<span class="chip an">〔案：申し込んだ日から届くメール〕</span></li>
-<li class="todo"><span class="chip bu">【第4部 本番の決済】</span>手順34：P0-5 のお客様に見える文の下書き（申し込みのページ・利用規約 第3条・意思表示のページ・梅の申し出・7日前の知らせ・最終確認の表示。道2の手順書 P0-5）。書くのは FA-writer（発注は Mits様の発注GO のあと）、OK は <span class="chip mits">Mits様の番</span> ── <span class="chip big">重要 大</span>・<span class="chip p1">優先 先</span>・担当 FHL 2026 Notes　<span class="chip an">〔案：本番のカード決済（確定）に要る文〕</span></li>
-<li class="todo"><span class="chip bu">【第3部 売り出す】</span>手順30：プレ公開の名簿を作る（AI講座を買った人・2026年に何かのコンテンツを買った人。UTAGE の購入の記録から引き、重なりを除いた人数を出す）── <span class="chip big">重要 大</span>・<span class="chip p1">優先 先</span>・担当 FHL 2026 Notes（引き出す作業は Codex）　<span class="chip an">〔案：プレ公開の案内先（11:06 の決め）〕</span></li>
-<li class="todo"><span class="chip bu">【第3部 売り出す】</span>手順31：プレ公開の案内を送る（名簿の人に、正式販売日より前に）── <span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>（手順24・30のあと）・担当 <span class="chip mits">Mits様の番</span>（送る合図）　<span class="chip an">〔案：プレ公開そのもの〕</span></li>
-<li class="todo"><span class="chip bu">【第3部 売り出す】</span>手順24：通しの試し登録（メルマガのリンク → オプトイン → ダウンロード → アプリ → 竹の30日お試しの申し込みをテスト決済で → プランが付く）を試験用の別名で ── <span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>（第1部と手順9・11のあと）・担当 FHL 2026 Notes・道2　<span class="chip an">〔案：申し込みまで通るかの確かめ〕</span></li>
-<li class="todo"><span class="chip bu">【第3部 売り出す】</span>手順25：自分のメルマガで告知する（3スタンド）── <span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>（手順24のあと）・担当 <span class="chip mits">Mits様の番</span>（配信の合図）→ メール配信・計測・自動化　<span class="chip an">〔案：正式販売の告知〕</span></li>
-<li class="todo"><span class="chip bu">【第3部 売り出す】</span>手順32：正式公開までの毎日のメルマガ（ダッシュボード版の開発記録・マーケティングのページの準備）。Mits様原文（12-07 11:0x）「正式公開に向けて、今までのダッシュボード版での開発記録をもとに、それからマーケティングでのページの準備などを毎日メルマガで配信していく。」（決定台帳 12-07 11:07）。材料：ダッシュボード版の作業手順書 /Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/経営の運転台/sagyou_tejunsho_release_20261125.md・版の管理ページ・決定台帳、この手順書の第2部の直しの記録。始める日・スタンド・1通ごとの中身は決まっていない ── <span class="chip big">重要 大</span>・<span class="chip p1">優先 先</span>・担当 FHL 2026 Notes（原稿）→ <span class="chip mits">Mits様の番</span>（配信の合図）　<span class="chip an">〔案：11:07 に「毎日配信していく」と決まった〕</span></li>
+<li class="done"><span class="chip bu">【第1部 土台】</span><s>手順2：有料契約のページ kkiIBThjldzt の値段（月3,300円）とつないでいる商品を確かめる</s>（済み 12-07 11:03・決定台帳 12-07 11:03 の節の5。続きは手順3）・担当 道2（直すのは Mits様の合図のあと）</li>
+<li class="todo"><span class="chip bu">【第1部 土台】</span>手順3：今の決まりと違う値段で本当に請求される、公開中の申し込みのページ2枚を閉じるか作り直す（有料契約のページ 6VLQVfQ5Hwfj＝premium 月3,300円・お試し90日／試験のファネルのページ TimnrFxXOnu1＝正価の竹_お試し 9,700円）── <span class="chip big">重要 大</span>・<span class="chip p1">優先 先</span>・担当 道2（本番のページなので Mits様の合図のあと）　<span class="chip an">〔案：決まりと違う値段で本当に請求される〕</span></li>
+<li class="todo"><span class="chip bu">【第2部 ファネル】</span>手順4：LEVEL 1 のオプトインのページを決める（今は動画とレターがファネル HIWWNQDQnDwl の1ステップに5ページ）── <span class="chip big">重要 大</span>・<span class="chip p1">優先 先</span>・担当 <span class="chip mits">Mits様の番</span>（案は FHL 2026 Notes）　<span class="chip an">〔案：メルマガから来た人の入口〕</span></li>
+<li class="todo"><span class="chip bu">【第2部の2 ファネルの外】</span>手順5：お試しの30日のメール：新しい設定7通と登録シナリオ XU7G の 3日・11日・12日の下書きの重なりを決める ── <span class="chip mid">重要 中</span>・<span class="chip p1">優先 先</span>・担当 <span class="chip mits">Mits様の番</span>　<span class="chip an">〔案：申し込んだ日から届くメール〕</span></li>
+<li class="todo"><span class="chip bu">【第4部 本番の決済】</span>手順6：P0-5 のお客様に見える文の下書き（申し込みのページ・利用規約 第3条・意思表示のページ・梅の申し出・7日前の知らせ・最終確認の表示。道2の手順書 P0-5）。書くのは FA-writer（発注は Mits様の発注GO のあと）、OK は <span class="chip mits">Mits様の番</span> ── <span class="chip big">重要 大</span>・<span class="chip p1">優先 先</span>・担当 FHL 2026 Notes　<span class="chip an">〔案：本番のカード決済（確定）に要る文〕</span></li>
+<li class="todo"><span class="chip bu">【第3部 売り出す】</span>手順7：プレ公開の名簿を作る（AI講座を買った人・2026年に何かのコンテンツを買った人。UTAGE の購入の記録から引き、重なりを除いた人数を出す）── <span class="chip big">重要 大</span>・<span class="chip p1">優先 先</span>・担当 FHL 2026 Notes（引き出す作業は Codex）　<span class="chip an">〔案：プレ公開の案内先（11:06 の決め）〕</span></li>
+<li class="todo"><span class="chip bu">【第3部 売り出す】</span>手順8：正式公開までの毎日のメルマガ（ダッシュボード版の開発記録・マーケティングのページの準備）。Mits様原文（12-07 11:0x）「正式公開に向けて、今までのダッシュボード版での開発記録をもとに、それからマーケティングでのページの準備などを毎日メルマガで配信していく。」（決定台帳 12-07 11:07）。材料：ダッシュボード版の作業手順書 /Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/経営の運転台/sagyou_tejunsho_release_20261125.md・版の管理ページ・決定台帳、この手順書の第2部の直しの記録。始める日・スタンド・1通ごとの中身は決まっていない ── <span class="chip big">重要 大</span>・<span class="chip p1">優先 先</span>・担当 FHL 2026 Notes（原稿）→ <span class="chip mits">Mits様の番</span>（配信の合図）　<span class="chip an">〔案：11:07 に「毎日配信していく」と決まった〕</span></li>
+<li class="todo"><span class="chip bu">【第2部 ファネル】</span>手順9：レターの言葉を今の画面の名前にそろえる（8か所）── <span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>・担当 FHL 2026 Notes（UTAGE に入れるのは Mits様の合図のあと）　<span class="chip an">〔案：売る文が今の製品に無い名前を約束している〕</span></li>
+<li class="todo"><span class="chip bu">【第2部 ファネル】</span>手順10：ダウンロードのページ nPC0MfBNagSy を「オプトインのあとでダウンロード」の作りにする ── <span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>・担当 UTAGE 入口の集約 → FS-utage-pm（直すのは Mits様の合図のあと）　<span class="chip an">〔案：11-25「必ずオプトイン→ダウンロード」の決まりと違う作り〕</span></li>
+<li class="todo"><span class="chip bu">【第1部 土台】</span>手順11：テスト決済で、申し込み → カード → 決済 → アプリにプランが付く までを今の正式版で通す（試験の中継 aimits-report-proxy-test・試験の値段の商品 dou2_shiken_*。11-21 に通した道を 2.1.22 で通し直す）── <span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>（手順1のあと）・担当 道2　<span class="chip an">〔案：本番に出す前の確かめ〕</span></li>
+<li class="todo"><span class="chip bu">【第4部 本番の決済】</span>手順12：Mits様の合図「本番へ移す」（道2の手順書 P0-7）── <span class="chip big">重要 大</span>・<span class="chip p1">優先 先</span>・担当 <span class="chip mits">Mits様の番</span>　<span class="chip kakutei">〔確定〕</span></li>
+<li class="todo"><span class="chip bu">【第4部 本番の決済】</span>手順13：本番の Stripe のお客様用の画面を決まりどおりに（解約はできない・切り替え先を置く。手順書 P1）── <span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>・担当 道2　<span class="chip kakutei">〔確定〕</span></li>
+<li class="todo"><span class="chip bu">【第4部 本番の決済】</span>手順14：本番の中継に申し込みの受け口を載せる（PLAN_PRICES を aimits_* で。手順書 P2）（P3-7 の有料契約のページを竹に直す手順と組で進める。P2 だけ先に載せると、アプリの「竹にする」から premium のページが開く・決定台帳 12-07 11:03 の続き）── <span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>・担当 道2　<span class="chip kakutei">〔確定〕</span></li>
+<li class="todo"><span class="chip bu">【第4部 本番の決済】</span>手順15：本番の申し込みのページ・意思表示のページ（手順書 P3）── <span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>・担当 道2　<span class="chip kakutei">〔確定〕</span></li>
+<li class="todo"><span class="chip bu">【第4部 本番の決済】</span>手順16：アプリが本番の中継で申し込みを受けてプランを付ける（手順書 P4）── <span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>・担当 道2・ダッシュボード全体　<span class="chip kakutei">〔確定〕</span></li>
+<li class="todo"><span class="chip bu">【第4部 本番の決済】</span>手順17：本番での確かめ（手順書 P5）── <span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>・担当 道2　<span class="chip kakutei">〔確定〕</span></li>
+<li class="todo"><span class="chip bu">【第3部 売り出す】</span>手順18：通しの試し登録（メルマガのリンク → オプトイン → ダウンロード → アプリ → 竹の30日お試しの申し込みをテスト決済で → プランが付く）を試験用の別名で ── <span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>（第1部と手順10・4のあと）・担当 FHL 2026 Notes・道2　<span class="chip an">〔案：申し込みまで通るかの確かめ〕</span></li>
+<li class="todo"><span class="chip bu">【第3部 売り出す】</span>手順19：プレ公開の案内を送る（名簿の人に、正式販売日より前に）── <span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>（手順18・7のあと）・担当 <span class="chip mits">Mits様の番</span>（送る合図）　<span class="chip an">〔案：プレ公開そのもの〕</span></li>
+<li class="todo"><span class="chip bu">【第3部 売り出す】</span>手順20：自分のメルマガで告知する（3スタンド）── <span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>（手順18のあと）・担当 <span class="chip mits">Mits様の番</span>（配信の合図）→ メール配信・計測・自動化　<span class="chip an">〔案：正式販売の告知〕</span></li>
 </ul>
 <h3>必要</h3>
 <ul>
-<li class="todo"><span class="chip bu">【第2部 ファネル】</span>手順14：新しく言える機能（はじめの設定ほか7つ）をレターのどこに置くか・価値の積み上げ 1,429,600円 ── <span class="chip mid">重要 中</span>・<span class="chip p2">優先 次</span>・担当 <span class="chip mits">Mits様の番</span>（案は FHL 2026 Notes）　<span class="chip an">〔案：新しい機能が売りに出ないと価値が伝わらない〕</span></li>
-<li class="todo"><span class="chip bu">【第2部 ファネル】</span>手順15：ブレット20・ベネフィット20 の画面の場所と文字を 2.1.22 の画面で書き直す ── <span class="chip mid">重要 中</span>・<span class="chip p2">優先 次</span>（手順1のあと）・担当 FHL 2026 Notes　<span class="chip an">〔案：画面の場所と文字が古いと信じてもらえない〕</span></li>
-<li class="todo"><span class="chip bu">【第2部 ファネル】</span>手順23：フロントビデオ（オプトインの短い動画・3、40分の動画）── <span class="chip mid">重要 中</span>・<span class="chip p2">優先 次</span>（手順1・10・11のあと）・担当 FHL 2026 Notes（Gemini への発注は Mits様の「発注GO」のあと）　<span class="chip an">〔案：プレ公開の人は購入者なので動画なしでも進める〕</span></li>
-<li class="todo"><span class="chip bu">【第2部 ファネル】</span>手順16：写真を 2.1.21 のデモデータ版で撮り直す（レター・公式紹介ページ・設定7通・ダウンロードのページ）── <span class="chip mid">重要 中</span>・<span class="chip p2">優先 次</span>（手順1のあと）・担当 ダッシュボード全体　<span class="chip an">〔案：古い画面の写真のままだと食い違う〕</span></li>
-<li class="todo"><span class="chip bu">【第2部の2 ファネルの外】</span>手順10：製品名を決める（仮名「すごい経営コックピット」「@経営で実現」）── <span class="chip big">重要 大</span>・<span class="chip p1">優先 先</span>・担当 <span class="chip mits">Mits様の番</span>　<span class="chip an">〔案：今の名前「AI-Mits＆経営アプリ」でも売れる〕</span></li>
-<li class="todo"><span class="chip bu">【第2部の2 ファネルの外】</span>手順17：ヘルプの写真と設定サポーターの書庫を 2.1.22 に ── <span class="chip mid">重要 中</span>・<span class="chip p2">優先 次</span>（手順1のあと）・担当 ダッシュボード全体　<span class="chip an">〔案：申し込んだ人が最初に読む〕</span></li>
-<li class="todo"><span class="chip bu">【第2部の2 ファネルの外】</span>手順19：WEB版へのリンク（レター・公式紹介ページ 6か所）が 2.1.22 の WEB版に行くか確かめる ── <span class="chip mid">重要 中</span>・<span class="chip p2">優先 次</span>（手順1のあと）・担当 FHL 2026 Notes　<span class="chip an">〔案：レターと紹介ページの「お試し」の入口〕</span></li>
-<li class="todo"><span class="chip bu">【第2部の2 ファネルの外】</span>手順21：設定7通を BS-utage-evaluator で点検する ── <span class="chip mid">重要 中</span>・<span class="chip p2">優先 次</span>（手順20のあと）・担当 FHL 2026 Notes（Mits様の「G」のあと）　<span class="chip an">〔案：設定7通を出す前の点検〕</span></li>
-<li class="todo"><span class="chip bu">【第2部の2 ファネルの外】</span>手順22：メール②の行き先・7日前のメール・売り出し初期の西田の直接サポートの文を今の画面に ── <span class="chip small">重要 小</span>・<span class="chip p3">優先 後</span>・担当 FHL 2026 Notes　<span class="chip an">〔案：7日前の知らせは 10-29 の決め。期日は申し込みから23日目〕</span></li>
-<li class="todo"><span class="chip bu">【第3部 売り出す】</span>手順26：測る（開いた人・オプトインした人・申し込んだ人・プランが付いた人）── <span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>（手順25と同時）・担当 メール配信・計測・自動化　<span class="chip an">〔案：測らないと次が決められない〕</span></li>
+<li class="todo"><span class="chip bu">【第2部の2 ファネルの外】</span>手順21：製品名を決める（仮名「すごい経営コックピット」「@経営で実現」）── <span class="chip big">重要 大</span>・<span class="chip p1">優先 先</span>・担当 <span class="chip mits">Mits様の番</span>　<span class="chip an">〔案：今の名前「AI-Mits＆経営アプリ」でも売れる〕</span></li>
+<li class="todo"><span class="chip bu">【第2部 ファネル】</span>手順22：新しく言える機能（はじめの設定ほか7つ）をレターのどこに置くか・価値の積み上げ 1,429,600円 ── <span class="chip mid">重要 中</span>・<span class="chip p2">優先 次</span>・担当 <span class="chip mits">Mits様の番</span>（案は FHL 2026 Notes）　<span class="chip an">〔案：新しい機能が売りに出ないと価値が伝わらない〕</span></li>
+<li class="todo"><span class="chip bu">【第2部 ファネル】</span>手順23：ブレット20・ベネフィット20 の画面の場所と文字を 2.1.22 の画面で書き直す ── <span class="chip mid">重要 中</span>・<span class="chip p2">優先 次</span>（手順1のあと）・担当 FHL 2026 Notes　<span class="chip an">〔案：画面の場所と文字が古いと信じてもらえない〕</span></li>
+<li class="todo"><span class="chip bu">【第2部 ファネル】</span>手順24：写真を 2.1.21 のデモデータ版で撮り直す（レター・公式紹介ページ・設定7通・ダウンロードのページ）── <span class="chip mid">重要 中</span>・<span class="chip p2">優先 次</span>（手順1のあと）・担当 ダッシュボード全体　<span class="chip an">〔案：古い画面の写真のままだと食い違う〕</span></li>
+<li class="todo"><span class="chip bu">【第2部の2 ファネルの外】</span>手順25：ヘルプの写真と設定サポーターの書庫を 2.1.22 に ── <span class="chip mid">重要 中</span>・<span class="chip p2">優先 次</span>（手順1のあと）・担当 ダッシュボード全体　<span class="chip an">〔案：申し込んだ人が最初に読む〕</span></li>
+<li class="todo"><span class="chip bu">【第2部の2 ファネルの外】</span>手順26：WEB版へのリンク（レター・公式紹介ページ 6か所）が 2.1.22 の WEB版に行くか確かめる ── <span class="chip mid">重要 中</span>・<span class="chip p2">優先 次</span>（手順1のあと）・担当 FHL 2026 Notes　<span class="chip an">〔案：レターと紹介ページの「お試し」の入口〕</span></li>
+<li class="todo"><span class="chip bu">【第2部の2 ファネルの外】</span>手順27：設定7通を BS-utage-evaluator で点検する ── <span class="chip mid">重要 中</span>・<span class="chip p2">優先 次</span>（手順5のあと）・担当 FHL 2026 Notes（Mits様の「G」のあと）　<span class="chip an">〔案：設定7通を出す前の点検〕</span></li>
+<li class="todo"><span class="chip bu">【第2部の2 ファネルの外】</span>手順28：メール②の行き先・7日前のメール・売り出し初期の西田の直接サポートの文を今の画面に ── <span class="chip small">重要 小</span>・<span class="chip p3">優先 後</span>・担当 FHL 2026 Notes　<span class="chip an">〔案：7日前の知らせは 10-29 の決め。期日は申し込みから23日目〕</span></li>
+<li class="todo"><span class="chip bu">【第2部 ファネル】</span>手順29：フロントビデオ（オプトインの短い動画・3、40分の動画）── <span class="chip mid">重要 中</span>・<span class="chip p2">優先 次</span>（手順1・21・4のあと）・担当 FHL 2026 Notes（Gemini への発注は Mits様の「発注GO」のあと）　<span class="chip an">〔案：プレ公開の人は購入者なので動画なしでも進める〕</span></li>
+<li class="todo"><span class="chip bu">【第3部 売り出す】</span>手順30：測る（開いた人・オプトインした人・申し込んだ人・プランが付いた人）── <span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>（手順20と同時）・担当 メール配信・計測・自動化　<span class="chip an">〔案：測らないと次が決められない〕</span></li>
 </ul>
 <h3>あればいい</h3>
 <ul>
-<li class="todo"><span class="chip bu">【第2部の2 ファネルの外】</span>手順12：開発中の画面と動かない紹介リンクを、消すか残すか ── <span class="chip mid">重要 中</span>・<span class="chip p1">優先 先</span>・担当 <span class="chip mits">Mits様の番</span>（案と判断は ダッシュボード全体）　<span class="chip an">〔案：開発中の表示のまま出しても使える〕</span></li>
-<li class="todo"><span class="chip bu">【第2部の2 ファネルの外】</span>手順18：公式紹介ページの見本を新しい正式版に（版 2.0.5 の文と写真23・「詳細説明を選ぶ」14・手元のファイルの場所24 を外す）── <span class="chip mid">重要 中</span>・<span class="chip p2">優先 次</span>（手順1・10のあと）・担当 公式製品紹介ページ　<span class="chip an">〔案：プレ公開と告知はメルマガから入るので、紹介ページは後でもよい〕</span></li>
-<li class="todo"><span class="chip bu">【第2部の3 LINE】</span>手順33：LINE の今の状態と、正式公開 12-20 までに作る物の案を出す（友だち登録の入口・配信・リッチメニューなど。LEVEL 1 のファネルのどこにつなぐか）── <span class="chip mid">重要 中</span>・<span class="chip p1">優先 先</span>・担当 LINE解剖（決めるのは <span class="chip mits">Mits様の番</span>）　<span class="chip an">〔案：Mits様が必要不可欠と思えば必要不可欠（Mits様の例）〕</span></li>
+<li class="todo"><span class="chip bu">【第2部の2 ファネルの外】</span>手順31：開発中の画面と動かない紹介リンクを、消すか残すか ── <span class="chip mid">重要 中</span>・<span class="chip p1">優先 先</span>・担当 <span class="chip mits">Mits様の番</span>（案と判断は ダッシュボード全体）　<span class="chip an">〔案：開発中の表示のまま出しても使える〕</span></li>
+<li class="todo"><span class="chip bu">【第2部の3 LINE】</span>手順32：LINE の今の状態と、正式公開 12-20 までに作る物の案を出す（友だち登録の入口・配信・リッチメニューなど。LEVEL 1 のファネルのどこにつなぐか）── <span class="chip mid">重要 中</span>・<span class="chip p1">優先 先</span>・担当 LINE解剖（決めるのは <span class="chip mits">Mits様の番</span>）　<span class="chip an">〔案：Mits様が必要不可欠と思えば必要不可欠（Mits様の例）〕</span></li>
+<li class="todo"><span class="chip bu">【第2部の2 ファネルの外】</span>手順33：公式紹介ページの見本を新しい正式版に（版 2.0.5 の文と写真23・「詳細説明を選ぶ」14・手元のファイルの場所24 を外す）── <span class="chip mid">重要 中</span>・<span class="chip p2">優先 次</span>（手順1・21のあと）・担当 公式製品紹介ページ　<span class="chip an">〔案：プレ公開と告知はメルマガから入るので、紹介ページは後でもよい〕</span></li>
 </ul>
 <h3>なくてもいい</h3>
 <ul>
-<li class="todo"><span class="chip bu">【第3部 売り出す】</span>手順27：測った数を見て、広告に進むかを決める ── <span class="chip mid">重要 中</span>・<span class="chip p3">優先 後</span>・担当 <span class="chip mits">Mits様の番</span>　<span class="chip an">〔案：この期間は広告を出さない（11-05 21:42「先に自分のメルマガで測り、めどが付いたら広告」）〕</span></li>
-</ul>
-<h3>済み</h3>
-<ul>
-<li class="done"><span class="chip bu">【第1部 土台】</span><s>手順8：有料契約のページ kkiIBThjldzt の値段（月3,300円）とつないでいる商品を確かめる</s>（済み 12-07 11:03・決定台帳 12-07 11:03 の節の5。続きは手順29）・担当 道2（直すのは Mits様の合図のあと）</li>
+<li class="todo"><span class="chip bu">【第3部 売り出す】</span>手順34：測った数を見て、広告に進むかを決める ── <span class="chip mid">重要 中</span>・<span class="chip p3">優先 後</span>・担当 <span class="chip mits">Mits様の番</span>　<span class="chip an">〔案：この期間は広告を出さない（11-05 21:42「先に自分のメルマガで測り、めどが付いたら広告」）〕</span></li>
 </ul>
 <h3>部ごとの決まり</h3>
 <ul>
 <li>出どころ：Mits様原文（12-07 11:0x）「一個一個のファネルのステップを完全に仕上げるのではなくて、レベル1のレターの仕上げを中心に、動画のページ、その前のオプトインのページ、それからダウンロードのページというのを行き来しながら質を上げていく」</li>
-<li>中心：レター（手順13・14・15）</li>
-<li>行き来する3つ：動画のページ（手順23）・オプトインのページ（手順11）・ダウンロードのページ（手順9・16）</li>
+<li>中心：レター（手順9・22・23）</li>
+<li>行き来する3つ：動画のページ（手順29）・オプトインのページ（手順4）・ダウンロードのページ（手順10・24）</li>
 <li>出どころ：Mits様原文（12-07 11:1x）「LINE解剖セッションをネスト下　LINEも同時に構築していく」（決定台帳 12-07 11:12）</li>
 <li>材料：LINE解剖が 10-17〜10-22 に作った、ほかの事業者の LINE の作りを解剖した報告 /Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/english_osaru_line_kaibou_20261017.html</li>
 <li>出どころ：Mits様原文（12-07 11:0x）「本番決済はまだまだパネルが整ってないので、かなり優先順位は下がる」→ 同じ日の Mits様原文（12-07 11:1x）「プレ公開でも本番のカード決済はできるようにする。」（決定台帳 12-07 11:13）。プレ公開の日までに要るので、優先を「先」に戻した</li>
@@ -118,17 +117,17 @@ hr{border:none;border-top:1px solid var(--line);margin:32px 0}
 <p>| 日 | やること | 手順 |</p>
 <p>|---|---|---|</p>
 <p>| 12-07（月） | 確認版・デモデータ版 2.1.21・正式版 2.1.22（見込み）。WEB版は 12-08（見込み） | 手順1 |</p>
-<p>| 12-08（火）〜12-13（日） | レターを中心にファネルを行き来・写真の撮り直し・テスト決済・公開中の2枚・お試しのメール・プレ公開の名簿・毎日のメルマガ | 第2部・手順28・29・20・30・32 |</p>
-<p>| 12-07（月）〜 | 専門家（弁護士・税理士）に聞くかを決める（答えの日数が読めないので一番先・<span class="chip mits">Mits様の番</span>） | 手順2 の前 |</p>
-<p>| 12-11（金）まで | お客様に見える文（P0-5）の OK・C11（案は Stripe の既定のまま）（<span class="chip mits">Mits様の番</span>） | 手順34 |</p>
-<p>| 12-12（土） | 「本番へ移す」の合図（P1〜P4 をまとめて）・本番の鍵2本（Mits様のパスワード）→ P1・P2 | 手順2〜4 |</p>
-<p>| 12-13（日） | P3・P4（AI） | 手順5・6 |</p>
-<p>| 12-14（月）〜12-15（火） | <b>作業は4時間ずつ</b>（日中はすごいコンサル）。この2日のメルマガは前もって予約で入れておく。本番の決済は AI だけで確かめる | 手順32・手順6 |</p>
-<p>| 12-16（水） | 最終調整・通しの試し登録・P5 本番での申し込みの確かめ（Mits様のカード番号 6回） | 手順24・手順7 |</p>
-<p>| 12-17（木）朝 | 前日の申し込みの翌日の請求を確かめ、正価に替えて申し込みを開ける（Mits様の合図） | 手順7 |</p>
-<p>| 12-17（木）〜12-19（土） | <b>プレ公開</b>（AI講座の購入者・今年コンテンツを買った人に優先して案内）。本番のカード決済で受ける | 手順30・31 |</p>
-<p>| 12-20（日） | <b>正式公開</b>・メルマガで告知 | 手順25 |</p>
-<p>| 12-20（日）〜 | 測る | 手順26 |</p>
+<p>| 12-08（火）〜12-13（日） | レターを中心にファネルを行き来・写真の撮り直し・テスト決済・公開中の2枚・お試しのメール・プレ公開の名簿・毎日のメルマガ | 第2部・手順11・3・5・7・8 |</p>
+<p>| 12-07（月）〜 | 専門家（弁護士・税理士）に聞くかを決める（答えの日数が読めないので一番先・<span class="chip mits">Mits様の番</span>） | 手順12 の前 |</p>
+<p>| 12-11（金）まで | お客様に見える文（P0-5）の OK・C11（案は Stripe の既定のまま）（<span class="chip mits">Mits様の番</span>） | 手順6 |</p>
+<p>| 12-12（土） | 「本番へ移す」の合図（P1〜P4 をまとめて）・本番の鍵2本（Mits様のパスワード）→ P1・P2 | 手順12〜14 |</p>
+<p>| 12-13（日） | P3・P4（AI） | 手順15・16 |</p>
+<p>| 12-14（月）〜12-15（火） | <b>作業は4時間ずつ</b>（日中はすごいコンサル）。この2日のメルマガは前もって予約で入れておく。本番の決済は AI だけで確かめる | 手順8・手順16 |</p>
+<p>| 12-16（水） | 最終調整・通しの試し登録・P5 本番での申し込みの確かめ（Mits様のカード番号 6回） | 手順18・手順17 |</p>
+<p>| 12-17（木）朝 | 前日の申し込みの翌日の請求を確かめ、正価に替えて申し込みを開ける（Mits様の合図） | 手順17 |</p>
+<p>| 12-17（木）〜12-19（土） | <b>プレ公開</b>（AI講座の購入者・今年コンテンツを買った人に優先して案内）。本番のカード決済で受ける | 手順7・19 |</p>
+<p>| 12-20（日） | <b>正式公開</b>・メルマガで告知 | 手順20 |</p>
+<p>| 12-20（日）〜 | 測る | 手順30 |</p>
 <p>| 2027-01-16（土） | 12-17 にプレ公開で申し込んだ人の31日目（最初の 9,700円の請求日） | 第4部 |</p>
 <h3>作業量の判定（12-07 11:18 の日程・11:17 の実測で引き直し）</h3>
 <ul>
@@ -160,7 +159,7 @@ hr{border:none;border-top:1px solid var(--line);margin:32px 0}
 <h3>日程で見えた、決まっていない所</h3>
 <ul>
 <li>12-20 の正式公開の申し込みの最初の請求日は 2027-01-19（火）。プレ公開 12-17 の人は 2027-01-16（土）</li>
-<li>7日前の知らせ（手順22）：プレ公開 12-17 に申し込んだ人のお試しは 12-17〜2027-01-15（金）の30日。終わる日の7日前の 2027-01-08（金）に要る</li>
+<li>7日前の知らせ（手順28）：プレ公開 12-17 に申し込んだ人のお試しは 12-17〜2027-01-15（金）の30日。終わる日の7日前の 2027-01-08（金）に要る</li>
 </ul>
 <h2>線の決まり（案）</h2>
 <ul>
@@ -173,7 +172,7 @@ hr{border:none;border-top:1px solid var(--line);margin:32px 0}
 <li><b>重要</b>（ゴールにどれだけ効くか）：大＝無いと売り出せない・お金が狂う／中＝売れる数が減る／小＝見た目・言い回し</li>
 <li><b>優先</b>（やる順番）：先＝ほかの手順がこれを待っている／次＝先の手順が済めば始められる／後＝ほかと関係なく、いつでも</li>
 <li><b>担当</b>：持ち場のセッションの名前、または「<span class="chip mits">Mits様の番</span>」（パスワード・カード／物理操作／最終公開判断／経営判断）</li>
-<li>一覧は重要と優先の順に並べる。番号は一度振ったら変えない</li>
+<li>一覧は必要の判定の順（必要不可欠 → 必要 → あればいい → なくてもいい）に並べ、同じ判定の中はやる順に並べる。番号は上から1・2・3…（番号＝やる順）。並べ替えたら番号も振り直し、前の番号との対応を一覧の頭に残す（12-07 Mits様「必要の判定でかつやる順番に手順にするんだよ」）</li>
 </ul>
 <h2>進め方の決まり（ダッシュボード開発と同じ）</h2>
 <ul>
@@ -193,20 +192,36 @@ hr{border:none;border-top:1px solid var(--line);margin:32px 0}
 <li><b>出る見込み</b>（決定台帳 12-07 11:06 ダッシュボード全体）：確認版・デモデータ版 2.1.21 と正式版 2.1.22 は 12-07 中、WEB版は 12-08。写真の撮り直しは 12-08 から 2.1.21 のデモデータ版で始めてよい</li>
 <li><b>済みの条件</b>：版の管理ページで正式版が 2.1.22、WEB版 app.7years.life の中身が同じコミット。決定台帳にダッシュボード全体から宛先 FHL 2026 Notes の節がある</li>
 </ul>
-<h2>手順2：Mits様の合図「本番へ移す」（<span class="chip big">重要 大</span>・<span class="chip p1">優先 先</span>）</h2>
+<h2 class="done"><s>手順2：有料契約のページ kkiIBThjldzt の値段を確かめる</s>（済み 12-07 11:03・続きは手順3）</h2>
 <ul>
-<li><b>今の状態</b>：決定台帳に記録なし（12-07 に「本番へ移す」21件・「本番に出す」5件・「P0-7」3件を引いて、Mits様の合図のお言葉は0件）</li>
-<li><b>根拠</b>：決定台帳 12-07 10:45（道2）。手順書 /Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/司令塔/道2_本番へ移す手順書_下書き_20261029.md の P0-7</li>
-<li><b>合図の前に見ていただく物</b>：手順書の 0-2 で「要」のまま決まっていない行（C11 ほか）</li>
-<li><b>済みの条件</b>：決定台帳に Mits様の原文つきの節がある</li>
+<li><b>今の状態</b>：UTAGE 入口の集約が「31日目から3ヶ月 月3,300円」と読んだ（決定台帳 12-07 10:44）。道2はこのページに premium O0UJdLsRdTtI（プランから無くなった商品）がつながっていると書いた（12-07 10:45）。43ファネルの洗い出しが走行中</li>
+<li><b>済みの条件</b>：道2の節に、このページの値段・つないでいる商品・本番用の3つの商品がどのページにつながっているかの一覧がある</li>
 </ul>
-<h2>手順3〜7：道2を本番に載せる（P1〜P5・<span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>）</h2>
+<h2>手順3：公開中の申し込みのページ2枚を閉じるか作り直す（<span class="chip big">重要 大</span>・<span class="chip p1">優先 先</span>）</h2>
 <ul>
-<li><b>今の状態</b>：未着手。本番の中継 aimits-report-proxy に PLAN_PRICES が無く /moushikomi は 404。本番の Stripe のお客様用の画面は切り替えオフ・解約オン（決定 C7 と逆）</li>
-<li><b>根拠</b>：決定台帳 12-07 10:45</li>
-<li><b>済みの条件</b>：手順7（P5）で、本番で申し込んだ1件にアプリのプランが付き、Stripe の画面で次の請求日と金額が決まりどおり。お客様用の画面に解約のボタンが無い</li>
+<li><b>今の状態</b>：2枚とも公開で開く（HTTP 200）。本番のページは触っていない</li>
+<ul>
+<li>6VLQVfQ5Hwfj（AI-Mitsファネル 1QtzdExbynBp のステップ kkiIBThjldzt）：premium O0UJdLsRdTtI につながる。本文は「30日0円・31日目から3ヶ月 月3,300円・そのあと9,700円」、商品はお試し90日・3,300円のまま。premium はプランから無くなった（決定 C9・10-29 15:3x）。premium の売上4件は全部試験モード</li>
+<li>TimnrFxXOnu1（試験のファネル X4ABqHpBgOXh・P0-4 の試験用）：正価の竹_お試し BFdjf8KnAsOg につながる。今申し込むと本番の Stripe で 30日のあと 9,700円が請求される</li>
 </ul>
-<h2>手順28：テスト決済で申し込みからプランが付くまでを通す（<span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>）</h2>
+<li><b>根拠</b>：決定台帳 12-07 11:03（道2）</li>
+<li><b>お客様が来る道</b>（決定台帳 11:03 の続きの節）：本番のアプリの「竹にする」は 6VLQVfQ5Hwfj を開く作り。ただ今は本番の中継の /signup-token が 404 なので、アプリから押しても開かない。今このページに来るのは URL を直に開いた人だけ</li>
+<li><b>優先を「先」にした理由</b>：本番の決済の仕組み（第4部）とは別に、今あるページから決まりと違う請求が起きうるため。人を呼ぶ手順18・20 の前に片付ける</li>
+<li><b>道2の案</b>：6VLQVfQ5Hwfj は竹の申し込みのページとして作り直すか閉じる。TimnrFxXOnu1 はテスト用の商品につなぎ替えるか閉じる</li>
+<li><b>済みの条件</b>：2枚とも、閉じた（開くと公開されていない）か、今の決まりの値段の商品につながっていることを、Chrome のサイドカーの窓で開いて確かめた写真がある</li>
+</ul>
+<h2>手順9：レターの言葉をそろえる（<span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>）</h2>
+<ul>
+<li><b>今の状態</b>：案を書いた（UTAGE には入れていない）：/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/letter_kotoba_naoshi_an_20261207.md</li>
+<li><b>済みの条件</b>：UTAGE のレターに、「4つの区画」「ホームの計器」「顧客レントゲン」「右の欄から聞けます」が0件。「データはパソコンの中だけ」の文の隣に同意の2番目の文がある</li>
+</ul>
+<h2>手順10：ダウンロードのページをオプトインのあとに（<span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>）</h2>
+<ul>
+<li><b>今の状態</b>：nPC0MfBNagSy は、メールの欄を閉じようとした人に先にダウンロードを始める作り（決定台帳 12-07 10:44）</li>
+<li><b>根拠</b>：memory project_koushiki_hp_wa_optin_kara_dl「公式紹介ページから直接ダウンロードさせない。必ずオプトイン→メルアド→ダウンロード」</li>
+<li><b>済みの条件</b>：メールの欄を閉じてもダウンロードが始まらないことを、Chrome のサイドカーの窓で押して確かめた写真がある</li>
+</ul>
+<h2>手順11：テスト決済で申し込みからプランが付くまでを通す（<span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>）</h2>
 <ul>
 <li><b>今の状態</b>（12-07 11:2x に決定台帳と 報告_道2.md を引いた）：通しの試験は道2がもう済ませている</li>
 <ul>
@@ -216,41 +231,25 @@ hr{border:none;border-top:1px solid var(--line);margin:32px 0}
 <li>10-31 09:09：自分で決めた ID の価格 dou2_shiken_take_200 で申し込み、Stripe・UTAGE の売上・中継の /paid の3つがそろった（P0-4 合格）</li>
 <li>11-21 16:43：まっさらなブラウザで紹介リンク → 申し込み → カード → 決済まで通り、紹介者が付いた（報告_道2.md 11-21 16:43）</li>
 </ul>
-<li><b>通していない所</b>：アプリの画面で確かめたのは開発版 1.81.16 で、今の正式版 2.1.22 では見ていない。だから手順28 で残るのは「2.1.22 のアカウントの画面に竹のお試しが出て、竹の鍵が開くか」だけ（案）</li>
+<li><b>通していない所</b>：アプリの画面で確かめたのは開発版 1.81.16 で、今の正式版 2.1.22 では見ていない。だから手順11 で残るのは「2.1.22 のアカウントの画面に竹のお試しが出て、竹の鍵が開くか」だけ（案）</li>
 <li><b>根拠</b>：Mits様原文（12-07 11:0x）「決済系はテスト決済はする」</li>
 <li><b>注意</b>：試験の値段の商品（200円・100円）も本番の Stripe の決済設定なので、申し込めば本当に請求される（決定台帳 12-07 10:45 の4）</li>
 <li><b>済みの条件</b>：2.1.22 のアプリで、テスト決済の申し込み1件にプランが付いた画面の写真がある</li>
 </ul>
-<h2>手順29：公開中の申し込みのページ2枚を閉じるか作り直す（<span class="chip big">重要 大</span>・<span class="chip p1">優先 先</span>）</h2>
+<h2>手順12：Mits様の合図「本番へ移す」（<span class="chip big">重要 大</span>・<span class="chip p1">優先 先</span>）</h2>
 <ul>
-<li><b>今の状態</b>：2枚とも公開で開く（HTTP 200）。本番のページは触っていない</li>
+<li><b>今の状態</b>：決定台帳に記録なし（12-07 に「本番へ移す」21件・「本番に出す」5件・「P0-7」3件を引いて、Mits様の合図のお言葉は0件）</li>
+<li><b>根拠</b>：決定台帳 12-07 10:45（道2）。手順書 /Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/司令塔/道2_本番へ移す手順書_下書き_20261029.md の P0-7</li>
+<li><b>合図の前に見ていただく物</b>：手順書の 0-2 で「要」のまま決まっていない行（C11 ほか）</li>
+<li><b>済みの条件</b>：決定台帳に Mits様の原文つきの節がある</li>
+</ul>
+<h2>手順13〜17：道2を本番に載せる（P1〜P5・<span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>）</h2>
 <ul>
-<li>6VLQVfQ5Hwfj（AI-Mitsファネル 1QtzdExbynBp のステップ kkiIBThjldzt）：premium O0UJdLsRdTtI につながる。本文は「30日0円・31日目から3ヶ月 月3,300円・そのあと9,700円」、商品はお試し90日・3,300円のまま。premium はプランから無くなった（決定 C9・10-29 15:3x）。premium の売上4件は全部試験モード</li>
-<li>TimnrFxXOnu1（試験のファネル X4ABqHpBgOXh・P0-4 の試験用）：正価の竹_お試し BFdjf8KnAsOg につながる。今申し込むと本番の Stripe で 30日のあと 9,700円が請求される</li>
+<li><b>今の状態</b>：未着手。本番の中継 aimits-report-proxy に PLAN_PRICES が無く /moushikomi は 404。本番の Stripe のお客様用の画面は切り替えオフ・解約オン（決定 C7 と逆）</li>
+<li><b>根拠</b>：決定台帳 12-07 10:45</li>
+<li><b>済みの条件</b>：手順17（P5）で、本番で申し込んだ1件にアプリのプランが付き、Stripe の画面で次の請求日と金額が決まりどおり。お客様用の画面に解約のボタンが無い</li>
 </ul>
-<li><b>根拠</b>：決定台帳 12-07 11:03（道2）</li>
-<li><b>お客様が来る道</b>（決定台帳 11:03 の続きの節）：本番のアプリの「竹にする」は 6VLQVfQ5Hwfj を開く作り。ただ今は本番の中継の /signup-token が 404 なので、アプリから押しても開かない。今このページに来るのは URL を直に開いた人だけ</li>
-<li><b>優先を「先」にした理由</b>：本番の決済の仕組み（第4部）とは別に、今あるページから決まりと違う請求が起きうるため。人を呼ぶ手順24・25 の前に片付ける</li>
-<li><b>道2の案</b>：6VLQVfQ5Hwfj は竹の申し込みのページとして作り直すか閉じる。TimnrFxXOnu1 はテスト用の商品につなぎ替えるか閉じる</li>
-<li><b>済みの条件</b>：2枚とも、閉じた（開くと公開されていない）か、今の決まりの値段の商品につながっていることを、Chrome のサイドカーの窓で開いて確かめた写真がある</li>
-</ul>
-<h2 class="done"><s>手順8：有料契約のページ kkiIBThjldzt の値段を確かめる</s>（済み 12-07 11:03・続きは手順29）</h2>
-<ul>
-<li><b>今の状態</b>：UTAGE 入口の集約が「31日目から3ヶ月 月3,300円」と読んだ（決定台帳 12-07 10:44）。道2はこのページに premium O0UJdLsRdTtI（プランから無くなった商品）がつながっていると書いた（12-07 10:45）。43ファネルの洗い出しが走行中</li>
-<li><b>済みの条件</b>：道2の節に、このページの値段・つないでいる商品・本番用の3つの商品がどのページにつながっているかの一覧がある</li>
-</ul>
-<h2>手順9：ダウンロードのページをオプトインのあとに（<span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>）</h2>
-<ul>
-<li><b>今の状態</b>：nPC0MfBNagSy は、メールの欄を閉じようとした人に先にダウンロードを始める作り（決定台帳 12-07 10:44）</li>
-<li><b>根拠</b>：memory project_koushiki_hp_wa_optin_kara_dl「公式紹介ページから直接ダウンロードさせない。必ずオプトイン→メルアド→ダウンロード」</li>
-<li><b>済みの条件</b>：メールの欄を閉じてもダウンロードが始まらないことを、Chrome のサイドカーの窓で押して確かめた写真がある</li>
-</ul>
-<h2>手順13：レターの言葉をそろえる（<span class="chip big">重要 大</span>・<span class="chip p2">優先 次</span>）</h2>
-<ul>
-<li><b>今の状態</b>：案を書いた（UTAGE には入れていない）：/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/letter_kotoba_naoshi_an_20261207.md</li>
-<li><b>済みの条件</b>：UTAGE のレターに、「4つの区画」「ホームの計器」「顧客レントゲン」「右の欄から聞けます」が0件。「データはパソコンの中だけ」の文の隣に同意の2番目の文がある</li>
-</ul>
-<h2>そのほかの手順（10・11・12・14〜27）</h2>
+<h2>そのほかの手順（節がまだ無いもの）</h2>
 <ul>
 <li>中身と根拠は：/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/hanbai_step_kaishu_chuushutsu_20261207.md</li>
 <li>叩き台の吟味のあとで、手順ごとの節（今の状態・根拠・済みの条件）を書き足す</li>
