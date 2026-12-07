@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Jarvis の作り方と使い方 ── 集めた作り方と、我が社の仕組みとの突き合わせ（2026-12-07）</title>
+<style>
+:root{--ink:#1c2230;--sub:#5d6576;--line:#e3e6ec;--bg:#fbfbf9;--card:#fff;--us:#34507a;--ok:#2f7a4f;--part:#a8741a;--no:#b3412f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;color-scheme:light}
+main{max-width:880px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:23px;line-height:1.5;margin:0 0 4px}
+h2{font-size:19px;margin:44px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+h3{font-size:16px;margin:24px 0 6px}
+p{margin:8px 0}
+.meta{color:var(--sub);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.card ol,.card ul{margin:6px 0;padding-left:1.3em}
+.goal{border-left:4px solid var(--us)}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:14px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#f2f3f6;font-weight:600;white-space:nowrap}
+td.st{white-space:nowrap;font-weight:600}
+.ok{color:var(--ok)}.part{color:var(--part)}.no{color:var(--no)}.skip{color:var(--sub)}
+.note{font-size:13px;color:var(--sub)}
+a{color:var(--us);word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+<h1>Jarvis の作り方と使い方<br>── 集めた作り方と、我が社の仕組みとの突き合わせ</h1>
+<p class="meta">調査日 2026-12-07 ／ 範囲：Instagram の #jarvis・#ジャービス（各120本の一覧・約50本の説明文・動画10本の書き起こし）→ 発信者のプロフィール30件 → note・ブログ・GitHub、ほかに note・Qiita・Zenn・GitHub の検索。記事24本と公開コードの説明15本を読みました。有料の記事は無料で読める部分までです。</p>
+
+<div class="card goal">
+<b>このページのゴール</b>：Jarvis の作り方と使い方を集め切り、我が社の今の仕組みと1件ずつ突き合わせる。それを見て、Mits様が次に足すものを選べる状態にする。<br>
+<b>なぜならば</b>：Mits様が席を離れていても、声かスマホで「私の返事を待っているセッションはどこか、何を決めればよいか」が分かり、その場で答えた内容がそのセッションに届いて仕事が止まらない状態にしたいから。
+</div>
+
+<h2>結論</h2>
+<div class="card">
+<ol>
+<li><b>集めた作り方の多くは、我が社にもうあります。</b>声の会話、すぐ鳴る相づち、自分の声を拾わない仕掛け、スマホからの声、記憶のファイル（決定台帳・引き継ぎ書・memory）、定時の自動実行、作る担当と確かめる担当の分担です。</li>
+<li><b>ゴールに対して足りないのは、次の3つです。</b>推す順に並べます。
+<ol>
+<li><b>全部のセッションの「返事待ち」を集めて、声とスマホで知らせる。</b>今は FHL の手順書の知らせだけが声で届きます。</li>
+<li><b>スマホで答えた内容を、そのセッションに届ける。</b>今は Mac の前に戻って、そのセッションを開いて打っています。</li>
+<li><b>話す担当と作業する担当を分ける。</b>今の /jarvis と /onsei は、作業の間ずっと声の会話が止まります（道具を使う返事は、声が出るまで真ん中の値で15.7秒）。</li>
+</ol></li>
+<li><b>声そのものの磨き方</b>では、AivisSpeech と Mac で作った Qiita の記事（VoiceTerminal）が一番詳しく、そのまま使える工夫が多くあります（作業中の途中の要約、作業時間の見込み、読み仮名を Claude に書かせる、セッションごとの声）。</li>
+<li><b>見た目の演出</b>（光る球・アバター・手拍子2回で起動）は、ゴールに効かないので後回しにします。</li>
+</ol>
+</div>
+
+<h2>1. ゴールに直接効くもの</h2>
+<table>
+<tr><th>やり方</th><th>出どころ</th><th>我が社</th><th>効く所</th></tr>
+<tr><td>「返事を待っている部署はいくつ？」と聞くと件数を答え、「一番長く待たせているのは？」に部署と日付で答える。返事待ちになったら、聞かなくても声で知らせる</td><td>ai_genba_kantoku（Claude Code で2時間で作成）</td><td class="st no">❌ 足りない</td><td>ゴールそのもの。セッションの一覧（状態つき）は手元の道具で取れるので、集める部分は作れます</td></tr>
+<tr><td>人の返事が要るセッションはすぐ声で言い、終わっただけのセッションは会話の切れ目に1文でまとめる。ブラウザを誰も見ていなければ通知に切り替える</td><td>ethanplusai/jarvis（GitHub）</td><td class="st part">⚠️ 一部</td><td>FHL の知らせだけ動いています。全セッションに広げるときの「言う・まとめる」の分け方</td></tr>
+<tr><td>許可待ち・質問・API の失敗を、セッション名つきでスマホに送り、スマホの返事を正しいセッションに打ち込む</td><td>claude-tg（GitHub・Telegram）</td><td class="st no">❌ 足りない</td><td>「スマホで答えてそのセッションに届く」の作り。Telegram は我が社で使っていないので、仕組みの参考です</td></tr>
+<tr><td>Claude デスクトップの公式のリモート操作で、スマホから各セッションを開いて答える</td><td>Claude Code の機能（このアプリの設定にある）</td><td class="st part">⚠️ 未確認</td><td>作らずに済む可能性がある道。Mits様の Mac とスマホで動くかを最初に確かめます</td></tr>
+<tr><td>声の相棒が他のセッションに問いを渡し、答えを読み上げる（取り次ぎ）</td><td>我が社の Jarvis セッション（2026-10-27 Mits様「相棒が取り次ぐ形でまずは進めよう」）</td><td class="st part">⚠️ 一部</td><td>文字では試験済み。声で通したことはまだありません</td></tr>
+<tr><td>話す担当はすぐ返し、重い作業は裏の Claude Code に頼み、終わったら声で知らせる。長引いたら「作業2番は1分37秒、今は〇〇」と途中を言う</td><td>note「クロ助」（Suggesco Studio）・openjarvis・PepeMilanese/Jarvis</td><td class="st no">❌ 足りない</td><td>作業の間も、Mits様は次の返事待ちに答えられるようになります</td></tr>
+<tr><td>スマホのメッセージや声のメモが、常に動いている PC の Claude Code の作業になり、区切りごとにスマホへ報告が返る（40日で283件）</td><td>PepeMilanese/Jarvis（GitHub）</td><td class="st part">⚠️ 一部</td><td>スマホからの声は Tailscale 経由で動いています。区切りごとの報告は足りません</td></tr>
+<tr><td>許可を声で答える。許可を待っている間だけ「承認」を受け付け、それ以外の「承認」は普通の言葉として扱う</td><td>Qiita「VoiceTerminal」</td><td class="st skip">➖ 今は不要</td><td>このセッションは許可の確認を出さない設定です。送る・公開・削除・お金は声だけでは実行しない決まり（/jarvis）を続けます</td></tr>
+</table>
+
+<h2>2. 声の会話を良くするもの</h2>
+<table>
+<tr><th>やり方</th><th>出どころ</th><th>我が社</th><th>効く所</th></tr>
+<tr><td>聞き取った内容を約2秒で先に言い返す（手元の小さな AI で作る）</td><td>Qiita「VoiceTerminal」</td><td class="st ok">✅ ある</td><td>相づちの音を0.2秒で鳴らしています。中身の言い返しは /jarvis の決まり（「〇〇の件ですね。確認します。」）</td></tr>
+<tr><td>作業が長いと「まだ作業中です。始めてから3分です」と言う</td><td>Qiita「VoiceTerminal」</td><td class="st ok">✅ ある</td><td>「まだ実行中です」を声の道具が鳴らします</td></tr>
+<tr><td>作業の途中を20秒ごとにまとめて読む。作業時間の見込みを先に言い、実績で直していく</td><td>Qiita「VoiceTerminal」</td><td class="st no">❌ 足りない</td><td>待っている間に、Mits様が他のことをしてよいか判断できます</td></tr>
+<tr><td>声では「何が起きたか」と「次に何をするか」の1行だけ。全文・表・コードは画面</td><td>Qiita「VoiceTerminal」・note「クロ助」</td><td class="st ok">✅ ある</td><td>/jarvis の決まり（結果は画面、声は1〜2文）</td></tr>
+<tr><td>読み仮名とアクセントを Claude に書かせ、その行だけを読み上げに渡す</td><td>Qiita「VoiceTerminal」</td><td class="st part">⚠️ 一部</td><td>今は読み方の一覧に手で足しています。新しい語の誤読が減ります</td></tr>
+<tr><td>セッション（持ち場）ごとに声を変え、聞いただけでどの仕事の話か分かる</td><td>Qiita「VoiceTerminal」・note 第16回「9人に声」</td><td class="st no">❌ 足りない</td><td>返事待ちを複数のセッションから知らせるときに効きます</td></tr>
+<tr><td>セッションの呼び名で呼ぶと、そのセッションが名乗って状況を答える</td><td>Qiita「VoiceTerminal」</td><td class="st part">⚠️ 一部</td><td>取り次ぎの決まりはあります（相棒のフォルダ）</td></tr>
+<tr><td>「もう一回」は Claude に送らず、直前の報告をその場で読み直す</td><td>Qiita「VoiceTerminal」</td><td class="st no">❌ 足りない</td><td>聞き逃したときの待ちが0秒になります</td></tr>
+<tr><td>話し終わりを「止まった」だけでなく「静かになった」で確かめてから送る</td><td>Qiita「VoiceTerminal」・note「クロ助」</td><td class="st ok">✅ ある</td><td>話し終わりの見極めが入っています</td></tr>
+<tr><td>読み上げ中に拾った音を捨てる（自分の声の回り込み）。雑音が「はい」「ご視聴ありがとうございました」になったものを捨てる</td><td>Qiita「VoiceTerminal」・ethanplusai/jarvis</td><td class="st ok">✅ ある</td><td>両方とも入っています</td></tr>
+<tr><td>本人の声の特徴を登録し、テレビや家族の声を通さない</td><td>Qiita「VoiceTerminal」</td><td class="st no">❌ 足りない</td><td>家で使うときの誤作動が減ります。マイクごとに登録が要ります</td></tr>
+<tr><td>読み上げの声を Mac の中で作る（VOICEVOX・AivisSpeech）</td><td>多数（sabosabo_11・Zenn・Qiita ほか）</td><td class="st ok">✅ ある</td><td>/jarvis の阿井田 茂は AivisSpeech です</td></tr>
+</table>
+
+<h2>3. 声以外に足せる使い方</h2>
+<table>
+<tr><th>やり方</th><th>出どころ</th><th>我が社</th><th>効く所</th></tr>
+<tr><td>「今日の売上は？」に、金額・前日比・内訳の順で答え、大口の翌日は「前日との比較は参考になりません」と添える</td><td>ai_jvhiro（小さな会社の経理総務）</td><td class="st no">❌ 足りない</td><td>経営アプリの AI-Mits の答え方にそのまま使えます</td></tr>
+<tr><td>平日の朝、本業の数字を見に行き、いつもより落ちていたら先に知らせる</td><td>note「クロ助」</td><td class="st part">⚠️ 一部</td><td>計測と定時の報告はファイルに出ています。落ちたときに声で知らせる部分が足りません</td></tr>
+<tr><td>数字・グラフは声で読まず、画面に出す</td><td>note「クロ助」・arufu</td><td class="st ok">✅ ある</td><td>運転台と報告のページで出しています</td></tr>
+<tr><td>報告の順：数字 → 自分で片づけたこと → 確認待ち → おすすめ → 「どれから？」</td><td>lukebuildsai</td><td class="st part">⚠️ 一部</td><td>定時の報告はファイルです。声で聞くときの順番として使えます</td></tr>
+<tr><td>留守の前に「2,000ドルを超えるときだけ呼ぶ」と線を決め、毎晩短く報告し、呼ぶときは自分の案を添えて聞く</td><td>lukebuildsai（5日間の留守）</td><td class="st part">⚠️ 一部</td><td>線（送る・お金・公開は Mits様）は決まりにあります。毎晩の短い報告は足りません</td></tr>
+<tr><td>事業ごとのルールのファイル、引き継ぎノート、始末書、決めたことの台帳、社則</td><td>ai_genba_kantoku（note）・iruka_second・torabase</td><td class="st ok">✅ ある</td><td>持ち場の CLAUDE.md・引き継ぎ書・memory・決定台帳</td></tr>
+<tr><td>作る AI と確かめる AI を分ける</td><td>iruka_second・ai_genba_kantoku</td><td class="st ok">✅ ある</td><td>Codex に作らせ、参謀と検収の担当が確かめています</td></tr>
+<tr><td>決まった時刻に動く担当（朝9時・昼・夕方に、今日やることと残りがスマホに届く）</td><td>iruka_second</td><td class="st part">⚠️ 一部</td><td>定時の仕事は動いています。スマホに届く部分は足りません</td></tr>
+<tr><td>Claude Code の画面の横にパネルを出す（mods）。返事待ちの一覧やボタンを置ける</td><td>note「Claude Code mods」（ルーティンラボ）</td><td class="st no">❌ 足りない</td><td>Mac の前にいるときの返事待ちの一覧になります。作るための手順の道具は手元にあります</td></tr>
+<tr><td>スマホのメッセージアプリからセッションに話しかけ、返事を声で受け取る（Claude Code Channels）</td><td>Zenn「Channels でアバター」</td><td class="st part">⚠️ 未確認</td><td>公式の試験中の機能。起動のしかたに条件があり、このアプリで使えるかは未確認です</td></tr>
+<tr><td>期限から逆算し、AI が自分で判断して作業を始め、できたらチェックを頼む</td><td>iruka_second</td><td class="st skip">➖ 合わない</td><td>「発注GO」と言われるまで出さない決まりとぶつかります</td></tr>
+</table>
+
+<h2>4. ゴールに効かないもの（後回し）</h2>
+<div class="card">
+<ul>
+<li>光る球・HUD の画面・アバターの口の動き・手拍子2回で起動・映画の執事の性格づけ。2026-12-07 Mits様「光る球はギミックだからすぐはいらない」</li>
+<li>arufu さんは作ったうえで「かっこいいけど、CLI で十分」と書いています。表示していたのは利用量・やりとりの記録・作業の記録・TODO の件数です。</li>
+<li>note の別の方（梅木さん）は、動く物と使える物の間に、常駐化・状態の見える化・誤検知の調整・続けての会話が要ると書いています。</li>
+</ul>
+</div>
+
+<h2>5. 作り方の型（集めた範囲の全体像）</h2>
+<table>
+<tr><th>型</th><th>中身</th><th>例</th></tr>
+<tr><td>読み上げを足す</td><td>作業が終わったときに Claude Code の仕掛け（フック）や道具（MCP）で読み上げる</td><td>Zenn 3本、zenn rimon、sabosabo_11 の初期</td></tr>
+<tr><td>声の道具で会話する</td><td>Claude Code の中から声の道具を呼んで、聞いて話す</td><td>VoiceMode・jarvis-mcp・SergioCc13。<b>我が社の /jarvis と /onsei はこの型</b></td></tr>
+<tr><td>専用のアプリにする</td><td>メニューバーに常駐し、Claude Code を中で動かす。話す担当と作業する担当を分ける</td><td>Qiita「VoiceTerminal」・note「クロ助」・ethanplusai・openjarvis</td></tr>
+<tr><td>スマホから仕事を回す</td><td>常に動く PC にスマホのメッセージや声のメモを送り、区切りごとに報告を返す</td><td>PepeMilanese・claude-tg・Zenn「Channels」・バイクの Zenn</td></tr>
+<tr><td>別の土台を使う</td><td>Hermes Agent などを入れて Jarvis と名付ける</td><td>torabase の連載5本・lukebuildsai</td></tr>
+</table>
+
+<h2>6. 確かめたこと・確かめていないこと</h2>
+<div class="card">
+<ul>
+<li>「我が社」の欄の ✅ は、声の道具のコード・相棒のフォルダ・定時の仕事の一覧を開いて確かめました。</li>
+<li>動画の中の売上や件数は、見せるための場面なので確かめていません。kokionishi さんは「応答待ちの時間を短縮して編集」と説明文に書いており、動画の速さは比較の基準にしません。</li>
+<li>有料の記事（シャチョウAI 14,800円、sabosabo_11 1,480円 ほか）は買わず、無料で読める部分までです。</li>
+<li>Instagram は検索とプロフィールを読んだだけで、いいね・フォロー・コメントはしていません。</li>
+</ul>
+</div>
+
+<h2>7. 出どころ</h2>
+<h3>Instagram（書き起こした動画）</h3>
+<p>
+ai_genba_kantoku（返事待ちを聞く）<br>https://www.instagram.com/p/DgKeaTGpgOw/<br>
+ai_jvhiro（売上を聞く）<br>https://www.instagram.com/p/DeJaxdhy8lG/<br>
+ai_jvhiro（比較の注意）<br>https://www.instagram.com/p/DdTnvmeSAHk/<br>
+sabosabo_11（性格を決める）<br>https://www.instagram.com/p/De2sV7qIdHS/<br>
+sabosabo_11（処理が進まない失敗）<br>https://www.instagram.com/p/DfU37I0JQsz/<br>
+iruka_second（5つの手順）<br>https://www.instagram.com/p/DfEjzHyBetI/<br>
+lukebuildsai（アプリの報告）<br>https://www.instagram.com/p/DY4o8dluXdK/<br>
+lukebuildsai（5日間の留守）<br>https://www.instagram.com/p/Dfk0rIVBdjy/<br>
+lukebuildsai（9つの手順）<br>https://www.instagram.com/p/DboZHeqJwYC/<br>
+lenovo_kun（収益を聞く）<br>https://www.instagram.com/p/DbTJRPnORTM/
+</p>
+<h3>記事</h3>
+<p>
+Qiita「ジャービスを目指せ。声だけでClaudeを使う 会話ハーネス」<br>https://qiita.com/AlohaYos/items/c82a92dae967d489bfd9<br>
+Qiita「声だけで Claude Code と仕事 ― 気持ちよく会話するためにやったこと」<br>https://qiita.com/AlohaYos/items/6504afff9392b083da6e<br>
+note「話すだけで仕事が進む JARVISみたいな相棒を、日曜1日で作ってみました」<br>https://note.com/thesaurus1/n/n411eea632053<br>
+note「アイアンマンの執事(Jarvis)を作ってみて分かったこと」<br>https://note.com/satoshi_umeki/n/n037ba77edfb5<br>
+note「Claude Code modsとは｜声で話すAIの相棒がいるパネルを自作」<br>https://note.com/it_rutinelabo/n/n5d6ec0c9ac09<br>
+note「【正直いらない】Claude CodeでJARVISを作ってみました」<br>https://note.com/arufu_0110/n/n0c04caf075c4<br>
+note「第14回 iPhoneからJ.A.R.V.I.S.を呼べるのか」<br>https://note.com/make_jarvis/n/n484d1b7d7d56<br>
+note「第16回 J.A.R.V.I.S.の9人に、それぞれの声」<br>https://note.com/make_jarvis/n/na2a291377a36<br>
+note「AI社員は毎朝、記憶喪失で出社する（4つのファイル）」<br>https://note.com/ai_genba_kantoku/n/n3008d76de5f5<br>
+note「執事AIを自作した全記録と作り方」（無料部分）<br>https://note.com/sabosabo6/n/n85144cb3c1ea<br>
+note「ジャービスのスマホ版を進化させた話」<br>https://note.com/sabosabo6/n/n0cd9559ebd73<br>
+Zenn「喋るClaude Code：目grepからの卒業」<br>https://zenn.dev/milmed/articles/d7239df1b47d12<br>
+Zenn「Claude Code Channelsで遊び始めたらアバターAIアシスタントになった」<br>https://zenn.dev/hamasato0000/articles/e323c365cbe2b2<br>
+Zenn「Claude Codeでバイクツーリング中に会話できるAIアシスタント」<br>https://zenn.dev/gpsnmeajp/articles/b78aa1aa06edff<br>
+torabase「自分専用Jarvisを作る準備と基本の構築方法」（連載5本）<br>https://torabase.jp/build-personal-jarvis-hermes-mac/
+</p>
+<h3>公開コード</h3>
+<p>
+ethanplusai/jarvis<br>https://github.com/ethanplusai/jarvis<br>
+IZZY-Agency/claude-tg<br>https://github.com/IZZY-Agency/claude-tg<br>
+PepeMilanese/Jarvis<br>https://github.com/PepeMilanese/Jarvis<br>
+lancejames221b/openjarvis<br>https://github.com/lancejames221b/openjarvis
+</p>
+<p class="note">書き起こしと画面の文字：/Users/nishidamitsuhiro/Documents/Codex/2026-11-23/new-chat/outputs/chousa_jarvis_ig_20261207/</p>
+</main>
+</body>
+</html>
