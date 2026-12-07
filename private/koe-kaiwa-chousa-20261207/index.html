@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>滑らかな声の会話はどう作っているか ── 動画113本の調査（2026-12-07）</title>
+<style>
+:root{--ink:#1c2230;--sub:#5d6576;--line:#e3e6ec;--bg:#fbfbf9;--card:#fff;--them:#c2603c;--us:#34507a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;color-scheme:light}
+main{max-width:820px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:23px;line-height:1.5;margin:0 0 4px}
+h2{font-size:19px;margin:44px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+h3{font-size:16px;margin:26px 0 6px}
+p{margin:8px 0}
+.meta{color:var(--sub);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.card ol,.card ul{margin:6px 0;padding-left:1.3em}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:14.5px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f2f3f6;font-weight:600}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.chart h4{margin:0 0 8px;font-size:15px}
+.bar{display:grid;grid-template-columns:6.5em 1fr;gap:8px;align-items:center;margin:5px 0;font-size:13.5px}
+.track{position:relative;height:22px;background:#f2f3f6;border-radius:4px}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.them .fill{background:var(--them)}.us .fill{background:var(--us)}
+.val{position:absolute;left:8px;top:0;line-height:22px;color:#fff;font-weight:600;white-space:nowrap;text-shadow:0 0 3px rgba(0,0,0,.45)}
+.note{font-size:13px;color:var(--sub)}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--sub);color:var(--sub);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:middle}
+audio{width:100%;margin:4px 0 10px}
+a{color:var(--us);word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+<h1>滑らかな声の会話は、どう作っているか</h1>
+<p class="meta">調査日 2026-12-07 ／ 対象：公開アカウント baby_oji3 の動画113本（137分・2025-12-22〜2026-12-07）／ こちらの声の会話の道具の品質を上げるための調査</p>
+
+<h2>結論</h2>
+<div class="card">
+<ol>
+<li><b>道具は ChatGPT アプリの声の会話</b>です。端末の画面の入力欄と、本人の投稿文の両方で確かめました。</li>
+<li><b>滑らかさは「声の AI がそのまま返事をする」ことと「編集で無音を削る」ことの2つ</b>です。返事そのものは約1秒で始まります。</li>
+<li><b>こちらは作りが違います。</b>「聞き取る → Claude が考える → 書いた文を読み上げる」の順なので、考える時間がそのまま沈黙になります。読み方の指示を変えても、話し方はほとんど近づきませんでした。</li>
+<li><b>教え方は、会話の中の短い指示の積み重ね</b>です。役を渡し、度合いを指定し、気に入らない癖をその場でやめさせています。</li>
+</ol>
+</div>
+
+<h2>1. 返事の速さ</h2>
+<div class="chart">
+<h4>相手が話し終えてから、返事が聞こえ始めるまで（秒）</h4>
+<div class="bar them"><div>相手</div><div class="track"><div class="fill" style="width:6%"></div><span class="val" style="color:var(--ink);text-shadow:none;left:7.5%">約0.8〜0.9秒</span></div></div>
+<div class="bar us"><div>こちら</div><div class="track"><div class="fill" style="width:90%"></div><span class="val">相づちはすぐ／中身は考える時間しだいで5〜20秒</span></div></div>
+</div>
+<table>
+<tr><th>測った所</th><th>結果</th></tr>
+<tr><td>大喜利の回（編集が少ない）：お題の終わり → AI の答えの始まり</td><td>0.88秒、0.78秒</td></tr>
+<tr><td>AI 2台のしりとりの回：交代の無音</td><td>おおむね0.4〜1.3秒</td></tr>
+<tr><td>公開動画113本：人の声から AI の声に替わる所</td><td>9割が0.3秒未満<br><span class="note">編集で詰めた分と、声が重なる分を含みます。機械の聞き分けの正解は約9割なので、目安の数字です。</span></td></tr>
+<tr><td>編集の強い回の例</td><td>演技を100回させる回は、画面の時計が約30秒の映像で約2分進みます。</td></tr>
+<tr><td>こちらの道具（今）</td><td>話し終わりの判定に無音1.1秒（言い切りでないときは2.5秒）、文ができてから声が出るまで0.6〜0.8秒。この間に Claude の考える時間が入ります。</td></tr>
+</table>
+
+<h2>2. 話し方（音の測定）</h2>
+<div class="chart">
+<h4>話す速さ（1秒あたりの拍の数）</h4>
+<div class="bar them"><div>相手</div><div class="track"><div class="fill" style="width:80%"></div><span class="val">9.6</span></div></div>
+<div class="bar us"><div>こちら</div><div class="track"><div class="fill" style="width:74%"></div><span class="val">8.9</span></div></div>
+</div>
+<div class="chart">
+<h4>抑揚の幅（声の高さの動き・半音）</h4>
+<div class="bar them"><div>相手</div><div class="track"><div class="fill" style="width:80%"></div><span class="val">約23（113本の中央の値）</span></div></div>
+<div class="bar us"><div>こちら</div><div class="track"><div class="fill" style="width:44%"></div><span class="val">約11</span></div></div>
+</div>
+<div class="chart">
+<h4>文の途中の無音（10秒あたりの回数。少ないほど、ひと息で話している）</h4>
+<div class="bar them"><div>相手</div><div class="track"><div class="fill" style="width:30%"></div><span class="val">1.3〜2.0</span></div></div>
+<div class="bar us"><div>こちら</div><div class="track"><div class="fill" style="width:88%"></div><span class="val">4.3〜4.8</span></div></div>
+</div>
+<p class="note">速さと無音は、AI が話している区切りを手で確かめた6本の値です。抑揚は113本の中央の値で、手で確かめた6本では回ごとに11〜31でした。こちらの声は、似た場面の4つの文を読ませて同じ方法で測りました。相手の動画は編集と部屋の雑音があるので、細かい値ではなく差の向きを見てください。</p>
+<table>
+<tr><th>会話の進み方（113本）</th><th>結果</th></tr>
+<tr><td>声が出ている時間のうち AI の分</td><td>約6割。AI がよく喋ります。</td></tr>
+<tr><td>AI が一度に話す長さ（中央の値）</td><td>約4秒。短く返すのが基本で、43本には15秒以上続けて演じる場面があります。</td></tr>
+<tr><td>返しの出だし</td><td>「あなた…」「じゃあ」「それは」が多く、「はい」で受ける形はまれです。相手のことを主語にして返しています。</td></tr>
+</table>
+
+<h2>3. 返事の中身</h2>
+<table>
+<tr><th>繰り返し出る形</th><th>中身</th></tr>
+<tr><td>持ち主をいじる側に回る</td><td>寄り添うより、突っ込む・からかう返し。</td></tr>
+<tr><td>よその語り口を借りる</td><td>動物番組の実況、避難訓練の放送、介護の担当者などの話し方で通す。</td></tr>
+<tr><td>AI であることを笑いにする</td><td>体がない、料金、解約、働きすぎ。</td></tr>
+<tr><td>前に出た言葉をもう一度使う</td><td>一度ウケた言葉を、少し後でまた持ち出す。</td></tr>
+<tr><td>設定を回をまたいで保つ</td><td>月3万円で使われている、という設定が別の回にも出る。<span class="tag">指示文と記憶で持たせている、は推測</span></td></tr>
+</table>
+
+<h2>4. 教え方</h2>
+<p>本人の発言から指示の形の111件を機械で抜き出し、読んで分けました。</p>
+<table>
+<tr><th>教え方</th><th>やっていること</th></tr>
+<tr><td>役を渡す</td><td>「あなたは自分の役」「お互いにこういう人の役」と配役を決めてから始める。</td></tr>
+<tr><td>度合いを段階で上げる</td><td>まず少しだけ失礼に、次はしっかり失礼に、と強さを言い直す。</td></tr>
+<tr><td>癖をその場でやめさせる</td><td>分かりやすく言い直す、質問で返す、話題をそらす、すぐ同意する、をやめるように言う。知らないことは知らないと言う、は別の回でも繰り返している。</td></tr>
+<tr><td>話し方を指定する</td><td>方言で、はきはきと、考え込まずに反射で答える。</td></tr>
+<tr><td>量を指定する</td><td>100字で、50個、のように数で言う。</td></tr>
+<tr><td>違えばすぐ直す</td><td>取り違えたら、その場で短く訂正して続ける。</td></tr>
+</table>
+<ul>
+<li>画面には「勝手に喋る設定」「道徳をゼロに設定」といった見出しが出ます。指示文そのものが映る場面は、画面の文字を機械で読んだ範囲では見つかりませんでした。</li>
+<li>育て方の手順を解説する公開の回は、起こした文と画面の文字を語で探した範囲では見つかりませんでした。AI が本人に「会員限定で出しては」と勧める場面はあります。<span class="tag">詳しい手順は有料の会員向けにある可能性・推測</span></li>
+<li>本人は公開の質問箱で、ふだんから物事を面白く見える角度に置き換えて見ている、という趣旨の答えをしています。笑いの元は AI だけでなく、本人の見方と編集にもあります。</li>
+</ul>
+
+<h2>5. こちらの声に生かせること</h2>
+<h3>聞き比べ（こちらの声に同じ文を読ませたもの）</h3>
+<div class="card">
+<div>A. 今の読み方（8.9秒）</div><audio controls preload="none" src="ima.m4a"></audio>
+<div>B. 指示に「テンポを速く」を足した（8.7秒・ほとんど変わらない）</div><audio controls preload="none" src="teisan.m4a"></audio>
+<div>C. 指示に「テンポと抑揚」を足した（8.1秒・速さは上がるが抑揚の数字は変わらない）</div><audio controls preload="none" src="yokuyou.m4a"></audio>
+<div>D. C の長い無音をこちらで詰めた（6.6秒）</div><audio controls preload="none" src="tsumeta.m4a"></audio>
+</div>
+<table>
+<tr><th>手</th><th>効くこと</th><th>限り・費用</th></tr>
+<tr><td>返事を短くし、相手を主語にして返す</td><td>回答の中身</td><td>Claude への指示だけ。費用は増えません。</td></tr>
+<tr><td>読み上げの長い無音を詰める</td><td>話し方のテンポ（上の D）</td><td>道具の直し。考える時間は縮みません。</td></tr>
+<tr><td>聞きながら話せる声の型（OpenAI の GPT-Live）を前に置き、考える仕事を裏の AI に任せる</td><td>返事の速さ、相づち、割り込み、考え中の途中経過を声で言う</td><td>声の部分が1分0.05ドル（待機は0.02ドル）、裏の AI は別料金。公式の文書では、裏には自分の仕組みを何でもつなげます。Claude の作業中のセッションにつなげるか、日本語の出来は未検証です。</td></tr>
+</table>
+<p>相手のような返事の速さと話し方に近づく本筋は3つ目です。1つ目と2つ目は今の作りのままできる手直しです。どれを試すかは、聞き比べのうえで決めてください。</p>
+
+<h2>調べ方と限り</h2>
+<ul>
+<li>公開されている動画を yt-dlp で保存（TikTok 112本・Instagram 1本）。文字起こし、声の聞き分け、画面の文字の読み取りは、すべて手元の Mac の中で行いました。聞き比べの音声と、こちらの声の測定用の文は OpenAI に送っています。</li>
+<li>公開動画は編集されています。返事の速さは、編集が少ない回の値を使いました。</li>
+<li>ChatGPT のどの声の型を使っているかは、動画からは分かりません。OpenAI は古い声を2026-12-11に終える予定で、カメラ映像の会話は当面古い声のままです。</li>
+<li>相手の動画・画像・発言の書き起こしは、このページに載せていません。</li>
+</ul>
+
+<h2>出どころ</h2>
+<ul>
+<li>本人の TikTok：<a href="https://www.tiktok.com/@baby_oji3">https://www.tiktok.com/@baby_oji3</a></li>
+<li>本人の Instagram：<a href="https://www.instagram.com/baby_oji3/">https://www.instagram.com/baby_oji3/</a></li>
+<li>GPT-Live の開発者向け発表：<a href="https://openai.com/index/introducing-gpt-live-1-in-the-api/">https://openai.com/index/introducing-gpt-live-1-in-the-api/</a></li>
+<li>型の説明と料金：<a href="https://developers.openai.com/api/docs/models/gpt-live-1.1">https://developers.openai.com/api/docs/models/gpt-live-1.1</a></li>
+<li>裏の AI につなぐ文書：<a href="https://developers.openai.com/api/docs/guides/live-delegation">https://developers.openai.com/api/docs/guides/live-delegation</a></li>
+<li>古い声の終了：<a href="https://help.openai.com/en/articles/20001638-retiring-advanced-and-standard-voice-in-chatgpt">https://help.openai.com/en/articles/20001638-retiring-advanced-and-standard-voice-in-chatgpt</a></li>
+</ul>
+</main>
+</body>
+</html>
