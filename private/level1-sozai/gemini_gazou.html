@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini で作る画像の提案</title>
+<style>
+:root{--navy:#11203a;--blue:#1553b8;--pale:#f3f7fe;--line:#dfe5ee;--text:#1d2a3d;--sub:#5d6878}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--text);font:16px/1.8 "Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",meiryo,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 16px 64px}
+h1{color:var(--navy);font-size:26px;line-height:1.4;margin:0 0 6px}
+h2{color:var(--navy);font-size:20px;margin:44px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--blue)}
+h3{color:var(--navy);font-size:17px;margin:24px 0 8px}
+.meta{color:var(--sub);font-size:13px;margin:0 0 20px}
+.box{background:var(--pale);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:12px 0}
+.box p{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left}
+th{background:var(--pale);color:var(--navy);white-space:nowrap}
+td.n{white-space:nowrap;font-weight:700;color:var(--blue)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border:1px solid var(--blue);color:var(--blue);border-radius:99px;white-space:nowrap}
+.tag.done{background:var(--blue);color:#fff}
+.tag.wait{border-color:var(--sub);color:var(--sub)}
+.scroll{overflow-x:auto}
+figure{margin:12px 0}
+figure img{width:100%;max-width:720px;border:1px solid var(--line);border-radius:8px;display:block}
+figcaption{font-size:13px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+ul{padding-left:1.3em}
+li{margin:4px 0}
+.small{font-size:13px;color:var(--sub)}
+code{font-size:13px;background:var(--pale);padding:1px 5px;border-radius:4px;word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Codex に出さず、Gemini で作る方がよい画像の提案</h1>
+<p class="meta">2026-11-26・Gemini で資料・画像・動画を作る持ち場。ここに書いたのは参謀の案と判断です。作る物・置く所・文言は、Mits様と FHL 2026 Notes が決めます。何も作っていません。</p>
+
+<h2>1. 結論</h2>
+<div class="box">
+<p><b>Gemini に出す物</b>：絵・図解・場面のイメージ・マンガ・動画。今は「文と HTML の箱」だけで見せている区画を、1枚の図にする物です。</p>
+<p><b>Codex に残す物</b>：ページの HTML に図を差し込む作業、リンクと数の数え直し。図そのものは描かせません。</p>
+<p><b>Gemini でも作らない物</b>：アプリの画面の写真、お客様の声と西田の写真、料金・止め方・データの扱いの表と数字、経営アプリを使った人の声。</p>
+</div>
+<p><b>判断の中心</b>：Gemini に向くのは「文を読まなくても一目で分かる」所です。正確さが要る所（画面・数字・契約）は、本物の写真か HTML の文字に残します。</p>
+
+<h2>2. 根拠（2026-11-26 に実際に作った物）</h2>
+<ul>
+<li>画像：Antigravity の agy で作った8枚は、日本語の字の崩れが0枚でした（ファネルのダウンロードのページの文から作った物）。色・画風は1文の指示で変わりました。1枚1〜2分で、6本同時に走らせても通りました。</li>
+<li>図解：同じ日の 18:57 に Antigravity で、公式紹介ページのホームの中身から図解を2枚作っています（下の写真）。ホームの見出しと同じ文が、崩れずに図になっています。</li>
+<li>動画：Gemini Notebook の説明動画（6分29秒）は、約13分でできました。字の崩れはありませんでしたが、指示した3色のほかにピンクの場面が混ざりました。動画は、画像ほど色の指示が効きません。</li>
+<li>今の公式紹介ページの見本は、写真の32枚が全部「本物の画面写真・お客様の声・西田の写真」です。図は、見本の会社の画面のページ「相談の例と同じ数字を図で見る」の棒の図（SVG・外注前45万円／外注後40万円）の1つだけで、ほかの図にしたい中身は HTML の箱と文で組んであります（16ページの写真の名前と &lt;svg&gt; を数えた結果）。この棒の図は数字の図なので、Gemini に替えず今のままにします（4. の「数字の表」と同じ扱い）。</li>
+</ul>
+<div class="grid">
+<figure><img src="infographic_hp_monthly_flow.png" alt="1か月の使い方と4つの判断画面の図解"><figcaption>もうある物①：infographic_hp_monthly_flow.png（ホーム「1か月の流れ」「何を決めたいかに合わせて、画面を選べます」）</figcaption></figure>
+<figure><img src="infographic_merumaga_overview.png" alt="AI以前とAI時代、4つのジャンルの図解"><figcaption>もうある物②：infographic_merumaga_overview.png（ホーム「AI 以前と AI 時代」「4つのジャンル」「コンサルは外にいる」）</figcaption></figure>
+</div>
+<p class="small">②の左下にはアプリの画面らしい絵があります。本物の画面とは違うので、使うときはこの部分を本物の画面写真に替えるか、画面と見えない絵にします（判断の根拠は 4.）。</p>
+
+<h2>3. Gemini で作る方がよい画像（候補の一覧）</h2>
+<p>並びは、ファネルの入口に近い順（見る人が多い順）です。「待ち」は、中身が決まっていないので、決まってから作る物です。</p>
+
+<h3>3-1. 公式紹介ページ（見本：_wip/koushiki_hp_20261125/wf/）</h3>
+<div class="scroll">
+<table>
+<tr><th>順</th><th>ページ・区画</th><th>今の見せ方</th><th>Gemini で作る物</th><th>道具</th><th>状態</th></tr>
+<tr><td class="n">1</td><td>ホーム「AI 以前と AI 時代で、経営との距離が変わった」</td><td>文4行だけ</td><td>左右の対比の図1枚</td><td>agy</td><td><span class="tag done">もうある②</span></td></tr>
+<tr><td class="n">2</td><td>ホーム「1か月の流れ」「何を決めたいかに合わせて、画面を選べます」</td><td>HTML の2列の箱</td><td>流れの図1枚</td><td>agy</td><td><span class="tag done">もうある①</span></td></tr>
+<tr><td class="n">3</td><td>ホーム「家族の予定も、仕事を終える時間も大切にするために」</td><td>文だけ</td><td>場面のイメージ（子供の行事の日に仕事を入れない・夜10時の資料づくりを手放す）</td><td>agy</td><td><span class="tag">作れる</span></td></tr>
+<tr><td class="n">4</td><td>ホーム・AI-Mits「コンサルは外にいる。すごい相棒は中にいる」</td><td>画面写真と文</td><td>家にバリスタがいる場面の絵（Mits様の言葉「うちにはバリスタが居る」lp_kotoba_memo.md 71行）。画面写真は残し、その横に置く</td><td>agy</td><td><span class="tag">作れる</span></td></tr>
+<tr><td class="n">5</td><td>AI-Mits「判断するのはあなた（車や飛行機の計器と同じ）」</td><td>文だけ</td><td>計器を見て操縦する人の絵</td><td>agy</td><td><span class="tag">作れる</span></td></tr>
+<tr><td class="n">6</td><td>AI-Mits「3つの答え方」（FAST・NORMAL・DEEP）</td><td>文だけ</td><td>3つの違いの図</td><td>agy</td><td><span class="tag">作れる</span></td></tr>
+<tr><td class="n">7</td><td>会計ソフト・BI との違い「税務会計には会計ソフトを、管理会計にはこのアプリを」「大企業向けのBIと…の違い」</td><td>文と表</td><td>役割の分け方の図・対比の図</td><td>agy</td><td><span class="tag">作れる</span></td></tr>
+<tr><td class="n">8</td><td>あなたの仕事の型（I〜VI）・開発の経緯「仕事を6つのタイプで考えられます」</td><td>見出しと文</td><td>6つのタイプの絵（1タイプ1つ）</td><td>agy</td><td><span class="tag">作れる</span></td></tr>
+<tr><td class="n">9</td><td>開発の経緯「出版から、経営の考え方を伝えること、AIへと取り組んできました」「20年で600社、60業種」</td><td>文と西田の写真</td><td>20年の歩みの図（西田の写真は本物のまま）</td><td>agy</td><td><span class="tag">作れる</span></td></tr>
+<tr><td class="n">10</td><td>ホーム「数字の台帳は、あなたのパソコンに保存します」・データの扱い「AI-Mits に送る物／相談文に含めない物」</td><td>文と表</td><td>パソコンの中に残る物と、AI-Mits に送る物を分けた図。図の文は data.html の文のまま写す</td><td>agy</td><td><span class="tag">作れる</span></td></tr>
+<tr><td class="n">11</td><td>ホーム「メールアドレスの登録から30日お試しまでの手順」（①〜⑥）</td><td>番号つきの文</td><td>6つの手順の図</td><td>agy</td><td><span class="tag wait">待ち：②⑥が未定</span></td></tr>
+</table>
+</div>
+
+<h3>3-2. ファネル（オプトイン → 動画 → LEVEL 1 レター）</h3>
+<div class="scroll">
+<table>
+<tr><th>順</th><th>場所</th><th>今の状態</th><th>Gemini で作る物</th><th>道具</th><th>状態</th></tr>
+<tr><td class="n">12</td><td>オプトインのお礼のページ・動画のページ「見本の数字で、外注を決める3分」</td><td>構成案だけ（0:00〜3:00 の4場面・売上80万円に外注費5万円）。「未定」の表示</td><td>3分の動画と、その動画の表紙の画像</td><td>Gemini Notebook・agy</td><td><span class="tag wait">待ち：作るか未定</span></td></tr>
+<tr><td class="n">13</td><td>LEVEL 1 レター L4「相棒のマンガ（1ページ8コマ）」</td><td>ネームがある（相棒マンガのネーム_LEVEL1レター_20261106.html）</td><td>8コマのマンガ</td><td>agy</td><td><span class="tag wait">待ち：L4 が案のまま・作品名を出すか未定</span></td></tr>
+<tr><td class="n">14</td><td>ダウンロードのページ（決済のあと）</td><td>11-26 のテストで8枚（画風3種）</td><td>入れ方の流れの図</td><td>agy</td><td><span class="tag wait">待ち：渡す時点が未定</span></td></tr>
+<tr><td class="n">15</td><td>お試しの30日のメール（1・3・5・7日目）</td><td>件名と中身の案だけ</td><td>各メールの見出しの画像</td><td>agy</td><td><span class="tag wait">待ち：D の並びが案</span></td></tr>
+</table>
+</div>
+<figure><img src="funnel_dl_page_20261126/kazu_wo_watasu.png" alt="ダウンロードのページの文から作ったテストの画像"><figcaption>11-26 のテストの1枚（funnel_dl_page_20261126/kazu_wo_watasu.png）</figcaption></figure>
+
+<h2>4. Gemini でも作らない物と、その理由</h2>
+<table>
+<tr><th>物</th><th>理由</th></tr>
+<tr><td>アプリの画面の写真（v205_ で始まる23枚）</td><td>お客様向けの案内は、実機の写真で書く決まり（memory feedback_kokyaku_annai_wa_jikki_screenshot_hissu）。Gemini は本物と違う画面を描きます（もうある②の左下）。写真は、確認版 2.0.0 以降の画面で撮る決まりです。</td></tr>
+<tr><td>お客様の声の写真（8枚）・西田の写真</td><td>本物の人の写真なので、作り物と替えない。</td></tr>
+<tr><td>経営アプリを使った人の声（灰色の場所のまま）</td><td>まだ声は無いので、作ると作り話になります。</td></tr>
+<tr><td>料金・止め方・データの扱いの表、数字の表</td><td>正確さが要り、直すことが多い所です。画像にすると直すたびに作り直しになり、検索や読み上げにも出ません。HTML の文字のままにします。</td></tr>
+</table>
+
+<h2>5. 作るときの決まり（参謀の案）</h2>
+<ul>
+<li>色は公式紹介ページのホームと同じ3色にそろえる：淡い青白 #F3F7FE・青 #1553B8・紺 #11203A（wf/hp_design.css）。もうある①②もこの色です。</li>
+<li>図の中の字は短くする。見出しと説明は HTML に残し、図は一目で分かる所だけにする。</li>
+<li>外に出す物に、梅と松は出さない。お客様向けの物には「運転台」の語を使わず「AI-Mits＆経営アプリ」と書く（onboarding-assets.md の決め）。</li>
+<li>図の文は、元のページ（wf/）の文から写す。Gemini に文を作らせない。</li>
+<li>動画は色が全部は効かないので、作ったら場面ごとに写真を撮って確かめる。</li>
+</ul>
+
+<h2>6. Mits様のお言葉が要る所</h2>
+<ul>
+<li>3-1 の 3〜10 を作るか、どれから作るか。</li>
+<li>3-2 の 12〜15：3分の動画を作るか、マンガ（L4）を入れるか。どちらも FHL 2026 Notes の LP とファネルの決めに続きます。</li>
+<li>もうある①②を、公式紹介ページの見本に入れるか。入れるなら、②の左下の画面の絵をどうするか。</li>
+</ul>
+
+<p class="small">読んだ物：公式紹介ページの見本16ページとオプトインのページの見本（wf/）・★BA_公式製品紹介ページの会話の記録（11-25）・level1_funnel_sekkei_20261121.html・outputs/onboarding-assets.md・outputs/infographic_*.png・lp_kotoba_memo.md・引き継ぎ書 2026-11-26_1935_gemini-shiryou-hikitsugi.md</p>
+</main>
+</body>
+</html>
