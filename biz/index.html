@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💼</text></svg>">
+<title>ビズ・ダッシュボード</title>
+<style>
+:root {
+  --navy:#0F1B2E; --ivory:#F5EFE1; --gold:#D4A85B; --sage:#7A9B7E; --rose:#C77B70;
+  --mincho:"Hiragino Mincho ProN","游明朝",serif; --sans:"Hiragino Sans","游ゴシック",sans-serif; --mono:"SF Mono","Menlo",monospace;
+  --bg:var(--ivory); --fg:var(--navy); --line:rgba(15,27,46,0.12); --card-bg:#fff; --muted:rgba(15,27,46,0.58); --sub-bg:rgba(212,168,91,0.06);
+}
+@media (prefers-color-scheme:dark){ :root{ --bg:var(--navy); --fg:var(--ivory); --line:rgba(245,239,225,0.14); --card-bg:#17223a; --muted:rgba(245,239,225,0.62); --sub-bg:rgba(212,168,91,0.09); } }
+* { box-sizing:border-box; }
+html,body { margin:0; padding:0; height:100%; background:var(--bg); color:var(--fg); font-family:var(--sans); }
+body { display:flex; height:100vh; height:100dvh; overflow:hidden; }
+h1,h2,h3 { font-family:var(--mincho); font-weight:600; letter-spacing:0.02em; }
+a { color:var(--gold); text-decoration:none; }
+button { font:inherit; color:inherit; }
+
+/* ── 左の欄 ── */
+.side { width:300px; flex:none; display:flex; flex-direction:column; background:var(--card-bg); border-right:1px solid var(--line); min-height:0; }
+.brand { padding:16px 16px 12px; border-bottom:1px dashed var(--line); }
+.brand h1 { font-size:16px; margin:0 0 4px; }
+.brand .tag { font-family:var(--mono); font-size:10px; color:var(--muted); line-height:1.6; }
+.nav { flex:1; min-height:0; overflow-y:auto; overflow-x:hidden; padding:8px 8px 16px; }
+
+.group { margin:2px 0 6px; border-radius:8px; }
+.group.drop-on { background:var(--sub-bg); outline:1px dashed var(--gold); }
+.ghead { display:flex; align-items:center; gap:4px; padding:5px 4px 5px 6px; border-radius:6px; cursor:pointer; user-select:none; -webkit-user-select:none; }
+.ghead:hover { background:var(--sub-bg); }
+.ghead .chev { width:14px; flex:none; font-size:9px; color:var(--muted); transition:transform 0.12s; display:inline-block; text-align:center; }
+.group:not(.closed) .ghead .chev { transform:rotate(90deg); }
+.ghead .gname { flex:1; min-width:0; font-size:12px; font-weight:600; color:var(--muted); letter-spacing:0.04em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ghead .gname input { width:100%; font:inherit; font-size:12px; color:var(--fg); background:var(--bg); border:1px solid var(--gold); border-radius:4px; padding:2px 4px; }
+.ghead .gmore { flex:none; width:24px; height:22px; border:0; background:none; border-radius:4px; color:var(--muted); cursor:pointer; opacity:0; font-size:14px; line-height:1; }
+.ghead:hover .gmore, .ghead .gmore:focus, .ghead .gmore[aria-expanded="true"] { opacity:1; }
+.ghead .gmore:hover { background:var(--line); }
+@media (hover:none){ .ghead .gmore { opacity:1; } }
+.group.closed .items { display:none; }
+.items { padding:1px 0 2px; }
+.empty-drop { margin:2px 6px 4px 24px; padding:8px; font-size:11px; color:var(--muted); border:1px dashed var(--line); border-radius:6px; text-align:center; }
+
+.item { position:relative; }
+.item .node { display:flex; align-items:flex-start; gap:8px; padding:6px 8px 6px 24px; border-radius:6px; color:var(--fg); font-size:13px; line-height:1.45; cursor:pointer; }
+.item .node:hover { background:var(--sub-bg); }
+.item .node.active { background:var(--sub-bg); box-shadow:inset 3px 0 0 var(--gold); }
+.item .node .emoji { flex:none; font-size:14px; line-height:1.45; }
+.item .node .name { min-width:0; overflow-wrap:anywhere; }
+.item .desc { display:none; }
+.item.dragging { opacity:0.4; }
+.drop-line { height:2px; margin:0 6px 0 24px; background:var(--gold); border-radius:2px; pointer-events:none; }
+.group.drop-before { box-shadow:0 -2px 0 var(--gold); }
+.group.drop-after { box-shadow:0 2px 0 var(--gold); }
+
+.sub { display:none; margin:0 0 4px 46px; padding:2px 0 2px 8px; border-left:1px dashed var(--line); }
+.item.open .sub { display:block; }
+.sub .slabel { display:block; font-family:var(--mono); font-size:10px; color:var(--muted); padding:2px 6px; }
+.sub a { display:block; padding:4px 6px; border-radius:5px; font-size:12px; line-height:1.4; color:var(--fg); overflow-wrap:anywhere; }
+.sub a:hover { background:var(--sub-bg); }
+.sub a.active { color:var(--gold); background:var(--sub-bg); }
+.sub a[target="_blank"]::after { content:" ↗"; color:var(--muted); }
+.item .node[target="_blank"] .name::after { content:" ↗"; color:var(--muted); }
+
+.addgroup { display:block; width:100%; margin:8px 0 0; padding:7px 8px; text-align:left; font-size:12px; color:var(--muted); background:none; border:1px dashed var(--line); border-radius:6px; cursor:pointer; }
+.addgroup:hover { color:var(--gold); border-color:var(--gold); }
+
+.side footer { padding:10px 14px 14px; border-top:1px dashed var(--line); font-family:var(--mono); font-size:10px; color:var(--muted); line-height:1.7; }
+
+/* 見出しの「⋯」から出る小さな一覧 */
+.menu { position:fixed; z-index:50; min-width:150px; padding:4px; background:var(--card-bg); border:1px solid var(--line); border-radius:8px; box-shadow:0 10px 28px rgba(15,27,46,0.18); }
+.menu[hidden] { display:none; }
+.menu button { display:block; width:100%; padding:7px 10px; text-align:left; font-size:12.5px; background:none; border:0; border-radius:5px; cursor:pointer; }
+.menu button:hover:not(:disabled) { background:var(--sub-bg); }
+.menu button:disabled { color:var(--muted); opacity:0.5; cursor:default; }
+
+/* ── 右側 ── */
+.main { flex:1; min-width:0; display:flex; flex-direction:column; min-height:0; }
+.bar { flex:none; display:flex; align-items:center; gap:12px; padding:10px 16px; border-bottom:1px solid var(--line); background:var(--bg); min-height:56px; }
+.menubtn { display:none; flex:none; padding:6px 10px; font-size:13px; background:var(--card-bg); border:1px solid var(--line); border-radius:6px; cursor:pointer; }
+.bar .t { flex:1; min-width:0; }
+.bar .tname { font-family:var(--mincho); font-size:16px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bar .tdesc { font-size:12px; color:var(--muted); line-height:1.55; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.bar .newtab { flex:none; font-size:12px; padding:6px 10px; border:1px solid var(--gold); border-radius:6px; white-space:nowrap; }
+.bar .newtab:hover { background:var(--sub-bg); }
+.view { flex:1; min-height:0; position:relative; }
+.view iframe { position:absolute; inset:0; width:100%; height:100%; border:0; background:var(--bg); }
+.welcome { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; gap:8px; }
+.welcome h1 { font-size:26px; margin:0; }
+.welcome .tag { font-family:var(--mono); font-size:12px; color:var(--muted); }
+.welcome p { font-size:13px; color:var(--muted); margin:14px 0 0; }
+[hidden] { display:none !important; }
+
+.scrim { display:none; }
+
+@media (max-width:760px){
+  .side { position:fixed; z-index:40; top:0; bottom:0; left:0; width:min(86vw,320px); transform:translateX(-100%); transition:transform 0.18s; box-shadow:none; }
+  body.side-open .side { transform:none; box-shadow:0 0 40px rgba(15,27,46,0.3); }
+  body.side-open .scrim { display:block; position:fixed; inset:0; z-index:30; background:rgba(15,27,46,0.35); }
+  .menubtn { display:inline-block; }
+  .bar { padding:8px 10px; gap:8px; }
+  .bar .tname { font-size:14px; }
+  .bar .tdesc { font-size:11px; -webkit-line-clamp:1; }
+  .bar .newtab { padding:5px 8px; font-size:11px; }
+  .welcome h1 { font-size:20px; }
+}
+.areabar { margin-top:10px; display:flex; gap:4px; flex-wrap:wrap; }
+.areabar button { flex:1; padding:6px 8px; font-size:12px; font-weight:700; border:1px solid var(--line); border-radius:6px; background:none; cursor:pointer; color:var(--muted); }
+.areabar button.on { border-color:var(--gold); color:var(--fg); background:var(--sub-bg); box-shadow:inset 0 -2px 0 var(--gold); }
+.sortbar { margin-top:8px; font-size:11px; color:var(--muted); display:flex; gap:4px; align-items:center; flex-wrap:wrap; }
+.sortbar button { padding:2px 8px; font-size:11px; border:1px solid var(--line); border-radius:5px; background:none; cursor:pointer; }
+.sortbar button.on { border-color:var(--gold); color:var(--gold); font-weight:700; }
+.item .node .dt { display:block; font-family:var(--mono); font-size:10px; color:var(--muted); }
+</style>
+</head>
+<body>
+
+<aside class="side" id="side" aria-label="メニュー">
+  <div class="brand">
+    <h1>💼 ビズ・ダッシュボード</h1>
+    <div class="tag">ダッシュボードづくりとマーケティングの入口 ／ 更新 2026-12-07</div>
+    <div class="sortbar" id="sortbar">並び：<button type="button" data-sort="date">作った日（新しい順）</button><button type="button" data-sort="name">名前</button></div>
+  </div>
+
+  <nav class="nav" id="nav">
+
+<section class="group" data-gid="g-dashboard" data-area="work">
+  <div class="ghead"><span class="chev">▶</span><span class="gname">🚗 ダッシュボードづくり系</span></div>
+  <div class="items">
+    <div class="item" data-id="untendai-kaihatsu-nagare" data-date="2026-10-03">
+      <a class="node" href="https://reports.7years.life/private/untendai-kaihatsu-nagare/"><span class="emoji">🚗</span><span class="name">運転台 開発の流れと現状</span></a>
+      <span class="desc">直しがお客様に届くまでの流れ・アプリ4本（製品版・開発版・マーケ版・freee版）・枝の移り変わり・手順・実データを渡さないための確かめ・製品版と freee版で見えるもの・決算のあとの突き合わせ・実際に踏んだ落とし穴（2026-10-03）。</span>
+    </div>
+    <div class="item" data-id="yahoo-agent-i-kenkyu" data-date="2026-10-10">
+      <a class="node" href="https://reports.7years.life/private/yahoo-agent-i-kenkyu/"><span class="emoji">🚗</span><span class="name">Yahoo! Agent i の画面の研究（導線の参考）</span></a>
+      <span class="desc">Yahoo! が開発している Agent i（search.yahoo.co.jp/chat）の画面を Claude in Chrome で巡回しスクショ 44 枚で記録・エージェント23本×10カテゴリ構成・「見る→触る→入力」の線引き・タスク4要素（条件/タイミング/通知経路/まとめ場所）・経営の運転台／AI-Mits との違いの型（2026-10-10）。</span>
+    </div>
+    <div class="item" data-id="yahoo-agent-i-kenkyu-teian" data-date="2026-10-10">
+      <a class="node" href="https://reports.7years.life/private/yahoo-agent-i-kenkyu/teian.html"><span class="emoji">🚗</span><span class="name">Yahoo! Agent i から採り入れる案（提案）</span></a>
+      <span class="desc">上記 Agent i 44 画面の研究を踏まえ、運転台・AI-Mits に採り入れる案（採る 5 件・採らない 7 件）。採る 5 件は AI-Mits 登録の増加（ログインボタンの濃色・無料で中身を見せきる・相談例 3 問の全文開示）と、変化のお知らせ・AI 誤りの断り・提供元の明示（2026-10-10）。</span>
+    </div>
+    <div class="item" data-id="settei-supporter-tracker" data-date="2026-11-05">
+      <a class="node" href="https://reports.7years.life/private/settei-supporter-tracker/"><span class="emoji">🚗</span><span class="name">設定サポーター 実装トラッカー（2026-11-05）</span></a>
+      <span class="desc">設定サポーターを Dify から実験の流れへ進める段取り19件（11-05 21時台に、開発版に入れる・写真・33問で通すを足した）。重要度（いま・近いうち・完成後）・お客様に届くもの・Mits様の合図・先にやるものの印つき。済んだものは ☑＋取消線＋グレー。</span>
+    </div>
+    <div class="item" data-id="aimits-normal-deep-jikken-tracker" data-date="2026-11-05">
+      <a class="node" href="https://reports.7years.life/private/aimits-normal-deep-jikken-tracker/"><span class="emoji">🚗</span><span class="name">AI-Mits NORMAL・DEEP 実験トラッカー（2026-11-05）</span></a>
+      <span class="desc">NORMAL・DEEP の最高案を Mac の中の実験環境で作り、今の Dify・FAST と比べる段取り（11-05 21時台に、3問ずつ5回の吟味・指示文 v6 の30問合格・開発版に入れるパッチを足した）。質の物差し（失敗を0に・7軸・持ち味・FAST より良いこと）と版の流れつき。済んだものは ☑＋取消線＋グレー。</span>
+    </div>
+    <div class="item" data-id="aimits-normal-deep-toushi" data-date="2026-11-05">
+      <a class="node" href="https://reports.7years.life/private/aimits-normal-deep-toushi/"><span class="emoji">🚗</span><span class="name">AI-Mits NORMAL・DEEP を投資として見る（2026-11-05）</span></a>
+      <span class="desc">11-04 の「NORMAL は中間案・DEEP は最高案」を投資の物差し（CPO 5,000円・竹の6万円／12万円）で見直した案。案ごとの投資額・1往復の費用・返りの式・1日何往復から割に合うか・元の試案から上がる所と下がる所。</span>
+    </div>
+    <div class="item" data-id="consul-daichou" data-date="2026-11-11">
+      <a class="node" href="https://mits-private.3216-fun.workers.dev/consul-daichou/"><span class="emoji">🎞</span><span class="name">AI-Mits コンサル動画台帳（2026-11-11）</span></a>
+      <span class="desc">コンサル動画 1,576本を1つの台帳（consul_daichou.sqlite）にまとめた画面の公開版。分類（すごいコンサル・無料個別相談・他の個別相談・他のコンサル）・手順6つの状態・作業履歴・分類の根拠。名前は姓だけ、YouTube の動画 ID と Notion の URL は外してある。設計書と Zoom から AI-Mits までの流れの図解つき。記録は手元の画面（python3 daichou.py serve）で。</span>
+    </div>
+    <div class="item" data-id="aimits-workflow" data-date="2026-11-11">
+      <a class="node" href="https://mits-private.3216-fun.workers.dev/consul-daichou/workflow.html"><span class="emoji">🗺</span><span class="name">AI-Mits ワークフロー図解 ── Zoom のコンサルから、AI でのコンサルまで（2026-11-11）</span></a>
+      <span class="desc">Zoom でコンサル → 自動アップで YouTube → コンサル動画台帳 → 書き起こしと話者の見分け → 前処理とチャンクカット → Dify の Knowledge → AI-Mits（質問分類器・聞き返し・検索・答え）までを1枚の流れの図にしたもの。今動いている・試している・まだ決めていない・分かっている穴を色で分けてある。</span>
+    </div>
+    <div class="item" data-id="gensen-douga" data-date="2026-11-14">
+      <a class="node" href="https://mits-private.3216-fun.workers.dev/gensen-douga/"><span class="emoji">📚</span><span class="name">源泉の動画｜題とBranch（2026-11-14 更新）</span></a>
+      <span class="desc">AI-Mits の Knowledge の源泉（THE BIBLE 73本・ザ・コアゴールド 163本・@spro01 の YouTube 860本・Zoom コンサル 97本）に、AI が中身を読んで付けた題・主の Branch・根拠の時刻と引用の一覧。Branch はすべて AI の素案。11-14 に「当たらない」の行へ根拠を足し、書き起こし直した Zoom 25本を付け直した。</span>
+    </div>
+    <div class="item" data-id="untendai-dashboard-omote-ura" data-date="2026-11-17">
+      <a class="node" href="https://reports.7years.life/private/untendai-dashboard-omote-ura/"><span class="emoji">🚗</span><span class="name">運転台 ダッシュボード版｜表と裏の階層（モック・2026-11-17）</span></a>
+      <span class="desc">表＝経営ダッシュボード（仮）と、裏＝経営の決定と設定（仮）に分けた階層のモック。エグゼクティブダッシュボード → 大テーマ → 中テーマ → 詳細ダッシュボード を1つずつ下りる画面つき（11-17 14:2x に足した）。裏の中テーマは 決定・設定・接続・取り込み の3種類。全部の一覧（省略なし）つき。仮決めの途中。</span>
+    </div>
+    <div class="item" data-id="untendai-dashboard-hidari-4sou" data-date="2026-11-17">
+      <a class="node" href="https://reports.7years.life/private/untendai-dashboard-hidari-4sou/"><span class="emoji">🚗</span><span class="name">運転台 ダッシュボード版｜左の欄を4層に当てた案（モック・2026-11-17）</span></a>
+      <span class="desc">全体 → 大テーマ（4大ジャンル）→ その中のテーマ → 各詳細 の4層を、西田統合版の左の欄の並びのまま当てた案のモック。押して開け閉めできる左の欄と、4層の全部の一覧（省略なし）。決まっていない所（名前の無いテーマ4つ・設定のまとまり・3番目の層の印・並びに無い12個）つき。</span>
+    </div>
+    <div class="item" data-id="untendai-risou-plan-20261120" data-date="2026-11-20">
+      <a class="node" href="https://reports.7years.life/private/untendai-risou-plan-20261120/"><span class="emoji">🚗</span><span class="name">一人起業家の理想プラン（2026-11-20）</span></a>
+      <span class="desc">大企業がBIとコンサルで別々に得ている「見える」と「見立て」を、一人起業家が運転台と AI-Mits で1つに持つための理想プラン。Mits様が示されたBIの6つのメリットを骨組みに、今の運転台への入れ方・できている／できていない（コードで確かめた）・優先順位と難易度・障害と予見。③④を先に、⑤の材料作りを並行で。</span>
+    </div>
+  </div>
+</section>
+
+<section class="group" data-gid="g-marketing" data-area="work">
+  <div class="ghead"><span class="chev">▶</span><span class="gname">📣 マーケティング系</span></div>
+  <div class="items">
+    <div class="item" data-id="marketing" data-date="2026-09-20">
+      <a class="node" href="https://reports.7years.life/private/marketing/"><span class="emoji">📣</span><span class="name">出し続ける AI経営 3DAYS</span></a>
+      <span class="desc">和佐式ファネルの我が社版。お客様が通る順（入口・動画・売り場）と、設計（コンセプト・全体像・用語・パーツ配置）と、下敷き（和佐の解剖・トラッカー）。</span>
+      <div class="sub"><span class="slabel">主要ページ</span>
+        <a href="https://reports.7years.life/private/marketing/01_%E3%82%AA%E3%83%97%E3%83%88%E3%82%A4%E3%83%B3%E3%83%9A%E3%83%BC%E3%82%B8.html">入口</a><a href="https://reports.7years.life/private/marketing/04_%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E5%95%86%E5%93%81LP.html">売り場</a><a href="https://reports.7years.life/private/marketing/%E3%82%B3%E3%83%B3%E3%82%BB%E3%83%97%E3%83%88.html">コンセプト</a><a href="https://reports.7years.life/private/marketing/%E5%85%A8%E4%BD%93%E5%83%8F%E3%81%AE%E8%A8%AD%E8%A8%88%E5%9B%B3.html">全体像の設計図</a><a href="https://reports.7years.life/private/marketing/%E7%94%A8%E8%AA%9E%E3%81%A8%E6%AE%B5%E3%81%AE%E4%B8%80%E8%A6%A7.html">用語と段の一覧</a><a href="https://reports.7years.life/private/marketing/%E9%81%B7%E7%A7%BB%E7%8E%87%E3%81%A8%E5%A3%B2%E4%B8%8A%E3%81%AE%E8%A9%A6%E7%AE%97.html">遷移率と売上の試算</a>
+      </div>
+    </div>
+    <div class="item" data-id="linchpin-20261005" data-date="2026-10-05">
+      <a class="node" href="https://reports.7years.life/private/linchpin-20261005/linchpin_sekkeizu_tatakidai_v2.html"><span class="emoji">🧩</span><span class="name">Linchpin 設計図のたたき台（第2版）</span></a>
+      <span class="desc">⑥ Meta広告 → ⑤ オプトインページ → ② 無料アプリ → ④ フロント商品 → ⑦ ワンタイムオファー → ① 継続課金の階段を一本の線でつないだ Linchpin の組み方。段ごとの中身・価格・未定の所を書いた、たたき台の提案書。</span>
+    </div>
+    <div class="item" data-id="linchpin-20261005-v3" data-date="2026-10-05">
+      <a class="node" href="https://reports.7years.life/private/linchpin-20261005/linchpin_sekkeizu_tatakidai_v3.html"><span class="emoji">🧩</span><span class="name">設計図のたたき台 v3</span></a>
+      <span class="desc">2026-11-03 までの道2・FHL 2026 Notes の決まりで本文を上書きした第三版。⑥ 広告 → ⑤ オプトイン・動画 → レター → LEVEL 1 竹の30日お試し（税込 9,700円／月）。止めたらフリープラン・梅の救済。LEVEL 2・3 は 10-07 の仮決めのまま。</span>
+    </div>
+    <div class="item" data-id="level1-letter-mihon-20261103" data-date="2026-11-03">
+      <a class="node" href="https://reports.7years.life/private/level1-letter-mihon-20261103/"><span class="emoji">🎨</span><span class="name">LEVEL 1 レター 見た目の見本（手本：店舗集客PRO の LP・2026-11-03）</span></a>
+      <span class="desc">LEVEL 1 レターの24区画を、並びはレターのまま、手本の LP の帯・札・色で描いた見た目の見本。写真は WEB版の見本の数字（ABC商会・お客さま111人）。</span>
+    </div>
+    <div class="item" data-id="mifge-20261012" data-date="2026-10-12">
+      <a class="node" href="https://reports.7years.life/private/mifge-20261012/"><span class="emoji">🎁</span><span class="name">MIFGE まとめ（2026-10-12）</span></a>
+      <span class="desc">MIFGE＝Most Incredible Free Gift Ever（史上最高の無料プレゼント）に関する資料を1か所に。本の p.76〜p.88 の静止画13枚と書き起こし・p.86/p.87 の日本語訳・Mits様への質問の控え16問・我が社あてはめ素案・LEVEL 1 の商品の型／レター下書きを横に並べたもの。</span>
+    </div>
+    <div class="item" data-id="wasa-dan4-local" data-date="2026-10-22">
+      <a class="node" href="https://reports.7years.life/private/wasa-dan4-local/"><span class="emoji">📣</span><span class="name">和佐大輔 段4 セールスページ（ローカル再現）</span></a>
+      <span class="desc">和佐大輔（株式会社ICC）の販売ページ（段4）を、画像ごと手元に写して再現したもの（2026-10-22）。</span>
+    </div>
+    <div class="item" data-id="wasa-dan3-local" data-date="2026-10-22">
+      <a class="node" href="https://reports.7years.life/private/wasa-dan3-local/"><span class="emoji">📣</span><span class="name">和佐大輔 段3 第0章 納品ページ（ローカル再現）</span></a>
+      <span class="desc">和佐大輔（株式会社ICC）の納品ページ・第0章（動画1本・視聴位置32:32で出し分け）を、動画を除いて手元に写して再現したもの（2026-10-22）。出し分けの5部品は全部表示し、各部品の上に条件の注記を入れてある。</span>
+    </div>
+    <div class="item" data-id="level1-test-moushikomi" data-date="2026-10-30">
+      <a class="node" href="https://reports.7years.life/private/level1-test-moushikomi/"><span class="emoji">🧪</span><span class="name">LEVEL1 テスト申込トラッカー（竹の30日お試し）</span></a>
+      <span class="desc">竹の30日お試しを試験のカードで申し込み、カード → 決済 → 購入後のメール → アプリにプランが付く までを試した記録（10-30〜10-31）。試すことの全体像・申込の流れ・Mits様が決めること の3ページつき。</span>
+      <div class="sub"><span class="slabel">主要ページ</span>
+        <a href="https://reports.7years.life/private/level1-test-moushikomi/">トラッカー</a><a href="https://reports.7years.life/private/level1-test-moushikomi/%E8%A9%A6%E3%81%99%E3%81%93%E3%81%A8%E3%81%AE%E5%85%A8%E4%BD%93%E5%83%8F_20261030.html">試すことの全体像</a><a href="https://reports.7years.life/private/level1-test-moushikomi/L1%E3%83%86%E3%82%B9%E3%83%88%E7%94%B3%E8%BE%BC%E3%81%AE%E6%B5%81%E3%82%8C_20261030.html">申込の流れ</a><a href="https://reports.7years.life/private/level1-test-moushikomi/Mits%E6%A7%98%E3%81%8C%E6%B1%BA%E3%82%81%E3%82%8B%E3%81%93%E3%81%A8_20261030.html">Mits様が決めること</a>
+      </div>
+    </div>
+    <div class="item" data-id="marke-tejunsho" data-date="2026-12-07">
+      <a class="node" href="https://reports.7years.life/private/marke-tejunsho/"><span class="emoji">📋</span><span class="name">経営アプリ マーケフェーズの作業手順書（叩き台・2026-12-07）</span></a>
+      <span class="desc">プレ公開 12-17・正式公開 12-20 に向けた手順の一覧（必要不可欠→必要→あればいい→なくてもいい の順・やる順・小さな手順つき・消し込みは取消線）。ダッシュボード（手順1）の次は竹レター（手順3）。日程・目的とゴール・決まり・資料の棚つき。</span>
+    </div>
+    <div class="item" data-id="marke-tejunsho-letter" data-date="2026-12-07">
+      <a class="node" href="https://reports.7years.life/private/marke-tejunsho/letter/"><span class="emoji">✉️</span><span class="name">竹レターの完成の手順書（作業手順書の子ページ・2026-12-07）</span></a>
+      <span class="desc">竹レターを、読み手の問いに答える12のまとまり（約束・読み手の今・解き方と道具・証拠・付く物と価値・なぜ今・危険を取り除く・なぜこのオファーか・値段と申し込み・疑問に先回り・話・通し）に分け、完成の条件・今の足りない所・完成に向かう手順を並べた。区画を直すと一緒に直るパーツ（オプトイン・動画・メール・申し込みのページ・アプリの中ほか13）の表つき。</span>
+    </div>
+    <div class="item" data-id="alchemy-kouza" data-date="2026-12-01">
+      <a class="node" href="https://reports.7years.life/private/alchemy-kouza/"><span class="emoji">📚</span><span class="name">アルケミー講座・EA講座｜動画一覧・整理の下案・CPF 切り抜き（2026-12-01）</span></a>
+      <span class="desc">アルケミー講座（第1期〜第6期）の動画148本の一覧、期の違う3本の書き起こしから作った整理の下案（教材を #01〜#12 に集め直した記録つき）、CPF（教材 0201）の1本通しの試しの切り抜き一覧と動画解説。EA（エスコートアルケミー）講座の動画692本の一覧と整理の下案。関連のページはここに集める。</span>
+    </div>
+  </div>
+</section>
+
+  </nav>
+
+  <footer>
+    ビズ・ダッシュボード ／ 非公開エリア（noindex, nofollow）<br>
+    このページと配下のコンテンツは検索エンジンに載せていません。URLを知っている人だけが見られます。
+  </footer>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<main class="main">
+  <div class="bar">
+    <button class="menubtn" id="menubtn" type="button" aria-controls="side" aria-expanded="false">☰ メニュー</button>
+    <div class="t">
+      <div class="tname" id="tname">💼 ビズ・ダッシュボード</div>
+      <div class="tdesc" id="tdesc">左の欄から項目を選ぶと、ここにそのページが出ます。</div>
+    </div>
+    <a class="newtab" id="newtab" target="_blank" rel="noopener" hidden>新しいタブで開く ↗</a>
+  </div>
+  <div class="view">
+    <div class="welcome" id="welcome">
+      <h1>💼 ビズ・ダッシュボード</h1>
+      <div class="tag">ダッシュボードづくりとマーケティングの入口 ／ 更新 2026-12-07</div>
+      <p>左の欄のグループから項目を選んでください。<br>見出しの「⋯」でグループの名前を変える・並びを変える。項目はドラッグで別のグループへ移せます。</p>
+    </div>
+    <iframe id="frame" title="選んだページ" hidden></iframe>
+  </div>
+</main>
+
+<div class="menu" id="gmenu" hidden role="menu">
+  <button type="button" data-act="rename" role="menuitem">名前を変える</button>
+  <button type="button" data-act="up" role="menuitem">上へ移す</button>
+  <button type="button" data-act="down" role="menuitem">下へ移す</button>
+</div>
+
+<script>
+(function(){
+  var KEY = 'biz-dashboard-groups-v1';
+  var AKEY = 'private-dashboard-area-v1';
+  var area = 'work';
+  var SKEY = 'biz-dashboard-sort-v1';
+  var sortMode = 'date';
+  try { sortMode = window.localStorage.getItem(SKEY) || 'date'; } catch(e) {}
+  var nav = document.getElementById('nav');
+  var frame = document.getElementById('frame');
+  var welcome = document.getElementById('welcome');
+  var tname = document.getElementById('tname');
+  var tdesc = document.getElementById('tdesc');
+  var newtab = document.getElementById('newtab');
+  var gmenu = document.getElementById('gmenu');
+  var menubtn = document.getElementById('menubtn');
+
+  // ── HTML に書いてある最初の並びを読む（項目の中身はここが正本） ──
+  var itemEls = {};          // 項目id → 要素
+  var defaults = [];         // [{id,name,items:[id]}]
+  Array.prototype.forEach.call(nav.querySelectorAll('section.group'), function(sec){
+    var g = { id: sec.getAttribute('data-gid'), name: sec.querySelector('.gname').textContent, area: sec.getAttribute('data-area') || 'private', items: [] };
+    Array.prototype.forEach.call(sec.querySelectorAll('.item'), function(it){
+      var id = it.getAttribute('data-id');
+      itemEls[id] = it;
+      it.setAttribute('draggable', 'true');
+      Array.prototype.forEach.call(it.querySelectorAll('a'), function(a){ a.setAttribute('draggable', 'false'); });
+      g.items.push(id);
+    });
+    defaults.push(g);
+    sec.parentNode.removeChild(sec);
+  });
+
+  function cloneDefaults(){
+    return defaults.map(function(g){ return { id:g.id, name:g.name, area:g.area, items:g.items.slice() }; });
+  }
+
+  // ── localStorage（グループの名前・並び・どの項目がどこにあるか だけ） ──
+  function load(){
+    var raw = null;
+    try { raw = window.localStorage.getItem(KEY); } catch(e) { return null; }
+    if (!raw) return null;
+    try {
+      var data = JSON.parse(raw);
+      if (!data || !Array.isArray(data.groups)) return null;
+      return data.groups;
+    } catch(e) { return null; }
+  }
+  function save(){
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify({ v:1, groups: model.map(function(g){ return { id:g.id, name:g.name, area:g.area, items:g.items.slice() }; }) }));
+    } catch(e) {}
+  }
+
+  function buildModel(){
+    var saved = load();
+    if (!saved) return cloneDefaults();
+    try {
+      var placed = {};
+      var groups = [];
+      saved.forEach(function(sg){
+        if (!sg || typeof sg.id !== 'string' || !sg.id) return;
+        if (groups.some(function(x){ return x.id === sg.id; })) return;
+        var items = [];
+        (Array.isArray(sg.items) ? sg.items : []).forEach(function(id){
+          if (itemEls.hasOwnProperty(id) && !placed[id]) { placed[id] = true; items.push(id); }
+        });
+        var dgA = null; defaults.forEach(function(x){ if (x.id === sg.id) dgA = x.area; });
+        groups.push({ id: sg.id, name: (typeof sg.name === 'string' && sg.name.trim()) ? sg.name : 'グループ', area: (sg.area === 'work' || sg.area === 'private') ? sg.area : (dgA || 'private'), items: items });
+      });
+      // HTML に後から足したグループ・項目は、元のグループに出す
+      defaults.forEach(function(dg){
+        var g = null;
+        for (var i = 0; i < groups.length; i++) if (groups[i].id === dg.id) { g = groups[i]; break; }
+        dg.items.forEach(function(id){
+          if (placed[id]) return;
+          if (!g) { g = { id: dg.id, name: dg.name, area: dg.area, items: [] }; groups.push(g); }
+          g.items.push(id); placed[id] = true;
+        });
+        if (!g && !groups.some(function(x){ return x.id === dg.id; })) groups.push({ id: dg.id, name: dg.name, area: dg.area, items: [] });
+      });
+      return groups.length ? groups : cloneDefaults();
+    } catch(e) { return cloneDefaults(); }
+  }
+
+  var model = buildModel();
+  var closed = {};           // 畳んでいるグループ（保存しない）
+  var addBtn = document.createElement('button');
+  addBtn.type = 'button'; addBtn.className = 'addgroup'; addBtn.textContent = '＋ グループを作る';
+
+  function findGroup(id){ for (var i = 0; i < model.length; i++) if (model[i].id === id) return model[i]; return null; }
+  function groupOfItem(itemId){ for (var i = 0; i < model.length; i++) if (model[i].items.indexOf(itemId) >= 0) return model[i]; return null; }
+
+  // ── 描く ──
+  function render(){
+    while (nav.firstChild) nav.removeChild(nav.firstChild);
+    model.forEach(function(g){
+      if ((g.area || 'private') !== area) return;
+      var sec = document.createElement('section');
+      sec.className = 'group' + (closed[g.id] ? ' closed' : '');
+      sec.setAttribute('data-gid', g.id);
+      var head = document.createElement('div');
+      head.className = 'ghead'; head.setAttribute('draggable', 'true');
+      head.setAttribute('role', 'button'); head.setAttribute('tabindex', '0');
+      head.setAttribute('aria-expanded', closed[g.id] ? 'false' : 'true');
+      var chev = document.createElement('span'); chev.className = 'chev'; chev.textContent = '▶';
+      var nm = document.createElement('span'); nm.className = 'gname'; nm.textContent = g.name;
+      var more = document.createElement('button'); more.type = 'button'; more.className = 'gmore';
+      more.textContent = '⋯'; more.setAttribute('aria-label', 'グループの操作'); more.setAttribute('aria-haspopup', 'true');
+      head.appendChild(chev); head.appendChild(nm); head.appendChild(more);
+      var box = document.createElement('div'); box.className = 'items';
+      sortedIds(g.items).forEach(function(id){ box.appendChild(itemEls[id]); });
+      if (!g.items.length) {
+        var e = document.createElement('div'); e.className = 'empty-drop'; e.textContent = 'ここへ項目をドラッグ';
+        box.appendChild(e);
+      }
+      sec.appendChild(head); sec.appendChild(box);
+      nav.appendChild(sec);
+    });
+    nav.appendChild(addBtn);
+  }
+
+  function sortedIds(ids){
+    var a = ids.slice();
+    if (sortMode === 'name') a.sort(function(x, y){ return itemEls[x].querySelector('.node .name').textContent.localeCompare(itemEls[y].querySelector('.node .name').textContent, 'ja'); });
+    else a.sort(function(x, y){ var dx = itemEls[x].getAttribute('data-date') || '', dy = itemEls[y].getAttribute('data-date') || ''; return dx < dy ? 1 : dx > dy ? -1 : 0; });
+    return a;
+  }
+  Object.keys(itemEls).forEach(function(id){
+    var d = itemEls[id].getAttribute('data-date'); if (!d) return;
+    var dt = document.createElement('span'); dt.className = 'dt'; dt.textContent = d;
+    itemEls[id].querySelector('.node .name').appendChild(dt);
+  });
+  var sortbar = document.getElementById('sortbar');
+  function markSort(){ Array.prototype.forEach.call(sortbar.querySelectorAll('button'), function(b){ b.classList.toggle('on', b.getAttribute('data-sort') === sortMode); }); }
+  sortbar.addEventListener('click', function(ev){
+    var b = ev.target.closest('button'); if (!b) return;
+    sortMode = b.getAttribute('data-sort');
+    try { window.localStorage.setItem(SKEY, sortMode); } catch(e) {}
+    markSort(); render();
+    if (current) { itemEls[current].classList.add('open'); }
+  });
+  markSort();
+
+  // ── 選ぶ・右側に出す ──
+  var current = null;
+  function show(itemId, url, subLink){
+    var it = itemEls[itemId]; if (!it) return;
+    Object.keys(itemEls).forEach(function(id){
+      var el = itemEls[id];
+      el.classList.toggle('open', id === itemId);
+      el.querySelector('.node').classList.toggle('active', id === itemId && !subLink);
+      Array.prototype.forEach.call(el.querySelectorAll('.sub a'), function(a){ a.classList.toggle('active', a === subLink); });
+    });
+    var g = groupOfItem(itemId);
+    if (g && closed[g.id]) { closed[g.id] = false; var s = nav.querySelector('section[data-gid="' + cssEsc(g.id) + '"]'); if (s) { s.classList.remove('closed'); s.querySelector('.ghead').setAttribute('aria-expanded','true'); } }
+    var name = it.querySelector('.node .name').textContent;
+    var emoji = it.querySelector('.node .emoji').textContent;
+    tname.textContent = emoji + ' ' + name + (subLink ? ' ─ ' + subLink.textContent : '');
+    tdesc.textContent = it.querySelector('.desc').textContent;
+    newtab.href = url; newtab.hidden = false;
+    welcome.hidden = true; frame.hidden = false;
+    frame.src = url;
+    current = itemId;
+    closeSide();
+  }
+  function cssEsc(s){ return (window.CSS && CSS.escape) ? CSS.escape(s) : s.replace(/"/g, '\\"'); }
+
+  nav.addEventListener('click', function(ev){
+    var t = ev.target;
+    // 見出しの「⋯」
+    var more = t.closest('.gmore');
+    if (more) { ev.stopPropagation(); openMenu(more); return; }
+    if (t.closest('.gname input')) return;
+    // 見出し：畳む・開く
+    var head = t.closest('.ghead');
+    if (head) { toggleGroup(head.parentNode.getAttribute('data-gid')); return; }
+    var a = t.closest('a');
+    if (!a) return;
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return; // 新しいタブは素通し
+    if (a.getAttribute('target') === '_blank') return;  // 埋め込めないページはそのまま新しいタブ
+    var item = a.closest('.item'); if (!item) return;
+    ev.preventDefault();
+    show(item.getAttribute('data-id'), a.href, a.classList.contains('node') ? null : a);
+  });
+  nav.addEventListener('keydown', function(ev){
+    var head = ev.target.closest && ev.target.closest('.ghead');
+    if (head && ev.target === head && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); toggleGroup(head.parentNode.getAttribute('data-gid')); }
+  });
+  nav.addEventListener('dblclick', function(ev){
+    var nm = ev.target.closest('.gname');
+    if (nm && !nm.querySelector('input')) startRename(nm.closest('section').getAttribute('data-gid'));
+  });
+  function toggleGroup(gid){
+    closed[gid] = !closed[gid];
+    var s = nav.querySelector('section[data-gid="' + cssEsc(gid) + '"]');
+    if (s) { s.classList.toggle('closed', !!closed[gid]); s.querySelector('.ghead').setAttribute('aria-expanded', closed[gid] ? 'false' : 'true'); }
+  }
+
+  // ── グループを作る・名前を変える・並びを変える ──
+  addBtn.addEventListener('click', function(){
+    var id = 'u' + Date.now().toString(36);
+    model.push({ id:id, name:'新しいグループ', area:area, items:[] });
+    save(); render(); startRename(id);
+  });
+  function startRename(gid){
+    var g = findGroup(gid); if (!g) return;
+    var s = nav.querySelector('section[data-gid="' + cssEsc(gid) + '"]'); if (!s) return;
+    var nm = s.querySelector('.gname');
+    var input = document.createElement('input');
+    input.type = 'text'; input.value = g.name; input.setAttribute('aria-label', 'グループの名前');
+    nm.textContent = ''; nm.appendChild(input);
+    s.querySelector('.ghead').setAttribute('draggable', 'false');
+    input.focus(); input.select();
+    var done = false;
+    function finish(ok){
+      if (done) return; done = true;
+      var v = input.value.trim();
+      if (ok && v) { g.name = v; save(); }
+      render();
+    }
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); finish(true); }
+      else if (e.key === 'Escape') { e.preventDefault(); finish(false); }
+    });
+    input.addEventListener('blur', function(){ finish(true); });
+    input.addEventListener('click', function(e){ e.stopPropagation(); });
+  }
+  function nextIdx(i, step){ for (var k = i + step; k >= 0 && k < model.length; k += step) if ((model[k].area || 'private') === (model[i].area || 'private')) return k; return -1; }
+  var menuFor = null, menuBtnEl = null;
+  function openMenu(btn){
+    var gid = btn.closest('section').getAttribute('data-gid');
+    if (menuFor === gid && !gmenu.hidden) { closeMenu(); return; }
+    closeMenu();
+    menuFor = gid; menuBtnEl = btn; btn.setAttribute('aria-expanded', 'true');
+    var i = model.indexOf(findGroup(gid));
+    gmenu.querySelector('[data-act="up"]').disabled = nextIdx(i, -1) < 0;
+    gmenu.querySelector('[data-act="down"]').disabled = nextIdx(i, 1) < 0;
+    gmenu.hidden = false;
+    var r = btn.getBoundingClientRect();
+    var w = gmenu.offsetWidth, h = gmenu.offsetHeight;
+    var left = Math.min(r.right - w, window.innerWidth - w - 8); if (left < 8) left = 8;
+    var top = r.bottom + 4; if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 4);
+    gmenu.style.left = left + 'px'; gmenu.style.top = top + 'px';
+  }
+  function closeMenu(){
+    gmenu.hidden = true;
+    if (menuBtnEl) menuBtnEl.setAttribute('aria-expanded', 'false');
+    menuFor = null; menuBtnEl = null;
+  }
+  gmenu.addEventListener('click', function(ev){
+    var b = ev.target.closest('button'); if (!b || b.disabled) return;
+    var gid = menuFor; closeMenu();
+    var act = b.getAttribute('data-act');
+    if (act === 'rename') { startRename(gid); return; }
+    var i = model.indexOf(findGroup(gid)); if (i < 0) return;
+    var j = nextIdx(i, act === 'up' ? -1 : 1);
+    if (j < 0) return;
+    var g = model.splice(i, 1)[0]; model.splice(j, 0, g);
+    save(); render();
+  });
+  document.addEventListener('click', function(ev){ if (!gmenu.hidden && !ev.target.closest('#gmenu') && !ev.target.closest('.gmore')) closeMenu(); });
+  document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') { closeMenu(); closeSide(); } });
+  window.addEventListener('resize', closeMenu);
+  nav.addEventListener('scroll', closeMenu);
+
+  // ── ドラッグ（項目を別のグループへ／グループの並びを変える） ──
+  var drag = null;      // {type:'item'|'group', id}
+  var line = document.createElement('div'); line.className = 'drop-line';
+  function clearMarks(){
+    if (line.parentNode) line.parentNode.removeChild(line);
+    Array.prototype.forEach.call(nav.querySelectorAll('.drop-on,.drop-before,.drop-after'), function(s){ s.classList.remove('drop-on','drop-before','drop-after'); });
+  }
+  nav.addEventListener('dragstart', function(ev){
+    var head = ev.target.closest && ev.target.closest('.ghead');
+    var item = ev.target.closest && ev.target.closest('.item');
+    if (head) {
+      drag = { type:'group', id: head.parentNode.getAttribute('data-gid') };
+    } else if (item) {
+      drag = { type:'item', id: item.getAttribute('data-id') };
+      item.classList.add('dragging');
+    } else { return; }
+    closeMenu();
+    try { ev.dataTransfer.effectAllowed = 'move'; ev.dataTransfer.setData('text/plain', drag.type + ':' + drag.id); } catch(e) {}
+  });
+  function itemDropIndex(sec, y){
+    var rows = Array.prototype.filter.call(sec.querySelectorAll('.items > .item'), function(r){ return r.getAttribute('data-id') !== drag.id; });
+    for (var k = 0; k < rows.length; k++) {
+      var r = rows[k].querySelector('.node').getBoundingClientRect();
+      if (y < r.top + r.height / 2) return { index:k, before: rows[k] };
+    }
+    return { index: rows.length, before: null };
+  }
+  nav.addEventListener('dragover', function(ev){
+    if (!drag) return;
+    var sec = ev.target.closest && ev.target.closest('section.group');
+    if (!sec) return;
+    ev.preventDefault();
+    try { ev.dataTransfer.dropEffect = 'move'; } catch(e) {}
+    clearMarks();
+    if (drag.type === 'item') {
+      var box = sec.querySelector('.items');
+      if (sec.classList.contains('closed') || !box.querySelector('.item')) { sec.classList.add('drop-on'); return; }
+      var pos = itemDropIndex(sec, ev.clientY);
+      if (pos.before) box.insertBefore(line, pos.before); else box.appendChild(line);
+    } else {
+      if (sec.getAttribute('data-gid') === drag.id) return;
+      var r = sec.getBoundingClientRect();
+      sec.classList.add(ev.clientY < r.top + r.height / 2 ? 'drop-before' : 'drop-after');
+    }
+  });
+  nav.addEventListener('dragleave', function(ev){
+    if (!nav.contains(ev.relatedTarget)) clearMarks();
+  });
+  nav.addEventListener('drop', function(ev){
+    if (!drag) return;
+    var sec = ev.target.closest && ev.target.closest('section.group');
+    ev.preventDefault();
+    var d = drag;
+    clearMarks();
+    if (!sec) { endDrag(); return; }
+    var target = findGroup(sec.getAttribute('data-gid'));
+    if (d.type === 'item') {
+      var idx = (sec.classList.contains('closed')) ? target.items.length : itemDropIndex(sec, ev.clientY).index;
+      var from = groupOfItem(d.id);
+      if (from) from.items.splice(from.items.indexOf(d.id), 1);
+      var list = target.items.filter(function(x){ return x !== d.id; });
+      if (idx > list.length) idx = list.length;
+      list.splice(idx, 0, d.id);
+      target.items = list;
+      if (closed[target.id]) closed[target.id] = false;
+    } else {
+      if (target.id !== d.id) {
+        var r = sec.getBoundingClientRect();
+        var after = ev.clientY >= r.top + r.height / 2;
+        var moving = findGroup(d.id);
+        model.splice(model.indexOf(moving), 1);
+        var ti = model.indexOf(target) + (after ? 1 : 0);
+        model.splice(ti, 0, moving);
+      }
+    }
+    endDrag();
+    save(); render();
+    if (current) { var it = itemEls[current]; it.classList.add('open'); }
+  });
+  function endDrag(){
+    drag = null; clearMarks();
+    Array.prototype.forEach.call(nav.querySelectorAll('.item.dragging'), function(i){ i.classList.remove('dragging'); });
+  }
+  nav.addEventListener('dragend', endDrag);
+
+  // ── 幅760px以下：左の欄の出し入れ ──
+  function openSide(){ document.body.classList.add('side-open'); menubtn.setAttribute('aria-expanded', 'true'); }
+  function closeSide(){ document.body.classList.remove('side-open'); menubtn.setAttribute('aria-expanded', 'false'); }
+  menubtn.addEventListener('click', function(){ document.body.classList.contains('side-open') ? closeSide() : openSide(); });
+  document.getElementById('scrim').addEventListener('click', closeSide);
+
+  render();
+})();
+</script>
+
+</body>
+</html>
