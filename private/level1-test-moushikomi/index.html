@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEVEL1テスト申込トラッカー（最終更新 2026-10-30）</title>
+<style>
+:root{--ink:#1f2328;--sub:#5b616e;--line:#e3e1da;--bg:#ffffff;--soft:#faf9f5;--card:#ffffff;--blue:#11159f;
+--r:#c0262d;--y:#c98a00;--b:#1f5fbf;--w:#9aa0aa;--z:#7a5af5;--g:#1d7a3a;--done:#9aa0aa}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#e8e6e1;--sub:#a9aeb8;--line:#3a3d44;--bg:#16181c;--soft:#1e2126;--card:#1b1e23;--blue:#8fa0ff;--done:#6b7078}}
+:root[data-theme="dark"]{--ink:#e8e6e1;--sub:#a9aeb8;--line:#3a3d44;--bg:#16181c;--soft:#1e2126;--card:#1b1e23;--blue:#8fa0ff;--done:#6b7078}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;line-height:1.8;font-size:17px}
+.w{max-width:1000px;margin:0 auto;padding:26px 16px 90px}
+h1{font-size:23px;margin:0 0 6px;border-bottom:3px solid var(--blue);padding-bottom:8px}
+.sub{color:var(--sub);font-size:14.5px;margin:4px 0}
+.top{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.top div{border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:var(--soft);font-size:14.5px}
+.top b{font-size:22px;margin-right:4px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:var(--g)}
+details.legend,details.siryo{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:12px 0;background:var(--soft);font-size:14.5px}
+details summary{cursor:pointer;font-weight:700}
+.siryo li{margin:4px 0}.siryo a{color:var(--blue)}
+.grp{margin:26px 0 0}
+.gh{font-size:19px;font-weight:800;cursor:pointer;user-select:none;padding:6px 0;border-bottom:2px solid var(--line)}
+.gh small{font-weight:400;color:var(--sub);font-size:14.5px;margin-left:8px}
+.it{display:flex;gap:12px;border:1px solid var(--line);border-left-width:7px;border-radius:10px;padding:12px 14px;margin:10px 0;background:var(--card)}
+.it.r{border-left-color:var(--r)}.it.y{border-left-color:var(--y)}.it.b{border-left-color:var(--b)}.it.w{border-left-color:var(--w)}.it.z{border-left-color:var(--z)}.it.g{border-left-color:var(--g)}
+.it input[type=checkbox]{width:22px;height:22px;margin-top:4px;flex:none;cursor:pointer}
+.body{flex:1;min-width:0}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.id{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:var(--sub)}
+.tag{font-size:13.5px;border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--sub)}
+.lb{font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14.5px;color:var(--sub);margin:4px 0}
+.ka{font-weight:700;color:var(--ink)}
+.pg{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub)}
+.pg .bar{width:120px;margin:0}
+.det{font-size:14.5px;margin-top:6px}
+.det b.h{display:block;margin-top:6px;color:var(--ink)}
+.det ol,.det ul{margin:2px 0;padding-left:1.4em}
+.det .rec{color:var(--sub)}
+.it.done .lb,.it.done .det,.it.done .meta{color:var(--done);text-decoration:line-through;text-decoration-thickness:1px}
+.it.done{opacity:1}
+.donebox{margin:6px 0 0}
+.donebox summary{font-size:14.5px;color:var(--sub);font-weight:400}
+.hide{display:none}
+.mk table{width:100%;min-width:600px;border-collapse:collapse;font-size:14.5px;margin:6px 0 10px}.mk th,.mk td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}.mk th{background:var(--card);white-space:nowrap}.mk h4{margin:12px 0 2px;font-size:16px}.mk .tw{overflow-x:auto}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
+.sw a{display:inline-block;padding:8px 16px;border:2px solid var(--blue);border-radius:999px;color:var(--blue);text-decoration:none;font-weight:700;font-size:15px}
+.sw a.on{background:var(--blue);color:var(--bg)}
+</style>
+</head>
+<body>
+<div class="w">
+<nav class="sw"><a class="on" href="LEVEL1テスト申込トラッカー_20261030.html">進行表（試すこと）</a><a href="Mits様が決めること_20261030.html">Mits様が決めること</a></nav>
+<h1>LEVEL1 テスト申込トラッカー（竹の30日お試し）</h1>
+<p class="sub">2026-10-30 FHL 2026 Notes。試験側（試験ファネル X4ABqHpBgOXh・試験用の中継・試験の Stripe）で試すこと。お客様が通る順の番号（a 申し込みまで／b 申し込みのあと／c お試しのあいだ／d 31日目／e そのあと／f 本番）。</p>
+<div class="top" id="top"></div>
+<div class="bar"><i id="allbar"></i></div>
+
+<details class="legend"><summary>見方</summary>
+<ul>
+<li>色の帯は優先度だけを表す：🔴 いま（試験側ですぐ試せる）／🟡 近いうち／⏳ 完成後（レターの統合・本番へ移したあと）／🟢 済</li>
+<li>番号の頭の字（a〜f）はお客様が通る段。覚えなくていい。隣の一語の摘要で探す</li>
+<li>【決まってから】＝試す前に決まっていないことがある項目（中身を括弧に書いた）</li>
+<li>処理可否：AI＝こちらで試せる／Mits様＝パスワード・カード番号の入力／道2＝道2 の持ち場の仕組み</li>
+<li>左のチェックを付けると取り消し線と薄い字になり、その群の「済んだもの」に入る。チェックはこのブラウザに残る</li>
+<li>パスワードとカード番号は Mits様の手。試験のカード：4242 4242 4242 4242（通る）／4000 0000 0000 0002（断られる）／4000 0025 0000 3155（本人確認）／4000 0000 0000 0341（登録は通り、請求で落ちる）。期限は先の年月、セキュリティコードは3桁なら何でも</li>
+</ul></details>
+
+<details class="legend" open><summary>Mits様の手番（パスワードとカード番号をまとめて1回で）</summary>
+<p>「手番」と書いていただいたら、こちらで試験のアドレス4つの確認のリンクを一度に出します（5番の鍵は別に）（リンクは15分で切れる）。上から順に開いてください。</p>
+<ol>
+<li><b>a3 ログインの道</b>：3216.fun+kessai20261030 のリンク → 決済テストで決めたパスワードを入れる → 申し込みのページが開いたら押さずに閉じる</li>
+<li><b>a9 断られるカード</b>：3216.fun+kotowari20261030 のリンク → パスワードを決める → カード 4000 0000 0000 0002 で押す → 出た文を見る → 4242 4242 4242 4242 に直して押す（この人はあとで c5 フリープランに使う）</li>
+<li><b>a10＋a11 本人確認カードをスマホで</b>：3216.fun+honnin20261030 のリンクをスマホで開く → パスワードを決める → カード 4000 0025 0000 3155 → 確認の画面で完了</li>
+<li><b>d3 請求で落ちるカード</b>：3216.fun+ochiru20261030 のリンク → パスワードを決める → カード 4000 0000 0000 0341 で押す（お試しは始まる。31日目に落ちるかは道2 が時計を進めて見る）</li>
+<li><b>c4・d1・d3 試験側の書き込みの鍵</b>：Stripe のテストモードで制限つきの鍵を1本発行（二要素認証が要り、値は一度しか出ない）。権限は Subscriptions・Subscription schedules・Customers・Test clocks の書き込み。出た値をコピーしたら「コピーした」と書いてください。中継へは道2 が <code>pbpaste | bash put_test_secret.sh STRIPE_WRITE_KEY</code> で入れます（rk_test_ 以外は止まる作り・本番のお金は動かない）</li>
+</ol>
+<p class="sub">期限は先の年月、セキュリティコードは3桁なら何でも。押したあとの記録・メール・シナリオ・Stripe はこちらと道2 で見て、結果をこの表に書きます。</p>
+</details>
+
+<p class="sub">Mits様が決める・用意することは、上の切り替えボタン「Mits様が決めること」のページに、決まらないと何が止まるかの順で手順書にした。</p>
+
+<details class="siryo"><summary>資料 <span id="siryoN"></span></summary><ul id="siryo"></ul></details>
+
+<div id="groups"></div>
+</div>
+<script>
+const SIRYO = [
+ {d:"10-30", n:"Mits様が決めること", f:"Mits様が決めること_20261030.html", w:"決める・用意すること32件を、止まっている順の5段に並べた手順書"},
+ {d:"10-30", n:"試すことの全体像", f:"試すことの全体像_20261030.html", w:"このトラッカーの元にした表（38項目・出どころつき）"},
+ {d:"10-30", n:"LEVEL1 テスト申込の流れ", f:"L1テスト申込の流れ_20261030.html", w:"お客様が通る道・作ったページの写真・メールの下書き5通・決済テストの結果"},
+ {d:"10-29", n:"LEVEL1 レターの手元の見本", f:"../level1_local_20261029/preview.html", w:"正式レター（本文はあとで統合）。ボタン14・872 の行き先は /moushikomi"},
+ {d:"10-29", n:"持ち場の部品 A1〜A6・B1〜B5", f:"../mochiba_buhin_20261029/mochiba_buhin_20261029.html", w:"7日前の知らせ・意思表示・梅・フリープランの文"},
+ {d:"10-29", n:"道2 の本番へ移す手順書（下書き）", f:"../../../../司令塔/道2_本番へ移す手順書_下書き_20261029.md", w:"本番の通し P5-1〜P5-13・決まっていないことの表 0-2"}
+];
+const GROUPS = [
+ { id:"g0", lvl:"🔴", name:"いま", note:"試験側ですぐ試せるもの", cls:"r", items:[
+  {id:"a3", lvl:"🔴", tag:"ログインの道", label:"パスワードを決めてある人が入口から来る → ログインの画面 → 申し込みのページ", who:"FHL", ka:"AI＋Mits様（パスワード）", prog:100, done:true,
+   steps:["決済テストのアカウント 3216.fun+kessai20261030@gmail.com で、入口 /moushikomi にもう一度アドレスを送る","moushikomi_link_for_test.sh でそのアドレスの確認のリンクを1行取り出す","リンクを開くと「パスワードを入れてください」の画面になるかを見る","パスワードを入れると hSOOAoLvH8Q1?t= に移り、ボタンが押せるかを見る"],
+   note:"もう竹のお試しを申し込んでいる人なので、申し込みのページまで行っても押さない（2つ目の契約ができる・道2 一覧 E1）", rec:"中継の行き先が hSOOAoLvH8Q1?t= になることは道2 が確かめた（決定台帳 10-30 14:58）", kekka:"10-30 16:26 Mits様：3216.fun+kessai20261030 の新しいリンクでパスワードを入れると、申し込みのページ（印つき）が開いた。同じリンクを 16:27:55 に開き直すと HTTP 400「このリンクは使えません」（a4 の手順2）"},
+  {id:"a4", lvl:"🔴", tag:"リンク切れ", label:"確認のリンクが15分で切れた・2回使った・ログインを5回まちがえた", who:"FHL", ka:"AI（切れ・5回）＋Mits様（2回：正しいパスワード）", prog:100, done:true,
+   steps:["新しい試験のアドレスでリンクを出し、16分あけて開く → 切れた表示が出るか","別のリンクでパスワードを決めたあと、同じリンクをもう一度開く","ログインの画面でわざとちがうパスワードを5回 → 6回目にどうなるか"],
+   note:"中継の作りは15分・1回・5回まで（index.js の説明）。お客様に出る文がそのまま分かる言葉になっているかも見る", rec:"―", kekka:"15:56:50 に 3216.fun+kirete20261030 でリンクを出した。出した直後に開くと「パスワードを決めてください」の画面（確かめた）。16:13:30 に同じリンクを開き直すと HTTP 400・「このリンクは使えません」「リンクは15分で切れます。1回しか使えません。もう一度、最初からお申し込みください。」と「お申し込みの最初へ」のボタンが出た（切れは通った）。16:14 に 3216.fun+kessai20261030 の新しいリンクで、わざとちがうパスワードを6回送った（AI）：1〜4回目は HTTP 401「パスワードが違います。」、5回目で HTTP 401「パスワードの間違いが続いたので、このリンクは使えなくなりました。もう一度、最初からお申し込みください。」、6回目は HTTP 400「このリンクは使えません」（作りは1本のリンクで5回まで・index.js 4199〜4206行）。アカウントは止まらず、次のリンクではまた入れる作り", taisaku:"10-30 16:27:55 手順2も通った：Mits様が 16:26 のリンク（kessai）でパスワードを入れたあと、同じリンクを開き直すと HTTP 400「このリンクは使えません」「リンクは15分で切れます。1回しか使えません。」。（前の書き：手順2だけ残り。Mits様の手番1番（a3）でパスワードを入れていただいたあと、こちらで同じリンクを開き直す。6回目の文が「15分で切れます」の汎用の文になるのは道2 に伝える"},
+  {id:"a9", lvl:"🔴", tag:"断られるカード", label:"カードが通らないときの申し込みのページ", who:"FHL", ka:"AI（リンク）＋Mits様（カード番号）", prog:100, done:true,
+   steps:["新しい試験のアドレスで入口 → リンク → パスワード","カード 4000 0000 0000 0002 で「竹の30日お試しを始める」","ページに出る文・サンクスに移らないこと・UTAGE の申し込みの記録（failed になるか）を見る","同じページで 4242… に直して通るかを見る"],
+   note:"0円のお試しでもカードの確かめがあるので、断られる見込み（⚠️ 未確認）", rec:"―", kekka:"10-30 16:2x Mits様（PC）：4000 0000 0000 0002 で押すと、ブラウザの小窓「カード登録処理時にエラーが発生しました。カード番号が正しいものかどうかをご確認いただくか、別のクレジットカードで登録してみてください。」。断られた1回目で UTAGE の売上の記録は0件（failed も無い・16:3x 確かめた）。同じ画面で OK を押し 4242 4242 4242 4242 に直して押すと、16:34:45 に UTAGE 記録 zxiGxslAIFTK（テスト竹_お試し30日・0円・paid・テストモード）が1件だけできた（断られた1回目は記録なし）", taisaku:"合格。断られても同じ画面のまま別のカードで申し込める。小窓の文は UTAGE の決まった文で、こちらでは直せない"},
+  {id:"a10", lvl:"🔴", tag:"本人確認カード", label:"本人確認（3Dセキュア）のカードで竹のお試しを申し込む", who:"FHL", ka:"AI（リンク）＋Mits様（カード番号・確認の画面）", prog:50,
+   steps:["新しい試験のアドレスで入口 → リンク → パスワード","カード 4000 0025 0000 3155 で押す → 確認の画面で「完了」","サンクスに移るか・UTAGE と Stripe の記録を見る"],
+   note:"10-28 A11 は申し込みのページではなく、Stripe の試験のポータルの Add payment method で通したもの（道2 一覧 29行）。UTAGE の申し込みのフォームで本人確認のカードを試したのは今回が初めて", rec:"10-28 A11（ポータル）", kekka:"10-30 16:31 Mits様（スマホ）：4000 0025 0000 3155 で押すと、本人確認の画面が出ずに小窓「カード登録処理時にエラーが発生しました…」。OK のあとボタンは「竹の30日お試しを始める」に戻って押せる。UTAGE の売上の記録は0件", taisaku:"本人確認が要るカードで、UTAGE の申し込みのフォームから申し込めない疑い。日本のカードは本人確認が要るものが多いので、本番の前に必ず解く。道2 に原因（UTAGE の決済の設定・Stripe の SetupIntent の扱い）を調べてもらう"},
+  {id:"a11", lvl:"🔴", tag:"スマホ通し", label:"スマホで入口から申し込みまで通す", who:"FHL", ka:"AI（画面）＋Mits様（パスワード・カード番号）", prog:60,
+   steps:["スマホの幅で入口・確認のリンク・パスワードの画面・申し込みのページ・サンクスを順に開く","申し込みのページのカードの欄とボタンが押しやすいか・文字が切れないか","通すときはスマホで Mits様がパスワードとカードを入れる"],
+   note:"申し込みのページは幅 390 で横にはみ出さないことだけ見た（10-30）", rec:"10-30 見た目だけ", kekka:"10-30 16:31 Mits様のスマホ：入口のリンク → パスワードを決める → 申し込みのページ（カードの欄・ボタン・止めたあとの期間の［　］・提供と販売の名前）まで表示された。押した先は a10 の本人確認で止まった"},
+  {id:"b1", lvl:"🔴", tag:"直後のメール", label:"申し込み直後のメール「竹の30日お試しが始まりました」を入れて届くか", who:"FHL", ka:"AI（入れた・届いたのを Gmail で確かめた）", prog:100, done:true,
+   steps:["流れの表のメール②の下書きを Mits様が確かめる","テスト竹_お試し30日 8MwhU5GPEZ5b の購入後の顧客向けメールに入れる（送る設定・件名・本文）","試験の申し込みを1回 → UTAGE の送った記録で出たかを見る"],
+   note:"8MwhU5GPEZ5b は道2 が作った商品詳細。入れる前に決定台帳で道2 に知らせる。3216.fun@gmail.com には UTAGE の送るメールが届かない（2026-09-18 から）ので、届いたかは UTAGE の記録で見る。［○月○日］の差し込み方は決まっていない", rec:"いまは送らない設定（has_purchase_mail=false・10-30 確かめた）", kekka:"10-30 16:0x 入れた：テスト竹_お試し30日 8MwhU5GPEZ5b の購入後の顧客向けメール（送る・差出人 西田光弘・返信先 dai@dmikz.com・件名「竹の30日お試しが始まりました」）。最初は「返信先が要る」と UTAGE に断られ、利用規約の問い合わせ先を入れて通った。お試しの日数・価格・シナリオは変わっていない。届くかは次の申し込み（Mits様の手番）で UTAGE の送った記録で見る", taisaku:"文の［○月○日］は「お申し込みの日から数えて31日目から」に置き換えた（申し込みのページの最終確認と同じ言い方）。止め方は空欄のまま。本番へ移すときは本番の商品詳細にも同じメールを入れる（道2 の手順書に足す）", kekka:"10-30 16:33:07（ochiru）と 16:34:45（kotowari）に、件名「竹の30日お試しが始まりました」・差出 no-reply@utage-payment.jp が 3216.fun@gmail.com の受信箱に届いた（Gmail で本文まで確かめた）。本文は下書きのとおり、ダウンロードのページ oHtrsl52qpXg のリンク・止め方［　］入り。utage-payment.jp からは届く（09-18 からの届かない話は UTAGE の noreply の別の差出）", taisaku:"止め方の［　］は Mits様が決めること k3。片方は「新着」、片方は「メイン」に入った（Gmail の振り分け）"},
+  {id:"b2", lvl:"🔴", tag:"アプリの画面", label:"アプリでログイン → アカウントの画面に竹のお試しと日付が出る", who:"道2", ka:"AI（開く・写真）＋Mits様（パスワード）", prog:100, done:true,
+   steps:["開発版をサイドカーで開く（西田統合版は触らない）","決済テストのアカウント 3216.fun+kessai20261030 でログイン","アカウントの画面の文が「2026年11月28日まで。31日目から竹 9,700円（税込）」「竹の30日お試し中（残り 30日）」と合うか","写真を撮る"],
+   note:"開発版を開く前に、運転台改善が開いていないかを確かめる（同じ開発版を2つで開かない）", rec:"出る文は道2 がコードから示した（決定台帳 10-30 15:16）", kekka:"10-30 16:01 道2：この人で開発版に入るには組み直しが要る（試験ログインの相手は組み立てのときに渡すアドレスと reader_id で決まる）。reader_id は Vy4JbIytvmjj・確認済みとパスワードありを中継の台帳で確かめた。a13 の直しと合わせて運転台改善に1回で組み直しを頼む。10-30 16:2x 道2：開発版 1.81.16（16:12 組み直し）で BS-jikki-kenshu が検収し合格。設定 › 請求 › プランと契約の状態に「竹の30日お試し（0円）」「2026年11月28日まで。31日目から竹 9,700円（税込）」「続けない」と7日前の案内、アカウントに「竹の30日お試し中（残り 30日）」。画面と違う行 0件。「次のお支払い 2026年11月29日 200円」は試験の竹の価格のため（本番は aimits_take_9700）"},
+  {id:"b3", lvl:"🔴", tag:"竹の機能", label:"この人で竹の機能（NORMAL・DEEP・マーケティングと業務効率化）が使える", who:"道2", ka:"AI", prog:70,
+   steps:["b2 のあと、NORMAL・DEEP で1回ずつ聞く","マーケティングと業務効率化の画面が開くか"],
+   note:"b2 が済んでから", rec:"―", kekka:"10-30 16:2x 道2：竹の鍵は開いている＝合格（NORMAL・DEEP が選べ、鍵の印も「FAST だけ」の案内も出ない）。NORMAL で問いを送ると「MF からエラー応答: HTTP 404 test_routes_only」で答えは返らない。試験用の中継が試験の登録を本番の読者に混ぜないため、決まった道以外を 404 にする作り（index.js 4692〜4695行）で、アプリの不具合ではない", taisaku:"答えが返るかは試験の組み立てでは見られない。本番へ移したあとの通し（f1・道2 手順書 P5）で見る。マーケティングと業務効率化の画面は、検収の写真 b3_ 3枚（DEEP・NORMAL・送ったあと）に写っておらず未確認（道2 10-30 16:3x）。c4 の梅の申し出で開発版を開く回に道2 が一緒に見る"},
+  {id:"c4", lvl:"🔴", tag:"梅の救済", label:"続けない → 意思表示のページで梅の救済を申し込む", who:"道2", ka:"AI（開く）＋Mits様（カード番号）", prog:100, done:true,
+   steps:["竹のお試し中の試験のアカウントで、アプリの「続けない」→ uUySUbJAdAnL?t=","理由を1つ選ぶ","梅の申し出でカードを入れて注文を確定","UTAGE の記録（テスト梅_救済 yAIrwMDUALnj）・Stripe（梅・最大3か月・91日目から竹）・中継の台帳・アプリの画面を見る"],
+   note:"梅のあいだに解約した人の扱いは決まっていない", rec:"テスト梅_救済の申し込みの記録 0件（10-30 15:3x UTAGE で確かめた）", kekka:"10-30 16:2x 道2：開発版の「続けない」の行き先が uUySUbJAdAnL?t= 1件（ここまで合格・ページの中は押していない）。10-30 16:04 道2：試験用の中継に STRIPE_WRITE_KEY が入っていない（Cloudflare の秘密は4つだけ）。梅の申し込み自体は通るが、91日目に竹へ戻す予約（index.js 4366〜4388行）が書かれない。10-30 17:32 道2：開発版を使わずに kotowari の印で意思表示のページ uUySUbJAdAnL を開き、メールの欄3つにこの人のアドレス・「注文を確定する」「フリープランに切り替える」が押せる状態まで確かめた（押していない）。カード番号の手前まで済（決定台帳 17:32）。10-30 17:58:48 Mits様が試験カードで「注文を確定する」→ UTAGE 2WfVCnrbh3HZ テスト梅_救済 100円 paid・中継が竹のお試しを止めて91日目に竹へ戻す予約を付けた（errors 0）・/paid は plan ume・次の請求 11-30 100円（決定台帳 18:00）。合格", taisaku:"10-30 18:24 FHL：押したあとの行き先が無かった → 受付の画面 E52_梅の救済_受付（試験）KvPpPMdW56CO を作り、「注文を確定する」の行き先にした（HTTP 200・見出し「（仮の見出し）梅の救済を受け付けました」）。次に梅を通す回に移るのを見る。竹のお試しを止めた人の7日前の知らせ（E52 xuYYfMHgRMmP）は中継が外す（Mits様 18:10 の決定・道2 が直し中）。kotowari の読者 4scMg3XQjvSE は 11-22 10:00 の予約が残っている（直したあと queue_list 0件で合格）"},
+  {id:"c5", lvl:"🔴", tag:"フリープラン", label:"意思表示のページでフリープランに切り替える → アプリが FAST だけになる", who:"道2", ka:"AI（開く）＋Mits様（カード番号：前の竹のお試しの申し込み）", prog:50,
+   steps:["c4 とは別の試験のアカウントで竹のお試しを申し込む","アプリの「続けない」→ 意思表示のページ →「フリープランに切り替える」","Stripe の契約が止まるか・中継の台帳・アプリで会計の画面が閉じ FAST だけになるか"],
+   note:"押したあとの「フリープランに切り替えました」は仮の文（道2 一覧 800行）", rec:"決定台帳に試した記録なし（10-30 15:3x に4本の記録を探した）", kekka:"11-03 01:5x 道2：honnin（cus_VXUpUVlopGYmyD）に竹のお試しを作り → 7日前の入口 → 意思表示のページ → 続けない → その他 → フリープランに切り替える → 中継の /paid で ended（その場で止まった）。アプリが FAST だけになるかは見ていない（決定台帳 11-03 01:53）。それより前：10-30 18:03:59 Mits様が honnin で竹のお試しを申し込み（2HHaPpuq6ZY0 0円 paid）→ 18:05:04 AI が意思表示のページで「続けない」→「使いこなせない」→「フリープランに切り替える」。中継は期間の終わりで解約（cancel_at 11-29）にした。Mits様 18:10 の決定で、フリーを選んだらその場で竹のお試しを止めて FAST だけにする → 道2 が中継を直し中。押したあとの見出しが出なかった件は 18:24 FHL がページを直した（押した時点で出す・画面の中に寄せる・梅の案内を閉じる・中継の返事が200でなければ案内に替える。偽の返事で200と500の両方を試して合格）。honnin は7日前の知らせのシナリオに読者が2人（URXhRzqLQGqy・naRmyi8iXuAK）いて、どちらも 11-22 10:00 に予約あり", taisaku:"道2 の直しのあと honnin で送り直す → その場で止まる・アプリが FAST だけ・読者2人とも queue_list 0件を見る"},
+  {id:"d1", lvl:"🔴", tag:"31日目の請求", label:"竹のお試しが終わり、竹の請求が自動で始まる", who:"道2", ka:"道2（時計を進める）", prog:100, done:true,
+   steps:["竹のお試しの契約で、試験の Stripe の時計を31日目まで進める","竹（試験は 200円）の請求・UTAGE の売上の行・中継の台帳・アプリの画面を見る"],
+   note:"時計を進められる契約の作り方は道2 が決める（10-28 に時計を進めた実績あり）", rec:"10-28 A13：テスト梅_お試し30日で31日目に竹 200円。今のテスト竹_お試し30日では試していない", kekka:"10-30 17:06 道2：/test-ops でクロックを 2026-11-29 17:13:50 まで進めると、kessai の契約が trialing → active（竹・次は 12-29・200円）。webhook で中継の台帳も active。UTAGE の売上に 17:06:02 wXokzYdt3Em1 テスト竹_お試し30日 200円 paid（FHL が確かめた）。10-30 16:56:44 道2：試験側の鍵を中継の STRIPE_WRITE_KEY に入れた。テストクロック clock_1UWAg7GIuMEwQDLTBgopyn1D を kessai のお客様 cus_VXDV5gDaW2N4Ak に付けた（UTAGE から作った契約にも付いた）。進める操作は Stripe が「advancement underway」を返しまだ進んでいない。道2 が試験用の中継に POST /test-ops（クロックを進める等・試験のときだけ）を足していて、載ったら進め直す。10-30 16:04 道2（Stripe 公式の文で調べた）：テストクロックは既にいるお客様に API で後から付けられる（付けたら外せない）。付かなければ trial_end=now の更新でお試しを今すぐ終わらせて請求を出せる。どちらも試験側の書き込みの鍵が要り、今は無い", taisaku:"Mits様の手番5番の鍵が入ったら、cus_VXDV5gDaW2N4Ak にクロックを付ける道を先に試す。付かなければ trial_end=now"},
+  {id:"d3", lvl:"🔴", tag:"カード落ち", label:"31日目の請求でカードが落ちる → 中継とアプリの表示・決済失敗のメール", who:"道2", ka:"道2（時計）＋Mits様（カード番号）", prog:80,
+   steps:["カード 4000 0000 0000 0341 で竹のお試しを申し込む","時計を31日目まで進める → 支払いの失敗","中継の /paid とアプリの表示・UTAGE の決済失敗のメールを見る"],
+   note:"決済失敗のメールはいま送らない設定（has_failed_mail=false）。何日まで使えるかは C14 が空のまま（Stripe の再試行が終わって解約になるまで・決定台帳 11-03 18:44）", rec:"道2 一覧 A16 □", kekka:"10-30 17:06:55 FHL：/test-ops pay_invoice で ochiru の請求書 in_1UWAgMGIuMEwQDLTmL5Lz9ZQ を払い直すと、Stripe 402 card_declined「Your card was declined.」。中継 /paid は変わらず paid:true・past_due・days_left 31。10-30 16:57:02 FHL（試験側の鍵・道具 d3_ochiru_31nichime.sh）：ochiru の契約 sub_1UWAJBGIuMEwQDLTSAC1IVcp のお試しの終わりを今にした → 契約は past_due・請求書 in_1UWAgMGIuMEwQDLTmL5Lz9ZQ 200円 open（0341 で落ちた）。UTAGE の売上に 16:57:06 S8kB0bPApQ8R 200円 failed が1行。中継 /paid は paid:true・state:past_due・days_left:31・until 11-30・invoice_url（Stripe の支払いのページ）が付いた。10-30 16:33:06 Mits様：3216.fun+ochiru20261030 で 4000 0000 0000 0341 で申し込み → UTAGE 記録 z2uhjoItJREa（テスト竹_お試し30日・0円・paid・テストモード）。お試しは始まった。31日目に落ちるかは時計を進めてから。10-30 16:04 道2：4000 0000 0000 0341 はお試しと組み合わせて最初の請求で落とす使い方が Stripe 公式の試験の文にある。時計を進めるのに試験側の書き込みの鍵が要る", taisaku:"中継は落ちたあとも paid:true で残り31日と出す（猶予の日数 C14 が空のまま（決定台帳 11-03 18:44）のため・Mits様が決めること k16）。アプリの表示と決済失敗のメール（いま送らない設定）は道2 と次に見る。前の対策：手番4番で落ちるカードの人を作る → 手番5番の鍵で時計を進める"}
+ ]},
+ { id:"g1", lvl:"🟡", name:"近いうち", note:"いまの道を通したあと／決まってから", cls:"y", items:[
+  {id:"d4", lvl:"🟡", tag:"更新の本人確認", label:"更新のときに本人確認が要るカード", who:"道2", ka:"道2", prog:0,
+   steps:["本人確認が要るカードで申し込み、時計を31日目まで進める","請求が止まるか・確認のページの案内・15日で止まるか"],
+   note:"Stripe の「確認が必要な決済」の設定は本番と共通で、試験側だけで変えられない（道2 一覧 E8）", rec:"道2 一覧 E3・E7"},
+  {id:"e5", lvl:"🟡", tag:"カード替え", label:"ログインしたままカードを替える", who:"道2", ka:"AI＋Mits様（カード番号）", prog:0,
+   steps:["アプリのアカウントの画面からカードを替える道を開く","新しいカードを足して既定にする","次の請求が新しいカードに行くか"],
+   note:"―", rec:"道2 一覧 A18 □"},
+  {id:"e6", lvl:"🟡", tag:"アドレス替え", label:"メールアドレスを替えたときに契約がずれない", who:"道2", ka:"道2", prog:0,
+   steps:["Stripe 側でお客様のメールアドレスを替える","中継とアプリがこの人の契約を見失わないか"],
+   note:"―", rec:"道2 一覧 E12・E47"},
+  {id:"e7", lvl:"🟡", tag:"契約2つ", label:"同じアドレスで契約が2つになったときの見え方", who:"道2", ka:"道2", prog:0,
+   steps:["同じ試験のアドレスで2回申し込む","中継の /paid とアプリにどちらが出るか"],
+   note:"―", rec:"道2 一覧 E1・E9・E46"},
+  {id:"a12", lvl:"🟡", tag:"取り直し", label:"【決まってから：お試しは一生に1回か（C15）】同じ人がもう一度お試しで申し込む", who:"道2", ka:"決まってから", prog:0,
+   steps:["お試し中に解約した試験のアカウントで、もう一度竹のお試しを申し込む","お試しが付くか付かないかを見る"],
+   note:"―", rec:"道2 一覧 E10"},
+  {id:"b4", lvl:"🟡", tag:"Library", label:"【決まってから：会員サイトへの入り方（C8）】The Library の教材に入れる", who:"FHL", ka:"決まってから", prog:0,
+   steps:["入り方が決まったら、竹のお試しの人で The Library を開く"],
+   note:"―", rec:"―"},
+  {id:"c2", lvl:"🟡", tag:"7日前の本文", label:"7日前の知らせに本文と入口のリンクが入って届く", who:"FHL", ka:"AI（本文は FHL の A2・入口は道2 が入れた）", prog:0,
+   steps:["A2 の文を TmVz9tzYUJtF のステップメール xuYYfMHgRMmP に入れる","日付と意思表示のページへの印つきのリンクが入るか","試験の読者で届いたかを UTAGE の記録で見る"],
+   note:"入口のリンクは決まった（中継の /intent-mail?m=%mail%・Mits様 11-03 01:53）。試験側の xuYYfMHgRMmP に道2 が入れた。本文は仮のまま", rec:"決定台帳 11-03 01:53（道2）"},
+  {id:"c6", lvl:"🟡", tag:"受付メール", label:"【決まってから：入れ先】続けないを受け付けたメール", who:"FHL", ka:"決まってから", prog:0,
+   steps:["入れ先が決まったらメール⑤の下書きを入れる","c4・c5 のあとに届くか"],
+   note:"梅とフリープランで分かれたあとの文は決まっていない", rec:"―"},
+  {id:"c7", lvl:"🟡", tag:"お試し中の解約", label:"お試し中に止めたら、知らせた時からフリープランになる", who:"道2", ka:"済", prog:100, done:true,
+   steps:["お試し中に解約 → アプリでいつまで竹が使えるか"],
+   note:"決まった：知らせた時からフリープラン（Mits様 10-30 18:10）", rec:"決定台帳 11-03 01:53（honnin が ended）"},
+  {id:"d2", lvl:"🟡", tag:"支払い開始メール", label:"【決まってから：入れ先】竹のお支払いが始まったメール", who:"FHL", ka:"決まってから", prog:0,
+   steps:["入れ先が決まったらメール④の下書きを入れる","d1 で31日目に進めたときに届くか"],
+   note:"―", rec:"―"},
+  {id:"e4", lvl:"🟡", tag:"止めたあと", label:"竹を払っている人が止めたあと、払った期間の終わりまで使える（C6・31日目からの止め方は 11-03 18:53 に決まった・取り消しの入口は決まっていない）", who:"道2", ka:"決まった・まだ作っていない", prog:0,
+   steps:["解約 → 期間の終わり → そのあとのアプリの画面"],
+   note:"申し込みのページ・サンクス・メールの「止めたあとご利用いただける期間」は、払った期間の終わりまでと入れた（決定台帳 11-03 18:44）", rec:"―"}
+ ]},
+ { id:"gz", lvl:"⏳", name:"完成後", note:"レターの統合・本番へ移したあと", cls:"z", items:[
+  {id:"a1", lvl:"⏳", tag:"レターの入口", label:"正式レターのボタン → 入口 /moushikomi", who:"FHL", ka:"Mits様の「アップロードして」のあと", prog:30,
+   steps:["正式レターの本文ができたら letter.json に統合する","kumiage_button_20261029.py の行き先（/moushikomi）を確かめる","Mits様の「アップロードして」で UTAGE へ（level1_local_20261029/README.md の手順）","公開のページでボタンを押して入口が開くか"],
+   note:"UTAGE には「アップロードして」まで書かない。本番へ移すときは中継の頭を本番 aimits-report-proxy に替える", rec:"手元の letter.json のボタン14・872 の行き先は /moushikomi（10-29）"},
+  {id:"f1", lvl:"⏳", tag:"本番の通し", label:"本番で試験のアドレスで登録から解約まで通す", who:"道2", ka:"本番の Stripe の鍵と「本番へ移す」の合図のあと", prog:0,
+   steps:["道2 の手順書 P5-1〜P5-11（登録・竹にする・7日前・意思表示と梅・ポータルで上げ下げ・カード・31日目・フリープラン・解約と再開）"],
+   note:"お金が動く。Mits様の合図のあとだけ", rec:"―"},
+  {id:"f2", lvl:"⏳", tag:"公開", label:"本番の価格の ID に替えてから、申し込みのページとレターのボタンを公開する", who:"道2・FHL", ka:"Mits様の最終公開判断", prog:0,
+   steps:["道2 の手順書 P5-12・P5-13"],
+   note:"レターのボタンは FHL", rec:"―"}
+ ]},
+ { id:"g9", lvl:"🟢", name:"済", note:"もう試して通ったもの", cls:"g", fold:true, items:[
+  {id:"a2", lvl:"🟢", tag:"入口から申し込み", label:"入口 → 確認のメール → パスワード → 申し込みのページ（印つき）", who:"FHL", ka:"済", prog:100, done:true, steps:[], note:"", rec:"10-30 15:08〜15:13 決済テスト"},
+  {id:"a5", lvl:"🟢", tag:"印なし", label:"印なしで申し込みのページを開く → ボタンが止まる", who:"FHL", ka:"済", prog:100, done:true, steps:[], note:"", rec:"10-30 14:4x"},
+  {id:"a6", lvl:"🟢", tag:"申し込みとサンクス", label:"竹の30日お試しで申し込む → サンクスに移る", who:"FHL", ka:"済", prog:100, done:true, steps:[], note:"", rec:"10-30 15:13:51 記録 d819AktCtHcF・サンクス EhynRvyhFohb"},
+  {id:"a7", lvl:"🟢", tag:"Stripe と中継", label:"試験の Stripe にお試し30日の契約・中継の台帳に記録", who:"道2", ka:"済", prog:100, done:true, steps:[], note:"", rec:"10-30 15:13 trialing・お試しの終わり 11-29 15:13"},
+  {id:"a8", lvl:"🟢", tag:"7日前に入る", label:"0円でも7日前の知らせのシナリオに入る", who:"FHL", ka:"済", prog:100, done:true, steps:[], note:"", rec:"10-30 15:13:51 TmVz9tzYUJtF"},
+  {id:"a13", lvl:"🟢", tag:"アプリの竹にする", label:"アプリの「竹にする」から申し込みのページが開く", who:"道2", ka:"済", prog:100, done:true, steps:[], note:"開くのは道2 の QfrHK6cy5gRJ で、今回作った hSOOAoLvH8Q1 とは別のページ", rec:"10-30 00:42 開発版", taisaku:"QfrHK6cy5gRJ には最終確認の4つが無い。カードを入れて押す画面は特商法の最終確認画面に当たるので、アプリの「竹にする」の行き先も hSOOAoLvH8Q1 にそろえる案を道2 に出した（決定台帳 10-30 16:00）", kekka:"道2 が案を採った（決定台帳 10-30 16:01）。アプリの行き先は中継の設定ではなくアプリの中の定数 SIGNUP_PAGE_TEST にあり、14:54 の中継の差し替えではアプリの行き先は変わっていなかった。道2 が dou2-plan で直している"},
+  {id:"c1", lvl:"🟢", tag:"7日前の仕組み", label:"7日前の知らせが23日目に届く仕組み", who:"道2", ka:"済", prog:100, done:true, steps:[], note:"本文は仮", rec:"10-29 道2 の試験で1通"},
+  {id:"c3", lvl:"🟢", tag:"続けない", label:"アプリの「続けない」→ 意思表示のページが開く", who:"道2", ka:"済", prog:100, done:true, steps:[], note:"", rec:"10-30 00:42 開発版"},
+  {id:"e1", lvl:"🟢", tag:"上げ下げ", label:"プランを上げる・下げる予約・予約の取り消し", who:"道2", ka:"済", prog:100, done:true, steps:[], note:"この版は松を出さない（11-02 20:51）ので、ポータルの切り替え先は竹だけ", rec:"10-28 A2・A4・A6・A7"},
+  {id:"e2", lvl:"🟢", tag:"解約", label:"解約 → 期間の終わりで止まる／UTAGE で停止 → その場で止まる", who:"道2", ka:"済", prog:100, done:true, steps:[], note:"10-28 はポータルの解約で試した。ポータルの解約は 11-03 01:38 に閉じた（C7）", rec:"10-28 A8・A9"},
+  {id:"e3", lvl:"🟢", tag:"再開", label:"解約した人がもう一度申し込む（再開用のページ）", who:"道2", ka:"済", prog:100, done:true, steps:[], note:"", rec:"10-28 A17・10-30 00:42"},
+  {id:"e8", lvl:"🟢", tag:"控え", label:"データの控えを書き出す", who:"道2", ka:"済", prog:100, done:true, steps:[], note:"", rec:"10-30 02:06 開発版"}
+ ]}
+];
+const KEY = "l1test_tracker_20261030_check";
+const FOLD = "l1test_tracker_20261030_fold3";
+function load(k){try{return JSON.parse(localStorage.getItem(k)||"{}")}catch(e){return {}}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let chk = load(KEY), fold = load(FOLD);
+function isDone(it){return it.id in chk ? chk[it.id] : !!it.done}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function card(it,cls){
+  const d = isDone(it);
+  const st = it.steps.length ? "<b class='h'>作業手順</b><ol>"+it.steps.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ol>" : "";
+  const nt = it.note ? "<b class='h'>注意点</b><div>"+esc(it.note)+"</div>" : "";
+  const rc = (it.rec && it.rec!=="―" ? "<b class='h'>記録</b><div class='rec'>"+esc(it.rec)+"</div>" : "")
+   + (it.kekka ? "<b class='h'>結果</b><div>"+esc(it.kekka)+"</div>" : "")
+   + (it.taisaku ? "<b class='h'>対策</b><div>"+esc(it.taisaku)+"</div>" : "");
+  const p = d ? 100 : it.prog;
+  return "<div class='it "+cls+(d?" done":"")+"' data-id='"+it.id+"'><input type='checkbox' "+(d?"checked":"")+" aria-label='"+esc(it.tag)+"を消し込む'>"
+   +"<div class='body'><div class='head'><span class='id'>"+it.lvl+" "+(it.pri||"")+" "+it.id+"</span><span class='tag'>"+esc(it.tag)+"</span><span class='lb'>"+esc(it.label)+"</span></div>"
+   +"<div class='meta'><span>処理可否：<span class='ka'>"+esc(d?"済":it.ka)+"</span></span><span>持ち場："+esc(it.who)+"</span>"
+   +"<span class='pg'>進捗 <span class='bar'><i style='width:"+p+"%'></i></span>"+p+"%</span></div>"
+   +"<div class='det'>"+st+nt+rc+"</div></div></div>";
+}
+/* お客様が通る順（1〜6）の一本の並びで見せる。済んだものも順番の位置のまま ☑＋取消線＋グレー。
+   優先度（🔴いま／🟡近いうち／⏳完成後）は各行の印で見せる（2026-10-30 Mits様「順番をそのまま保持して…どれが終わって、どれが終わってないのかを一覧」） */
+const SECS = [["a","1. 申し込みまで（新しい人）"],["b","2. 申し込みのあと（商品・サービスへ）"],["c","3. お試しのあいだ"],["d","4. 31日目"],["e","5. そのあと"],["f","6. 本番へ移したあと"]];
+const PRI = {g0:["🔴","いま","r"], g1:["🟡","近いうち","y"], gz:["⏳","完成後","z"], g9:["🔴","いま","r"]};
+function flat(){
+  const out=[];
+  for(const g of GROUPS) for(const it of g.items){ const pr=PRI[g.id]; out.push(Object.assign({}, it, {lvl:pr[0], pri:pr[1], cls:pr[2]})); }
+  return out.sort((x,y)=> x.id[0]===y.id[0] ? parseInt(x.id.slice(1))-parseInt(y.id.slice(1)) : x.id.localeCompare(y.id));
+}
+function render(){
+  const items = flat(); let dn=0, html="";
+  for(const [k,name] of SECS){
+    const its = items.filter(x=>x.id[0]===k); if(!its.length) continue;
+    const fkey = "s_"+k, open = fkey in fold ? fold[fkey] : true;
+    const fin = its.filter(isDone).length; dn += fin;
+    const cnt = ["いま","近いうち","完成後"].map(p=>{const n=its.filter(x=>x.pri===p && !isDone(x)).length; return n? p+" "+n : ""}).filter(Boolean).join("・");
+    html += "<div class='grp'><div class='gh' data-g='"+fkey+"'>"+(open?"▼":"▶")+" "+name+"<small>済 "+fin+"／"+its.length+"件"+(cnt? "・のこり "+cnt : "・全部済")+"</small></div>";
+    html += "<div class='"+(open?"":"hide")+"'>"+its.map(x=>card(x,x.cls)).join("")+"</div></div>";
+  }
+  document.getElementById("groups").innerHTML = html;
+  const all = items.length, pct = all ? Math.round(dn*100/all) : 0;
+  document.getElementById("top").innerHTML = "<div><b>"+dn+"</b>済</div><div><b>"+(all-dn)+"</b>のこり</div><div><b>"+all+"</b>全部</div><div><b>"+pct+"%</b>進み具合</div>";
+  document.getElementById("allbar").style.width = pct+"%";
+}
+document.getElementById("groups").addEventListener("change",e=>{
+  if(e.target.type!=="checkbox") return;
+  const id = e.target.closest(".it").dataset.id; chk[id] = e.target.checked; save(KEY,chk); render();
+});
+document.getElementById("groups").addEventListener("click",e=>{
+  const h = e.target.closest(".gh"); if(!h) return;
+  const k = h.dataset.g; const open = k in fold ? fold[k] : true;
+  fold[k] = !open; save(FOLD,fold); render();
+});
+document.getElementById("groups").addEventListener("toggle",e=>{
+  const d = e.target.closest && e.target.closest("details.donebox"); if(!d) return;
+  fold["d_"+d.dataset.d] = d.open; save(FOLD,fold);
+},true);
+document.getElementById("siryoN").textContent = SIRYO.length+"件";
+document.getElementById("siryo").innerHTML = SIRYO.map(s=>"<li>"+s.d+"　<a href='"+encodeURI(s.f)+"'>"+esc(s.n)+"</a>　<span class='sub'>"+esc(s.w)+"</span></li>").join("");
+render();
+</script>
+</body>
+</html>

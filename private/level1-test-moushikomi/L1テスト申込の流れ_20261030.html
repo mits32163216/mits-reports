@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEVEL1 テスト申込の流れ</title>
+<style>
+:root{--ink:#1f2328;--sub:#5b616e;--line:#e3e1da;--bg:#ffffff;--soft:#faf9f5;--blue:#11159f;--ok:#1d7a3a;--wait:#a15c00;--red:#c0262d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;line-height:1.85}
+.w{max-width:980px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:24px;margin:0 0 4px;border-bottom:3px solid var(--blue);padding-bottom:8px}
+h2{font-size:19px;margin:40px 0 12px;padding-left:10px;border-left:5px solid var(--blue)}
+h3{font-size:16px;margin:22px 0 6px}
+p{margin:6px 0}
+.sub{color:var(--sub);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left}
+th{background:var(--soft);white-space:nowrap}
+td.n{white-space:nowrap;font-weight:700}
+.ok{color:var(--ok);font-weight:700}
+.wait{color:var(--wait);font-weight:700}
+.blank{color:var(--red);font-weight:700}
+.url{word-break:break-all;font-size:13px}
+.mail{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0 18px;background:var(--soft)}
+.mail pre{white-space:pre-wrap;font-family:inherit;margin:8px 0 0;font-size:15px}
+.mail .k{font-size:13px;color:var(--sub)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.shots figure{margin:0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+.shots img{width:100%;height:auto;display:block}
+.shots figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+ul{margin:6px 0;padding-left:1.3em}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{min-width:640px}
+@media (max-width:640px){th,td{padding:7px 6px;font-size:13.5px}td.n{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>LEVEL1 テスト申込の流れ（本文なし）</h1>
+<p class="sub">2026-10-30 FHL 2026 Notes。試験用のファネル X4ABqHpBgOXh（テストモード）に作った。正式なレターの本文は別に進め、あとでこの流れにつなぐ。</p>
+<p class="sub">印の意味：<span class="ok">できた</span>＝UTAGE か中継で動いている／<span class="wait">下書き</span>＝文はある・入れていない／<span class="blank">［　］</span>＝決まっていない</p>
+
+<h2>お客様が通る道</h2>
+<div class="tw"><table>
+<tr><th>順</th><th>画面・メール</th><th>お客様がすること・見るもの</th><th>状態</th><th>持ち場</th></tr>
+<tr><td class="n">0</td><td>レター（正式・本文は別に進める）</td><td>ボタンを押す → 1 へ。いまは手元の letter.json のボタン14・872 の行き先を 1 にしてある</td><td><span class="wait">あとでつなぐ</span></td><td>FHL</td></tr>
+<tr><td class="n">1</td><td>申し込みの入口 /moushikomi<br><span class="url">https://aimits-report-proxy-test.3216-fun.workers.dev/moushikomi</span></td><td>メールアドレスを入れて「申し込みへ進む」</td><td><span class="ok">できた</span></td><td>道2</td></tr>
+<tr><td class="n">2</td><td>メール① 竹の30日お試しのお申し込みのご案内</td><td>15分で切れるリンクを押す（中継から出る・文は下）</td><td><span class="ok">できた</span></td><td>道2</td></tr>
+<tr><td class="n">3</td><td>パスワードを決める／入れる /moushikomi/link</td><td>パスワードを決めると、印つきで 4 へ移る</td><td><span class="ok">できた</span></td><td>道2</td></tr>
+<tr><td class="n">4</td><td><b>申し込みのページ L1_テスト申込（本文なし）</b><br><span class="url">https://change.7years.life/page/hSOOAoLvH8Q1</span></td><td>最終確認の4つ・竹でできること・フリープランを読み、カードを入れて「竹の30日お試しを始める」。アドレスは印から入る（見えない）。印が無いとボタンが止まる（確かめた）</td><td><span class="ok">できた</span><br>中継の行き先もこのページ（10-30 14:54 道2）</td><td>FHL（ページ）<br>道2（中継の行き先 MOUSHIKOMI_NEXT_URL）</td></tr>
+<tr><td class="n">5</td><td><b>サンクス L1_テスト申込_サンクス</b><br><span class="url">https://change.7years.life/page/EhynRvyhFohb</span></td><td>「お申し込みが済みました」・次にすること3つ（アプリを入れる・ログイン・7日前の連絡）・ダウンロードのボタン。4 のボタンを押したあとの行き先に入れてある</td><td><span class="ok">できた</span></td><td>FHL</td></tr>
+<tr><td class="n">6</td><td>メール② 竹の30日お試しが始まりました</td><td>申し込みの直後に届く。はじめ方とダウンロードの URL</td><td><span class="wait">下書き</span><br>入れ先：テスト竹_お試し30日 8MwhU5GPEZ5b の「購入後の顧客向けメール」（いまは送らない設定）</td><td>FHL（文）</td></tr>
+<tr><td class="n">7</td><td>商品・サービスへ<br>ダウンロードのページ<br><span class="url">https://change.7years.life/page/oHtrsl52qpXg</span></td><td>アプリを入れる → 3 で決めたアドレスとパスワードでログイン → 竹の機能（NORMAL・DEEP・マーケティングと業務効率化）。The Library の教材への入り方は <span class="blank">［　］</span></td><td><span class="ok">ページはある</span></td><td>運転台改善・道2</td></tr>
+<tr><td class="n">8</td><td>メール③ 7日前の知らせ</td><td>23日目 10:00 に届く。続けない人は意思表示のページへ</td><td><span class="ok">仕組みはある</span>（シナリオ TmVz9tzYUJtF・ステップメール xuYYfMHgRMmP・本文は仮）<br><span class="wait">本文の下書き</span>あり</td><td>道2（仕組み）<br>FHL（文）</td></tr>
+<tr><td class="n">9</td><td>続けない：意思表示のページ<br>（試験側 uUySUbJAdAnL）</td><td>アプリのアカウントの画面の「続けない」から開く → 理由 → 梅の救済 か フリープラン</td><td><span class="ok">できた</span></td><td>道2</td></tr>
+<tr><td class="n">10</td><td>メール⑤ 竹を続けない、を受け付けました</td><td>9 のあとに届く</td><td><span class="wait">下書き</span>（入れ先 <span class="blank">［　］</span>）</td><td>FHL（文）</td></tr>
+<tr><td class="n">11</td><td>メール④ 竹のお支払いが始まりました</td><td>31日目、最初のお支払いのあとに届く</td><td><span class="wait">下書き</span>（入れ先 <span class="blank">［　］</span>）</td><td>FHL（文）</td></tr>
+<tr><td class="n">12</td><td>決済失敗のお知らせ</td><td>カードで落ちなかったとき。カードを替えるリンク</td><td>文はある（UTAGE の初期の文）・<b>送る設定はオフ</b>（has_failed_mail=false）</td><td>道2</td></tr>
+</table></div>
+
+<h2>作ったページ</h2>
+<div class="shots">
+<figure><img src="shashin_form_pc_20261030.png" alt="申し込みのページ（パソコン）"><figcaption>4 申し込みのページ（パソコン・印なしで開いたのでボタンが止まっている）</figcaption></figure>
+<figure><img src="shashin_form_sp_20261030.png" alt="申し込みのページ（スマホ 390）"><figcaption>4 申し込みのページ（スマホ 390・横にはみ出さない）</figcaption></figure>
+<figure><img src="shashin_thanks_pc_20261030.png" alt="サンクス"><figcaption>5 サンクス</figcaption></figure>
+</div>
+<p class="sub">申し込みのページの文は、公開中の申し込みのページ 6VLQVfQ5Hwfj の手元の写し（10-29 に古い文を今日の決まりに置き換えた版）から写した。フォームの作り（アドレスを隠す・印の仕組み・テスト松竹梅 F9cdzYUFSYye）は道2 の QfrHK6cy5gRJ と同じ。違いは2つ：ボタンの文字を「竹の30日お試しを始める」にした（印の仕組みが探すボタンの文字も合わせた）／利用規約の同意はチェックの欄ではなく、ボタンの上の一文（この作りのフォームには同意の欄が無い）。</p>
+
+<h2>メールの下書き</h2>
+
+<div class="mail"><div class="k">① 申し込みの案内（道2 の中継から出る・今の文そのまま）</div>
+<b>竹の30日お試しのお申し込みのご案内</b>
+<pre>竹の30日お試しのお申し込みへ進むリンクをお送りします。
+
+下のリンクを押して、パスワードを決めて（登録済みの方は入れて）ください。お申し込みのページへ進みます。
+15分で切れます。1回しか使えません。
+
+（リンク）
+
+心当たりがない場合は、このメールを捨ててください。何も起きません。
+
+配信解除：%cancel%</pre></div>
+
+<div class="mail"><div class="k">② 申し込みの直後（下書き・入れ先 8MwhU5GPEZ5b の購入後の顧客向けメール）</div>
+<b>竹の30日お試しが始まりました</b>
+<pre>ども西田です。
+
+竹の30日お試しに
+お申し込みいただき、
+ありがとうございます。
+
+お試しの30日のあいだの
+お支払いは0円です。
+［○月○日］から、竹 9,700円（税込）／月の
+お支払いが、ご登録のカードで
+自動で始まります。
+
+はじめに、次の2つをお願いします。
+
+1. AI-Mits＆経営アプリを入れる
+https://change.7years.life/page/oHtrsl52qpXg
+
+2. アプリでログインする
+お申し込みのときのメールアドレスと、
+決めていただいたパスワードで入れます。
+
+30日が終わる7日前に、
+メールでご連絡します。
+続けない場合は、30日のうちに
+お知らせください。
+止め方：［　　　　　　　　］</pre></div>
+
+<div class="mail"><div class="k">③ 7日前の知らせ（10-29 の部品 A2 のまま・入れ先 TmVz9tzYUJtF の xuYYfMHgRMmP）</div>
+<b>竹の30日お試しは、あと7日で終わります</b>
+<pre>ども西田です。
+
+竹の30日お試しを使っていただき、
+ありがとうございます。
+
+お試しは、あと7日で終わります。
+［○月○日］から、竹 9,700円（税込）／月の
+お支払いが、ご登録のカードで
+自動で始まります。
+
+このまま続ける方は、
+何もしなくて大丈夫です。
+竹のまま、お使いいただけます。
+
+続けない方は、30日のうちに
+下のページでお知らせください。
+［意思表示のページへのリンク（印つき）］
+
+30日のうちにお知らせいただければ、
+お支払いはありません。</pre></div>
+
+<div class="mail"><div class="k">④ 31日目・最初のお支払いのあと（下書き・入れ先［　］）</div>
+<b>竹のお支払いが始まりました</b>
+<pre>ども西田です。
+
+竹の30日お試しが終わり、
+今日から竹（9,700円／月・税込）の
+お支払いが始まりました。
+
+ご登録のカードで、
+今日、最初のお支払いを
+いただきました。
+次からも毎月同じ日に、
+自動でお支払いいただきます。
+
+引き続き、竹の機能が
+全部お使いいただけます。
+
+止め方：［　　　　　　　　］
+止めたあとご利用いただける期間：［　　］</pre></div>
+
+<div class="mail"><div class="k">⑤ 続けないを受け付けたとき（下書き・入れ先［　］）</div>
+<b>竹を続けない、を受け付けました</b>
+<pre>ども西田です。
+
+竹を続けない、とのお知らせを
+受け付けました。
+31日目からの竹のお支払いはありません。
+
+［梅で続ける方／フリープランに切り替える方で、ここから先の文が変わる］</pre></div>
+
+<h2>決済テストの結果（2026-10-30）</h2>
+<ul>
+<li>15:13:51 申し込みの記録 d819AktCtHcF（テスト竹_お試し30日・0円・paid・テストモード・3216.fun+kessai20261030@gmail.com）</li>
+<li>サンクス EhynRvyhFohb に移った（Mits様の画面）</li>
+<li>7日前の知らせのシナリオ TmVz9tzYUJtF に入った（読者 16kYoRm64qZF・基準日 15:13:51）</li>
+<li>メール② はまだ出ない（購入後の顧客向けメールが送らない設定のまま）</li>
+<li>試験の Stripe：15:13:56 にお試し中（竹）・お試しの終わり 2026-11-29 15:13:50（申し込みのちょうど30日後）（道2・決定台帳 15:14〈見出しは 15:2x〉・15:16）</li>
+<li>中継の台帳：webhook が届き、契約・お客様・お試しの3つが書かれた（道2）</li>
+<li>アプリのアカウントの画面：この人で開いた画面はまだ見ていない。画面のコードから出る文は「2026年11月28日まで。31日目から竹 9,700円（税込）」「竹の30日お試し中（残り 30日）」（道2）</li>
+</ul>
+
+<h2>決まっていない所（空欄のまま）</h2>
+<ul>
+<li>止め方（申し込みのページ・サンクス・メール②④）</li>
+<li>止めたあとご利用いただける期間（申し込みのページ・サンクス・メール④）</li>
+<li>メールの［○月○日］の差し込み方（人ごとに日付が違う）</li>
+<li>メール③の印つきの意思表示のリンクを入れる作り</li>
+<li>メール④⑤の入れ先、⑤の梅とフリープランで分かれたあとの文</li>
+<li>The Library の教材への入り方（会員サイトに入れるか・どこから入るか）</li>
+</ul>
+
+<h2>決済テストの通し方</h2>
+<ol>
+<li><s style="color:#8a8f99">道2 が中継の行き先（MOUSHIKOMI_NEXT_URL）を 4 のページにする</s>（済み・10-30 14:54）</li>
+<li>試験のアドレス（3216.fun+…@gmail.com）で 1 に入れて送る → 道2 の道具 moushikomi_link_for_test.sh で確認のリンクを1行取り出す</li>
+<li>リンクを開いてパスワードを決める → 4 のページが印つきで開き、ボタンが押せる</li>
+<li>試験のカード番号を入れて「竹の30日お試しを始める」（カード番号の入力は Mits様の手）→ 5 のサンクスに移る → メール② と7日前の知らせのシナリオに入ったかを見る</li>
+</ol>
+</div>
+</body>
+</html>
