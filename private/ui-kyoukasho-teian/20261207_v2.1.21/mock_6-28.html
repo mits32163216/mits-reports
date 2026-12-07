@@ -1,0 +1,60 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow"><title>はじめの設定の最後：青い主のボタンを1つにする</title><style>
+:root{--bg:#ffffff;--card2:#f7f8fc;--line:#e3e6f0;--line2:#ccd2e4;--tx:#212529;--sub:#505461;--link:#1a5fd0;--edit-tx:#7a5218;--tg-on:#11159f;--gyomu:#e07b28;--f-body:17px;--f-note:13.6px;--f-num:20.4px;--f-mark:11.05px;--r:6px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:var(--f-body);line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+.an{font-size:var(--f-note);color:var(--sub);margin:0 0 6px}
+h1{font-size:var(--f-num);font-weight:700;margin:0 0 18px}
+dl.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 18px;margin:0 0 26px;border-top:1px solid var(--line);padding-top:14px}
+dl.kv dt{color:var(--sub);font-size:var(--f-note)}
+dl.kv dd{margin:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:820px){.pair{grid-template-columns:1fr}dl.kv{grid-template-columns:1fr}}
+.col h2{font-size:var(--f-note);font-weight:700;margin:0 0 8px;color:var(--sub)}
+.stage{border:1px solid var(--line);border-radius:var(--r);padding:18px;background:var(--card2)}
+.chu{font-size:var(--f-mark);color:var(--sub);margin-top:8px}
+.btn{font:inherit;font-size:var(--f-note);border-radius:var(--r);padding:10px 14px;text-align:left;line-height:1.4}
+.btn small{display:block;font-size:var(--f-mark);opacity:.85}
+.b-main{border:0;background:var(--link);color:#fff;font-weight:600}
+.b-sub{border:1px solid var(--line2);background:var(--bg);color:var(--tx)}
+.b-go{border:0;background:var(--link);color:#fff;font-size:var(--f-body);font-weight:500;padding:12px 22px}
+.b-back{border:1px solid var(--line2);background:var(--bg);color:var(--tx)}
+.mark{outline:2px dashed var(--edit-tx);outline-offset:3px}
+.tile{background:var(--bg);border-radius:var(--r);padding:22px 26px;border:1px solid var(--line)}
+.head{display:flex;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding-bottom:8px;font-weight:700;white-space:nowrap}
+.head .dot{width:8px;height:8px;border-radius:50%;background:var(--gyomu);flex:0 0 auto;align-self:center}
+.head .nm{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.head .kz{margin-left:auto;font-weight:400;overflow:hidden;text-overflow:ellipsis}
+.head .kz b{font-size:var(--f-num);font-weight:700}
+.head .kz small{font-size:var(--f-note);color:var(--sub);margin-left:6px}
+.head .rep{font-size:var(--f-note);border:1px solid var(--line);background:var(--card2);color:var(--link);border-radius:var(--r);padding:2px 10px;font-weight:400;flex:0 0 auto}
+.body{height:150px;display:grid;grid-template-columns:2fr 1fr;gap:12px;padding-top:10px;color:var(--sub);font-size:var(--f-note)}
+.body .zu{border-right:1px solid var(--line)}
+.fld label{display:block;font-size:var(--f-note);color:var(--sub);margin-bottom:4px}
+.fld input{width:100%;font:inherit;font-size:var(--f-note);height:36px;padding:6px 10px;border:1px solid var(--line2);border-radius:var(--r);background:var(--bg);text-align:right;color:var(--tx)}
+.fld input.empty{background:#fffbe6;border-color:#e6c35c}
+.msg{font-size:var(--f-note);color:var(--sub);margin:10px 0 2px;min-height:1.6em}
+.lk{font-size:var(--f-note);color:var(--link)}
+.bar{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-size:var(--f-note);margin:6px 0}
+.bar i{display:block;height:14px;background:var(--line2)}
+.bar i.fa{background:var(--tg-on)}
+.bar span:last-child{text-align:right;color:var(--tx)}
+a{color:var(--link)}
+</style></head><body><div class="wrap">
+<p class="an">案です。作るのは Mits様のお言葉が出てから</p>
+<h1>はじめの設定の最後：青い主のボタンを1つにする</h1>
+<dl class="kv"><dt>本の手法</dt><dd>6-28 モーダルダイアログ（CHAPTER 6・p191「意思決定のボタンの文言は具体的に」・写真 p191_modal_button.jpg）</dd><dt>今</dt><dd>はじめの設定 10/10 に、青く塗ったボタンが2つ（「会計ソフトをつないで、正確な数字にする」と「はじめる ⌘↵」）。「はじめる」を押すと何が始まるかが字に無い。コードは「最後の段は3つのボタンで進む。下の『はじめる』は出さない」（index.html 25523〜25524行）の作りなのに、8831 では出ている</dd><dt>案</dt><dd>最後の画面は3つの道のボタンだけで進む。「はじめる ⌘↵」を出さない（コードの考えのとおり）。青く塗るのは「会計ソフトをつないで、正確な数字にする」の1つだけ</dd><dt>根拠</dt><dd>本「OK／はいなど意味が曖昧な文言ではなく、押下の結果を明確に示す」。index.html 25523行のコメント。hajime_5mon.js 7行「結果の画面（段10）の3つのボタンで終える」</dd><dt>この案で変わらない物</dt><dd>3つのボタンの字・並び・行き先（hajime_5mon.js 59〜61行）、‹ 戻る、10 / 10 の数え、動画と数字の箱</dd></dl>
+<div class="pair"><div class="col"><h2>今（8831・v2.1.21 で見た画面）</h2><div class="stage"><div style="font-size:var(--f-note);color:var(--sub);margin-bottom:10px">10 / 10　あなたの今の数字 … 動画 …</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+<button class="btn b-main mark">会計ソフトをつないで、正確な数字にする<small>マネーフォワード／freee</small></button>
+<button class="btn b-sub">今年の目標を決める<small>設定サポーターと一緒に</small></button>
+<button class="btn b-sub">まず見本で、全部の画面を見る<small>あとからいつでも入れられます</small></button></div>
+<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn b-back">‹ 戻る</button><button class="btn b-go mark">はじめる ⌘↵</button></div></div><p class="chu">点線の2つが青い主のボタン。hajime_5mon.js 102行 .hj-main と index.html 25363行 .ob-go が同じ #1a5fd0</p></div>
+<div class="col"><h2>案</h2><div class="stage"><div style="font-size:var(--f-note);color:var(--sub);margin-bottom:10px">10 / 10　あなたの今の数字 … 動画 …</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+<button class="btn b-main">会計ソフトをつないで、正確な数字にする<small>マネーフォワード／freee</small></button>
+<button class="btn b-sub">今年の目標を決める<small>設定サポーターと一緒に</small></button>
+<button class="btn b-sub">まず見本で、全部の画面を見る<small>あとからいつでも入れられます</small></button></div>
+<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn b-back">‹ 戻る</button></div></div><p class="chu">主のボタンは1つ。⌘↵ で何を押すかは、決まっていないので今回の案に入れていない</p></div></div>
+<p class="chu" style="margin-top:22px">色・字の大きさ・角は 8831 の画面から測った値（--bg #ffffff・--card2 #f7f8fc・--line #e3e6f0・--line2 #ccd2e4・--tx #212529・--sub #505461・--link #1a5fd0・--tg-on #11159f・業務効率化の印 #e07b28・まだ入れていない欄 #fffbe6／#e6c35c・本文 17px・注 13.6px・数 20.4px・角 6px）。新しい色は使っていない。<a href="./">この回の一覧へ</a></p>
+</div></body></html>
