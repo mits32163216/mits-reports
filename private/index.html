@@ -106,6 +106,9 @@ button { font:inherit; color:inherit; }
   .bar .newtab { padding:5px 8px; font-size:11px; }
   .welcome h1 { font-size:20px; }
 }
+.areabar { margin-top:10px; display:flex; gap:4px; flex-wrap:wrap; }
+.areabar button { flex:1; padding:6px 8px; font-size:12px; font-weight:700; border:1px solid var(--line); border-radius:6px; background:none; cursor:pointer; color:var(--muted); }
+.areabar button.on { border-color:var(--gold); color:var(--fg); background:var(--sub-bg); box-shadow:inset 0 -2px 0 var(--gold); }
 .sortbar { margin-top:8px; font-size:11px; color:var(--muted); display:flex; gap:4px; align-items:center; flex-wrap:wrap; }
 .sortbar button { padding:2px 8px; font-size:11px; border:1px solid var(--line); border-radius:5px; background:none; cursor:pointer; }
 .sortbar button.on { border-color:var(--gold); color:var(--gold); font-weight:700; }
@@ -118,12 +121,13 @@ button { font:inherit; color:inherit; }
   <div class="brand">
     <h1>🔒 プライベート・ダッシュボード</h1>
     <div class="tag">Mitsのプライベートコンテンツの入口 ─ ここからすべてに飛べる ／ 更新 2026-12-07</div>
+    <div class="areabar" id="areabar"><button type="button" data-area="private">🔒 プライベート</button><button type="button" data-area="work">💼 ダッシュボードづくり・マーケティング</button></div>
     <div class="sortbar" id="sortbar">並び：<button type="button" data-sort="date">作った日（新しい順）</button><button type="button" data-sort="name">名前</button></div>
   </div>
 
   <nav class="nav" id="nav">
 
-<section class="group" data-gid="g-dashboard">
+<section class="group" data-gid="g-dashboard" data-area="work">
   <div class="ghead"><span class="chev">▶</span><span class="gname">🚗 ダッシュボードづくり系</span></div>
   <div class="items">
     <div class="item" data-id="untendai-kaihatsu-nagare" data-date="2026-10-03">
@@ -177,7 +181,7 @@ button { font:inherit; color:inherit; }
   </div>
 </section>
 
-<section class="group" data-gid="g-marketing">
+<section class="group" data-gid="g-marketing" data-area="work">
   <div class="ghead"><span class="chev">▶</span><span class="gname">📣 マーケティング系</span></div>
   <div class="items">
     <div class="item" data-id="marketing" data-date="2026-09-20">
@@ -373,7 +377,10 @@ button { font:inherit; color:inherit; }
 
 <script>
 (function(){
-  var KEY = 'private-dashboard-groups-v2';
+  var KEY = 'private-dashboard-groups-v3';
+  var AKEY = 'private-dashboard-area-v1';
+  var area = 'private';
+  try { area = window.localStorage.getItem(AKEY) || 'private'; } catch(e) {}
   var SKEY = 'private-dashboard-sort-v1';
   var sortMode = 'date';
   try { sortMode = window.localStorage.getItem(SKEY) || 'date'; } catch(e) {}
@@ -390,7 +397,7 @@ button { font:inherit; color:inherit; }
   var itemEls = {};          // 項目id → 要素
   var defaults = [];         // [{id,name,items:[id]}]
   Array.prototype.forEach.call(nav.querySelectorAll('section.group'), function(sec){
-    var g = { id: sec.getAttribute('data-gid'), name: sec.querySelector('.gname').textContent, items: [] };
+    var g = { id: sec.getAttribute('data-gid'), name: sec.querySelector('.gname').textContent, area: sec.getAttribute('data-area') || 'private', items: [] };
     Array.prototype.forEach.call(sec.querySelectorAll('.item'), function(it){
       var id = it.getAttribute('data-id');
       itemEls[id] = it;
@@ -403,7 +410,7 @@ button { font:inherit; color:inherit; }
   });
 
   function cloneDefaults(){
-    return defaults.map(function(g){ return { id:g.id, name:g.name, items:g.items.slice() }; });
+    return defaults.map(function(g){ return { id:g.id, name:g.name, area:g.area, items:g.items.slice() }; });
   }
 
   // ── localStorage（グループの名前・並び・どの項目がどこにあるか だけ） ──
@@ -419,7 +426,7 @@ button { font:inherit; color:inherit; }
   }
   function save(){
     try {
-      window.localStorage.setItem(KEY, JSON.stringify({ v:1, groups: model.map(function(g){ return { id:g.id, name:g.name, items:g.items.slice() }; }) }));
+      window.localStorage.setItem(KEY, JSON.stringify({ v:1, groups: model.map(function(g){ return { id:g.id, name:g.name, area:g.area, items:g.items.slice() }; }) }));
     } catch(e) {}
   }
 
@@ -436,7 +443,8 @@ button { font:inherit; color:inherit; }
         (Array.isArray(sg.items) ? sg.items : []).forEach(function(id){
           if (itemEls.hasOwnProperty(id) && !placed[id]) { placed[id] = true; items.push(id); }
         });
-        groups.push({ id: sg.id, name: (typeof sg.name === 'string' && sg.name.trim()) ? sg.name : 'グループ', items: items });
+        var dgA = null; defaults.forEach(function(x){ if (x.id === sg.id) dgA = x.area; });
+        groups.push({ id: sg.id, name: (typeof sg.name === 'string' && sg.name.trim()) ? sg.name : 'グループ', area: (sg.area === 'work' || sg.area === 'private') ? sg.area : (dgA || 'private'), items: items });
       });
       // HTML に後から足したグループ・項目は、元のグループに出す
       defaults.forEach(function(dg){
@@ -444,10 +452,10 @@ button { font:inherit; color:inherit; }
         for (var i = 0; i < groups.length; i++) if (groups[i].id === dg.id) { g = groups[i]; break; }
         dg.items.forEach(function(id){
           if (placed[id]) return;
-          if (!g) { g = { id: dg.id, name: dg.name, items: [] }; groups.push(g); }
+          if (!g) { g = { id: dg.id, name: dg.name, area: dg.area, items: [] }; groups.push(g); }
           g.items.push(id); placed[id] = true;
         });
-        if (!g && !groups.some(function(x){ return x.id === dg.id; })) groups.push({ id: dg.id, name: dg.name, items: [] });
+        if (!g && !groups.some(function(x){ return x.id === dg.id; })) groups.push({ id: dg.id, name: dg.name, area: dg.area, items: [] });
       });
       return groups.length ? groups : cloneDefaults();
     } catch(e) { return cloneDefaults(); }
@@ -465,6 +473,7 @@ button { font:inherit; color:inherit; }
   function render(){
     while (nav.firstChild) nav.removeChild(nav.firstChild);
     model.forEach(function(g){
+      if ((g.area || 'private') !== area) return;
       var sec = document.createElement('section');
       sec.className = 'group' + (closed[g.id] ? ' closed' : '');
       sec.setAttribute('data-gid', g.id);
@@ -510,6 +519,15 @@ button { font:inherit; color:inherit; }
     if (current) { itemEls[current].classList.add('open'); }
   });
   markSort();
+  var areabar = document.getElementById('areabar');
+  function markArea(){ Array.prototype.forEach.call(areabar.querySelectorAll('button'), function(b){ b.classList.toggle('on', b.getAttribute('data-area') === area); }); }
+  areabar.addEventListener('click', function(ev){
+    var b = ev.target.closest('button'); if (!b) return;
+    area = b.getAttribute('data-area');
+    try { window.localStorage.setItem(AKEY, area); } catch(e) {}
+    markArea(); render();
+  });
+  markArea();
 
   // ── 選ぶ・右側に出す ──
   var current = null;
@@ -569,7 +587,7 @@ button { font:inherit; color:inherit; }
   // ── グループを作る・名前を変える・並びを変える ──
   addBtn.addEventListener('click', function(){
     var id = 'u' + Date.now().toString(36);
-    model.push({ id:id, name:'新しいグループ', items:[] });
+    model.push({ id:id, name:'新しいグループ', area:area, items:[] });
     save(); render(); startRename(id);
   });
   function startRename(gid){
@@ -595,6 +613,7 @@ button { font:inherit; color:inherit; }
     input.addEventListener('blur', function(){ finish(true); });
     input.addEventListener('click', function(e){ e.stopPropagation(); });
   }
+  function nextIdx(i, step){ for (var k = i + step; k >= 0 && k < model.length; k += step) if ((model[k].area || 'private') === (model[i].area || 'private')) return k; return -1; }
   var menuFor = null, menuBtnEl = null;
   function openMenu(btn){
     var gid = btn.closest('section').getAttribute('data-gid');
@@ -602,8 +621,8 @@ button { font:inherit; color:inherit; }
     closeMenu();
     menuFor = gid; menuBtnEl = btn; btn.setAttribute('aria-expanded', 'true');
     var i = model.indexOf(findGroup(gid));
-    gmenu.querySelector('[data-act="up"]').disabled = i <= 0;
-    gmenu.querySelector('[data-act="down"]').disabled = i >= model.length - 1;
+    gmenu.querySelector('[data-act="up"]').disabled = nextIdx(i, -1) < 0;
+    gmenu.querySelector('[data-act="down"]').disabled = nextIdx(i, 1) < 0;
     gmenu.hidden = false;
     var r = btn.getBoundingClientRect();
     var w = gmenu.offsetWidth, h = gmenu.offsetHeight;
@@ -622,8 +641,8 @@ button { font:inherit; color:inherit; }
     var act = b.getAttribute('data-act');
     if (act === 'rename') { startRename(gid); return; }
     var i = model.indexOf(findGroup(gid)); if (i < 0) return;
-    var j = act === 'up' ? i - 1 : i + 1;
-    if (j < 0 || j >= model.length) return;
+    var j = nextIdx(i, act === 'up' ? -1 : 1);
+    if (j < 0) return;
     var g = model.splice(i, 1)[0]; model.splice(j, 0, g);
     save(); render();
   });
