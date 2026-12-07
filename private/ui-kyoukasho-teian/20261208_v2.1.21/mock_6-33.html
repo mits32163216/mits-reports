@@ -1,0 +1,79 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow"><title>お金の TOP：読み込み中も、見出しを中身が出た後と同じ場所に置く</title><style>
+:root{--bg:#ffffff;--card2:#f7f8fc;--line:#e3e6f0;--line2:#ccd2e4;--tx:#212529;--sub:#505461;--link:#1a5fd0;--edit-tx:#7a5218;--tg-on:#11159f;--gyomu:#e07b28;--f-body:17px;--f-note:13.6px;--f-num:20.4px;--f-mark:11.05px;--r:6px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:var(--f-body);line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+.an{font-size:var(--f-note);color:var(--sub);margin:0 0 6px}
+h1{font-size:var(--f-num);font-weight:700;margin:0 0 18px}
+dl.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 18px;margin:0 0 26px;border-top:1px solid var(--line);padding-top:14px}
+dl.kv dt{color:var(--sub);font-size:var(--f-note)}
+dl.kv dd{margin:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:820px){.pair{grid-template-columns:1fr}dl.kv{grid-template-columns:1fr}}
+.col h2{font-size:var(--f-note);font-weight:700;margin:0 0 8px;color:var(--sub)}
+.stage{border:1px solid var(--line);border-radius:var(--r);padding:18px;background:var(--card2)}
+.chu{font-size:var(--f-mark);color:var(--sub);margin-top:8px}
+.btn{font:inherit;font-size:var(--f-note);border-radius:var(--r);padding:10px 14px;text-align:left;line-height:1.4}
+.btn small{display:block;font-size:var(--f-mark);opacity:.85}
+.b-main{border:0;background:var(--link);color:#fff;font-weight:600}
+.b-sub{border:1px solid var(--line2);background:var(--bg);color:var(--tx)}
+.b-go{border:0;background:var(--link);color:#fff;font-size:var(--f-body);font-weight:500;padding:12px 22px}
+.b-back{border:1px solid var(--line2);background:var(--bg);color:var(--tx)}
+.mark{outline:2px dashed var(--edit-tx);outline-offset:3px}
+.tile{background:var(--bg);border-radius:var(--r);padding:22px 26px;border:1px solid var(--line)}
+.head{display:flex;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding-bottom:8px;font-weight:700;white-space:nowrap}
+.head .dot{width:8px;height:8px;border-radius:50%;background:var(--gyomu);flex:0 0 auto;align-self:center}
+.head .nm{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.head .kz{margin-left:auto;font-weight:400;overflow:hidden;text-overflow:ellipsis}
+.head .kz b{font-size:var(--f-num);font-weight:700}
+.head .kz small{font-size:var(--f-note);color:var(--sub);margin-left:6px}
+.head .rep{font-size:var(--f-note);border:1px solid var(--line);background:var(--card2);color:var(--link);border-radius:var(--r);padding:2px 10px;font-weight:400;flex:0 0 auto}
+.body{height:150px;display:grid;grid-template-columns:2fr 1fr;gap:12px;padding-top:10px;color:var(--sub);font-size:var(--f-note)}
+.body .zu{border-right:1px solid var(--line)}
+.fld label{display:block;font-size:var(--f-note);color:var(--sub);margin-bottom:4px}
+.fld input{width:100%;font:inherit;font-size:var(--f-note);height:36px;padding:6px 10px;border:1px solid var(--line2);border-radius:var(--r);background:var(--bg);text-align:right;color:var(--tx)}
+.fld input.empty{background:#fffbe6;border-color:#e6c35c}
+.msg{font-size:var(--f-note);color:var(--sub);margin:10px 0 2px;min-height:1.6em}
+.lk{font-size:var(--f-note);color:var(--link)}
+.bar{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-size:var(--f-note);margin:6px 0}
+.bar i{display:block;height:14px;background:var(--line2)}
+.bar i.fa{background:var(--tg-on)}
+.bar span:last-child{text-align:right;color:var(--tx)}
+a{color:var(--link)}
+
+.ob{background:var(--bg);border-radius:var(--r);border:1px solid var(--line);padding:18px 22px;min-height:260px}
+.ob .brand{font-size:var(--f-note);font-weight:700;margin-bottom:12px}
+.ob .prog{display:flex;align-items:center;gap:6px}
+.ob .prog i{display:block;height:4px;width:22px;background:var(--line)}
+.ob .prog i.done{background:var(--line2)}.ob .prog i.now{background:var(--tx);width:40px}
+.ob .prog span{margin-left:10px;font-size:var(--f-mark);color:var(--sub)}
+.ob .pre{font-size:var(--f-note);color:var(--sub);margin-top:16px;font-weight:500}
+.ob .h{font-size:22px;font-weight:700;margin-top:4px;line-height:1.35}
+.ob .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ob .cards div{border:1px solid var(--line2);border-radius:var(--r);padding:10px 12px;font-size:var(--f-note)}
+.ob .cards small{display:block;font-size:var(--f-mark);color:var(--sub)}
+.okane{background:var(--bg);border-radius:var(--r);box-shadow:0 0 0 1px var(--line);height:250px;padding:10px 14px;display:flex;flex-direction:column}
+.okane.cen{justify-content:center}
+.okane .ct{font-size:var(--f-note);font-weight:700;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.okane .ct i{width:7px;height:7px;border-radius:50%;background:#1a5fd0;display:block}
+.load{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--sub);font-size:var(--f-note);padding:20px 0}
+.load::before{content:"";width:28px;height:28px;box-sizing:border-box;border:3px solid rgba(154,160,173,.25);border-top-color:#9aa0ad;border-right-color:#9aa0ad;border-bottom-color:#9aa0ad;border-radius:50%}
+.okane .zuba{flex:1;display:flex;align-items:center;justify-content:center}
+.okane .bars{display:flex;align-items:flex-end;gap:6px;height:110px}
+.okane .bars b{display:block;width:16px;background:#1a5fd0;opacity:.45}
+.kk{background:var(--bg);border-radius:var(--r);border:1px solid var(--line);padding:12px 18px;height:230px;display:flex;flex-direction:column}
+.kk .head .dot{background:#1f8a8a}
+.kk .hon{flex:1;display:grid;grid-template-columns:2fr 12px 1fr;gap:4px;padding-top:10px}
+.kk .sakai{border-left:1px solid var(--line);margin-left:5px}
+.kk .zu{display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:var(--f-note)}
+.ai .lb{color:#6b4fd8;font-weight:700;font-size:var(--f-note)}
+.ai p{margin:3px 0 0;font-size:var(--f-note);line-height:1.7;color:var(--tx)}
+.ai p.mada{color:var(--sub)}
+</style></head><body><div class="wrap">
+<p class="an">案です。作るのは Mits様のお言葉が出てから</p>
+<h1>お金の TOP：読み込み中も、見出しを中身が出た後と同じ場所に置く</h1>
+<dl class="kv"><dt>本の手法</dt><dd>6-33 ローディング（CHAPTER 6・p198「システムが処理中であることをユーザーに伝える」「待ち時間のストレスを軽減」・写真 p198_loading.jpg）。あわせて 4-17 有効なアニメーション（p96「突然位置が変わった」を補う）</dd><dt>今</dt><dd>アプリを開いてすぐの表 › お金。読み込み中は、箱（940×408）の上下の真ん中に見出し「月ごとの手元資金と余裕度」と回る輪が出る。中身が来ると見出しが箱の上へ移る（画面の上から 243px → 124px。約120px 跳ぶ）。アプリを開くと最初に見る画面</dd><dt>案</dt><dd>読み込み中も見出しは箱の上（中身が出た後と同じ場所）に置き、回る輪と「読み込み中」は見出しの下の残りの真ん中に出す。中身が来たら、輪の所に図が入るだけで、見出しは動かない</dd><dt>根拠</dt><dd>Mits様 2026-12-06「起動時　文字で読み込んでいます　ではなく　33のローティングを採用」（loading_33.css 1行目）。コード：tougou_nokori.js 1050行 .ks-gn-tsuki-hako{height:408px;display:flex;flex-direction:column;justify-content:center}（中身を上下の真ん中に寄せる）と、tegoto_kari.js 236行 読み込み中の中身は題と輪だけ（背が低い）→ 背の低い中身が真ん中に寄るので題が下がる</dd><dt>この案で変わらない物</dt><dd>箱の大きさ 940×408・真ん中寄せ（12-06 Mits様「一段したのページの箱の大きさ、センタリングにして」）・回る輪と「読み込み中」の字（33 の見本）・中身が出た後の並び（題 → 期間のボタン → 図 → 色の説明 → ひとこと）</dd></dl>
+<div class="pair"><div class="col"><h2>今（8831・v2.1.21 で見た画面）</h2><div class="stage"><div class="okane cen"><div class="ct mark"><i></i>月ごとの手元資金と余裕度</div><div class="load">読み込み中</div></div></div><p class="chu">点線が見出し。読み込み中はここ（箱の真ん中）にあり、中身が来ると上へ跳ぶ（Chrome で開いた直後を撮って測った）</p></div>
+<div class="col"><h2>案</h2><div class="stage"><div class="okane"><div class="ct"><i></i>月ごとの手元資金と余裕度</div><div class="zuba"><div class="load">読み込み中</div></div></div><div class="okane" style="height:120px;margin-top:10px"><div class="ct"><i></i>月ごとの手元資金と余裕度</div><div class="zuba"><div class="bars"><b style="height:78%"></b><b style="height:76%"></b><b style="height:75%"></b><b style="height:85%"></b><b style="height:76%"></b><b style="height:77%"></b><b style="height:74%"></b><b style="height:73%"></b><b style="height:72%"></b><b style="height:74%"></b><b style="height:73%"></b></div></div></div></div><p class="chu">上が読み込み中、下が中身が出た後。見出しの場所が同じ</p></div></div>
+<p class="chu" style="margin-top:22px">色・字の大きさ・角は 8831 の画面と作業場の CSS から引いた値（--bg #ffffff・--card2 #f7f8fc・--line #e3e6f0・--line2 #ccd2e4・--tx #212529・--sub #505461・--link #1a5fd0・注 13.6px・印の字 11.05px・角 6px）。お金の印 #1a5fd0（top6.js 17行）・見出し 13.6px／700（tougou_nokori.js 1058行）・輪 rgba(154,160,173,.25)／#9aa0ad（loading_33.css）。新しい色は使っていない。<a href="./">この回の一覧へ</a></p>
+</div></body></html>
