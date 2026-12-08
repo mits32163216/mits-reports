@@ -1,0 +1,27 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow"><title>会計の TOP：今期の目標と実績の題の行から位置の字を引く</title><style>
+:root{--bg:#ffffff;--card2:#f7f8fc;--line:#e3e6f0;--tx:#212529;--sub:#505461;--link:#1a5fd0;--f-body:17px;--f-note:13.6px;--f-num:20.4px;--f-mark:11.05px;--r:6px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:var(--f-body);line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+.an{font-size:var(--f-note);color:var(--sub);margin:0 0 6px}
+h1{font-size:var(--f-num);font-weight:700;margin:0 0 18px}
+dl.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 18px;margin:0 0 26px;border-top:1px solid var(--line);padding-top:14px}
+dl.kv dt{color:var(--sub);font-size:var(--f-note)}
+dl.kv dd{margin:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:820px){.pair{grid-template-columns:1fr}dl.kv{grid-template-columns:1fr}}
+.pair figure{margin:0}.pair figcaption{font-size:var(--f-note);font-weight:700;color:var(--sub);margin:0 0 8px}
+.pair img{width:100%;border:1px solid var(--line);border-radius:var(--r)}
+a{color:var(--link)}
+</style></head><body><div class="wrap">
+<p class="an">UI の教科書のモック ／ 2026-12-08（3回目・引き算）／ 確認版 2.1.21 で見た ／ ダッシュボード版に入れた</p>
+<h1>会計の TOP「今期の目標と実績」：題の行の「＠500〜999万 の位置」を引く</h1>
+<dl class="kv">
+<dt>本の手法（ページ）</dt><dd>ニールセンの10原則 ⑧シンプルで洗練されたデザイン（p179）。Mits様 12-08「引き算の対象としては、やはり一番は文字量」</dd>
+<dt>今（場所・字）</dt><dd>表 › 会計「今期の目標と実績 ＠7,044,000円 ＠500〜999万 の…」。位置を、題の行（切れて「…」）・図の色の付いた区切り・AI-Mits のひとこと「今は＠7,044,000円で＠500〜999万の位置です」の3回言っている</dd>
+<dt>分け方</dt><dd>必要不可欠：＠7,044,000円（数）・図の点／必要：AI-Mits のひとこと／あればいい：「先月末まで」／ない方がいい：題の行の「＠500〜999万 の位置」（3回目で、しかも切れている）</dd>
+<dt>案</dt><dd>題の行の小さい字だけ引く（src/dashboard/top_hako.js の kaikei）。数・図・ひとことは残す</dd>
+<dt>戻すとき</dt><dd>「N-10-d 戻して」（design-1206 ffcd095b を戻す）</dd>
+</dl>
+<div class="pair"><figure><figcaption>今（確認版 2.1.21）</figcaption><img src="./mae_kaikei_top.jpg" alt="今"></figure><figure><figcaption>案（ダッシュボード版に入れた形）</figcaption><img src="./jissou_N-10-d_kaikei_top.jpg" alt="案"></figure></div>
+</div></body></html>
