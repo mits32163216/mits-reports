@@ -655,11 +655,12 @@ section.sec[data-block]{margin-bottom:0 !important}
   var nm=el.getAttribute('data-name').replace('番号の帯 ','');
   var top=nm.split('-')[0];
   var exact=(nm===top);
-  if(!pick[top]||(exact&&!pick[top].exact))pick[top]={el:el,exact:exact};
+  if(!pick[top]||(exact&&!pick[top].exact))pick[top]={el:el,exact:exact,nm:nm};
  });
  Object.keys(pick).forEach(function(top){
   var el=pick[top].el;
-  var tx=(el.textContent||'').replace(/\s+/g,' ').trim().replace(/^[0-9]+(-[0-9]+)?\s*/,'');
+  var tx=(el.textContent||'').replace(/\s+/g,' ').trim();
+  if(tx.indexOf(pick[top].nm)===0)tx=tx.slice(pick[top].nm.length).trim();
   if(tx.length>11)tx=tx.slice(0,11)+'…';
   el.id='jump-'+top; items.push({n:top,t:tx,el:el});
  });
