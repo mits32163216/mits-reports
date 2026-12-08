@@ -1,0 +1,28 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow"><title>マーケティングの TOP：バブルチャートの字を引いて読める大きさに</title><style>
+:root{--bg:#ffffff;--card2:#f7f8fc;--line:#e3e6f0;--tx:#212529;--sub:#505461;--link:#1a5fd0;--f-body:17px;--f-note:13.6px;--f-num:20.4px;--f-mark:11.05px;--r:6px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:var(--f-body);line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+.an{font-size:var(--f-note);color:var(--sub);margin:0 0 6px}
+h1{font-size:var(--f-num);font-weight:700;margin:0 0 18px}
+dl.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 18px;margin:0 0 26px;border-top:1px solid var(--line);padding-top:14px}
+dl.kv dt{color:var(--sub);font-size:var(--f-note)}
+dl.kv dd{margin:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:820px){.pair{grid-template-columns:1fr}dl.kv{grid-template-columns:1fr}}
+.pair figure{margin:0}.pair figcaption{font-size:var(--f-note);font-weight:700;color:var(--sub);margin:0 0 8px}
+.pair img{width:100%;border:1px solid var(--line);border-radius:var(--r)}
+a{color:var(--link)}
+</style></head><body><div class="wrap">
+<p class="an">UI の教科書のモック ／ 2026-12-09 ／ 確認版 2.1.21 で見た ／ ダッシュボード版に入れた</p>
+<h1>マーケティングの TOP「バブルチャート」：離脱の名前と軸の説明を引き、残りを読める大きさに</h1>
+<dl class="kv">
+<dt>本の手法（ページ）</dt><dd>ニールセンの10原則 ④一貫性と標準・⑧シンプルで洗練されたデザイン（p179）。2026-11-22 Mits様の対応表「図の中の字 11.05px（--f-mark）」</dd>
+<dt>今（場所・字）</dt><dd>表 › マーケティング「バブルチャート」。860 の幅で描いた図を箱の約300画素に縮めるので、図の中の字が画面で約5画素（10の円の名前・2本の軸の説明・目盛り）。読めない</dd>
+<dt>分け方</dt><dd>必要不可欠：円・現役の名前（どこに今のお客様がいるか）／必要：目盛り／あればいい：離脱の名前（灰色の円で分かる・詳細にある）／ない方がいい：読めない大きさの字、軸の長い説明（詳細にある）</dd>
+<dt>案</dt><dd>TOP だけ、離脱の名前5つと軸の説明2本を引く。現役の名前と目盛りは縮んだ後に約11画素になる大きさで描き、目盛りは1つおき。ヨチヨチ 現役の名前は初回の大きな円のすぐ上（src/dashboard/bubble_matome.js の bubbleSvg に TOP の印）。詳細の画面の図は変えない</dd>
+<dt>根拠</dt><dd>12-08 の 2回目で「名前を減らすかの形の決めが要る」として案のまま → 12-08 12:33 決定台帳「デザインの引き算で、許可なしでダッシュボード版まで入れる・引きすぎは戻して」。画面の上で字の高さを測って 5.0 → 12.5（11.05px の字は 13.0）</dd>
+<dt>戻すとき</dt><dd>「N-10-c 戻して」（design-1206 dbbb35bc を戻す）</dd>
+</dl>
+<div class="pair"><figure><figcaption>今（ダッシュボード版の今・8828）</figcaption><img src="./mae_N-10-c_marketing_top.png" alt="今"></figure><figure><figcaption>案（ダッシュボード版に入れた形・8828）</figcaption><img src="./jissou_N-10-c_marketing_top_8828.png" alt="案"></figure></div>
+</div></body></html>
