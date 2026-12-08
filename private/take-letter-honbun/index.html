@@ -697,6 +697,8 @@ section.sec[data-block]{margin-bottom:0 !important}
  var secs=[].slice.call(document.querySelectorAll('section.sec'));
  var mid=secs[Math.floor(secs.length/2)];
  if(mid)mid.parentNode.insertBefore(bar(),mid);
+ var last=secs[secs.length-1];
+ if(last)last.parentNode.insertBefore(bar(),last.nextSibling);
  var st=document.createElement('style');
  st.textContent='html{scroll-behavior:smooth}[id^="jump-"]{scroll-margin-top:12px}';
  document.head.appendChild(st);
