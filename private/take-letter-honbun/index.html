@@ -650,12 +650,16 @@ section.sec[data-block]{margin-bottom:0 !important}
 </div><script id="seisakuchuu-jump">/* レター製作中だけのジャンプのバー（2026-12-08 Mits様「今のレター製作中だけ…各ブロックにジャンプできるボタンを…バーのような形で」）。完成したらこの script ごと外す */
 (function(){
  var bands=[].slice.call(document.querySelectorAll('[data-name^="番号の帯 "]'));
- var seen={},items=[];
+ var pick={},items=[];
  bands.forEach(function(el){
   var nm=el.getAttribute('data-name').replace('番号の帯 ','');
   var top=nm.split('-')[0];
-  if(seen[top])return; seen[top]=1;
-  var tx=(el.textContent||'').replace(/\s+/g,' ').trim().replace(/^[0-9\-]+\s*/,'');
+  var exact=(nm===top);
+  if(!pick[top]||(exact&&!pick[top].exact))pick[top]={el:el,exact:exact};
+ });
+ Object.keys(pick).forEach(function(top){
+  var el=pick[top].el;
+  var tx=(el.textContent||'').replace(/\s+/g,' ').trim().replace(/^[0-9]+(-[0-9]+)?\s*/,'');
   if(tx.length>11)tx=tx.slice(0,11)+'…';
   el.id='jump-'+top; items.push({n:top,t:tx,el:el});
  });
