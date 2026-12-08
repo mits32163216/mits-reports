@@ -1,0 +1,26 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow"><title>お金の TOP：図の中の字を 11px にそろえる</title><style>
+:root{--bg:#ffffff;--card2:#f7f8fc;--line:#e3e6f0;--tx:#212529;--sub:#505461;--link:#1a5fd0;--f-body:17px;--f-note:13.6px;--f-num:20.4px;--f-mark:11.05px;--r:6px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:var(--f-body);line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+.an{font-size:var(--f-note);color:var(--sub);margin:0 0 6px}
+h1{font-size:var(--f-num);font-weight:700;margin:0 0 18px}
+dl.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 18px;margin:0 0 26px;border-top:1px solid var(--line);padding-top:14px}
+dl.kv dt{color:var(--sub);font-size:var(--f-note)}
+dl.kv dd{margin:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:820px){.pair{grid-template-columns:1fr}dl.kv{grid-template-columns:1fr}}
+.pair figure{margin:0}.pair figcaption{font-size:var(--f-note);font-weight:700;color:var(--sub);margin:0 0 8px}
+.pair img{width:100%;border:1px solid var(--line);border-radius:var(--r)}
+a{color:var(--link)}
+</style></head><body><div class="wrap">
+<p class="an">UI の教科書のモック ／ 2026-12-08（2回目）／ 確認版 2.1.21 で見た ／ ダッシュボード版に入れた</p>
+<h1>お金の TOP：図の中の字を、ほかの TOP と同じ 11px にそろえる</h1>
+<dl class="kv">
+<dt>本の手法（ページ）</dt><dd>ニールセンの10原則 ④一貫性と標準（p179）。同じ役の物は、どの画面でも同じに見せる</dd>
+<dt>今（場所・字）</dt><dd>表 › お金「月ごとの手元資金と余裕度」。図の目盛り（500万・26-01・15ヶ月 など）が画面で約7px。図を 880 の幅で描いて 738px の箱に縮めて出すため（src/genyokin_zu.js・zu_soroe.js）。業務効率化・配信の図は 11px のまま出ている</dd>
+<dt>案</dt><dd>お金の TOP の図だけ、縮む割合の分だけ字を戻し、画面の上で図の中の字を 11px にする（図の形・色・数は変えない）</dd>
+<dt>根拠</dt><dd>2026-11-22 Mits様の字の大きさの対応表「図の中の字・目盛り・注記・札 11.05px（--f-mark）」。測った字の高さ：お金 7.0／業務効率化 13.0（11.05px の字の高さ）</dd>
+</dl>
+<div class="pair"><figure><figcaption>今（確認版 2.1.21）</figcaption><img src="./mae_okane_top.jpg" alt="今"></figure><figure><figcaption>案（ダッシュボード版に入れた形）</figcaption><img src="./jissou_N-10-a_okane_top.jpg" alt="案"></figure></div>
+</div></body></html>
