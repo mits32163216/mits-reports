@@ -1,0 +1,26 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow"><title>選んでいる分野の字を濃い字に</title><style>
+:root{--bg:#ffffff;--card2:#f7f8fc;--line:#e3e6f0;--tx:#212529;--sub:#505461;--link:#1a5fd0;--f-body:17px;--f-note:13.6px;--f-num:20.4px;--r:6px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:var(--f-body);line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+.an{font-size:var(--f-note);color:var(--sub);margin:0 0 6px}
+h1{font-size:var(--f-num);font-weight:700;margin:0 0 18px}
+dl.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 18px;margin:0 0 26px;border-top:1px solid var(--line);padding-top:14px}
+dl.kv dt{color:var(--sub);font-size:var(--f-note)}
+dl.kv dd{margin:0}
+.pair{display:grid;grid-template-columns:1fr;gap:20px}
+.pair figure{margin:0}.pair figcaption{font-size:var(--f-note);font-weight:700;color:var(--sub);margin:0 0 8px}
+.pair img{width:100%;border:1px solid var(--line);border-radius:var(--r)}
+a{color:var(--link)}
+</style></head><body><div class="wrap">
+<p class="an">UI の教科書のモック ／ 2026-12-10 ／ 色の測り（iro_check.js）で見つけた ／ ダッシュボード版に入れた</p>
+<h1>上の行で選んでいる分野の字を濃い字に（明るい画面）</h1>
+<dl class="kv">
+<dt>本の手法（ページ）</dt><dd>CHAPTER 3 の 04 ダークモードを作るとき（p46〜47・コントラストの確認）・WCAG 2.2 AA（ふつうの字 4.5）</dd>
+<dt>今（場所・字）</dt><dd>表の上の行で選んでいる分野の字が分野の色のまま、薄い同じ色の地の上にある。比：業務効率化 #e07b28 2.99・会計 #1f8a8a 4.15・マーケティング #d0457f 4.34（お金は足りている）。暗い画面は足りている</dd>
+<dt>分け方</dt><dd>必要不可欠：どの分野を選んでいるかが分かること／必要：分野の色（下線・アイコン・薄い地）</dd>
+<dt>案</dt><dd>明るい画面だけ字を濃い字 #212529（アプリの --tx）に。分野の色は下線・アイコン・薄い地に残す。新しい色は作らない（src/iro_bunya.js）。業務効率化 2.99 → 13.67</dd>
+<dt>戻すとき</dt><dd>「色4 戻して」（design-1206 86f68e35 を戻す）</dd>
+</dl>
+<div class="pair"><figure><figcaption>今</figcaption><img src="./mae_omote_ue.png" alt="今"></figure><figure><figcaption>案</figcaption><img src="./ato8828_omote_ue.png" alt="案"></figure></div>
+</div></body></html>
