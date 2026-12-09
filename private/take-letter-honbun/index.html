@@ -866,22 +866,21 @@ document.addEventListener('DOMContentLoaded',function(){
  });
 });
 </script>
-<script id="hako-noutan">/* 編集用（本番には持ち込まない）：ブロックは灰と青の交互、ブロックの中の箱は同じ色の濃淡の交互（2026-12-09 Mits様「ブロックの中の箱も複数あるのは同じ色の濃淡で、交互にして」） */
+<script id="hako-noutan">/* 編集用（本番には持ち込まない）：箱は2色（白・薄い青）を上から順に必ず交互にする。自分の背景色を持つ箱（追伸から動かした物など）は塗らず、数にも入れない（2026-12-09 Mits様「追伸にあったものを動かしたときに背景色指定したようなモノ以外、箱の色は2色にして必ず交互にして」） */
 document.addEventListener('DOMContentLoaded',function(){
- var koi={'rgb(245, 246, 246)':'#E4E7E9','rgb(255, 246, 220)':'#F3E2AE'};
- var blk=null,k=0;
- document.querySelectorAll('section.sec').forEach(function(sec){
-  var c=koi[getComputedStyle(sec).backgroundColor];
-  sec.querySelectorAll('.bangou, .bangou-ko').forEach(function(el){
-   var m=(el.textContent||'').match(/^\s*(\d+)(?:-(\d+))?/); if(!m) return;
-   if(!m[2]){blk=m[1];k=0;return;}
-   if(m[1]!==blk){blk=m[1];k=0;} k++;
-   if(!c) return; var col=(k%2===1)?'#E6F0FA':c;
-   var w=document.createElement('div'); w.className='hako-koi';
-   w.style.cssText='background:'+col+';border-radius:6px;padding:32px;margin:0 0 8px';
-   el.parentNode.insertBefore(w,el);
-   var x=el; while(x){var nx=x.nextElementSibling; w.appendChild(x); x=nx; if(x&&(x.matches('.bangou, .bangou-ko')||x.querySelector('.bangou, .bangou-ko'))) break;}
-  });
+ var IRO=['#FFFFFF','#E6F0FA'], n=0;
+ function jibun(el){var c=getComputedStyle(el).backgroundColor;return c&&c!=='rgba(0, 0, 0, 0)'&&c!=='transparent'}
+ document.querySelectorAll('section.sec .bangou-ko').forEach(function(el){
+  if(!/^\s*\d+-\d+/.test(el.textContent||'')) return;
+  var nodes=[el], x=el.nextElementSibling;
+  while(x&&!(x.matches('.bangou, .bangou-ko')||x.querySelector('.bangou, .bangou-ko'))){nodes.push(x);x=x.nextElementSibling;}
+  var w0=el.parentNode.getBoundingClientRect().width||1;
+  var mochi=nodes.slice(1).some(function(y){return jibun(y)&&!y.matches('.row')&&y.getBoundingClientRect().width>w0*0.8});
+  if(mochi||jibun(el)&&el.classList.contains('midashi')) return;
+  var w=document.createElement('div'); w.className='hako-koi';
+  w.style.cssText='background:'+IRO[n%2]+';border-radius:6px;padding:32px;margin:0 0 8px';
+  n++;
+  el.parentNode.insertBefore(w,el); nodes.forEach(function(y){w.appendChild(y)});
  });
 });
 </script>
