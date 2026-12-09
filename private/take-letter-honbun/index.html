@@ -877,10 +877,21 @@ document.addEventListener('DOMContentLoaded',function(){
   var w0=el.parentNode.getBoundingClientRect().width||1;
   var mochi=nodes.slice(1).some(function(y){return jibun(y)&&!y.matches('.row')&&y.getBoundingClientRect().width>w0*0.8});
   if(mochi||jibun(el)&&el.classList.contains('midashi')) return;
+  var row=el.closest('.row'); if(row){var cs=[].filter.call(row.children,function(c){return c.classList.contains('col')}); if(cs.length>1){row.style.flexDirection='column'; row.style.display='flex'; cs.forEach(function(c){c.style.width='100%';c.style.flex='none'})}}
   var w=document.createElement('div'); w.className='hako-koi';
-  w.style.cssText='background:'+IRO[n%2]+';border-radius:6px;padding:32px;margin:0 0 8px';
+  w.style.cssText='background:'+IRO[n%2]+';border-radius:6px;padding:32px;margin:0 auto 8px;width:100%;max-width:1080px;box-sizing:border-box';
   n++;
   el.parentNode.insertBefore(w,el); nodes.forEach(function(y){w.appendChild(y)});
+ });
+ /* 一時的：小箱（箱の中の、自分の背景色を持つ囲い）を赤くして見つける（2026-12-09 Mits様「小箱があれば、一時的に背景を赤にして」） */
+ document.querySelectorAll('.hako-koi').forEach(function(w){
+  w.querySelectorAll('div,p,figure,table,ul').forEach(function(y){
+   if(y.closest('.kobako-aka')) return;
+   var c=getComputedStyle(y).backgroundColor;
+   if(c==='rgba(0, 0, 0, 0)'||c==='transparent'||y.matches('.bangou,.bangou-ko')||y.closest('.bangou-ko')) return;
+   if(y.getBoundingClientRect().width<200) return;
+   y.classList.add('kobako-aka'); y.style.setProperty('background-color','#FF9C9C','important');
+  });
  });
 });
 </script>
