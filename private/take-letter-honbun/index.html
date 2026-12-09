@@ -332,6 +332,9 @@ section.blk .hako .hako-nashi{background:transparent !important;background-color
 section.blk [data-hako="6-4"] .kobako{background:transparent !important;background-color:transparent !important}
 section.blk [data-hako="6-4"] .kobako span[style*="color:#ffffff"]:not([style*="background"]), section.blk [data-hako="6-4"] .kobako p[style*="color:#ffffff"]{color:#004A7C !important}
 </style>
+<style id="nakami-chikaku">/* 「中身を見る」をそれが指す行のすぐ下に付ける。緑の枠の下の空き 32 を、次に「中身を見る」が来る行では 0 にする（2026-12-09 Mits様「中身を見るが指しているモノから離れすぎている」） */
+section.blk .hako .kakera > .row:has(+ .row > .col > details.acc){margin-bottom:0 !important}
+</style>
 <style id="shuusei-iro">
 /* 修正の済み・未済を見る色（デザインは後で） */
 section.sec[data-joutai="mi"] *:not(.btn):not(.btn *):not(.bangou):not(.bangou *):not(img):not(.hako-iro):not(.mits-naosu):not(.mits-naosu *):not(.tsuishin-kara):not(.tsuishin-kara *):not(.gz-shisaku):not(.gz-shisaku *){background:transparent !important;background-color:transparent !important;box-shadow:none !important}
