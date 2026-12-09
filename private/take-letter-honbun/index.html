@@ -336,6 +336,10 @@ section.blk [data-hako="6-4"] .kobako span[style*="color:#ffffff"]:not([style*="
 section.blk .hako .kakera > .row:has(+ .row > .col > details.acc){margin-bottom:0 !important}
 section.blk .hako .kakera > .row:has(> .col > details.acc){margin-top:0 !important;margin-bottom:32px !important}
 </style>
+<style id="blk6-nuri-nashi">/* ブロック6「付く物と価値の合計」だけ、緑の枠の中の背景の塗りを外す。白だった文字は読めるように紺にする（2026-12-09 Mits様「6　付く物と価値の合計　だけ　緑枠の背景塗り解除して」） */
+section.blk:has(> [data-hako="6-5"]) .kobako{background:transparent !important;background-color:transparent !important}
+section.blk:has(> [data-hako="6-5"]) .kobako span[style*="color:#ffffff"]:not([style*="background"]), section.blk:has(> [data-hako="6-5"]) .kobako p[style*="color:#ffffff"]{color:#004A7C !important}
+</style>
 <style id="shuusei-iro">
 /* 修正の済み・未済を見る色（デザインは後で） */
 section.sec[data-joutai="mi"] *:not(.btn):not(.btn *):not(.bangou):not(.bangou *):not(img):not(.hako-iro):not(.mits-naosu):not(.mits-naosu *):not(.tsuishin-kara):not(.tsuishin-kara *):not(.gz-shisaku):not(.gz-shisaku *){background:transparent !important;background-color:transparent !important;box-shadow:none !important}
