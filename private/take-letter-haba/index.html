@@ -563,17 +563,20 @@ document.addEventListener('DOMContentLoaded',function(){
  });
 });
 </script>
-<script id="iremono-mieru">/* 一時的：箱の中の入れ物を全部線で見せる（2026-12-09 Mits様「箱に直書き以外、全部なんらかのいれものを認識したいの！」）
- 行（UTAGE の行）＝赤の破線／列（UTAGE の列）＝緑の点線／そのほかの入れ物＝紫の破線。線の無い所に置かれた文や絵は、箱に直書き。 */
+<script id="iremono-mieru">/* 一時的：箱の中の入れ物と要素を全部線で見せる（2026-12-09 Mits様「箱に直書き以外、全部なんらかのいれものを認識したいの！」「これらも、これら以外も　すべて」）
+ 行＝赤の破線（太）／列＝緑の点線（太）／そのほかの入れ物＝紫の破線／要素（テキスト・見出し・画像・表・箇条書き）＝青の細い破線。 */
 document.addEventListener('DOMContentLoaded',function(){
- document.querySelectorAll('section.blk .hako div').forEach(function(el){
+ function sen(el,v){el.style.setProperty('outline',v,'important');el.style.setProperty('outline-offset','-2px','important')}
+ document.querySelectorAll('section.blk .hako *').forEach(function(el){
   if(el.matches('.kakera')||el.closest('.bangou,.bangou-ko')) return;
-  var c=' '+(el.getAttribute('class')||'')+' ', st;
-  if(/ row /.test(c)) st='2px dashed #D62828';
-  else if(/ col /.test(c)) st='2px dotted #1B8A4B';
-  else if(el.querySelector(':scope > div, :scope > figure, :scope > table, :scope > img') && !/ (t|h) /.test(c)) st='2px dashed #7B3FBF';
-  else return;
-  el.style.outline=st; el.style.outlineOffset='-3px';
+  var c=' '+(el.getAttribute('class')||'')+' ', tag=el.tagName;
+  if(tag==='DIV'&&/ row /.test(c)) return sen(el,'3px dashed #D62828');
+  if(tag==='DIV'&&/ col /.test(c)) return sen(el,'3px dotted #1B8A4B');
+  if(tag==='DIV'&&!/ (t|h) /.test(c)&&el.querySelector(':scope > div, :scope > figure, :scope > table, :scope > img, :scope > ul')) return sen(el,'2px dashed #7B3FBF');
+  if((tag==='DIV'&&/ (t|h) /.test(c))||tag==='FIGURE'||tag==='TABLE'||tag==='UL'||tag==='OL'||(tag==='IMG'&&!el.closest('figure'))||(tag==='P'&&el.parentElement&&/ (kakera|col) /.test(' '+el.parentElement.className+' '))){
+   if(el.parentElement&&el.parentElement.closest('.t,.h,figure,table,ul,ol')&&!(/ (t|h) /.test(c))) return;
+   return sen(el,'1px dashed #2B6CB0');
+  }
  });
 });
 </script>
