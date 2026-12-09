@@ -557,4 +557,15 @@ document.addEventListener('DOMContentLoaded',function(){
  });
 });
 </script>
+<script id="kobako-css">/* 一時的：見た目の決まりの側で背景色が付いている行・列（声の白い囲いなど）も小箱として赤くする（2026-12-09） */
+document.addEventListener('DOMContentLoaded',function(){
+ document.querySelectorAll('section.blk .hako div').forEach(function(el){
+  if(el.closest('.kobako')||el.closest('.youso-iro')||el.matches('.kakera')) return;
+  var c=el.getAttribute('class')||''; if(!/\b(row|col|card|feat|group|qa|kn-card)\b/.test(c)) return;
+  var bg=getComputedStyle(el).backgroundColor; if(bg==='rgba(0, 0, 0, 0)'||bg==='transparent') return;
+  if(el.getBoundingClientRect().width<200) return;
+  el.classList.add('kobako');
+ });
+});
+</script>
 </body></html>
