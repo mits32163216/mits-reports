@@ -878,6 +878,18 @@ document.addEventListener('DOMContentLoaded',function(){
   n++;
   el.parentNode.insertBefore(w,el); nodes.forEach(function(y){w.appendChild(y)});
  });
+ /* 箱の幅を全部そろえる：狭い入れ物の中にある箱も、ブロックの中身の幅（最大1080）にして真ん中に置く（2026-12-09 Mits様「全部に適用して」） */
+ document.querySelectorAll('.hako-koi').forEach(function(w){
+  var sec=w.closest('section.sec'); if(!sec) return;
+  var sr=sec.getBoundingClientRect(); var cs=getComputedStyle(sec);
+  var inner=sr.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  var t=Math.min(1080,inner); var r=w.getBoundingClientRect();
+  if(r.width>=t-2) return;
+  for(var a=w.parentElement;a&&a!==sec;a=a.parentElement){a.style.overflow='visible'}
+  var want=sr.left+sr.width/2-t/2;
+  w.style.maxWidth='none'; w.style.width=t+'px';
+  w.style.marginLeft=(want-r.left)+'px'; w.style.marginRight='0';
+ });
  /* 一時的：小箱（箱の中の、自分の背景色を持つ囲い）を赤くして見つける（2026-12-09 Mits様「小箱があれば、一時的に背景を赤にして」） */
  document.querySelectorAll('.hako-koi').forEach(function(w){
   w.querySelectorAll('div,p,figure,table,ul').forEach(function(y){
