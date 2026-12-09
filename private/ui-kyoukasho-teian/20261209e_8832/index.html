@@ -1,0 +1,53 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow"><title>アイコンのサービスを使う案 静止画モック 2026-12-09</title><style>
+:root{--bg:#ffffff;--card2:#f7f8fc;--line:#e3e6f0;--tx:#212529;--sub:#505461;--link:#1a5fd0;--f-body:17px;--f-note:13.6px;--f-num:20.4px;--r:6px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:var(--f-body);line-height:1.6}
+.wrap{max-width:1400px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:var(--f-num);margin:0 0 4px}
+.s{font-size:var(--f-note);color:var(--sub);margin:0 0 24px}
+.ken{border-top:1px solid var(--line);padding:18px 0 26px}
+.ken h2{font-size:var(--f-body);margin:0 0 2px}
+.basho{font-size:var(--f-note);color:var(--sub);margin:0 0 6px}
+.kawari{margin:0 0 6px}
+.hd{margin:0 0 12px;font-size:var(--f-note)}
+.hd b{color:var(--tx)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.pair{grid-template-columns:1fr}}
+.pair figure{margin:0}.pair figcaption{font-size:var(--f-note);color:var(--sub);margin:0 0 6px}
+.pair img{width:100%;border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;font-size:var(--f-note);margin:4px 0 0}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+th{background:var(--card2)}
+a{color:var(--link)}
+</style></head><body><div class="wrap">
+<h1>アイコンのサービスを使う案：静止画モック（3件）</h1>
+<p class="s">2026-12-09 ／ 開発版 8832（v2.1.23＋案1・実データ）の 表 › 会計 に、アイコンを一時的に当てて撮った物（アプリのコードはまだ直していない）／ 使ったアイコン：Material Symbols（Google・Apache 2.0・線の太さ 300）。本 p54「アイコンで変わる画面の印象」・p55「アイコンフォントのサービスを活用する」から ／ 新しい色は無し（分野の色・AI-Mits の紫・字の色をそのまま使った）</p>
+
+<div class="ken"><h2>どのサービスにするか</h2>
+<table>
+<tr><th></th><th>今</th><th>案</th></tr>
+<tr><td>使っている物</td><td>左の欄（裏・設定の並び）は Lucide（ISC License）の線のアイコンを写して使っている。上の行・箱の題・右の欄の相談には、アイコンの集まりは使っていない（色の丸と、字の記号 ◎ ↗ ◷）</td><td>Material Symbols にそろえる</td></tr>
+<tr><td>理由</td><td colspan="2">① 同じ形で「線」と「塗り」を切り替えられる（本 p54：塗り＝選んでいる状態）。Lucide には塗りの形が無い ② 3,000 前後の形があり、会計・お金・配信など運転台の言葉に合う形がそろう ③ Apache 2.0 で無料、帰属はライセンス文を添えるだけ。SVG を手元に置けば、ネットにつながなくても出る</td></tr>
+<tr><td>手間</td><td colspan="2">入れるなら、左の欄の Lucide（並びで使っている形が31種類・コードに写してある形は ICO 47・LU 14）も同じ集まりに替えて、アプリの中で2つの集まりを混ぜない（ニールセン④ 一貫性）</td></tr>
+</table></div>
+
+<div class="ken"><h2>案1 上の行の分野のボタンにアイコン。選んでいる分野は塗りのアイコン</h2>
+<p class="basho">表 › 上の行（お金・会計・マーケティング・業務効率化）</p>
+<p class="kawari">お金＝財布、会計＝電卓、マーケティング＝拡声器、業務効率化＝速度計。選んでいる分野（写真では会計）だけ塗りの形にした。アイコンの分だけ行が広がるので、付箋仕事術・経営カレンダーの前の空きを 224px → 115px に詰めた</p>
+<p class="hd"><b>判断：入れる。</b>根拠：本 p54「塗りつぶしは選択状態を表すのに便利」。今は選んでいる分野を地の色だけで見せているが、形でも分かるようになる。字を読む前に4つの分野が見分けられる</p>
+<div class="pair"><figure><figcaption>今</figcaption><img src="./mae_ue.png" alt="今"></figure><figure><figcaption>案</figcaption><img src="./ato_ue.png" alt="案"></figure></div></div>
+
+<div class="ken"><h2>案2 箱の題の頭の丸を、箱の中身を表すアイコンに</h2>
+<p class="basho">表 › 会計 の4つの箱（今期の目標と実績・移動平均・先月の月次決算・今月の速報データ）</p>
+<p class="kawari">目標＝旗、移動平均＝折れ線、月次決算＝棒、速報＝稲妻。色は今の丸と同じ分野の色（会計の青緑）のまま。大きさ 18px</p>
+<p class="hd"><b>判断：入れる。</b>根拠：今の丸は4つとも同じで、箱を見分ける手がかりになっていない。形が付くと「目標・推移・決算・速報」の種類が一目で分かる。色は増えない。案1（題｜大きな数字＋前との差｜図｜ひとこと）の型は変えない</p>
+<div class="pair"><figure><figcaption>今</figcaption><img src="./mae_zentai.jpg" alt="今"></figure><figure><figcaption>案</figcaption><img src="./ato_zentai.jpg" alt="案"></figure></div></div>
+
+<div class="ken"><h2>案3 右の欄「この画面でよくある相談」の頭の記号を、同じ集まりのアイコンに</h2>
+<p class="basho">右の欄 › この画面でよくある相談（どの画面も同じ作り）</p>
+<p class="kawari">今は字の記号（◎ ↗ ◷）を出している。記号ごとに大きさと線の太さが違い、◎は大きく、↗は細く、◷は小さい。同じ意味の形（的・上向きの折れ線・時計）に替え、大きさと太さをそろえた。色は今の紫のまま</p>
+<p class="hd"><b>判断：入れる。</b>根拠：ニールセン④ 一貫性。字の記号はフォントで形が変わり、パソコンによって違って見える。アイコンなら、どのパソコンでも同じに出る</p>
+<div class="pair"><figure><figcaption>今</figcaption><img src="./mae_soudan.png" alt="今"></figure><figure><figcaption>案</figcaption><img src="./ato_soudan.png" alt="案"></figure></div></div>
+
+<p class="s">当てたアイコンの形：ui_kyoukasho_teian/20261209e_8832/icon_path_material_symbols.json ／ 調べた中身：dashboard_sankou_20261204/shoseki_onboarding_20261205/web_shiryou/hon_no_sanshousaki_web_shiryou.md の「3. p55」</p>
+</div></body></html>
