@@ -1,0 +1,26 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow"><title>上の行の右端の日付と前月との差を引く</title><style>
+:root{--bg:#ffffff;--card2:#f7f8fc;--line:#e3e6f0;--tx:#212529;--sub:#505461;--link:#1a5fd0;--f-body:17px;--f-note:13.6px;--f-num:20.4px;--r:6px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:var(--f-body);line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+.an{font-size:var(--f-note);color:var(--sub);margin:0 0 6px}
+h1{font-size:var(--f-num);font-weight:700;margin:0 0 18px}
+dl.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 18px;margin:0 0 26px;border-top:1px solid var(--line);padding-top:14px}
+dl.kv dt{color:var(--sub);font-size:var(--f-note)}
+dl.kv dd{margin:0}
+.pair{display:grid;grid-template-columns:1fr;gap:20px}
+.pair figure{margin:0}.pair figcaption{font-size:var(--f-note);font-weight:700;color:var(--sub);margin:0 0 8px}
+.pair img{width:100%;border:1px solid var(--line);border-radius:var(--r)}
+a{color:var(--link)}
+</style></head><body><div class="wrap">
+<p class="an">UI の教科書のモック ／ 2026-12-10 ／ 確認版 2.1.21 の日・ダッシュボード版の今（8828）で見た ／ ダッシュボード版に入れた</p>
+<h1>上の行の右端：「今日の日付　前月 −1,064円」（表）と「今日の日付」（裏）を引く</h1>
+<dl class="kv">
+<dt>本の手法（ページ）</dt><dd>ニールセンの10原則 ⑧シンプルで洗練されたデザイン（p179）・引き算</dd>
+<dt>今（場所・字）</dt><dd>表：経営カレンダーの右に「2026/12/10　前月 −1,064円」が幅 約9画素に潰れ、「2／前」「2／▼」としか読めない。裏：「2026/12/10」が「2026」で切れて右上のボタンに重なる</dd>
+<dt>分け方</dt><dd>必要不可欠：分野のボタン・付箋仕事術・経営カレンダー／必要：最後に締めた月／ない方がいい：今日の日付（読めない・Mac の右上にもある）と前月との差（各箱の大きな数字の横の ▲▼「前月より」と同じことを言っている）</dd>
+<dt>案</dt><dd>表の #ks-midashi-tsuki と裏の .ks-um-hi を出さない（src/dashboard/menu_soroe.css の末尾2行）</dd>
+<dt>戻すとき</dt><dd>「N-10-h 戻して」（design-1206 ee8e05b8 を戻す）</dd>
+</dl>
+<div class="pair"><figure><figcaption>今（表・業務効率化）</figcaption><img src="./mae_omote_ue.png" alt="今 表"></figure><figure><figcaption>案（表）</figcaption><img src="./ato8828_omote_ue.png" alt="案 表"></figure><figure><figcaption>今（裏）</figcaption><img src="./mae_ura_ue.png" alt="今 裏"></figure><figure><figcaption>案（裏）</figcaption><img src="./ato8828_ura_ue.png" alt="案 裏"></figure></div>
+</div></body></html>
