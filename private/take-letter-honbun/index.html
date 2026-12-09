@@ -292,6 +292,14 @@ section.blk [data-hako="6-4"] .kakera > .row,
 section.blk .hako .kn-card.kobako{max-width:none !important;margin-left:24px !important;margin-right:24px !important}
 section.blk .hako .kakera > .row:has(> .col.kobako) *:not(img):not(svg):not(figure),section.blk .hako .kakera > .row.kobako *:not(img):not(svg):not(figure){max-width:none !important}
 </style>
+<style id="moji-sen">/* 文の始まりの線を、入れ物の深さによらず赤の枠（箱）の端から 104 にそろえる（2026-12-09 Mits様「いれものに入れる度に赤枠の左から遠くなる、それがバラバラになる」）
+   箱に直に書いた文：箱の空き 32＋文の空き 72＝104。緑の中の文：緑の置き方 56＋緑の中の空き 48＝104 */
+section.blk .hako .t:not(.bangou):not(.bangou-ko), section.blk .hako .h{max-width:none !important;margin-left:72px !important;margin-right:72px !important}
+section.blk .hako .kobako .t:not(.bangou):not(.bangou-ko), section.blk .hako .kobako .h{margin-left:0 !important;margin-right:0 !important}
+section.blk .hako .kakera > .row.kobako:not(.tsuishin-kara), section.blk .hako .kakera > .row:not(.tsuishin-kara) > .col.kobako{padding-left:48px !important;padding-right:48px !important}
+section.blk .hako .kakera > .row.kobako:not(.tsuishin-kara) > .col, section.blk .hako .kakera > .row > .col.kobako > div{padding-left:0 !important;padding-right:0 !important}
+section.blk .hako .kakera > .row:has(> .col.kobako + .col.kobako) > .col.kobako + .col.kobako{padding-left:24px !important;padding-right:24px !important}
+</style>
 <style id="shuusei-iro">
 /* 修正の済み・未済を見る色（デザインは後で） */
 section.sec[data-joutai="mi"] *:not(.btn):not(.btn *):not(.bangou):not(.bangou *):not(img):not(.hako-iro):not(.mits-naosu):not(.mits-naosu *):not(.tsuishin-kara):not(.tsuishin-kara *):not(.gz-shisaku):not(.gz-shisaku *){background:transparent !important;background-color:transparent !important;box-shadow:none !important}
