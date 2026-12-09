@@ -888,7 +888,8 @@ document.addEventListener('DOMContentLoaded',function(){
   for(var a=w.parentElement;a&&a!==sec;a=a.parentElement){a.style.overflow='visible'}
   var want=sr.left+sr.width/2-t/2;
   w.style.maxWidth='none'; w.style.width=t+'px';
-  w.style.marginLeft=(want-r.left)+'px'; w.style.marginRight='0';
+  w.style.marginLeft='0'; w.style.marginRight='0';
+  var r2=w.getBoundingClientRect(); w.style.transform='translateX('+(want-r2.left)+'px)';
  });
  /* 一時的：小箱（箱の中の、自分の背景色を持つ囲い）を赤くして見つける（2026-12-09 Mits様「小箱があれば、一時的に背景を赤にして」） */
  document.querySelectorAll('.hako-koi').forEach(function(w){
