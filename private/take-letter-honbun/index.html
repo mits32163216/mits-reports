@@ -243,6 +243,20 @@ html{scroll-behavior:smooth}
 #kn-ichiran{scroll-margin-top:96px}
 @media (max-width:640px){.kn-card{grid-template-columns:1fr}.kn-card:nth-child(even) .kn-txt{order:0}.kn-txt{padding:20px}}
 </style>
+<style id="plan-hyou">/* すべてのプランの表（アプリの 設定 › すべてのプラン から写した・2026-12-09 Mits様「プランの一覧表をHTML用に作って適切な場所に入れて」） */
+.plan-waku{max-width:1080px;margin:0 auto;background:#ffffff;border-radius:6px;padding:32px;overflow-x:auto}
+.plan-dai{margin:0 0 16px;text-align:center;color:#004A7C;font-size:30px;font-weight:900}
+.plan-hyou{width:100%;border-collapse:collapse;font-size:16px;line-height:1.6;color:#1f2328}
+.plan-hyou th,.plan-hyou td{padding:12px 10px;border-bottom:1px solid #dde3ea;text-align:center;vertical-align:top}
+.plan-hyou th:first-child,.plan-hyou td:first-child{text-align:left;width:30%}
+.plan-hyou thead th{background:#F1F6FB;color:#004A7C;font-weight:700}
+.plan-hyou .sec td,.plan-hyou tr.sec td,.plan-hyou td.sec{background:#F5F6F6;font-weight:700;text-align:left}
+.plan-hyou .pk-sub,.plan-hyou small{display:block;font-size:13px;color:#5b616b;font-weight:400}
+.plan-hyou .pk-hyoujun{display:block;font-size:13px;color:#1a7f37;font-weight:700}
+.plan-hyou .pk-mitei{font-size:13px;color:#5b616b}
+.plan-hyou .nmark,.plan-hyou .ymark{color:#A8171B;font-weight:700}
+.plan-chuu{margin:12px 0 0;font-size:13px;line-height:1.7;color:#5b616b}
+</style>
 <style id="shuusei-iro">
 /* 修正の済み・未済を見る色（デザインは後で） */
 section.sec[data-joutai="mi"] *:not(.btn):not(.btn *):not(.bangou):not(.bangou *):not(img):not(.hako-iro):not(.mits-naosu):not(.mits-naosu *):not(.tsuishin-kara):not(.tsuishin-kara *):not(.gz-shisaku):not(.gz-shisaku *){background:transparent !important;background-color:transparent !important;box-shadow:none !important}
@@ -714,7 +728,41 @@ section.sec[data-block]{margin-bottom:0 !important}
 </section>
 <!-- ===== 区画：区画12 申込み・プラン ===== -->
 <section data-block="12" data-joutai="mi" class="sec" data-name="区画12 申込み・プラン" style="background:#fff0b3;padding:20px 20px;margin-bottom:0px">
-<div class="row" style=";gap:10px;margin-bottom:0px;"><div class="col" style="flex:12 1 0;"></div></div>
+<div class="row" style=";gap:10px;margin-bottom:0px;"><div class="col" style="flex:12 1 0;"><div class="plan-waku" data-name="すべてのプラン（アプリの 設定 › すべてのプラン から写した・2026-12-09 2.1.23）"><p class="plan-dai">すべてのプラン</p><table class="plan-hyou">
+          <thead>
+            <tr>
+              <th class="c0">できること</th>
+              <th><span class="pk-hd"></span>フリープラン<small>0円</small><span class="pk-sub"></span></th>
+              <th><span class="pk-hd"></span>竹<small>9,700円／月（税込）</small><span class="pk-hyoujun">標準</span><span class="pk-sub"></span></th>
+              <th><span class="pk-hd"></span>松<small>19,700円／月（税込）</small><span class="pk-sub"></span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th class="c0 sec" colspan="4">お金と契約</th></tr>
+            <tr><th class="c0">月々のお支払い</th><td>0円</td><td>9,700円（税込）</td><td>19,700円（税込）</td></tr>
+            <tr><th class="c0">竹の 30 日お試し<small>登録した日から数えます</small></th><td class="nmark">—</td><td><b>0円</b><small>竹の機能がすべて使えます。お申し込みのときにカードをお預かりします。31 日目から 9,700円（税込）を自動でお支払いいただきます（7 日前にお知らせします）</small></td><td class="pk-mitei">（未定）</td></tr>
+            <tr><th class="c0">やめかた</th><td><b>要りません</b><small>お支払いがありません</small></td><td><b>ご自身での解約が要ります</b><small>何もしないと 31 日目から請求が始まります</small></td><td><b>ご自身での解約が要ります</b><small>何もしないと 31 日目から請求が始まります</small></td></tr>
+            <tr><th class="c0">解約したあと、いつまで使えるか<sup>※2</sup></th><td class="nmark">—</td><td><b>次のお支払い日の前日まで</b></td><td><b>次のお支払い日の前日まで</b></td></tr>
+            <tr><th class="c0">解約したあとの姿<sup>※1</sup><small>竹の 30 日お試しのうちに止めた方も同じ</small></th><td class="nmark">—</td><td>フリープランに切り替わります</td><td>フリープランに切り替わります</td></tr>
+            
+            <tr><th class="c0 sec" colspan="4">AI-Mits に相談する</th></tr>
+            <tr><th class="c0"><b>FAST</b><small>汎用AIの一般的回答を<br>西田メソッドでアレンジ</small></th><td class="ymark">○</td><td class="ymark">○</td><td class="ymark">○</td></tr>
+            <tr><th class="c0"><b>NORMAL</b><small>西田メソッド（経営ノウハウ）に<br>照らした忠実な回答をします（既定）</small></th><td class="nmark">—</td><td class="ymark">○</td><td class="ymark">○</td></tr>
+            <tr><th class="c0"><b>DEEP</b><small>西田のコンサル蓄積から抽出した<br>実践切り分けノウハウで回答します</small></th><td class="nmark">—</td><td class="ymark">○</td><td class="ymark">○</td></tr>
+            <tr><th class="c0">相談の回数・時間</th><td class="pk-mitei">（未定）</td><td>制限なし</td><td>制限なし</td></tr>
+            <tr><th class="c0 sec" colspan="4">使える画面</th></tr>
+            <tr><th class="c0">会計<small>期首から先月まで／月次決算／今月／移動平均／STRAC ほか</small></th><td class="nmark">—</td><td class="ymark">○</td><td class="ymark">○</td></tr>
+            <tr><th class="c0">経営戦略<small>目標設定／経営カレンダー／PPM ほか</small></th><td class="nmark">—</td><td class="ymark">○</td><td class="ymark">○</td></tr>
+            <tr><th class="c0">マーケティング<small>お客さまを5つに分ける／顧客の推移 ほか</small></th><td class="nmark">—</td><td class="ymark">○</td><td class="ymark">○</td></tr>
+            <tr><th class="c0">業務効率化<small>仕事測定（FBAS）／3つの時給 ほか</small></th><td class="nmark">—</td><td class="ymark">○</td><td class="ymark">○</td></tr>
+            <tr><th class="c0">マネーフォワード／Stripe／UTAGE／CSV の取り込み</th><td class="nmark">—</td><td class="ymark">○</td><td class="ymark">○</td></tr>
+            <tr><th class="c0">数字の置き場<small>入れた数字も相談の記録も、お使いのパソコンの中だけ</small></th><td>同じ</td><td>同じ</td><td>同じ</td></tr>
+            <tr><th class="c0"><b>管理者権限</b><small>他の人（クライアント）のコンサルに使える</small></th><td class="nmark">—</td><td class="nmark">—</td><td class="ymark">○</td></tr>
+            <tr><th class="c0 sec" colspan="4">学ぶ</th></tr>
+            <tr><th class="c0">学び（このアプリの中）</th><td class="nmark">—</td><td class="ymark">○</td><td class="ymark">○</td></tr>
+            <tr><th class="c0">The Library の教材</th><td class="nmark">—</td><td class="ymark">○</td><td class="ymark">○</td></tr>
+          </tbody>
+        </table><p class="plan-chuu">※1 解約したあと（竹の 30 日お試しのうちに止めた方を含む）は、フリープランに切り替わります。入れた数字はそのまま残ります。何もしなければ 31 日目から竹が続きます。フリープランで使えるのは AI-Mits の FAST だけです（WEB版もアプリも同じ）。</p><p class="plan-chuu">※2 解約したその日に切れるのではありません。30 日を過ぎて毎月お支払いいただいている方が月の途中で解約された場合は、次のお支払い日の前日までそのプランのまま使えます。</p></div></div></div>
 </section>
 <!-- ===== 区画：勝ちパターン設計図 結び（申込みの言葉・署名） ===== -->
 <section data-block="結び" data-joutai="mi" class="sec kurai-moto" data-name="勝ちパターン設計図 結び（申込みの言葉・署名）" style="background:#fff8d6;padding:20px 40px;margin-bottom:0px">
