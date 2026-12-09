@@ -328,6 +328,10 @@ section.blk .hako .qa.midori-nashi{padding-top:16px !important;padding-bottom:16
 <style id="hako-nashi">/* 文字を囲っていたオレンジ・茶の箱を外して箱に直に書く。文字の大きさ・太さ・書体はそのまま（2026-12-09 Mits様「オレンジ、？茶？　の箱も入っている必然性無い、フォントとサイズだけ守ってそとに出して」） */
 section.blk .hako .hako-nashi{background:transparent !important;background-color:transparent !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;padding-left:0 !important;padding-right:0 !important}
 </style>
+<style id="kachi-nuri-nashi">/* 6-4 価値の合計の表だけ、緑の枠の中の背景の塗りを外す。白だった文字は読めるように紺にする（2026-12-09 Mits様「添付の部分だけ、緑枠の中の背景塗り解除して」） */
+section.blk [data-hako="6-4"] .kobako{background:transparent !important;background-color:transparent !important}
+section.blk [data-hako="6-4"] .kobako span[style*="color:#ffffff"]:not([style*="background"]), section.blk [data-hako="6-4"] .kobako p[style*="color:#ffffff"]{color:#004A7C !important}
+</style>
 <style id="shuusei-iro">
 /* 修正の済み・未済を見る色（デザインは後で） */
 section.sec[data-joutai="mi"] *:not(.btn):not(.btn *):not(.bangou):not(.bangou *):not(img):not(.hako-iro):not(.mits-naosu):not(.mits-naosu *):not(.tsuishin-kara):not(.tsuishin-kara *):not(.gz-shisaku):not(.gz-shisaku *){background:transparent !important;background-color:transparent !important;box-shadow:none !important}
