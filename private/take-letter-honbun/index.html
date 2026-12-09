@@ -866,9 +866,9 @@ document.addEventListener('DOMContentLoaded',function(){
    var m=(el.textContent||'').match(/^\s*(\d+)(?:-(\d+))?/); if(!m) return;
    if(!m[2]){blk=m[1];k=0;return;}
    if(m[1]!==blk){blk=m[1];k=0;} k++;
-   if(k%2===1||!c) return;
+   if(!c) return; var col=(k%2===1)?'#E6F0FA':c;
    var w=document.createElement('div'); w.className='hako-koi';
-   w.style.cssText='background:'+c+';border-radius:6px;padding:16px;margin:0 0 8px';
+   w.style.cssText='background:'+col+';border-radius:6px;padding:16px;margin:0 0 8px';
    el.parentNode.insertBefore(w,el);
    var x=el; while(x){var nx=x.nextElementSibling; w.appendChild(x); x=nx; if(x&&(x.matches('.bangou, .bangou-ko')||x.querySelector('.bangou, .bangou-ko'))) break;}
   });
