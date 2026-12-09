@@ -280,6 +280,11 @@ section.blk .kobako{background-color:#FF9C9C !important}
 /* 一時的：背景色を持つ要素（見出し・テキストなど）をオレンジにして小箱と見分ける（2026-12-09 Mits様「ではそれも色を付けて」） */
 section.blk .youso-iro{background-color:#FFC98A !important}
 </style>
+<style id="wakusen">/* 一時的：入れ物の枠線（2026-12-09 Mits様「ブロックには枠線濃い青で太線を3px　箱には枠線太線赤3px　小箱には濃い緑で太線3pxつけて」）。並びを動かさないよう内側の影で描く */
+section.blk{box-shadow:inset 0 0 0 3px #0B2E59 !important}
+section.blk > .hako{box-shadow:inset 0 0 0 3px #D62828 !important}
+section.blk .kobako{box-shadow:inset 0 0 0 3px #1B5E20 !important}
+</style>
 <style id="haba-betsu">body .hako-iro{background:transparent !important;padding:0 !important;margin:0 !important}</style>
 </head><body>
 <div class="page">
@@ -563,21 +568,5 @@ document.addEventListener('DOMContentLoaded',function(){
  });
 });
 </script>
-<script id="iremono-mieru">/* 一時的：箱の中の入れ物と要素を全部線で見せる（2026-12-09 Mits様「箱に直書き以外、全部なんらかのいれものを認識したいの！」「これらも、これら以外も　すべて」）
- 行＝赤の破線（太）／列＝緑の点線（太）／そのほかの入れ物＝紫の破線／要素（テキスト・見出し・画像・表・箇条書き）＝青の細い破線。 */
-document.addEventListener('DOMContentLoaded',function(){
- function sen(el,v){el.style.setProperty('outline',v,'important');el.style.setProperty('outline-offset','-2px','important')}
- document.querySelectorAll('section.blk .hako *').forEach(function(el){
-  if(el.matches('.kakera')||el.closest('.bangou,.bangou-ko')) return;
-  var c=' '+(el.getAttribute('class')||'')+' ', tag=el.tagName;
-  if(tag==='DIV'&&/ row /.test(c)) return sen(el,'3px dashed #D62828');
-  if(tag==='DIV'&&/ col /.test(c)) return sen(el,'3px dotted #1B8A4B');
-  if(tag==='DIV'&&!/ (t|h) /.test(c)&&el.querySelector(':scope > div, :scope > figure, :scope > table, :scope > img, :scope > ul')) return sen(el,'2px dashed #7B3FBF');
-  if((tag==='DIV'&&/ (t|h) /.test(c))||tag==='FIGURE'||tag==='TABLE'||tag==='UL'||tag==='OL'||(tag==='IMG'&&!el.closest('figure'))||(tag==='P'&&el.parentElement&&/ (kakera|col) /.test(' '+el.parentElement.className+' '))){
-   if(el.parentElement&&el.parentElement.closest('.t,.h,figure,table,ul,ol')&&!(/ (t|h) /.test(c))) return;
-   return sen(el,'1px dashed #2B6CB0');
-  }
- });
-});
-</script>
+
 </body></html>
