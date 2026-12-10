@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>レターの箱を整理する定型手順</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#ffffff;color:#1f2328;font-family:"Hiragino Sans",sans-serif;font-size:17px;line-height:1.85}main{max-width:1160px;margin:auto;padding:32px 24px 72px}a{color:#004A7C}h1{font-size:32px;line-height:1.5}h2{font-size:26px;border-bottom:2px solid #004A7C;padding-bottom:8px;margin-top:56px}h3{font-size:21px;margin-top:32px}table{border-collapse:collapse;width:100%;margin:24px 0;display:block;overflow-x:auto}th,td{border:1px solid #d5dde5;padding:12px 16px;text-align:left;vertical-align:top}th{background:#F5F6F6}blockquote{border-left:4px solid #004A7C;background:#F5F6F6;padding:8px 20px;margin:16px 0}pre{border:1px solid #d5dde5;background:#F5F6F6;padding:16px;overflow-x:auto;line-height:1.6;font-size:14px}code{overflow-wrap:anywhere}p,li,td{overflow-wrap:anywhere}nav{border:1px solid #d5dde5;padding:16px}@media(max-width:640px){main{padding:20px 16px}h1{font-size:26px}h2{font-size:23px}}</style></head><body><main><nav><a href="../">← 竹レターの完成の手順書</a><p>章へ移動：<a href="#s1">1</a> ／ <a href="#s2">2</a> ／ <a href="#s3">3</a> ／ <a href="#s4">4</a> ／ <a href="#s5">5</a> ／ <a href="#s6">6</a> ／ <a href="#s7">7</a> ／ <a href="#s8">8</a> ／ <a href="#s9">9</a></p></nav><h1>レターの箱を整理する定型手順</h1>
-<p>✅ 事前調査済み：指定の記録・道具・現行HTMLのCSSを読んだ範囲。画面の実測はこの作業では行っていません。</p>
+<p>✅ 事前調査済み：指定の記録・道具・現行HTMLのCSSを読んだ範囲。本文の文字サイズは8843の画面幅1400px・510pxでも確認しました。</p>
 <p>竹レターで決めた、ブロック・箱・小箱の呼び名、編集用の色、文字、幅、空きを、次のレターで順に適用するための手順です。本文の主張を変える作業と、入れ物を整える作業は、それぞれ依頼された範囲で行います。数値は現行の実物を優先し、過去の値と個別指定を併記しています。</p>
 <p>この手順の色分けと3pxの枠線は編集用です。お客様向けに仕上げるときの表示は別途決めます。</p>
 <h2 id="s1">1. 呼び名と番号を決め、中身の構成をそろえる</h2>
@@ -161,9 +161,9 @@
 <td><code>.youso-iro</code>。入れ物と要素を区別するため</td>
 </tr>
 <tr>
-<td>Mits様が直す所</td>
+<td>旧版の加筆表示（現在は解除）</td>
 <td>黄 <code>#fff176</code> と赤文字 <code>#d40000</code></td>
-<td><code>.mits-naosu</code>。AIが書いた所を示す。太さ900</td>
+<td><code>.mits-naosu</code>。旧版でAIが書いた所を示した太さ900の表示</td>
 </tr>
 <tr>
 <td>絵の試作</td>
@@ -211,7 +211,7 @@
 <li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_honbun_20261207/bangou_no_wariate.md</code></li>
 </ul>
 <h3>2-2. 声と価値の表の例外を適用する</h3>
-<p>声の箱14-1・14-2と、それぞれのブロックの題は赤枠と地を外し、透過にします。声内の小箱も枠・背景を外します。14-3「こんな方に向いています」はこの例外の対象にしません。6-4の表は小箱内の背景を外し、白い文字を紺に直します。「付く物と価値の合計」の小箱も背景を外します。現行CSSはそのブロックを <code>:has(&gt; [data-hako="6-5"])</code> で指定しているため、移動後は対象の中身と指定が合うかを確認します。</p>
+<p>お客様の声には枠線と背景を付け、顔写真と本文をまとめます。「付く物と価値の合計」以下の列には緑枠を付けません。6-4では品名と金額を表示し、6項目それぞれの内訳だけを「中身を見る」で開きます。開閉部分の背景は透明で、文字は対応する品名より1文字右から始めます。以下の引用は変更前の経緯です。</p>
 <p>Mits様の原文（2026-12-09 19:24:21 JST、会話記録 21668行）：</p>
 <blockquote>
 <p>声は赤枠取って</p>
@@ -229,172 +229,51 @@
 <p>添付の部分だけ、緑枠の中の背景塗り解除して</p>
 </blockquote>
 <p>暗い背景を明るくした後は、白い字が読めるかを確認します。<code>kurai-moto-ji</code> が <code>.kakera.kurai-moto</code> 内の背景と文字色を調べて濃い字へ変えるので、CSSだけでなく実行後の画面でも測ります。</p>
-<h2 id="s3">3. CSSを適用順に整理する</h2>
-<h3>3-1. 土台、文字、幅、構造、個別指定の順で適用する</h3>
-<p>元の <code>&lt;style&gt;</code>（id無し）に基本の行・列・ボタンと <code>.m8/.m11/.m13</code> の規則があります。次に以下の30個のid付きstyleが、この表の順で現行HTMLに入っています。同じ順で引き継ぎ、今回必要な構造と対象番号へ合わせます。全文は第8章に収録しました。</p>
+<h2 id="s3">3. 箱を直すとき、どのCSSを使うか</h2>
+<h3>3-1. 変えたいものから選ぶ</h3>
 <table>
 <thead>
 <tr>
-<th>順</th>
-<th>styleのid</th>
-<th>何を直すか</th>
+<th>変えたいもの</th>
+<th>8843で使う設定</th>
+<th>適用する場所</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1</td>
-<td><code>oboe</code></td>
-<td>内部の覚書を赤字24px・太さ900・行高1.5にする。</td>
+<td>本文の大きさ・行間</td>
+<td><code>--letter-body</code> と <code>--letter-body-leading</code>、共通クラス <code>.letter-text</code></td>
+<td>段落・箇条書き・特徴の説明・注記。本文は16px、太さ400、行高1.8。強調語も同じ大きさ。個々の文章にサイズを書かない。</td>
 </tr>
 <tr>
-<td>2</td>
-<td><code>jouchou</code></td>
-<td>冗長と見た所を覚書と同じ赤字で示す。</td>
+<td>大見出し・中見出し・小見出し</td>
+<td>ブロックの題は <code>.blk-dai</code>、中見出しの箱は <code>[data-subheading]</code>、箱内で独立した題は <code>.letter-box-title</code></td>
+<td>ブロックが変わる所にメインとサブ。箱を分けて話題を変える所には中見出し。本文内の短い項目名は左寄せ。サイズと寄せ方は第4章。</td>
 </tr>
 <tr>
-<td>3</td>
-<td><code>mits-naosu</code></td>
-<td>AIの加筆を黄色背景・赤字・太さ900で示す。ボタンの子は文字色の対象から外す。</td>
+<td>箱の幅・本文の書き始め</td>
+<td><code>haba-tenpo</code>、<code>iremono-dan</code>、<code>moji-sen</code></td>
+<td>全幅か本文幅かは入れ物で決める。同じ階層の本文は左端をそろえる。段落ごとに余白を足さない。</td>
 </tr>
 <tr>
-<td>4</td>
-<td><code>tsuishin-kara</code></td>
-<td>追伸から移した所を緑背景・赤字にし、内部の背景と影を外す。</td>
+<td>箱の背景・枠・番号</td>
+<td><code>kouzou</code>、<code>wakusen</code>、<code>dai-hako</code>、<code>hako-bangou-hidariue</code></td>
+<td>ブロック・箱・小箱を先に決める。左上の箱番号と、番号と同じ行の題はともに16px。</td>
 </tr>
 <tr>
-<td>5</td>
-<td><code>gz-shisaku-shirushi</code></td>
-<td>試作の絵を紫の点線と名前で示す。番号の飾りは上側に出す。</td>
+<td>特定の部品</td>
+<td>24機能は <code>kn-jump</code>、プラン表は <code>plan-hyou</code>、お客様の声は <code>koe-shashin</code>、価値の内訳は <code>value-breakdown-controls</code></td>
+<td>写真と文の割合、表の列幅、内訳の開閉など、その部品の中で効かせる。</td>
 </tr>
 <tr>
-<td>6</td>
-<td><code>haba-tenpo</code></td>
-<td>全幅、1080px・860px、ブロックと箱の題、暗い背景に対する文字色を設定する。</td>
-</tr>
-<tr>
-<td>7</td>
-<td><code>kn-jump</code></td>
-<td>24機能の一覧から飛ぶ先、左右2列の写真と説明、戻るリンクを整える。</td>
-</tr>
-<tr>
-<td>8</td>
-<td><code>plan-hyou</code></td>
-<td>すべてのプランの表の幅・罫線・列幅・文字を整える。</td>
-</tr>
-<tr>
-<td>9</td>
-<td><code>iremono-dan</code></td>
-<td>空きの値を統一し、白い本文の囲いを48pxにする。</td>
-</tr>
-<tr>
-<td>10</td>
-<td><code>kouzou</code></td>
-<td>ブロック・箱・小箱・背景のある要素の構造と編集用の色を設定する。</td>
-</tr>
-<tr>
-<td>11</td>
-<td><code>wakusen</code></td>
-<td>ブロック濃青・箱赤・小箱濃緑の3pxの内側の影を付ける。</td>
-</tr>
-<tr>
-<td>12</td>
-<td><code>aki-6-1</code></td>
-<td>小箱の外側を24pxにして箱の端から56pxにする。追伸由来を除く。</td>
-</tr>
-<tr>
-<td>13</td>
-<td><code>moji-sen</code></td>
-<td>直書きの文と小箱内の文の始まりを、箱の端から104pxにそろえる。</td>
-</tr>
-<tr>
-<td>14</td>
-<td><code>midori-dasu</code></td>
-<td>11-1・11-3・12-1の中身全体を囲っていたカードの背景・影・空きを外す。</td>
-</tr>
-<tr>
-<td>15</td>
-<td><code>dai-touitsu</code></td>
-<td>長いブロックの題の行の長さをtext-wrap:balanceで整える。</td>
-</tr>
-<tr>
-<td>16</td>
-<td><code>plan-waku-dasu</code></td>
-<td>すべてのプランの表の白い入れ物を外す。</td>
-</tr>
-<tr>
-<td>17</td>
-<td><code>midori-aida</code></td>
-<td>空の行を隠し、小箱の間を32pxにする。5つの特徴の背景を外し濃い文字にする。</td>
-</tr>
-<tr>
-<td>18</td>
-<td><code>midori-nashi</code></td>
-<td>列を使う必要のない文字を箱に直書きする。質問の区切りの罫線は残す。</td>
-</tr>
-<tr>
-<td>19</td>
-<td><code>hako-nashi</code></td>
-<td>背景のある文字の囲いを外し、文字の大きさと太さを維持する。</td>
-</tr>
-<tr>
-<td>20</td>
-<td><code>kachi-nuri-nashi</code></td>
-<td>6-4の表の小箱の背景を透過にし、白い文字を紺に替える。</td>
-</tr>
-<tr>
-<td>21</td>
-<td><code>nakami-chikaku</code></td>
-<td>「中身を見る」の直前の下の空きを0にして、指す行に近付ける。</td>
-</tr>
-<tr>
-<td>22</td>
-<td><code>blk6-nuri-nashi</code></td>
-<td>6-5を直下に持つブロックの小箱の背景を透過にし、白い文字を紺に替える。</td>
-</tr>
-<tr>
-<td>23</td>
-<td><code>blk6-tsume</code></td>
-<td>同じ対象の項目間を8px、中の上下を16pxにする。6-4を除く。</td>
-</tr>
-<tr>
-<td>24</td>
-<td><code>koe-shashin</code></td>
-<td>14-1・14-2の写真を列いっぱいに広げ、写真:文を4:8にし、小箱の枠と地を外す。</td>
-</tr>
-<tr>
-<td>25</td>
-<td><code>dai-hako</code></td>
-<td>ブロックの題を赤枠の箱に入れ、題の下の余白を0にする。</td>
-</tr>
-<tr>
-<td>26</td>
-<td><code>sub-ichigyou</code></td>
-<td>サブコピーをwhite-space:nowrapで改行しない設定にする。</td>
-</tr>
-<tr>
-<td>27</td>
-<td><code>dai-7-ni-soroeru</code></td>
-<td>ブロックのメインを48px・行高1.3に固定する。</td>
-</tr>
-<tr>
-<td>28</td>
-<td><code>call-zenpuku</code></td>
-<td>1-0のターゲティングコールの左右の72pxを外し、箱内の全幅にする。</td>
-</tr>
-<tr>
-<td>29</td>
-<td><code>koe-akawaku-nashi</code></td>
-<td>声14-1・14-2と、そのブロックの題の赤枠・背景を外す。</td>
-</tr>
-<tr>
-<td>30</td>
-<td><code>hako-bangou-hidariue</code></td>
-<td>箱番号を左上8px・小さな11pxにして、直後の中身を上詰めにする。</td>
+<td>制作中の確認表示</td>
+<td><code>.oboe</code>、<code>.gz-shisaku</code>、<code>[data-review-subheading]</code></td>
+<td>内部の覚書、試作画像、検収対象の中見出しを見分けるために使う。本文の書式には含めない。</td>
 </tr>
 </tbody>
 </table>
-<p><code>haba-tenpo</code> の中には、同じ対象への複数の指定とスマホ用の指定があります。後から <code>iremono-dan</code>、構造用、個別用の規則が上書きします。例えばブロックの題の下48pxは、現在の題の箱内では <code>dai-hako</code> により0になります。古い値だけを拾って一括で戻しません。</p>
-<p>文字の書き換え道具を適用するなら、左上の小さな箱番号を付ける前に行います。全般の文字の決まりを適用した後、メイン48px・サブ24px・声の注16px・箱番号11pxをそれぞれの指定として確かめます。</p>
+<p><strong>5-2で番号の横の題だけが小さかった理由。</strong> 「学んだ見方を、自分の事業に当てる」は、番号と同じ要素に直接書かれています。旧版から残った <code>hako-bangou-hidariue</code> の <code>font-size:12px !important</code> がその行に効いていました。本文の段落を16pxにしても、この行には届きません。8843ではこの指定元を <code>var(--letter-body)</code> にそろえました。画面幅1400pxと510pxで、番号横の題14か所と、5-1・5-2の本文が16pxと表示されることを確認しています。</p>
+<p><strong>以前の30件の扱い。</strong> <code>mits-naosu</code>（黄地・赤字）と <code>koe-akawaku-nashi</code>（声の枠と地を外す）は旧版の指定です。現在の本文には黄色マーカーを付けず、声には枠と背景を使います。第8章には、8843に実在するCSSをHTMLの順で載せます。古い版を調べるとき、または同じ箇所に複数の指定が効いているときに参照してください。</p>
 <p>Mits様の原文（2026-12-09 15:41:55 JST、会話記録 14063行）：</p>
 <blockquote>
 <p>だんだん仕上げに入っていくので、まずはCSSで文字サイズと文字種類と、文字サイズの数をカウントして整えたい。</p>
@@ -414,66 +293,94 @@
 <li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_iremono.py</code></li>
 <li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_tsumiage_20261210/index.html</code></li>
 </ul>
-<h3>3-2. <code>!important</code> と指定の強さを維持する</h3>
+<h3>3-2. 同じ場所に複数の指定が効くとき</h3>
 <p>元HTMLのstyle属性に書かれた値より、幅・空き・枠・透過の共通設定を優先するために <code>!important</code> を使っています。番号の色には <code>:not(#z):not(#z)</code>、白い題の番号にはさらに <code>:not(#y)</code> があり、ほかの強い規則に負けないようにしています。これらは対象となる要素を足すためのidではありません。必要な対象に限定し、単にすべての指定へ <code>!important</code> を足す方法にはしません。</p>
-<p>例外を効かせるため、<code>koe-akawaku-nashi</code> は <code>dai-hako</code> より後、<code>hako-bangou-hidariue</code> は全体の末尾に置きます。図の試作のoutlineは、土台の全要素 <code>outline:0 !important</code> に消され得ます。styleの存在だけで表示が出たと判断せず、画面で調べます。</p>
+<p>Chromeで小さく見える文字そのものを選び、計算済みの font-size と、採用されたCSSの指定元を確かめます。番号の横の題、箇条書き、開いた内訳も対象です。親からの継承、対象に直接効く指定、スマホ幅の指定を順に見て、文字サイズはその用途の共通CSSで直します。</p>
 <h3>3-3. CSS以外の色の設定も残す</h3>
 <p>ブロック背景はHTMLのstyle属性、箱と題の交互の地はclassです。<code>kobako-css</code> は画面で背景を持つ行・列を調べて <code>.kobako</code> を付けます。<code>seisakuchuu-jump</code> は題ごとに飛ぶボタンを作り、上に固定し、飛び先の空きをボタンの高さ＋16pxにします。同じ番号のブロックが離れて出てくる場合も、題ごとに飛び先を作ります。製作終了時に外す対象として記録されています。</p>
 <h2 id="s4">4. 文字をそろえ、題と本文を区別する</h2>
-<h3>4-1. 一般の大きさ・太さ・書体をそろえる</h3>
+<h3>4-1. 文字は、読む人にとっての用途で決める</h3>
+<p>文章を続けて読む所は16px・通常の太さ・左寄せです。中央に置くのは、ブロックや箱を開く独立した題と、それに対になるサブコピーです。下の表は8843の実例です。</p>
 <table>
 <thead>
 <tr>
-<th>用途</th>
-<th>大きさ</th>
-<th>太さ・行高・寄せ方</th>
+<th>用途とレター内の例</th>
+<th>文字サイズ</th>
+<th>太さ</th>
+<th>行高</th>
+<th>寄せ方</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>ブロックのメイン</td>
+<td>大見出し・メイン「AI戦国時代で淘汰されるか？」</td>
 <td>48px</td>
-<td>strongの太さ900、行高1.3、中央。1行に入らなくても30pxへ自動縮小しない</td>
+<td>900</td>
+<td>1.3</td>
+<td>中央</td>
 </tr>
 <tr>
-<td>ブロックのサブ</td>
+<td>大見出し・サブ「AI時代の成長期は2年　倍かかっても4年」</td>
 <td>24px</td>
-<td>太さ700、行高1.7、中央。<code>sub-ichigyou</code> により改行しない</td>
+<td>700</td>
+<td>1.7</td>
+<td>中央。幅に合わせて折り返す</td>
 </tr>
 <tr>
-<td>一般の見出し</td>
-<td>30px</td>
-<td>見出し用900を使う規則。部分によって700が残るので対象の実物を見る</td>
+<td>中見出しの箱・メイン「自分の会社の数字が1画面で見える」</td>
+<td>最大36px</td>
+<td>900</td>
+<td>1.3</td>
+<td>中央。1行に収める。バッジを外し、上下の余白は各24px</td>
 </tr>
 <tr>
-<td>強調・箱の中の小見出し</td>
-<td>24px</td>
-<td>700または900。通常の小見出しは下16px、大きい見出しは下24pxという整理案を元に個別指定を優先する</td>
-</tr>
-<tr>
-<td>本文の基準</td>
-<td>20px</td>
-<td>400、通常左寄せ。実物に16pxの本文があるため、全文章を20pxにする決まりとはしない</td>
-</tr>
-<tr>
-<td>注・補足</td>
+<td>中見出しの箱・サブ「経営アプリの24機能」</td>
 <td>16px</td>
-<td>通常400。声の注も16pxで、サブの24px・700とは区別する</td>
+<td>400</td>
+<td>1.8</td>
+<td>中央</td>
 </tr>
 <tr>
-<td>小さな説明・印</td>
-<td>13px</td>
-<td>用途により400または700</td>
+<td>箱の題「会計ソフトからの取り込みと、AI-Mitsの答え方」「事実を見て、自分で判断する力を付けていきます。」</td>
+<td>22〜30px</td>
+<td>700</td>
+<td>1.5</td>
+<td>ともに中央。同じ <code>.letter-box-title</code> を使う</td>
 </tr>
 <tr>
-<td>編集用の箱番号</td>
-<td>11px（例外）</td>
-<td>700、行高1.4、左上。番号と一緒に出す題は12pxで同じ行</td>
+<td>本文途中の問い「お客様がAIで済ませた仕事の売上まで、来年の計画に入れていませんか？」</td>
+<td>24px</td>
+<td>700</td>
+<td>標準（normal）</td>
+<td>左</td>
+</tr>
+<tr>
+<td>引用の小見出し「『いちばん増えた経費は？』と聞いたときの実際の返事」</td>
+<td>20px</td>
+<td>700</td>
+<td>1.5</td>
+<td>左。直下に回答の原文を置く</td>
+</tr>
+<tr>
+<td>説明の項目名「あなたの毎日が、こう変わる」「ほかと違うところ」「できること」</td>
+<td>16px</td>
+<td>700</td>
+<td>標準（normal）</td>
+<td>左。続く説明は本文の書式</td>
+</tr>
+<tr>
+<td>本文・箇条書き・注記</td>
+<td>16px</td>
+<td>400</td>
+<td>1.8</td>
+<td>本文は左。見出しに添える注記はその見出しに合わせる</td>
 </tr>
 </tbody>
 </table>
-<p>一般の6種類は13/16/20/24/30/48px、太さは400/700/900です。基準の20pxに0.65/0.8/1/1.2/1.5/2.4を掛けています。書体はヒラギノ角ゴを優先し、実物のfont-familyは <code>"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif</code> です。「1種類」は優先書体の統一で、後続の代替書体を消す意味ではありません。</p>
-<p>本文の行高は現行の通常の <code>.t</code> に1.85などがあり、特徴の説明は1.8、機能の説明は1.7、写真の補足は1.6などです。全体を一律1.7へ変える指定は記録にありません。現行の8843には、組み直した箱1-1・1-5・2-1・2-3・2-5・7-1・15-1〜15-3や追加した9-1・7-4の文に18px・行高1.9、6-2の特徴3の追加文に17px・行高1.8もあります。これらは実物に残る一般値との差であり、17px・18pxを新しい共通の決まりとして採用した記録とはしません。中央に置くのはメイン・サブ・番号・機能名・表の数値など、文章と説明は左寄せを維持します。金額やボタンなど、既存の中央寄せはその対象のCSSを確認します。</p>
+<p><strong>書体。</strong> ヒラギノ角ゴを優先し、共通CSSから継承します。本文は <code>.letter-text</code> と <code>--letter-body</code> で指定します。本文内の一語を強調するときも大きさは本文と同じです。</p>
+<p><strong>幅で変わるのはどこか。</strong> Chromeで画面幅1400pxと510pxを比較すると、「自分の会社の数字が1画面で見える」は36pxと14.904px、「会計ソフトからの取り込みと、AI-Mitsの答え方」は30pxと22pxです。通常の本文と中見出しのサブはどちらの幅でも16pxです。</p>
+<p><strong>表以外の表示。</strong> 5-2などの箱番号と番号横の題は16px。6-4の項目名・金額・「中身を見る」・内訳も本文と同じ16pxです。内部向けの覚書は赤字24px・太さ900・行高1.5です。</p>
+<p>以下の引用には、現在の書式に整理する前の指示も含まれます。</p>
 <p>Mits様の原文（2026-12-09 19:16:05 JST、会話記録 21321行）：</p>
 <blockquote>
 <p>メインコピーやはり　48px　で</p>
@@ -566,7 +473,7 @@
 <li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_tsumiage_20261210/index.html</code></li>
 </ul>
 <h3>5-2. 2つの道具が変える値を区別する</h3>
-<p><code>take_letter_haba.py</code> は入力・出力の2つのパスを受けます。旧版の見た目に幅のCSSを追加し、済み・未済の塗り用 <code>shuusei-iro</code> を外し、題や箱へ <code>b番号</code> のidを付けます。入力に <code>haba-tenpo</code> が既にあれば幅のCSSを重ねず、<code>haba-betsu</code> を追加して <code>.hako-iro</code> の背景・空きだけを外します。この追加styleは生成物側のものなので、現行編集元の30個には含めません。</p>
+<p><code>take_letter_haba.py</code> は入力・出力の2つのパスを受けます。旧版の見た目に幅のCSSを追加し、済み・未済の塗り用 <code>shuusei-iro</code> を外し、題や箱へ <code>b番号</code> のidを付けます。入力に <code>haba-tenpo</code> が既にあれば幅のCSSを重ねず、<code>haba-betsu</code> を追加して <code>.hako-iro</code> の背景・空きだけを外します。この追加styleは生成物側にあるため、編集元と配信されたHTMLを区別します。</p>
 <p>幅の道具の初期値には、73pxの上下の空き、43px/64.5pxの白い囲いの空き、40pxのブロックの題、28pxの箱の題があります。現行編集元では文字整理と入れ物整理、後の個別指定で変わっています。次のレターに初期値をそのまま最終値として使いません。</p>
 <p><code>take_letter_iremono.py</code> は指定ファイルをその場で書き換えます。paddingとmarginのpxを0/8/16/24/32/48/72の近い値へ、emは20px換算して近い値へ変えます。同距離なら大きい方、負の値は符号を残します。角の丸みは0/3/6、50px以上と丸ボタンの50%などは維持します。max-widthは940px以上を1080px、600〜939pxを860px、600px未満は維持します。<code>min(100%,860px)</code>のような式の中の数字はこの幅変換の対象外です。</p>
 <p>この道具が変えるのはpadding・margin・丸み・指定形式に合うmax-widthです。gap、top、left、font-sizeまで自動でそろえる道具ではありません。試作の絵などのCSSが別ファイルなら、HTMLだけの書き換えではその内容は変わりません。</p>
@@ -663,7 +570,7 @@
 <p>同じ空きに見せるために、入れ子の数だけ左右paddingを加算しません。<code>moji-sen</code>では小箱の中の本文marginを0にし、直下の列のpaddingも0にします。横に2つ並ぶ小箱の2つ目の左右24px、声の写真の列などの個別指定も確認します。</p>
 <p>声の左の空きについては、台帳の2026-12-09 20:30「要確認 済み：#62」に、Mits様「#62　ok」→24のままとあります。編集元CSSの20と生成後24を区別してください。</p>
 <h3>6-2. 箱番号を左上にし、直後の中身を詰める</h3>
-<p>現行の <code>hako-bangou-hidariue</code> を最後に適用します。箱をposition:relative、padding-top32pxにし、直下の番号をposition:absolute・top8px・left8px、最大幅calc(100% - 16px)にします。番号は11px、横にある題は12px、flexで同じ行に左寄せ、nowrap、はみ出す題は省略します。直後の要素と、その先頭の子を3階層までmargin-top/padding-top0にします。番号と中身の重なりがないかを測ります。</p>
+<p><code>hako-bangou-hidariue</code> が、番号の行を箱の左上（上8px・左8px）に配置します。番号と横の題は16px、左寄せ、同じ行です。直後の要素と、その先頭の子を3階層までmargin-top/padding-top0にします。番号と中身の重なりがないかを測ります。</p>
 <p>Mits様の原文（2026-12-09 20:01:32 JST、会話記録 23198行）：</p>
 <blockquote>
 <p>1-1　のバッジ？アイコン？これを左上に小さくわかるように上詰めにしてすべて</p>
@@ -738,7 +645,7 @@
 <pre><code class="language-bash">python3 -m http.server 8843 --directory &quot;/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_tsumiage_local&quot;
 </code></pre>
 <h3>7-3. 道具の出力と画面の測定を分けて記録する</h3>
-<p>入れ物と文字の見張りを、調べたいHTMLの絶対パスを引数にしてそれぞれ実行し、コマンド・終了値・出力を残します。文字の見張りは13/16/20/24/30/48以外、太さ400/700/900以外、別の書体、font-size内のclamp/calc/min/maxを検出します。ただし現行の左上番号の11px・12pxに加え、加筆の17px・18pxもその許容値に含まれません。箱番号の個別指定を維持したまま、見張りが通ると報告しないでください。</p>
+<p>入れ物と文字の見張りを、調べたいHTMLの絶対パスを引数にしてそれぞれ実行し、コマンド・終了値・出力を残します。文字の見張りは13/16/20/24/30/48以外、太さ400/700/900以外、別の書体、font-size内のclamp/calc/min/maxを検出します。これは旧版の道具の許容値です。現在の本文の確認では、実際に表示された文字と第4章の用途を照合します。</p>
 <p>入れ物の見張りもCSSの文字列を調べる物で、画面の最終値を測る物ではありません。現行編集元の番号用2px/6pxや声の20pxなど、生成で丸められる値を検出します。落ちた出力はそのまま記録し、元の個別指定を消して済ませません。</p>
 <p>使う道具・参照する実物：</p>
 <ul>
@@ -747,7 +654,7 @@
 <li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_haba_kousin.sh</code></li>
 </ul>
 <p><code>take_letter_haba_kousin.sh</code>は手元生成の代わりに走らせません。ファイル同期の後にgit add・commit・push、外部への反映まで行う道具です。次のレターでも公開はその依頼を受けた際に担当が行います。今回の発注は文書作成までで、公開は参謀がまとめます。</p>
-<p>Chromeのサイドカーで担当が測る項目は次のとおりです。この発注ではChromeを使わず、測定項目を手順として記載しています。</p>
+<p>Chromeのサイドカーで担当が測る項目は次のとおりです。今回測った本文・番号横の題の結果は3-1に記載しました。</p>
 <table>
 <thead>
 <tr>
@@ -770,11 +677,11 @@
 </tr>
 <tr>
 <td>地の交互</td>
-<td>通常のブロック、題と箱を表示順で数え、同じ色の連続0。追伸の独自の地と声の透過は対象を分けて列挙</td>
+<td>通常のブロック、題と箱を表示順で数え、同じ色の連続0。追伸と声の個別の背景は対象を分けて列挙</td>
 </tr>
 <tr>
 <td>枠・透過</td>
-<td>ブロック3px・箱3px・小箱3pxの色。声は題と箱と小箱の枠・背景が外れているか</td>
+<td>ブロック3px・箱3px・小箱3pxの色。声には指定の枠線・背景が付き、価値一覧の列は緑枠が外れているか</td>
 </tr>
 <tr>
 <td>幅</td>
@@ -795,39 +702,190 @@
 </tbody>
 </table>
 <p>調査記録には幅1468pxで測った結果があります。同じ幅で比較する場合も、その回の画面幅を実測して添えます。上の0は次回確認する目標値で、今回達成したという報告ではありません。</p>
-<h2 id="s8">8. 現行のid付きstyle全文と参照原典</h2>
-<p>この全文は、実物の指定順と値を残すための参照です。第1〜7章に沿って構造と番号を決めてから適用します。style全文には過去の値を記したコメントと編集用の規則も含まれます。</p>
+<h2 id="s8">8. 8843のCSSと参照原典</h2>
+<p>この全文は、実物の指定順と値を残すための参照です。ここでの掲載順は編集元の記録です。新しいレターの作業順は第9章を参照してください。style全文には過去の値を記したコメントと編集用の規則も含まれます。</p>
 <p>使う道具・参照する実物：</p>
 <ul>
 <li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_tsumiage_20261210/index.html</code></li>
 </ul>
-<h3><code>oboe</code></h3>
+<h3>1. <code>idなし</code></h3>
+<pre><code class="language-css">*{box-sizing:border-box}
+body{margin:0;background:#e9ecef;font-family:&quot;Hiragino Sans&quot;,&quot;Hiragino Kaku Gothic ProN&quot;,&quot;Noto Sans JP&quot;,sans-serif;color:#333333}
+.note{background:#f5f6f8;border-bottom:1px solid #d8dce1;font-size:var(--letter-note);color:#5b616b;padding:8px 16px;text-align:center;line-height:1.7}
+.page{max-width:860px;margin:0 auto;background:#ffffff}
+.row{display:flex;align-items:stretch} .col{min-width:0}
+.t p,.h p{margin:0} .t ul{margin:0}
+.btn{display:inline-block;background:#E2421E;color:#ffffff;text-decoration:none;border-radius:6px;padding:16px 32px;box-shadow:0 4px 0 #a92f14;font-weight:700;line-height:1.5}
+.btn span{display:block} .btn .sub{font-weight:400;margin-top:8px}
+.acc&gt;div{padding:16px 16px}
+.mitsu &gt; .el-wrap::before{content:&quot;未決&quot;;display:inline-block;background:#c00000;color:#ffffff;font-size:.8em;font-weight:700;padding:0px 8px;border-radius:3px;margin:0 0 8px;letter-spacing:.1em;}
+.hdr, .hdr *{color:#ffffff;}
+.modal-content{border:0 !important;}
+*,*::before,*::after{outline:0 !important;outline-width:0 !important;}
+.chk ul li::before{content:&quot;\2714&quot;;color:#004A7C;font-weight:900;flex:0 0 auto;}
+@media (max-width:640px){.row{flex-wrap:wrap} .col{flex-basis:100% !important}}
+
+/* mock_kakaku_moushikomi_20261207 から */
+.m11 .band{background:#004A7C;border-radius:3px;color:#ffffff;font-size:24px;font-weight:700;text-align:center;padding:8px 8px;margin-bottom:16px}
+.m11 .card{background:#ffffff;border-radius:6px;padding:32px 24px;margin-bottom:16px}
+.m11 .card h2{margin:0 0 8px;text-align:center;color:#004A7C;font-size:30px;line-height:1.5}
+.m11 .card .lead{margin:0 0 16px;text-align:center;color:#333333;font-size:16px;line-height:1.8}
+.m11 .vt{border:1px solid #d5dde5;border-radius:6px;overflow:hidden}
+.m11 .vt .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 16px;border-top:1px solid #d5dde5;font-size:16px;line-height:1.55;color:#004A7C}
+.m11 .vt .r:first-child{border-top:none}
+.m11 .vt .r .k small{display:block;font-size:var(--letter-note);color:#5b616b;font-weight:400}
+.m11 .vt .r .v{font-weight:700;white-space:nowrap}
+.m11 .vt .r.sum{background:#eef3f8;font-weight:700}
+.m11 .price{margin:24px 0 8px;text-align:center}
+.m11 .price .was{font-size:20px;color:#5b616b;text-decoration:line-through}
+.m11 .price .arrow{font-size:20px;color:#5b616b;margin:0 8px}
+.m11 .price .now{font-size:30px;font-weight:900;color:#A8171B}
+.m11 .price .tax{font-size:16px;color:#A8171B;font-weight:700}
+.m11 .price-why{margin:8px 0 0;text-align:center;font-size:16px;line-height:1.8}
+.m11 .sarani{background:linear-gradient(135deg,#BFEFFF,#C9F2FF);border-radius:6px;padding:32px 16px 32px;margin-bottom:16px;text-align:center}
+.m11 .sarani .tag{display:inline-block;background:#ffffff;border:3px solid #004A7C;border-radius:6px;padding:8px 32px;color:#004A7C;font-weight:900;font-size:30px}
+.m11 .sarani .box{background:#ffffff;border:3px solid #F3C34A;border-radius:6px;max-width:860px;margin:16px auto 0;padding:16px 8px}
+.m11 .sarani .up{font-size:24px;font-weight:700;color:#222222;margin:0;padding-top:8px}
+.m11 .sarani .big{font-size:30px;font-weight:900;color:#E2421E;margin:0;line-height:1.5}
+.m11 .sarani .sub{font-size:16px;margin:0px 0 8px;line-height:1.7}
+.m11 .osusume{background:linear-gradient(135deg,#BFEFFF,#C9F2FF);border-radius:6px;padding:0 48px 32px;margin-bottom:16px}
+.m11 .osusume .top{background:#365F96;color:#ffffff;font-weight:700;text-align:center;padding:8px;font-size:20px;margin:0 -48px}
+.m11 .osusume .ttl{text-align:center;font-size:24px;font-weight:900;color:#004A7C;margin:24px 0 16px}
+.m11 .osusume p.i{background:#F2F2F2;margin:0 0 8px;padding:16px 16px;font-size:16px;line-height:1.7}
+.m11 .flow h3,.m11 .kakunin h3{margin:0 0 16px;text-align:center;color:#004A7C;font-size:24px}
+.m11 .steps{display:flex;gap:20px;background:#F4F8FA;padding:16px;border-radius:6px}
+.m11 .steps .s{flex:1 1 0;background:#ffffff;border:2px solid #333333;border-radius:6px;padding:16px 8px 16px;text-align:center}
+.m11 .steps .s .n{font-size:16px;font-weight:700;margin:0}
+.m11 .steps .s .b{font-size:30px;font-weight:700;color:#222222;margin:8px 0 8px;line-height:1.5}
+.m11 .steps .s .b.red{color:#A8171B}
+.m11 .steps .s .d{font-size:var(--letter-note);margin:0;line-height:1.6}
+.m11 .timeline{text-align:center;font-size:16px;color:#004A7C;font-weight:700;margin:16px 0 8px}
+.m11 .flow p.t{margin:8px 0 0;font-size:16px;line-height:1.8}
+.m11 .kakunin .sum{text-align:center;color:#004A7C;font-size:20px;font-weight:700;line-height:1.75;margin:0 0 16px}
+.m11 .kakunin ol{margin:0;padding:0;list-style:none;counter-reset:k}
+.m11 .kakunin li{counter-increment:k;border-top:1px solid #d5dde5;padding:16px 0 16px 48px;position:relative;font-size:16px;line-height:1.8}
+.m11 .kakunin li::before{content:counter(k);position:absolute;left:0;top:12px;width:1.6em;height:1.6em;border-radius:50%;background:#004A7C;color:#ffffff;font-size:var(--letter-note);font-weight:700;text-align:center;line-height:1.6em}
+.m11 .kakunin li b{color:#004A7C}
+.m11 .btnwrap{text-align:center;padding:24px 0 8px}
+.m11 .btn{display:inline-block;background:#E2421E;color:#ffffff;text-decoration:none;border-radius:6px;padding:16px 32px;box-shadow:0 4px 0 #a92f14;font-weight:700;line-height:1.5}
+.m11 .btn span{display:block;font-size:20px}
+.m11 .btn .sub{font-weight:400;font-size:var(--letter-note);margin-top:8px}
+@media (max-width:640px){.m11 .band{font-size:20px}
+.m11 .card{padding:24px 16px}
+.m11 .card h2{font-size:24px}
+.m11 .steps{flex-direction:column}
+.m11 .osusume{padding:0 16px 24px}
+.m11 .osusume .top{margin:0 -16px}
+.m11 .sarani .big{font-size:30px}
+.m11 .price .now{font-size:30px}}
+.m11 .band.b12{margin-top:8px}
+/* mock_faq_20261207 から */
+.m13 .band{background:#004A7C;border-radius:3px;color:#ffffff;font-size:24px;font-weight:700;text-align:center;padding:8px 8px}
+.m13 .lead{text-align:center;color:#004A7C;font-size:30px;font-weight:700;line-height:1.5;margin:0;padding:48px 0 24px}
+.m13 .group{color:#004A7C;font-size:16px;font-weight:700;letter-spacing:.08em;margin:24px 0 8px;padding-left:8px}
+.m13 .qa{background:#ffffff;border-radius:6px;margin-bottom:8px;padding:16px 24px}
+.m13 .qa .q{display:flex;gap:10px;color:#004A7C;font-size:20px;font-weight:700;line-height:1.55;margin:0}
+.m13 .qa .a{display:flex;gap:10px;font-size:16px;line-height:1.8;margin:8px 0 0}
+.m13 .qa .m{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;text-align:center;line-height:1.6em;font-size:16px;font-weight:700;margin-top:0px}
+.m13 .qa .q .m{background:#004A7C;color:#ffffff}
+.m13 .qa .a .m{background:#ffffff;color:#004A7C;border:2px solid #004A7C;line-height:1.45em}
+.m13 .qa .a b{color:#004A7C}
+@media (max-width:640px){.m13 .band{font-size:20px}
+.m13 .lead{font-size:24px;padding:32px 0 16px}
+.m13 .qa{padding:16px 16px}
+.m13 .qa .q{font-size:16px}
+.m13 .qa .a{font-size:16px}}
+
+/* mock_keiei_app_kukaku8_kansei_20261207 から */
+.m8 .row{background:#ffffff;border-radius:6px;margin-bottom:8px;overflow:hidden}
+.m8 .spacer{height:12px}
+.m8 .h-band{background:#0160A1;padding:8px 16px;color:#ffffff;font-size:20px;font-weight:700;line-height:1.6;margin:0}
+.m8 .pad20{padding:24px}
+.m8 .label{color:#8a8f96;font-size:var(--letter-note);font-weight:700;margin:0}
+.m8 .lead{color:#004A7C;font-size:16px;line-height:1.6;margin:0}
+.m8 .feat-head{padding:32px 24px 24px;text-align:center}
+.m8 .feat-head .top{font-size:24px;font-weight:700;color:#333333;line-height:1.5;margin:0}
+.m8 .feat-head .big{font-size:48px;font-weight:700;color:#64A2C2;line-height:1.5;margin:0}
+.m8 .feat{background:#64A2C2;border-radius:6px;padding:24px 48px;color:#ffffff}
+.m8 .feat .no{text-align:center;margin:0;font-size:16px;font-weight:700;line-height:1.7}
+.m8 .feat .no span{display:inline-block;border:1px solid #ffffff;padding:8px 16px}
+.m8 .feat h3{text-align:center;font-size:24px;font-weight:700;line-height:1.5;margin:16px 0 16px}
+.m8 .feat p.body,.m8 .feat p.a,.m8 .feat p.b,.m8 .feat .feat-intro p{margin:0;font-size:var(--letter-note);font-weight:400;line-height:1.8}
+.m8 .feat .feat-intro{padding:16px;margin:8px 0 16px}
+.m8 .feat .feat-intro p{margin-bottom:8px;text-align:left}
+.m8 .feat figure{margin:16px 0 0}
+.m8 .feat figure img{width:100%;height:auto;display:block;border-radius:6px;background:#ffffff}
+.m8 .feat figure.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m8 .feat figcaption{font-size:var(--letter-note);opacity:.9;margin-top:8px;text-align:center}
+.m8 .feat .baf-l{display:block;font-size:var(--letter-note);font-weight:700;margin:16px 0 4px}
+.m8 .new{background:#fff3a8;color:#1f2328;padding:0 0px}
+@media (max-width:640px){.m8 .h-band{font-size:16px}
+.m8 .lead{font-size:16px}
+.m8 .feat-head .top{font-size:20px}
+.m8 .feat-head .big{font-size:30px}
+.m8 .feat{padding:24px}
+.m8 .feat h3{font-size:20px}
+.m8 .feat figure.two{grid-template-columns:1fr}}
+.m8 .gap{height:40px}
+.m8 .ttl{text-align:center;color:#ffffff;font-weight:700;line-height:1.5;font-size:30px;margin:32px 0 24px}
+.m8 .ttl em{font-style:normal;color:#FFDE00}
+.m8 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.m8 .cell{background:#ffffff;border-radius:6px;text-align:center;color:#004A7C;font-weight:700;font-size:var(--letter-note);line-height:1.7;padding:16px 8px;display:flex;align-items:center;justify-content:center}
+.m8 .row.two{display:grid;grid-template-columns:1fr 1fr;background:#ffffff;border-radius:6px;overflow:hidden}
+.m8 .col{padding:24px}
+.m8 .col.pic{background:#004A7C;display:flex;flex-direction:column;justify-content:center}
+.m8 .col.pic img{width:100%;height:auto;display:block;border-radius:6px;background:#ffffff}
+.m8 .cap{color:#ffffff;font-size:var(--letter-note);opacity:.85;text-align:center;margin:8px 0 0}
+.m8 .kno{margin:0 0 16px;text-align:center;color:#ffffff;background:#004A7C;border-radius:3px;padding:8px;font-size:20px;line-height:1.7}
+.m8 .kname{margin:0 0 8px;color:#004A7C;font-weight:700;line-height:1.5;text-align:center;font-size:24px}
+.m8 .kb{margin:0 0 8px;color:#1f2328;font-weight:700;line-height:1.7;font-size:16px}
+.m8 .kf{margin:0;color:#333333;line-height:1.6;font-size:16px}
+@media (max-width:640px){.m8 .ttl{font-size:24px}
+.m8 .grid{grid-template-columns:repeat(2,1fr)}
+.m8 .row.two{grid-template-columns:1fr}
+.m8 .row.two .pic{order:2}
+.m8 .kname{font-size:20px}
+.m8 .kno{font-size:20px}}
+.m8 .cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.m8 .c4{display:flex;flex-direction:column;gap:12px}
+.m8 .c4h{background:#0160A1;color:#ffffff;font-weight:700;text-align:center;border-radius:6px;padding:8px 8px;font-size:16px}
+.m8 .c4h .new{background:#fff3a8;color:#1f2328}
+.m8 .c4 .cell{min-height:64px}
+@media (max-width:640px){.m8 .cols4{grid-template-columns:repeat(2,1fr)}}
+.m8 .cell .bn{display:block;font-size:var(--letter-note);font-weight:400;line-height:1.5;margin-top:8px;color:#1f2328}
+.m8 .cols4 .c4h{background:#0160A1;color:#ffffff;font-size:16px;letter-spacing:.06em;padding:16px 8px}
+.m8 .cols4 .cell{min-height:104px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px 8px;font-size:16px;line-height:1.5}
+.m8 .cols4 .cell .bn{display:block;font-size:var(--letter-note);font-weight:400;color:#333333;line-height:1.6;margin-top:8px;padding-top:8px;position:relative}
+.m8 .cols4 .cell .bn::before{content:&quot;&quot;;position:absolute;top:0;left:50%;width:24px;margin-left:-16px;border-top:2px solid #64A2C2}
+.m8 .cols4 .cell .bn{margin-top:0;padding-top:0;padding-bottom:8px;margin-bottom:8px}
+.m8 .cols4 .cell .bn::before{content:none}
+.m8 .cols4 .cell .bn::after{content:&quot;&quot;;position:absolute;bottom:0;left:50%;width:24px;margin-left:-16px;border-top:2px solid #64A2C2}
+.m8 .cols4 .cell .nm{display:block}
+.m8 .row{display:block}
+.bangou-wrap{margin-bottom:8px}
+</code></pre>
+<h3>2. <code>oboe</code></h3>
 <pre><code class="language-css">/* 内部向け・Mits様への覚書（2026-12-08 Mits様「内部向け、私への覚書は大きく赤字にして」） */
 body .oboe, body .oboe *{color:#d40000 !important;font-size:24px !important;font-weight:900 !important;line-height:1.5 !important}
 </code></pre>
-<h3><code>jouchou</code></h3>
+<h3>3. <code>jouchou</code></h3>
 <pre><code class="language-css">/* 冗長と見た所（2026-12-08 Mits様「リダンダント、冗長と言えるところを赤字でわざと大きくして」） */
 body .jouchou, body .jouchou *{color:#d40000 !important;font-size:24px !important;font-weight:900 !important;line-height:1.5 !important}
 </code></pre>
-<h3><code>mits-naosu</code></h3>
-<pre><code class="language-css">/* AI が入れた所＝Mits様が読んで直す所（2026-12-08 Mits様「AIが入れたところは黄色マーカーで赤字にしといて」） */
-body .mits-naosu{background:#fff176 !important;border-radius:3px}
-body .mits-naosu, body .mits-naosu *:not(.btn):not(.btn *){color:#d40000 !important;font-weight:900 !important}
-</code></pre>
-<h3><code>tsuishin-kara</code></h3>
+<h3>4. <code>tsuishin-kara</code></h3>
 <pre><code class="language-css">/* もとは追伸にあった所（2026-12-08 Mits様「もともと追伸にあったということがわかるように、背景を緑マーカーで赤字に」） */
 body .tsuishin-kara{background:#B9F0B0 !important;border-radius:6px}
 body .tsuishin-kara *:not(.bangou-ko):not(.bangou-ko *){background:transparent !important;background-color:transparent !important;box-shadow:none !important}
 body .tsuishin-kara *:not(.bangou-ko):not(.bangou-ko *){color:#d40000 !important}
 </code></pre>
-<h3><code>gz-shisaku-shirushi</code></h3>
+<h3>5. <code>gz-shisaku-shirushi</code></h3>
 <pre><code class="language-css">/* 画像の試作の印（2026-12-08・Gemini の試作を試しに入れた所） */
 body .gz-shisaku{position:relative;outline:3px dashed #7B3FE4;outline-offset:4px;margin:24px auto;max-width:860px;border-radius:6px}
-body .gz-shisaku::before{content:attr(data-gz);position:absolute;top:-16px;left:10px;background:#7B3FE4;color:#fff;font-size:13px;font-weight:700;padding:0px 8px;border-radius:6px;z-index:3}
+body .gz-shisaku::before{content:attr(data-gz);position:absolute;top:-16px;left:10px;background:#7B3FE4;color:#fff;font-size:var(--letter-note);font-weight:700;padding:0px 8px;border-radius:6px;z-index:3}
 body .gz-shisaku .gz-fuda{background:#A8171B !important;color:#fff !important}
 body .gz-shisaku .gz-dai{color:#004A7C !important}body .gz-shisaku .gz-dai.aka{color:#A8171B !important}
 </code></pre>
-<h3><code>haba-tenpo</code></h3>
+<h3>6. <code>haba-tenpo</code></h3>
 <pre><code class="language-css">/* 全幅・ブロック・小見出し・箱を TENPO PRO（https://tenpo-pro.jp/lp-2604-end/）に寄せた形（2026-12-09 Mits様「広くした方を採用しよう」） */
 body .page{max-width:none !important;background:transparent !important}
 body section.sec{padding:48px 24px !important}
@@ -872,7 +930,7 @@ body section.sec .row[style*=&quot;background:#ffffff&quot;]{padding:48px 72px !
 body section.sec .bangou.bangou-ko.midashi{background:#ffffff !important;border-radius:6px !important;padding:16px 16px 16px !important;margin:24px auto 16px !important;max-width:860px}
 body section.sec .bangou-ko.midashi &gt; span:first-child:not(#z):not(#z):not(#y){background:#004A7C !important;color:#ffffff !important}
 </code></pre>
-<h3><code>kn-jump</code></h3>
+<h3>7. <code>kn-jump</code></h3>
 <pre><code class="language-css">/* 24機能の一覧のマスを押すと、その機能の箱へ飛ぶ（2026-12-09 Mits様「店舗プロのように…一つ一つをクリックすると各機能にジャンプするように」・手本 https://tenpo-pro.jp/lp-2604-end/ の17機能） */
 html{scroll-behavior:smooth}
 .m8 a.cell.kn-ichi{text-decoration:none;cursor:pointer;transition:background .15s,transform .15s}
@@ -885,16 +943,16 @@ html{scroll-behavior:smooth}
 .kn-name{margin:0 0 8px;color:#004A7C;text-align:center;font-size:24px;font-weight:900;line-height:1.5}
 .kn-bn{margin:0 0 16px;color:#333333;font-size:20px;font-weight:700;line-height:1.7}
 .kn-data{margin:0 0 16px;color:#333333;font-size:16px;line-height:1.7}
-.kn-modoru{display:inline-block;color:#0160A1;font-size:13px;font-weight:700;text-decoration:none}
+.kn-modoru{display:inline-block;color:#0160A1;font-size:var(--letter-note);font-weight:700;text-decoration:none}
 .kn-pic{display:flex;align-items:center;justify-content:center;padding:24px;background:#F5F6F6}
 .kn-shashin{width:100%;min-height:200px;border:2px dashed #b8c4d0;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;color:#5b616b;font-size:16px;line-height:1.7}
 .kn-fig{margin:0;width:100%}
 .kn-fig img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-.kn-fig figcaption{margin:8px 0 0;text-align:center;color:#5b616b;font-size:13px;line-height:1.6}
+.kn-fig figcaption{margin:8px 0 0;text-align:center;color:#5b616b;font-size:var(--letter-note);line-height:1.6}
 #kn-ichiran{scroll-margin-top:72px}
 @media (max-width:640px){.kn-card{grid-template-columns:1fr}.kn-card:nth-child(even) .kn-txt{order:0}.kn-txt{padding:24px}}
 </code></pre>
-<h3><code>plan-hyou</code></h3>
+<h3>8. <code>plan-hyou</code></h3>
 <pre><code class="language-css">/* すべてのプランの表（アプリの 設定 › すべてのプラン から写した・2026-12-09 Mits様「プランの一覧表をHTML用に作って適切な場所に入れて」） */
 .plan-waku{max-width:1080px;margin:0 auto;background:#ffffff;border-radius:6px;padding:32px;overflow-x:auto}
 .plan-dai{margin:0 0 16px;text-align:center;color:#004A7C;font-size:30px;font-weight:900}
@@ -904,13 +962,13 @@ html{scroll-behavior:smooth}
 .plan-hyou th:not(:first-child),.plan-hyou td:not(:first-child){width:24%}
 .plan-hyou thead th{background:#F1F6FB;color:#004A7C;font-weight:700}
 .plan-hyou .sec td,.plan-hyou tr.sec td,.plan-hyou td.sec{background:#F5F6F6;font-weight:700;text-align:left}
-.plan-hyou .pk-sub,.plan-hyou small{display:block;font-size:13px;color:#5b616b;font-weight:400}
-.plan-hyou .pk-hyoujun{display:block;font-size:13px;color:#1a7f37;font-weight:700}
-.plan-hyou .pk-mitei{font-size:13px;color:#5b616b}
+.plan-hyou .pk-sub,.plan-hyou small{display:block;font-size:var(--letter-note);color:#5b616b;font-weight:400}
+.plan-hyou .pk-hyoujun{display:block;font-size:var(--letter-note);color:#1a7f37;font-weight:700}
+.plan-hyou .pk-mitei{font-size:var(--letter-note);color:#5b616b}
 .plan-hyou .nmark,.plan-hyou .ymark{color:#A8171B;font-weight:700}
-.plan-chuu{margin:16px 0 0;font-size:13px;line-height:1.7;color:#5b616b}
+.plan-chuu{margin:16px 0 0;font-size:var(--letter-note);line-height:1.7;color:#5b616b}
 </code></pre>
-<h3><code>iremono-dan</code></h3>
+<h3>9. <code>iremono-dan</code></h3>
 <pre><code class="language-css">/* 入れ物の段（2026-12-09 Mits様「#54 竹レターの入れ物を文字と同じ段でそろえる案　ｇ」）：ブロック 上下72 左右24／ブロックの題 下48／箱の題 上48 下24／白い札の題 24 32／白い本文の囲い 48 */
 body section.sec{padding:72px 24px !important}
 body section.sec .bangou:not(.bangou-ko){margin-bottom:48px !important}
@@ -921,7 +979,7 @@ body section.sec .bangou.bangou-ko.midashi{margin-top:48px !important;margin-bot
 body section.sec ul,body section.sec ol{padding-left:24px}
 @media (max-width:640px){body section.sec{padding:32px 16px !important}body .sec .row[style*=&quot;background:#ffffff&quot;]{padding:24px !important}}
 </code></pre>
-<h3><code>kouzou</code></h3>
+<h3>10. <code>kouzou</code></h3>
 <pre><code class="language-css">/* 入れ物の組み替え（2026-12-09 Mits様「整理して箱の構造を整えて」）：ブロック section.blk／ブロックの題 div.blk-dai／箱 div.hako／元の区画のかけら div.kakera／小箱 .kobako */
 section.blk &gt; .blk-dai, section.blk &gt; .hako{max-width:1080px;margin:0 auto 8px;box-sizing:border-box}
 section.blk &gt; .hako{border-radius:6px;padding:32px}
@@ -929,17 +987,17 @@ section.blk &gt; .hako.hako-a{background:#FFFFFF}
 section.blk &gt; .hako.hako-b{background:#E6F0FA}
 section.blk &gt; .hako.hako-jibun{padding:0}
 /* 一時的：小箱を赤くして見つける（2026-12-09 Mits様「小箱があれば、一時的に背景を赤にして」） */
-section.blk .kobako{background-color:#FF9C9C !important}
+section.blk .kobako:not(:where(#kn-ichiran + .hako *)){background-color:#FF9C9C !important}
 /* 一時的：背景色を持つ要素（見出し・テキストなど）をオレンジにして小箱と見分ける（2026-12-09 Mits様「ではそれも色を付けて」） */
 section.blk .youso-iro{background-color:#FFC98A !important}
 </code></pre>
-<h3><code>wakusen</code></h3>
+<h3>11. <code>wakusen</code></h3>
 <pre><code class="language-css">/* 一時的：入れ物の枠線（2026-12-09 Mits様「ブロックには枠線濃い青で太線を3px　箱には枠線太線赤3px　小箱には濃い緑で太線3pxつけて」）。並びを動かさないよう内側の影で描く */
 section.blk{box-shadow:inset 0 0 0 3px #0B2E59 !important}
 section.blk &gt; .hako{box-shadow:inset 0 0 0 3px #D62828 !important}
-section.blk .kobako{box-shadow:inset 0 0 0 3px #1B5E20 !important}
+section.blk:not(:where(#offer-value-total, #offer-value-total ~ section)) .kobako{box-shadow:inset 0 0 0 3px #1B5E20 !important}
 </code></pre>
-<h3><code>aki-6-1</code></h3>
+<h3>12. <code>aki-6-1</code></h3>
 <pre><code class="language-css">/* 緑の枠（小箱）はすべて同じ置き方：箱の端から左右 56（箱の空き 32＋外側の空き 24）。横に並ぶ小箱は、並び全体で 56（2026-12-09 Mits様「つまり、緑の枠はすべて同じ設定にして」）。追伸から動かした物（.tsuishin-kara）は除く */
 section.blk .hako .kakera &gt; .row.kobako:not(.tsuishin-kara),
 section.blk .hako .kakera &gt; .row:has(&gt; .col.kobako):not(.tsuishin-kara),
@@ -947,31 +1005,31 @@ section.blk [data-hako=&quot;6-4&quot;] .kakera &gt; .row,
 section.blk .hako .kn-card.kobako{max-width:none !important;margin-left:24px !important;margin-right:24px !important}
 section.blk .hako .kakera &gt; .row:has(&gt; .col.kobako) *:not(img):not(svg):not(figure),section.blk .hako .kakera &gt; .row.kobako *:not(img):not(svg):not(figure){max-width:none !important}
 </code></pre>
-<h3><code>moji-sen</code></h3>
+<h3>13. <code>moji-sen</code></h3>
 <pre><code class="language-css">/* 文の始まりの線を、入れ物の深さによらず赤の枠（箱）の端から 104 にそろえる（2026-12-09 Mits様「いれものに入れる度に赤枠の左から遠くなる、それがバラバラになる」）
    箱に直に書いた文：箱の空き 32＋文の空き 72＝104。緑の中の文：緑の置き方 56＋緑の中の空き 48＝104 */
 section.blk .hako .t:not(.bangou):not(.bangou-ko), section.blk .hako .h{max-width:none !important;margin-left:72px !important;margin-right:72px !important}
 section.blk .hako .kobako .t:not(.bangou):not(.bangou-ko), section.blk .hako .kobako .h{margin-left:0 !important;margin-right:0 !important}
-section.blk .hako .kakera &gt; .row.kobako:not(.tsuishin-kara), section.blk .hako .kakera &gt; .row:not(.tsuishin-kara) &gt; .col.kobako{padding-left:48px !important;padding-right:48px !important}
+section.blk .hako .kakera &gt; .row.kobako:not(.tsuishin-kara), section.blk .hako .kakera &gt; .row:not(.tsuishin-kara) &gt; .col.kobako{padding-left:var(--value-title-inset,48px) !important;padding-right:48px !important}
 section.blk .hako .kakera &gt; .row.kobako:not(.tsuishin-kara) &gt; .col, section.blk .hako .kakera &gt; .row &gt; .col.kobako &gt; div{padding-left:0 !important;padding-right:0 !important}
 section.blk .hako .kakera &gt; .row:has(&gt; .col.kobako + .col.kobako) &gt; .col.kobako + .col.kobako{padding-left:24px !important;padding-right:24px !important}
 </code></pre>
-<h3><code>midori-dasu</code></h3>
+<h3>14. <code>midori-dasu</code></h3>
 <pre><code class="language-css">/* 箱の中身そのもの（題と本文）を包んでいた入れ物を外し、箱に直に書く形にする（2026-12-09 Mits様「言っていること分かったら不適切に緑枠に入っているモノ出して　整理」）
    11-11 ここまでの中身を、1つずつ値段にすると／11-3 はじめの30日の流れ。中の物は文の線 104（箱の空き 32＋72）にそろえる */
 section.blk [data-hako=&quot;11-1&quot;] .card, section.blk [data-hako=&quot;11-3&quot;] .card, section.blk [data-hako=&quot;12-1&quot;] .card{background:transparent !important;border-radius:0 !important;padding:0 !important;box-shadow:none !important}
 section.blk [data-hako=&quot;11-1&quot;] .card &gt; *, section.blk [data-hako=&quot;11-3&quot;] .card &gt; *, section.blk [data-hako=&quot;12-1&quot;] .card &gt; *{margin-left:72px !important;margin-right:72px !important;max-width:none !important}
 </code></pre>
-<h3><code>dai-touitsu</code></h3>
+<h3>15. <code>dai-touitsu</code></h3>
 <pre><code class="language-css">/* ブロックの題は札の書き方1つにそろえる。長い題は行の長さをそろえて、最後の1字だけが次の行に落ちないようにする（2026-12-09 Mits様「ブロック分け終わったら、表示の仕方も統一」） */
 section.blk &gt; .blk-dai .bangou strong, section.blk &gt; .blk-dai .bangou strong span{text-wrap:balance}
 section.blk &gt; .blk-dai .bangou p{text-wrap:balance}
 </code></pre>
-<h3><code>plan-waku-dasu</code></h3>
+<h3>16. <code>plan-waku-dasu</code></h3>
 <pre><code class="language-css">/* 6. すべてのプランの表の白い入れ物を外し、箱に直に置く（2026-12-09 Mits様「同じレイヤーのコンテンツが違うレイヤーの入れ物に入れてしまっていたら、直す、全部」） */
 section.blk .hako .plan-waku{background:transparent !important;padding:0 !important;border-radius:0 !important}
 </code></pre>
-<h3><code>midori-aida</code></h3>
+<h3>17. <code>midori-aida</code></h3>
 <pre><code class="language-css">/* 緑の枠（小箱）と緑の枠の上下の間を 32 にそろえる。間に入っていた空の行は使わない（2026-12-09 Mits様「緑の枠と枠の↑↓の間隔もう少しあけて」）
    5つの特徴の緑の中の青い背景を外して黒文字にする（同日 Mits様「5つの特徴　の緑の中の入れ物のコンテンツの背景取って黒文字にして」） */
 section.blk .hako .kakera &gt; .row.aki-row{display:none !important}
@@ -980,75 +1038,283 @@ section.blk .hako .kakera &gt; .row:has(&gt; .col.kobako) &gt; .col.kobako{margi
 section.blk .hako .feat{background:transparent !important;color:#1F2328 !important}
 section.blk .hako .feat *{color:#1F2328 !important}
 </code></pre>
-<h3><code>midori-nashi</code></h3>
+<h3>18. <code>midori-nashi</code></h3>
 <pre><code class="language-css">/* 列を使う必然性のない文字は、緑の枠（小箱）から出して箱に直に書く。背景・枠・角の丸みを外し、文の始まりを赤の枠から 104 にそろえる（2026-12-09 Mits様「列を使う必然性のない文字、そとに出して」「これも緑にいれる必然性無い」） */
 section.blk .hako .midori-nashi{background:transparent !important;box-shadow:none !important;border:0 !important;border-radius:0 !important;padding-left:0 !important;padding-right:0 !important;margin-left:72px !important;margin-right:72px !important;max-width:none !important}
 section.blk .hako .midori-nashi .t, section.blk .hako .midori-nashi .h{margin-left:0 !important;margin-right:0 !important}
 section.blk .hako .qa.midori-nashi{padding-top:16px !important;padding-bottom:16px !important;margin-bottom:0 !important;border-bottom:1px solid #d5dde5 !important}
 </code></pre>
-<h3><code>hako-nashi</code></h3>
+<h3>19. <code>hako-nashi</code></h3>
 <pre><code class="language-css">/* 文字を囲っていたオレンジ・茶の箱を外して箱に直に書く。文字の大きさ・太さ・書体はそのまま（2026-12-09 Mits様「オレンジ、？茶？　の箱も入っている必然性無い、フォントとサイズだけ守ってそとに出して」） */
 section.blk .hako .hako-nashi{background:transparent !important;background-color:transparent !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;padding-left:0 !important;padding-right:0 !important}
 </code></pre>
-<h3><code>kachi-nuri-nashi</code></h3>
+<h3>20. <code>kachi-nuri-nashi</code></h3>
 <pre><code class="language-css">/* 6-4 価値の合計の表だけ、緑の枠の中の背景の塗りを外す。白だった文字は読めるように紺にする（2026-12-09 Mits様「添付の部分だけ、緑枠の中の背景塗り解除して」） */
 section.blk [data-hako=&quot;6-4&quot;] .kobako{background:transparent !important;background-color:transparent !important}
 section.blk [data-hako=&quot;6-4&quot;] .kobako span[style*=&quot;color:#ffffff&quot;]:not([style*=&quot;background&quot;]), section.blk [data-hako=&quot;6-4&quot;] .kobako p[style*=&quot;color:#ffffff&quot;]{color:#004A7C !important}
 </code></pre>
-<h3><code>nakami-chikaku</code></h3>
+<h3>21. <code>nakami-chikaku</code></h3>
 <pre><code class="language-css">/* 「中身を見る」をそれが指す行のすぐ下に付ける。緑の枠の下の空き 32 を、次に「中身を見る」が来る行では 0 にする（2026-12-09 Mits様「中身を見るが指しているモノから離れすぎている」） */
-section.blk .hako .kakera &gt; .row:has(+ .row &gt; .col &gt; details.acc){margin-bottom:0 !important}
-section.blk .hako .kakera &gt; .row:has(&gt; .col &gt; details.acc){margin-top:0 !important;margin-bottom:32px !important}
+section.blk .hako .kakera &gt; .row:has(+ .row &gt; .col &gt; .acc){margin-bottom:0 !important}
+section.blk .hako .kakera &gt; .row:has(&gt; .col &gt; .acc){margin-top:0 !important;margin-bottom:32px !important}
 </code></pre>
-<h3><code>blk6-nuri-nashi</code></h3>
+<h3>22. <code>blk6-nuri-nashi</code></h3>
 <pre><code class="language-css">/* ブロック6「付く物と価値の合計」だけ、緑の枠の中の背景の塗りを外す。白だった文字は読めるように紺にする（2026-12-09 Mits様「6　付く物と価値の合計　だけ　緑枠の背景塗り解除して」） */
 section.blk:has(&gt; [data-hako=&quot;6-5&quot;]) .kobako{background:transparent !important;background-color:transparent !important}
 section.blk:has(&gt; [data-hako=&quot;6-5&quot;]) .kobako span[style*=&quot;color:#ffffff&quot;]:not([style*=&quot;background&quot;]), section.blk:has(&gt; [data-hako=&quot;6-5&quot;]) .kobako p[style*=&quot;color:#ffffff&quot;]{color:#004A7C !important}
 </code></pre>
-<h3><code>blk6-tsume</code></h3>
+<h3>23. <code>blk6-tsume</code></h3>
 <pre><code class="language-css">/* ブロック6「付く物と価値の合計」の項目の緑の箱（6-4 の表は除く）を上下に詰める：箱と箱の間 32→8、箱の中の上下 24→16（2026-12-09 Mits様「付く物と価値の合計　の中のブレット形式の緑の箱は上下もっと詰めて」） */
 section.blk:has(&gt; [data-hako=&quot;6-5&quot;]) .hako:not([data-hako=&quot;6-4&quot;]) .kakera &gt; .row:has(&gt; .col.kobako){margin-bottom:8px !important}
 section.blk:has(&gt; [data-hako=&quot;6-5&quot;]) .hako:not([data-hako=&quot;6-4&quot;]) .col.kobako{padding-top:16px !important;padding-bottom:16px !important}
 </code></pre>
-<h3><code>koe-shashin</code></h3>
+<h3>24. <code>koe-shashin</code></h3>
 <pre><code class="language-css">/* 声（14-1・14-2）の顔写真を、写真の列の幅いっぱいに使う（180px 固定をやめる）（2026-12-09 Mits様「次は声　顔写真をできる限り列の1列最大に使いえるように緑枠内設定し直して」） */
 section.blk [data-hako=&quot;14-1&quot;] .kobako &gt; .col:first-child .img, section.blk [data-hako=&quot;14-2&quot;] .kobako &gt; .col:first-child .img{width:100% !important;padding:0 !important;margin:0 !important;text-align:left !important}
 section.blk .hako[data-hako=&quot;14-1&quot;] .kakera &gt; .row.kobako:not(.tsuishin-kara), section.blk .hako[data-hako=&quot;14-2&quot;] .kakera &gt; .row.kobako:not(.tsuishin-kara){padding-left:20px !important;padding-top:24px !important;padding-bottom:24px !important}
 section.blk [data-hako=&quot;14-1&quot;] .kobako &gt; .col:first-child img, section.blk [data-hako=&quot;14-2&quot;] .kobako &gt; .col:first-child img{width:100% !important;max-width:none !important;height:auto !important;display:block !important;margin:0 !important}
 section.blk .hako[data-hako=&quot;14-1&quot;] .kakera &gt; .row.kobako &gt; .col:first-child, section.blk .hako[data-hako=&quot;14-2&quot;] .kakera &gt; .row.kobako &gt; .col:first-child{flex:4 1 0 !important}
 section.blk .hako[data-hako=&quot;14-1&quot;] .kakera &gt; .row.kobako &gt; .col:nth-child(2), section.blk .hako[data-hako=&quot;14-2&quot;] .kakera &gt; .row.kobako &gt; .col:nth-child(2){flex:8 1 0 !important}
-section.blk .hako[data-hako=&quot;14-1&quot;] .kobako, section.blk .hako[data-hako=&quot;14-2&quot;] .kobako{background:transparent !important;background-color:transparent !important;box-shadow:none !important;border:0 !important}
+section.blk .hako[data-hako=&quot;14-1&quot;] .kobako, section.blk .hako[data-hako=&quot;14-2&quot;] .kobako{background:#fff !important;box-shadow:none !important;border:1px solid #d5dde5 !important}
 </code></pre>
-<h3><code>dai-hako</code></h3>
+<h3>25. <code>dai-hako</code></h3>
 <pre><code class="language-css">/* ブロックのいちばん大きいコピー（番号と題）を赤い枠の箱に入れる。地の色は箱と同じく上から交互（2026-12-09 Mits様「ブロックの一番大きなコピーを赤枠に入れて　たとえば 7　なぜ今（成長期の2年）　を一つの箱に入れる」）
    サブコピーの置き場（.sub-copy）は、文が入るまで灰色の仮の文字（同日「すべてのブロックヘッドコピーにサブコピーを付ける準備作業」） */
 section.blk &gt; .blk-dai{border-radius:6px;padding:32px;box-shadow:inset 0 0 0 3px #D62828 !important}
 section.blk &gt; .blk-dai.dai-a{background:#FFFFFF}
 section.blk &gt; .blk-dai.dai-b{background:#E6F0FA}
+section.blk &gt; .blk-dai[data-subheading]{padding-block:24px;--block-main-size:36px;text-align:center}
+section.blk &gt; .blk-dai[data-subheading] .bangou p{container-type:inline-size;text-align:center}
+section.blk &gt; .blk-dai[data-subheading] .bangou strong{
+  --block-main-size:min(36px, 3.6cqi);
+  white-space:nowrap;
+  transform:scaleX(.85);
+}
 section.blk &gt; .blk-dai .bangou:not(.bangou-ko){margin-bottom:0 !important}
 </code></pre>
-<h3><code>sub-ichigyou</code></h3>
+<h3>26. <code>sub-ichigyou</code></h3>
 <pre><code class="language-css">section.blk &gt; .blk-dai .sub-copy, section.blk &gt; .blk-dai .sub-copy p{white-space:nowrap}
 </code></pre>
-<h3><code>dai-7-ni-soroeru</code></h3>
+<h3>27. <code>dai-7-ni-soroeru</code></h3>
 <pre><code class="language-css">/* ブロックの題（ヘッド）とサブコピーの大きさ・行間を、全ブロックでブロック7 にそろえる：ヘッド 48px（同日 Mits様「メインコピーやはり　48px　で」）・行間 1.3、サブ 24px・太さ 700・行間 1.7（2026-12-09 Mits様「以降　7の　フォントサイズと行間設定　踏襲」） */
-body section.sec.blk &gt; .blk-dai .bangou:not(.bangou-ko) strong, body section.sec.blk &gt; .blk-dai .bangou:not(.bangou-ko) strong span{font-size:48px !important;line-height:1.3 !important}
+body section.sec.blk &gt; .blk-dai .bangou:not(.bangou-ko) strong, body section.sec.blk &gt; .blk-dai .bangou:not(.bangou-ko) strong span{font-size:var(--block-main-size,48px) !important;line-height:1.3 !important}
 </code></pre>
-<h3><code>call-zenpuku</code></h3>
+<h3>28. <code>call-zenpuku</code></h3>
 <pre><code class="language-css">/* 1-0 のタイトルコール・ターゲティングコールは箱の幅いっぱいに置く（文の始まりの線 104 の決まりの外）（2026-12-09 Mits様「全幅で収まるように入れて」） */
 section.blk .hako[data-hako=&quot;1-0&quot;] .t.sub-copy:not(.bangou):not(.bangou-ko){margin-left:0 !important;margin-right:0 !important;max-width:none !important}
 </code></pre>
-<h3><code>koe-akawaku-nashi</code></h3>
-<pre><code class="language-css">/* 声の箱（14-1・14-2）は赤い枠を外す（2026-12-09 Mits様「声は赤枠取って」） */
-section.blk &gt; .hako[data-hako=&quot;14-1&quot;], section.blk &gt; .hako[data-hako=&quot;14-2&quot;]{box-shadow:none !important;background:transparent !important;background-color:transparent !important}
-section.blk:has(&gt; .hako[data-hako=&quot;14-1&quot;]) &gt; .blk-dai, section.blk:has(&gt; .hako[data-hako=&quot;14-2&quot;]) &gt; .blk-dai{box-shadow:none !important;background:transparent !important;background-color:transparent !important}
-</code></pre>
-<h3><code>hako-bangou-hidariue</code></h3>
+<h3>29. <code>hako-bangou-hidariue</code></h3>
 <pre><code class="language-css">body section.blk &gt; .hako{position:relative !important;padding-top:32px !important}
-body section.blk &gt; .hako &gt; .t.bangou-ko{position:absolute !important;top:8px !important;left:8px !important;right:auto !important;margin:0 !important;padding:0 !important;max-width:calc(100% - 16px) !important;width:auto !important;background:transparent !important;border:0 !important;z-index:2;display:flex !important;align-items:center !important;justify-content:flex-start !important;text-align:left !important;font-size:12px !important;line-height:1.4 !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important}
-body section.blk &gt; .hako &gt; .t.bangou-ko span{display:inline-block !important;width:auto !important;font-size:11px !important;padding:2px 6px !important;margin:0 6px 0 0 !important;line-height:1.4 !important;flex:none !important}
+body section.blk &gt; .hako &gt; .t.bangou-ko{position:absolute !important;top:8px !important;left:8px !important;right:auto !important;margin:0 !important;padding:0 !important;max-width:calc(100% - 16px) !important;width:auto !important;background:transparent !important;border:0 !important;z-index:2;display:flex !important;align-items:center !important;justify-content:flex-start !important;text-align:left !important;font-size:var(--letter-body) !important;line-height:1.4 !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important}
+body section.blk &gt; .hako &gt; .t.bangou-ko span{display:inline-block !important;width:auto !important;font-size:var(--letter-note) !important;padding:2px 6px !important;margin:0 6px 0 0 !important;line-height:1.4 !important;flex:none !important}
 body section.blk &gt; .hako &gt; .t.bangou-ko + *{margin-top:0 !important}
 body section.blk &gt; .hako &gt; .t.bangou-ko + * &gt; :first-child, body section.blk &gt; .hako &gt; .t.bangou-ko + * &gt; :first-child &gt; :first-child, body section.blk &gt; .hako &gt; .t.bangou-ko + * &gt; :first-child &gt; :first-child &gt; :first-child{margin-top:0 !important;padding-top:0 !important}
+</code></pre>
+<h3>30. <code>monthly-consult-layout</code></h3>
+<pre><code class="language-css">#monthly-consult{margin:0 0 8px;background:#fff;border-radius:6px;padding:clamp(16px,3vw,32px);color:#243844}
+#monthly-consult &gt; div &gt; .letter-box-title{margin:0 0 16px}
+#monthly-consult .screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#monthly-consult .screen{padding:14px;background:#f3f7f9;border-top:3px solid #64a2c2}
+#monthly-consult h4{font-size:20px;color:#004a7c;margin:0 0 8px;line-height:1.5}
+#monthly-consult .screen p,#monthly-consult .next-action{margin:8px 0;line-height:1.7}
+#monthly-consult figure{margin:12px 0 0}
+#monthly-consult img{display:block;width:100%;height:auto}
+#monthly-consult figcaption{font-size:var(--letter-note);margin-top:5px}
+#monthly-consult blockquote{margin:16px 0 8px;padding:12px 16px;border-left:4px solid #004a7c;background:#eef3f8;font-size:18px;line-height:1.7}
+.offer-more &gt; h3{font-size:var(--letter-subhead);line-height:1.45}
+@media(max-width:720px){#monthly-consult .screens{grid-template-columns:1fr;gap:12px}}
+</code></pre>
+<h3>31. <code>idなし</code></h3>
+<pre><code class="language-css">#app-trial-intro .offer-includes{display:grid;gap:0;margin:0;background:white;color:#243844}
+#app-trial-intro .offer-includes&gt;div{display:grid;grid-template-columns:minmax(8em,auto) 1fr;gap:1em;padding:.65em .85em;text-align:left;border-bottom:1px solid #d5dde5;line-height:1.6}
+#app-trial-intro .offer-includes dt{font-weight:700;color:#004a7c}
+#app-trial-intro .offer-includes dd{margin:0}
+@media(max-width:600px){#app-trial-intro .offer-includes&gt;div{grid-template-columns:1fr;gap:.1em}}
+</code></pre>
+<h3>32. <code>idなし</code></h3>
+<pre><code class="language-css">#letter-opening{--opening-top:10px;box-sizing:border-box;padding:var(--opening-top) 16px 16px;text-align:center;color:#143f58;background:linear-gradient(180deg,#dbefef,#f5f8f8 76%);line-height:1.45}
+#letter-opening p,#letter-opening h1,#letter-opening h2{margin:0}
+#letter-opening .author{font-weight:700;font-size:clamp(15px,2vw,21px)}
+#letter-opening .offer-name{font-size:clamp(28px,4.6vw,62px);line-height:1.15;letter-spacing:-.035em;color:#004a7c}
+#letter-opening .offer-name &gt; span{display:inline-block}
+#letter-opening .edition{display:inline-block;margin:4px auto;padding:2px 12px;border-radius:999px;background:#004a7c;color:white;font-size:var(--letter-note);font-weight:700}
+#letter-opening .audience{font-size:clamp(14px,1.5vw,18px)}
+#letter-opening .video-recap{margin-top:8px;font-size:clamp(16px,2vw,23px)}
+#letter-opening .question{margin:8px auto 12px;font-weight:800;font-size:clamp(20px,2.6vw,32px);line-height:1.3;text-wrap:balance}
+#letter-opening .terms-card{max-width:740px;box-sizing:border-box;margin:auto;padding:12px 16px;background:white;border:1px solid #acc8ce;border-radius:8px}
+#letter-opening .terms-card h2{font-size:clamp(17px,1.8vw,22px)}
+#letter-opening .price{font-weight:bold;font-size:18px}
+#letter-opening .price strong{font-size:clamp(32px,4vw,48px);line-height:1.15;color:#004a7c}
+#letter-opening .renew{font-size:var(--letter-note)}
+#letter-opening .extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px auto 0}
+#letter-opening .extras p{padding:8px;background:#eef5f5;font-size:var(--letter-note);text-wrap:pretty}
+#letter-opening .extras strong{display:block;color:#004a7c;font-size:17px}
+#letter-opening .direct{margin:8px auto;font-weight:700}
+#letter-opening .direct strong{color:#004a7c;font-size:1.25em}
+#letter-opening .extras a{color:#004a7c;text-underline-offset:3px}
+#letter-opening .apply-now{color:#004a7c;font-size:var(--letter-note);font-weight:700}
+#letter-opening .apply-name{font-size:clamp(18px,2vw,26px);font-weight:750;margin-bottom:4px}
+#opening-refund-details{scroll-margin-top:120px}
+#opening-apply{min-width:min(100%,360px);box-sizing:border-box;max-width:100%;font-size:clamp(16px,2vw,21px);color:white;text-wrap:balance}
+.opening-line{margin:0;padding:16px;text-align:center;color:#004a7c;font-size:clamp(16px,2vw,20px);font-weight:700}
+@media(max-width:640px){
+ .seisakuchuu-jump{--jump-wrap:nowrap;--jump-align:flex-start;overflow-x:auto}
+ .seisakuchuu-jump &gt; *{flex:none}
+ #letter-opening{padding-inline:12px;line-height:1.32}
+ #letter-opening .offer-name{font-size:clamp(21px,5.6vw,28px);letter-spacing:-.05em}
+ #letter-opening .edition{margin-block:2px}
+ #letter-opening .question{font-size:19px;margin-block:6px}
+ #letter-opening .renew{font-size:var(--letter-note)}
+ #letter-opening .terms-card h2{font-size:16px}
+ #letter-opening .direct{font-size:var(--letter-note)}
+ #letter-opening .extras{margin-block-start:4px}
+ #letter-opening .extras strong{font-size:var(--letter-note)}
+ #letter-opening .terms-card{padding:8px}
+ #letter-opening .extras p{padding:4px;font-size:var(--letter-note)}
+ #letter-opening .extras strong{font-size:var(--letter-note)}
+ #opening-apply{padding:12px 16px}
+}
+</code></pre>
+<h3>33. <code>intro-offer-frame-layout</code></h3>
+<pre><code class="language-css">:is(#intro-offer-frame,#owner-question,.owner-question-part){max-width:1080px;box-sizing:border-box;margin:0 auto 16px;padding:clamp(18px,4vw,48px);border:3px solid #D62828;border-radius:6px;background:#fff;color:#232b32}
+:is(#intro-offer-frame,#owner-question,.owner-question-part) &gt; :is(h2,p){max-width:43em;margin:0 auto;padding:0;background:transparent;color:inherit;text-align:left;text-decoration:none;text-shadow:none}
+:is(#owner-question,.owner-question-part) &gt; :is(h2,p){font:400 clamp(16px,1.4vw,19px)/1.85 sans-serif}
+:is(#intro-offer-frame,#owner-question,.owner-question-part) &gt; h2{font-size:clamp(21px,2.2vw,28px);line-height:1.5;max-width:none}
+:is(#intro-offer-frame,#owner-question,.owner-question-part) &gt; p{max-width:none;margin-top:1em}
+
+/* 竹レターの文字設定。商品名と約束、読み進める本文、画面の注で使い分ける。 */
+:root {
+  --letter-title: 48px;
+  --letter-heading: 30px;
+  --letter-subhead: 24px;
+  --letter-body: 16px;
+  --letter-lead: 20px;
+  --letter-body-leading: 1.8;
+  --letter-note: 16px;
+  --letter-label: var(--letter-body);
+}
+#letter-opening .offer-name {font-size:var(--letter-title);font-weight:900}
+#letter-opening .question {max-width:30em;font-size:var(--letter-heading);font-weight:900;line-height:1.4;margin:12px auto 4px}
+#letter-opening .video-recap {max-width:34em;font-size:var(--letter-body);line-height:1.6;margin:0 auto 16px;text-wrap:balance}
+#letter-opening :is(.author,.audience,.direct,.renew,.extras strong) {font-size:var(--letter-note)}
+#letter-opening :is(.edition,.apply-now,.extras p) {font-size:var(--letter-note)}
+#letter-opening :is(.terms-card h2,.apply-name) {font-size:var(--letter-subhead);font-weight:700}
+#letter-opening .price, #letter-opening .direct strong, #opening-apply.btn {font-size:var(--letter-lead)}
+#letter-opening .price strong {font-size:var(--letter-title)}
+#intro-offer-frame &gt; h2 {font-size:var(--letter-title);font-weight:900;line-height:1.3;text-align:center;text-wrap:balance}
+#intro-offer-frame &gt; .opening-subcopy {max-width:29em;font-size:var(--letter-subhead);font-weight:700;line-height:1.7;text-align:center;text-wrap:balance}
+#intro-offer-frame &gt; p {max-width:34em}
+.letter-prose :is(p, ul, li),
+section.sec.blk &gt; [data-subheading] .sub-copy p {font-family:inherit;font-size:var(--letter-body);line-height:1.85}
+.letter-prose h3 {font-size:var(--letter-subhead)}
+.reserve-proof {max-width:680px;margin:24px auto 32px}
+.reserve-proof a {display:block}
+.reserve-proof img {display:block;width:100%;max-width:none;height:auto}
+.reserve-proof figcaption {margin-top:8px;font-size:var(--letter-note);line-height:1.6;text-align:left}
+@media(max-width:640px) {
+  #letter-opening .offer-name, #intro-offer-frame &gt; h2 {font-size:var(--letter-heading)}
+  #letter-opening .question {font-size:var(--letter-subhead)}
+  #letter-opening .video-recap {font-size:var(--letter-note)}
+  #letter-opening :is(.terms-card h2,.apply-name), #intro-offer-frame &gt; .opening-subcopy {font-size:var(--letter-lead)}
+  #intro-offer-frame .wide-break {display:none}
+  .reserve-proof {margin:16px auto 24px}
+}
+:is(#owner-question,.owner-question-part) &gt; figure{margin:1em auto;padding:0;max-width:43em}
+:is(#owner-question,.owner-question-part) &gt; figure img{display:block;max-width:100%;height:auto;margin:auto}
+</code></pre>
+<h3>34. <code>block-title-pair</code></h3>
+<pre><code class="language-css">section.sec.blk &gt; [data-subheading] .sub-copy p{font-weight:400;text-align:center;white-space:normal;text-wrap:balance}
+body section.sec.blk &gt; .blk-dai:not([data-subheading]) .sub-copy p{font-size:24px !important;font-weight:700;line-height:1.7;text-align:center;white-space:normal;text-wrap:balance}
+</code></pre>
+<h3>35. <code>opening-body-alignment</code></h3>
+<pre><code class="language-css">/* 通常幅は箱の端から104px。狭い画面では本文の幅を確保する。 */
+section.blk { --opening-text-inset: clamp(24px, 10vw, 104px); }
+:is(#intro-offer-frame,#owner-question,.owner-question-part) { padding-inline:calc(var(--opening-text-inset) - 3px); }
+:is(#intro-offer-frame,#owner-question,.owner-question-part) &gt; p { max-width:none; margin-inline:0; }
+section.blk &gt; .hako:is([data-hako=&quot;1-6&quot;],[data-hako=&quot;7-1&quot;],[data-hako^=&quot;15-&quot;]) { padding-inline:min(32px,var(--opening-text-inset)); }
+section.blk &gt; .hako:is([data-hako=&quot;1-6&quot;],[data-hako=&quot;7-1&quot;],[data-hako^=&quot;15-&quot;]) .kakera &gt; .t:not(.bangou):not(.bangou-ko) {
+  padding-inline:0 !important;
+  margin-inline:max(0px,calc(var(--opening-text-inset) - 32px)) !important;
+}
+</code></pre>
+<h3>36. <code>opening-title-and-concerns</code></h3>
+<pre><code class="language-css">#opening-story-title { display:block; width:100%; text-align:center; }
+body section.sec .bangou #opening-story-title &gt; span { display:inline-block; white-space:nowrap; font:inherit !important; letter-spacing:inherit; }
+@media(max-width:640px){
+  body section.sec.blk &gt; .blk-dai .bangou #opening-story-title { font-size:clamp(20px,5vw,30px) !important; }
+}
+#concerns-2-3 { margin-block:1.6em; }
+#concerns-2-3 h3 { margin:.35em 0 1em; }
+#concerns-2-3 figure { margin:1em auto; max-width:43em; }
+#concerns-2-3 img { display:block; max-width:100%; height:auto; margin:auto; }
+</code></pre>
+<h3>37. <code>idなし</code></h3>
+<pre><code class="language-css">.restored-copy{margin-block:1em}.restored-copy img{max-width:100%;height:auto}.restored-copy p{margin-block:.8em}
+/* 検収用：今回追加した中見出しの文字色 */
+body section.sec.blk &gt; .blk-dai[data-review-subheading] :is(.bangou strong,.sub-copy p){color:#b42324 !important}
+
+.trial-apply .btnwrap,.trial-related{text-align:center}
+.trial-apply .btnwrap p{max-width:640px;margin:0 auto 12px}
+.trial-apply .btnwrap p:last-child{margin:12px auto 0}
+
+.seisakuchuu-jump, .price-period, .owner-question-part small, .plan-hyou sup {font-size:var(--letter-note)}
+</code></pre>
+<h3>38. <code>letter-standard-text</code></h3>
+<pre><code class="language-css">/* 旧版の各ブロックより共通の本文書式を優先する。 */
+.letter-text,
+#value-breakdown .row :is(p, span, summary) {
+  font-family: inherit !important;
+  font-size: var(--letter-body) !important;
+  font-weight: 400 !important;
+  line-height: var(--letter-body-leading) !important;
+  letter-spacing: normal !important;
+}
+.letter-text :where(span:not(.m,.oboe), a, b, strong, em, small) {
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+</code></pre>
+<h3>39. <code>letter-box-headings</code></h3>
+<pre><code class="language-css">.letter-heading-group {padding:48px 0 24px}
+section.blk .letter-box-title {
+  margin:0;
+  color:#004a7c;
+  font-family:inherit;
+  font-size:clamp(22px,3vw,var(--letter-heading));
+  font-weight:700;
+  line-height:1.5;
+  text-align:center;
+}
+</code></pre>
+<h3>40. <code>value-breakdown-controls</code></h3>
+<pre><code class="language-css">#value-breakdown details:not([open]) &gt; :not(summary) {display:none}
+#value-breakdown {--value-title-inset:48px}
+#value-breakdown summary {
+  display:block;
+  position:relative;
+  list-style:none;
+  cursor:pointer;
+  background:transparent;
+  color:#1f2328;
+  border-radius:4px;
+  padding:8px 16px;
+  font:inherit;
+  font-size:var(--letter-body);
+  padding-inline-start:calc(var(--value-title-inset) + 1em);
+}
+#value-breakdown summary::-webkit-details-marker {display:none}
+#value-breakdown summary::before {
+  content:&quot;&quot;;
+  position:absolute;
+  inset-inline-start:var(--value-title-inset);
+  top:50%;
+  width:0;
+  height:0;
+  border-block:0.28em solid transparent;
+  border-inline-start:0.4em solid currentColor;
+  transform:translateY(-50%);
+}
+#value-breakdown details[open] &gt; summary::before {transform:translateY(-50%) rotate(90deg)}
 </code></pre>
 <h3>指定された原典</h3>
 <p>会話の引用は以下のjsonlのtype=user、message.contentのテキストから取り、UTCへ9時間足して記載しました。自動の要約・通知・別セッションの報告はMits様の直接の発言として引用していません。</p>
@@ -1069,10 +1335,10 @@ body section.blk &gt; .hako &gt; .t.bangou-ko + * &gt; :first-child, body sectio
 <li>採用版を決め、元のHTMLをkesu_maeに控え、別の版を作る。</li>
 <li>ブロック・箱・小箱・要素と番号を一覧にし、欠番を維持する。</li>
 <li>内容の構成で入れ物を直し、不要な二重の囲いを外す。</li>
-<li>文字の6種類・太さ・書体を整理し、メイン48px・サブ24px・注16pxを適用する。</li>
+<li>第4章の用途ごとに共通の文字設定を割り当てる。本文・注記・箱番号は16px。</li>
 <li>幅1080px・860px・全幅の対象を決める。</li>
 <li>空きと小箱56px・文の開始104pxをそろえる。</li>
-<li>地を交互にし、枠線・黄色の加筆・追伸の緑・声の透過を適用する。</li>
+<li>箱に対応する背景と枠を確認する。声・価値の内訳・制作中の確認表示は第2章と3-1を参照する。</li>
 <li>箱番号を左上にして、題と同じ行・中身の上詰めを適用する。</li>
 <li>別の生成先とポート・タブ名を用意し、道具の出力を記録する。</li>
 <li>担当がChromeのサイドカーで位置・画像・色・幅・文字を測り、変更記録を残す。</li>
