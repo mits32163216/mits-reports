@@ -1,0 +1,26 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow"><title>余裕度の線の右端の字を引く</title><style>
+:root{--bg:#ffffff;--card2:#f7f8fc;--line:#e3e6f0;--tx:#212529;--sub:#505461;--link:#1a5fd0;--f-body:17px;--f-note:13.6px;--f-num:20.4px;--r:6px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:var(--f-body);line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+.an{font-size:var(--f-note);color:var(--sub);margin:0 0 6px}
+h1{font-size:var(--f-num);font-weight:700;margin:0 0 18px}
+dl.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 18px;margin:0 0 26px;border-top:1px solid var(--line);padding-top:14px}
+dl.kv dt{color:var(--sub);font-size:var(--f-note)}
+dl.kv dd{margin:0}
+.pair{display:grid;grid-template-columns:1fr;gap:20px}
+.pair figure{margin:0}.pair figcaption{font-size:var(--f-note);font-weight:700;color:var(--sub);margin:0 0 8px}
+.pair img{width:100%;border:1px solid var(--line);border-radius:var(--r)}
+a{color:var(--link)}
+</style></head><body><div class="wrap">
+<p class="an">UI の教科書のモック ／ 2026-12-11 ／ 確認版 2.1.21 の日・ダッシュボード版の今（8828）で見た ／ ダッシュボード版に入れた</p>
+<h1>お金の TOP：余裕度の線の右端「余裕度 9.2」を引く</h1>
+<dl class="kv">
+<dt>本の手法（ページ）</dt><dd>ニールセンの10原則 ⑧美的で最小限のデザイン（p179）・引き算</dd>
+<dt>今（場所・字）</dt><dd>表 › お金「月ごとの手元資金と余裕度」。同じ箱の中で 9.2 を3回言っている：大きな数字「9.2ヶ月」／下の文「あと9.2ヶ月暮らせます」／線の右端「余裕度 9.2」</dd>
+<dt>分け方</dt><dd>必要不可欠：大きな数字・折れ線・24ヶ月の点線／必要：下の文（現預金と税のつみたての内訳を言う）・目盛り／ない方がいい：線の右端「余裕度 9.2」（線は1本だけで題が余裕度・数は大きな数字と同じ）</dd>
+<dt>案</dt><dd>線の右端の字を出さない。字は src/tegoto_kari.js（触らないファイル）が描くので、src/tougou_nokori.js のお金の TOP の見た目の指定に1行足して隠す</dd>
+<dt>戻すとき</dt><dd>「N-10-i 戻して」（design-1206 92c81cbf を戻す）</dd>
+</dl>
+<div class="pair"><figure><figcaption>今</figcaption><img src="./mae_N-10-i.jpg" alt="今"></figure><figure><figcaption>案（ダッシュボード版に入った後）</figcaption><img src="./jissou_N-10-i.jpg" alt="案"></figure></div>
+</div></body></html>
