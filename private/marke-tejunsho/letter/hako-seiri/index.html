@@ -241,6 +241,11 @@
 </thead>
 <tbody>
 <tr>
+<td>文字色</td>
+<td>共通CSS <code>letter-text-colors</code></td>
+<td>同じ用途の近似色は一つにそろえ、色数を増やさない。文字ごとの色指定は避け、用途と色の対応は第4章を参照。</td>
+</tr>
+<tr>
 <td>本文の大きさ・行間</td>
 <td><code>--letter-body</code> と <code>--letter-body-leading</code>、共通クラス <code>.letter-text</code></td>
 <td>段落・箇条書き・特徴の説明・注記。本文は16px、太さ400、行高1.8。強調語も同じ大きさ。個々の文章にサイズを書かない。</td>
@@ -377,6 +382,7 @@
 </tr>
 </tbody>
 </table>
+<p><strong>文字色。</strong> 本文・注記・価値の内訳は濃いグレー（#333333）、見出し・リンクの青は紺（#004A7C）、価格の強調・検収用の赤はえんじ（#A8171B）、濃い背景に載せる文字は白（#FFFFFF）、プランの「標準」は緑（#1A7F37）。6-4では項目名・金額・月額の計算式・「中身を見る」・開いた内訳まで本文色でそろえます。</p>
 <p><strong>書体。</strong> ヒラギノ角ゴを優先し、共通CSSから継承します。本文は <code>.letter-text</code> と <code>--letter-body</code> で指定します。本文内の一語を強調するときも大きさは本文と同じです。</p>
 <p><strong>幅で変わるのはどこか。</strong> Chromeで画面幅1400pxと510pxを比較すると、「自分の会社の数字が1画面で見える」は36pxと14.904px、「会計ソフトからの取り込みと、AI-Mitsの答え方」は30pxと22pxです。通常の本文と中見出しのサブはどちらの幅でも16pxです。</p>
 <p><strong>表以外の表示。</strong> 5-2などの箱番号と番号横の題は16px。6-4の項目名・金額・「中身を見る」・内訳も本文と同じ16pxです。内部向けの覚書は赤字24px・太さ900・行高1.5です。</p>
@@ -710,64 +716,64 @@
 </ul>
 <h3>1. <code>idなし</code></h3>
 <pre><code class="language-css">*{box-sizing:border-box}
-body{margin:0;background:#e9ecef;font-family:&quot;Hiragino Sans&quot;,&quot;Hiragino Kaku Gothic ProN&quot;,&quot;Noto Sans JP&quot;,sans-serif;color:#333333}
-.note{background:#f5f6f8;border-bottom:1px solid #d8dce1;font-size:var(--letter-note);color:#5b616b;padding:8px 16px;text-align:center;line-height:1.7}
+body{margin:0;background:#e9ecef;font-family:&quot;Hiragino Sans&quot;,&quot;Hiragino Kaku Gothic ProN&quot;,&quot;Noto Sans JP&quot;,sans-serif;color:var(--letter-ink)}
+.note{background:#f5f6f8;border-bottom:1px solid #d8dce1;font-size:var(--letter-note);color:var(--letter-ink);padding:8px 16px;text-align:center;line-height:1.7}
 .page{max-width:860px;margin:0 auto;background:#ffffff}
 .row{display:flex;align-items:stretch} .col{min-width:0}
 .t p,.h p{margin:0} .t ul{margin:0}
-.btn{display:inline-block;background:#E2421E;color:#ffffff;text-decoration:none;border-radius:6px;padding:16px 32px;box-shadow:0 4px 0 #a92f14;font-weight:700;line-height:1.5}
+.btn{display:inline-block;background:#E2421E;color:var(--letter-white);text-decoration:none;border-radius:6px;padding:16px 32px;box-shadow:0 4px 0 #a92f14;font-weight:700;line-height:1.5}
 .btn span{display:block} .btn .sub{font-weight:400;margin-top:8px}
 .acc&gt;div{padding:16px 16px}
-.mitsu &gt; .el-wrap::before{content:&quot;未決&quot;;display:inline-block;background:#c00000;color:#ffffff;font-size:.8em;font-weight:700;padding:0px 8px;border-radius:3px;margin:0 0 8px;letter-spacing:.1em;}
-.hdr, .hdr *{color:#ffffff;}
+.mitsu &gt; .el-wrap::before{content:&quot;未決&quot;;display:inline-block;background:#c00000;color:var(--letter-white);font-size:.8em;font-weight:700;padding:0px 8px;border-radius:3px;margin:0 0 8px;letter-spacing:.1em;}
+.hdr, .hdr *{color:var(--letter-white);}
 .modal-content{border:0 !important;}
 *,*::before,*::after{outline:0 !important;outline-width:0 !important;}
-.chk ul li::before{content:&quot;\2714&quot;;color:#004A7C;font-weight:900;flex:0 0 auto;}
+.chk ul li::before{content:&quot;\2714&quot;;color:var(--letter-navy);font-weight:900;flex:0 0 auto;}
 @media (max-width:640px){.row{flex-wrap:wrap} .col{flex-basis:100% !important}}
 
 /* mock_kakaku_moushikomi_20261207 から */
-.m11 .band{background:#004A7C;border-radius:3px;color:#ffffff;font-size:24px;font-weight:700;text-align:center;padding:8px 8px;margin-bottom:16px}
+.m11 .band{background:#004A7C;border-radius:3px;color:var(--letter-white);font-size:24px;font-weight:700;text-align:center;padding:8px 8px;margin-bottom:16px}
 .m11 .card{background:#ffffff;border-radius:6px;padding:32px 24px;margin-bottom:16px}
-.m11 .card h2{margin:0 0 8px;text-align:center;color:#004A7C;font-size:30px;line-height:1.5}
-.m11 .card .lead{margin:0 0 16px;text-align:center;color:#333333;font-size:16px;line-height:1.8}
+.m11 .card h2{margin:0 0 8px;text-align:center;color:var(--letter-navy);font-size:30px;line-height:1.5}
+.m11 .card .lead{margin:0 0 16px;text-align:center;color:var(--letter-ink);font-size:16px;line-height:1.8}
 .m11 .vt{border:1px solid #d5dde5;border-radius:6px;overflow:hidden}
-.m11 .vt .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 16px;border-top:1px solid #d5dde5;font-size:16px;line-height:1.55;color:#004A7C}
+.m11 .vt .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 16px;border-top:1px solid #d5dde5;font-size:16px;line-height:1.55;color:var(--letter-navy)}
 .m11 .vt .r:first-child{border-top:none}
-.m11 .vt .r .k small{display:block;font-size:var(--letter-note);color:#5b616b;font-weight:400}
+.m11 .vt .r .k small{display:block;font-size:var(--letter-note);color:var(--letter-ink);font-weight:400}
 .m11 .vt .r .v{font-weight:700;white-space:nowrap}
 .m11 .vt .r.sum{background:#eef3f8;font-weight:700}
 .m11 .price{margin:24px 0 8px;text-align:center}
-.m11 .price .was{font-size:20px;color:#5b616b;text-decoration:line-through}
-.m11 .price .arrow{font-size:20px;color:#5b616b;margin:0 8px}
-.m11 .price .now{font-size:30px;font-weight:900;color:#A8171B}
-.m11 .price .tax{font-size:16px;color:#A8171B;font-weight:700}
+.m11 .price .was{font-size:20px;color:var(--letter-ink);text-decoration:line-through}
+.m11 .price .arrow{font-size:20px;color:var(--letter-ink);margin:0 8px}
+.m11 .price .now{font-size:30px;font-weight:900;color:var(--letter-red)}
+.m11 .price .tax{font-size:16px;color:var(--letter-red);font-weight:700}
 .m11 .price-why{margin:8px 0 0;text-align:center;font-size:16px;line-height:1.8}
 .m11 .sarani{background:linear-gradient(135deg,#BFEFFF,#C9F2FF);border-radius:6px;padding:32px 16px 32px;margin-bottom:16px;text-align:center}
-.m11 .sarani .tag{display:inline-block;background:#ffffff;border:3px solid #004A7C;border-radius:6px;padding:8px 32px;color:#004A7C;font-weight:900;font-size:30px}
+.m11 .sarani .tag{display:inline-block;background:#ffffff;border:3px solid #004A7C;border-radius:6px;padding:8px 32px;color:var(--letter-navy);font-weight:900;font-size:30px}
 .m11 .sarani .box{background:#ffffff;border:3px solid #F3C34A;border-radius:6px;max-width:860px;margin:16px auto 0;padding:16px 8px}
-.m11 .sarani .up{font-size:24px;font-weight:700;color:#222222;margin:0;padding-top:8px}
-.m11 .sarani .big{font-size:30px;font-weight:900;color:#E2421E;margin:0;line-height:1.5}
+.m11 .sarani .up{font-size:24px;font-weight:700;color:var(--letter-ink);margin:0;padding-top:8px}
+.m11 .sarani .big{font-size:30px;font-weight:900;color:var(--letter-red);margin:0;line-height:1.5}
 .m11 .sarani .sub{font-size:16px;margin:0px 0 8px;line-height:1.7}
 .m11 .osusume{background:linear-gradient(135deg,#BFEFFF,#C9F2FF);border-radius:6px;padding:0 48px 32px;margin-bottom:16px}
-.m11 .osusume .top{background:#365F96;color:#ffffff;font-weight:700;text-align:center;padding:8px;font-size:20px;margin:0 -48px}
-.m11 .osusume .ttl{text-align:center;font-size:24px;font-weight:900;color:#004A7C;margin:24px 0 16px}
+.m11 .osusume .top{background:#365F96;color:var(--letter-white);font-weight:700;text-align:center;padding:8px;font-size:20px;margin:0 -48px}
+.m11 .osusume .ttl{text-align:center;font-size:24px;font-weight:900;color:var(--letter-navy);margin:24px 0 16px}
 .m11 .osusume p.i{background:#F2F2F2;margin:0 0 8px;padding:16px 16px;font-size:16px;line-height:1.7}
-.m11 .flow h3,.m11 .kakunin h3{margin:0 0 16px;text-align:center;color:#004A7C;font-size:24px}
+.m11 .flow h3,.m11 .kakunin h3{margin:0 0 16px;text-align:center;color:var(--letter-navy);font-size:24px}
 .m11 .steps{display:flex;gap:20px;background:#F4F8FA;padding:16px;border-radius:6px}
 .m11 .steps .s{flex:1 1 0;background:#ffffff;border:2px solid #333333;border-radius:6px;padding:16px 8px 16px;text-align:center}
 .m11 .steps .s .n{font-size:16px;font-weight:700;margin:0}
-.m11 .steps .s .b{font-size:30px;font-weight:700;color:#222222;margin:8px 0 8px;line-height:1.5}
-.m11 .steps .s .b.red{color:#A8171B}
+.m11 .steps .s .b{font-size:30px;font-weight:700;color:var(--letter-ink);margin:8px 0 8px;line-height:1.5}
+.m11 .steps .s .b.red{color:var(--letter-red)}
 .m11 .steps .s .d{font-size:var(--letter-note);margin:0;line-height:1.6}
-.m11 .timeline{text-align:center;font-size:16px;color:#004A7C;font-weight:700;margin:16px 0 8px}
+.m11 .timeline{text-align:center;font-size:16px;color:var(--letter-navy);font-weight:700;margin:16px 0 8px}
 .m11 .flow p.t{margin:8px 0 0;font-size:16px;line-height:1.8}
-.m11 .kakunin .sum{text-align:center;color:#004A7C;font-size:20px;font-weight:700;line-height:1.75;margin:0 0 16px}
+.m11 .kakunin .sum{text-align:center;color:var(--letter-navy);font-size:20px;font-weight:700;line-height:1.75;margin:0 0 16px}
 .m11 .kakunin ol{margin:0;padding:0;list-style:none;counter-reset:k}
 .m11 .kakunin li{counter-increment:k;border-top:1px solid #d5dde5;padding:16px 0 16px 48px;position:relative;font-size:16px;line-height:1.8}
-.m11 .kakunin li::before{content:counter(k);position:absolute;left:0;top:12px;width:1.6em;height:1.6em;border-radius:50%;background:#004A7C;color:#ffffff;font-size:var(--letter-note);font-weight:700;text-align:center;line-height:1.6em}
-.m11 .kakunin li b{color:#004A7C}
+.m11 .kakunin li::before{content:counter(k);position:absolute;left:0;top:12px;width:1.6em;height:1.6em;border-radius:50%;background:#004A7C;color:var(--letter-white);font-size:var(--letter-note);font-weight:700;text-align:center;line-height:1.6em}
+.m11 .kakunin li b{color:var(--letter-navy)}
 .m11 .btnwrap{text-align:center;padding:24px 0 8px}
-.m11 .btn{display:inline-block;background:#E2421E;color:#ffffff;text-decoration:none;border-radius:6px;padding:16px 32px;box-shadow:0 4px 0 #a92f14;font-weight:700;line-height:1.5}
+.m11 .btn{display:inline-block;background:#E2421E;color:var(--letter-white);text-decoration:none;border-radius:6px;padding:16px 32px;box-shadow:0 4px 0 #a92f14;font-weight:700;line-height:1.5}
 .m11 .btn span{display:block;font-size:20px}
 .m11 .btn .sub{font-weight:400;font-size:var(--letter-note);margin-top:8px}
 @media (max-width:640px){.m11 .band{font-size:20px}
@@ -780,16 +786,16 @@ body{margin:0;background:#e9ecef;font-family:&quot;Hiragino Sans&quot;,&quot;Hir
 .m11 .price .now{font-size:30px}}
 .m11 .band.b12{margin-top:8px}
 /* mock_faq_20261207 から */
-.m13 .band{background:#004A7C;border-radius:3px;color:#ffffff;font-size:24px;font-weight:700;text-align:center;padding:8px 8px}
-.m13 .lead{text-align:center;color:#004A7C;font-size:30px;font-weight:700;line-height:1.5;margin:0;padding:48px 0 24px}
-.m13 .group{color:#004A7C;font-size:16px;font-weight:700;letter-spacing:.08em;margin:24px 0 8px;padding-left:8px}
+.m13 .band{background:#004A7C;border-radius:3px;color:var(--letter-white);font-size:24px;font-weight:700;text-align:center;padding:8px 8px}
+.m13 .lead{text-align:center;color:var(--letter-navy);font-size:30px;font-weight:700;line-height:1.5;margin:0;padding:48px 0 24px}
+.m13 .group{color:var(--letter-navy);font-size:16px;font-weight:700;letter-spacing:.08em;margin:24px 0 8px;padding-left:8px}
 .m13 .qa{background:#ffffff;border-radius:6px;margin-bottom:8px;padding:16px 24px}
-.m13 .qa .q{display:flex;gap:10px;color:#004A7C;font-size:20px;font-weight:700;line-height:1.55;margin:0}
+.m13 .qa .q{display:flex;gap:10px;color:var(--letter-navy);font-size:20px;font-weight:700;line-height:1.55;margin:0}
 .m13 .qa .a{display:flex;gap:10px;font-size:16px;line-height:1.8;margin:8px 0 0}
 .m13 .qa .m{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;text-align:center;line-height:1.6em;font-size:16px;font-weight:700;margin-top:0px}
-.m13 .qa .q .m{background:#004A7C;color:#ffffff}
-.m13 .qa .a .m{background:#ffffff;color:#004A7C;border:2px solid #004A7C;line-height:1.45em}
-.m13 .qa .a b{color:#004A7C}
+.m13 .qa .q .m{background:#004A7C;color:var(--letter-white)}
+.m13 .qa .a .m{background:#ffffff;color:var(--letter-navy);border:2px solid #004A7C;line-height:1.45em}
+.m13 .qa .a b{color:var(--letter-navy)}
 @media (max-width:640px){.m13 .band{font-size:20px}
 .m13 .lead{font-size:24px;padding:32px 0 16px}
 .m13 .qa{padding:16px 16px}
@@ -799,14 +805,14 @@ body{margin:0;background:#e9ecef;font-family:&quot;Hiragino Sans&quot;,&quot;Hir
 /* mock_keiei_app_kukaku8_kansei_20261207 から */
 .m8 .row{background:#ffffff;border-radius:6px;margin-bottom:8px;overflow:hidden}
 .m8 .spacer{height:12px}
-.m8 .h-band{background:#0160A1;padding:8px 16px;color:#ffffff;font-size:20px;font-weight:700;line-height:1.6;margin:0}
+.m8 .h-band{background:#0160A1;padding:8px 16px;color:var(--letter-white);font-size:20px;font-weight:700;line-height:1.6;margin:0}
 .m8 .pad20{padding:24px}
-.m8 .label{color:#8a8f96;font-size:var(--letter-note);font-weight:700;margin:0}
-.m8 .lead{color:#004A7C;font-size:16px;line-height:1.6;margin:0}
+.m8 .label{color:var(--letter-ink);font-size:var(--letter-note);font-weight:700;margin:0}
+.m8 .lead{color:var(--letter-navy);font-size:16px;line-height:1.6;margin:0}
 .m8 .feat-head{padding:32px 24px 24px;text-align:center}
-.m8 .feat-head .top{font-size:24px;font-weight:700;color:#333333;line-height:1.5;margin:0}
-.m8 .feat-head .big{font-size:48px;font-weight:700;color:#64A2C2;line-height:1.5;margin:0}
-.m8 .feat{background:#64A2C2;border-radius:6px;padding:24px 48px;color:#ffffff}
+.m8 .feat-head .top{font-size:24px;font-weight:700;color:var(--letter-ink);line-height:1.5;margin:0}
+.m8 .feat-head .big{font-size:48px;font-weight:700;color:var(--letter-navy);line-height:1.5;margin:0}
+.m8 .feat{background:#64A2C2;border-radius:6px;padding:24px 48px;color:var(--letter-white)}
 .m8 .feat .no{text-align:center;margin:0;font-size:16px;font-weight:700;line-height:1.7}
 .m8 .feat .no span{display:inline-block;border:1px solid #ffffff;padding:8px 16px}
 .m8 .feat h3{text-align:center;font-size:24px;font-weight:700;line-height:1.5;margin:16px 0 16px}
@@ -818,7 +824,7 @@ body{margin:0;background:#e9ecef;font-family:&quot;Hiragino Sans&quot;,&quot;Hir
 .m8 .feat figure.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .m8 .feat figcaption{font-size:var(--letter-note);opacity:.9;margin-top:8px;text-align:center}
 .m8 .feat .baf-l{display:block;font-size:var(--letter-note);font-weight:700;margin:16px 0 4px}
-.m8 .new{background:#fff3a8;color:#1f2328;padding:0 0px}
+.m8 .new{background:#fff3a8;color:var(--letter-ink);padding:0 0px}
 @media (max-width:640px){.m8 .h-band{font-size:16px}
 .m8 .lead{font-size:16px}
 .m8 .feat-head .top{font-size:20px}
@@ -827,19 +833,19 @@ body{margin:0;background:#e9ecef;font-family:&quot;Hiragino Sans&quot;,&quot;Hir
 .m8 .feat h3{font-size:20px}
 .m8 .feat figure.two{grid-template-columns:1fr}}
 .m8 .gap{height:40px}
-.m8 .ttl{text-align:center;color:#ffffff;font-weight:700;line-height:1.5;font-size:30px;margin:32px 0 24px}
-.m8 .ttl em{font-style:normal;color:#FFDE00}
+.m8 .ttl{text-align:center;color:var(--letter-white);font-weight:700;line-height:1.5;font-size:30px;margin:32px 0 24px}
+.m8 .ttl em{font-style:normal;color:var(--letter-white)}
 .m8 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-.m8 .cell{background:#ffffff;border-radius:6px;text-align:center;color:#004A7C;font-weight:700;font-size:var(--letter-note);line-height:1.7;padding:16px 8px;display:flex;align-items:center;justify-content:center}
+.m8 .cell{background:#ffffff;border-radius:6px;text-align:center;color:var(--letter-navy);font-weight:700;font-size:var(--letter-note);line-height:1.7;padding:16px 8px;display:flex;align-items:center;justify-content:center}
 .m8 .row.two{display:grid;grid-template-columns:1fr 1fr;background:#ffffff;border-radius:6px;overflow:hidden}
 .m8 .col{padding:24px}
 .m8 .col.pic{background:#004A7C;display:flex;flex-direction:column;justify-content:center}
 .m8 .col.pic img{width:100%;height:auto;display:block;border-radius:6px;background:#ffffff}
-.m8 .cap{color:#ffffff;font-size:var(--letter-note);opacity:.85;text-align:center;margin:8px 0 0}
-.m8 .kno{margin:0 0 16px;text-align:center;color:#ffffff;background:#004A7C;border-radius:3px;padding:8px;font-size:20px;line-height:1.7}
-.m8 .kname{margin:0 0 8px;color:#004A7C;font-weight:700;line-height:1.5;text-align:center;font-size:24px}
-.m8 .kb{margin:0 0 8px;color:#1f2328;font-weight:700;line-height:1.7;font-size:16px}
-.m8 .kf{margin:0;color:#333333;line-height:1.6;font-size:16px}
+.m8 .cap{color:var(--letter-white);font-size:var(--letter-note);opacity:.85;text-align:center;margin:8px 0 0}
+.m8 .kno{margin:0 0 16px;text-align:center;color:var(--letter-white);background:#004A7C;border-radius:3px;padding:8px;font-size:20px;line-height:1.7}
+.m8 .kname{margin:0 0 8px;color:var(--letter-navy);font-weight:700;line-height:1.5;text-align:center;font-size:24px}
+.m8 .kb{margin:0 0 8px;color:var(--letter-ink);font-weight:700;line-height:1.7;font-size:16px}
+.m8 .kf{margin:0;color:var(--letter-ink);line-height:1.6;font-size:16px}
 @media (max-width:640px){.m8 .ttl{font-size:24px}
 .m8 .grid{grid-template-columns:repeat(2,1fr)}
 .m8 .row.two{grid-template-columns:1fr}
@@ -848,14 +854,14 @@ body{margin:0;background:#e9ecef;font-family:&quot;Hiragino Sans&quot;,&quot;Hir
 .m8 .kno{font-size:20px}}
 .m8 .cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .m8 .c4{display:flex;flex-direction:column;gap:12px}
-.m8 .c4h{background:#0160A1;color:#ffffff;font-weight:700;text-align:center;border-radius:6px;padding:8px 8px;font-size:16px}
-.m8 .c4h .new{background:#fff3a8;color:#1f2328}
+.m8 .c4h{background:#0160A1;color:var(--letter-white);font-weight:700;text-align:center;border-radius:6px;padding:8px 8px;font-size:16px}
+.m8 .c4h .new{background:#fff3a8;color:var(--letter-ink)}
 .m8 .c4 .cell{min-height:64px}
 @media (max-width:640px){.m8 .cols4{grid-template-columns:repeat(2,1fr)}}
-.m8 .cell .bn{display:block;font-size:var(--letter-note);font-weight:400;line-height:1.5;margin-top:8px;color:#1f2328}
-.m8 .cols4 .c4h{background:#0160A1;color:#ffffff;font-size:16px;letter-spacing:.06em;padding:16px 8px}
+.m8 .cell .bn{display:block;font-size:var(--letter-note);font-weight:400;line-height:1.5;margin-top:8px;color:var(--letter-ink)}
+.m8 .cols4 .c4h{background:#0160A1;color:var(--letter-white);font-size:16px;letter-spacing:.06em;padding:16px 8px}
 .m8 .cols4 .cell{min-height:104px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px 8px;font-size:16px;line-height:1.5}
-.m8 .cols4 .cell .bn{display:block;font-size:var(--letter-note);font-weight:400;color:#333333;line-height:1.6;margin-top:8px;padding-top:8px;position:relative}
+.m8 .cols4 .cell .bn{display:block;font-size:var(--letter-note);font-weight:400;color:var(--letter-ink);line-height:1.6;margin-top:8px;padding-top:8px;position:relative}
 .m8 .cols4 .cell .bn::before{content:&quot;&quot;;position:absolute;top:0;left:50%;width:24px;margin-left:-16px;border-top:2px solid #64A2C2}
 .m8 .cols4 .cell .bn{margin-top:0;padding-top:0;padding-bottom:8px;margin-bottom:8px}
 .m8 .cols4 .cell .bn::before{content:none}
@@ -866,24 +872,24 @@ body{margin:0;background:#e9ecef;font-family:&quot;Hiragino Sans&quot;,&quot;Hir
 </code></pre>
 <h3>2. <code>oboe</code></h3>
 <pre><code class="language-css">/* 内部向け・Mits様への覚書（2026-12-08 Mits様「内部向け、私への覚書は大きく赤字にして」） */
-body .oboe, body .oboe *{color:#d40000 !important;font-size:24px !important;font-weight:900 !important;line-height:1.5 !important}
+body .oboe, body .oboe *{color:var(--letter-red) !important;font-size:24px !important;font-weight:900 !important;line-height:1.5 !important}
 </code></pre>
 <h3>3. <code>jouchou</code></h3>
 <pre><code class="language-css">/* 冗長と見た所（2026-12-08 Mits様「リダンダント、冗長と言えるところを赤字でわざと大きくして」） */
-body .jouchou, body .jouchou *{color:#d40000 !important;font-size:24px !important;font-weight:900 !important;line-height:1.5 !important}
+body .jouchou, body .jouchou *{color:var(--letter-red) !important;font-size:24px !important;font-weight:900 !important;line-height:1.5 !important}
 </code></pre>
 <h3>4. <code>tsuishin-kara</code></h3>
 <pre><code class="language-css">/* もとは追伸にあった所（2026-12-08 Mits様「もともと追伸にあったということがわかるように、背景を緑マーカーで赤字に」） */
 body .tsuishin-kara{background:#B9F0B0 !important;border-radius:6px}
 body .tsuishin-kara *:not(.bangou-ko):not(.bangou-ko *){background:transparent !important;background-color:transparent !important;box-shadow:none !important}
-body .tsuishin-kara *:not(.bangou-ko):not(.bangou-ko *){color:#d40000 !important}
+body .tsuishin-kara *:not(.bangou-ko):not(.bangou-ko *){color:var(--letter-red) !important}
 </code></pre>
 <h3>5. <code>gz-shisaku-shirushi</code></h3>
 <pre><code class="language-css">/* 画像の試作の印（2026-12-08・Gemini の試作を試しに入れた所） */
 body .gz-shisaku{position:relative;outline:3px dashed #7B3FE4;outline-offset:4px;margin:24px auto;max-width:860px;border-radius:6px}
-body .gz-shisaku::before{content:attr(data-gz);position:absolute;top:-16px;left:10px;background:#7B3FE4;color:#fff;font-size:var(--letter-note);font-weight:700;padding:0px 8px;border-radius:6px;z-index:3}
-body .gz-shisaku .gz-fuda{background:#A8171B !important;color:#fff !important}
-body .gz-shisaku .gz-dai{color:#004A7C !important}body .gz-shisaku .gz-dai.aka{color:#A8171B !important}
+body .gz-shisaku::before{content:attr(data-gz);position:absolute;top:-16px;left:10px;background:#7B3FE4;color:var(--letter-white);font-size:var(--letter-note);font-weight:700;padding:0px 8px;border-radius:6px;z-index:3}
+body .gz-shisaku .gz-fuda{background:#A8171B !important;color:var(--letter-white) !important}
+body .gz-shisaku .gz-dai{color:var(--letter-navy) !important}body .gz-shisaku .gz-dai.aka{color:var(--letter-red) !important}
 </code></pre>
 <h3>6. <code>haba-tenpo</code></h3>
 <pre><code class="language-css">/* 全幅・ブロック・小見出し・箱を TENPO PRO（https://tenpo-pro.jp/lp-2604-end/）に寄せた形（2026-12-09 Mits様「広くした方を採用しよう」） */
@@ -907,18 +913,18 @@ body .gz-2x2{gap:32px !important}
 body section.sec{padding:72px 24px !important}
 body section.sec .bangou{background:transparent !important;border:0 !important;margin:0 auto 48px !important}
 body section.sec .bangou p{display:flex !important;flex-direction:column;align-items:center;gap:14px;padding:0 !important}
-body section.sec .bangou p &gt; span:first-child{background:#004A7C !important;color:#ffffff !important;font-size:20px;font-weight:700 !important;padding:8px 24px !important;border-radius:3px !important;margin:0 !important;line-height:1.5}
-body section.sec .bangou strong, body section.sec .bangou strong span{color:#0160A1 !important;font-size:48px;font-weight:900;line-height:1.3;letter-spacing:.02em}
-body section.sec[style*=&quot;background:#004A7C&quot;] .bangou strong, body section.sec[style*=&quot;background:#004A7C&quot;] .bangou strong span{color:#ffffff !important}
-body section.sec[style*=&quot;background:#A8171B&quot;] .bangou strong, body section.sec[style*=&quot;background:#A8171B&quot;] .bangou strong span{color:#ffffff !important}
-body section.sec[style*=&quot;background:#004A7C&quot;] .bangou p &gt; span:first-child{background:#ffffff !important;color:#004A7C !important}
-body section.sec[style*=&quot;background:#A8171B&quot;] .bangou p &gt; span:first-child{background:#ffffff !important;color:#A8171B !important}
-body section.sec .bangou-ko{background:transparent !important;border:0 !important;text-align:center !important;font-size:30px !important;font-weight:900 !important;line-height:1.5 !important;color:#004A7C !important;padding:0 !important;margin:48px auto 24px !important}
-body section.sec[style*=&quot;background:#004A7C&quot;] .bangou-ko{color:#ffffff !important}
-body section.sec[style*=&quot;background:#A8171B&quot;] .bangou-ko{color:#ffffff !important}
-body section.sec[style*=&quot;background:#004A7C&quot;] .bangou-ko &gt; span:first-child:not(#z):not(#z){background:#ffffff !important;color:#004A7C !important}
-body section.sec[style*=&quot;background:#A8171B&quot;] .bangou-ko &gt; span:first-child:not(#z):not(#z){background:#ffffff !important;color:#A8171B !important}
-body section.sec .bangou-ko &gt; span:first-child:not(#z):not(#z){display:block !important;background:#004A7C !important;color:#ffffff !important;width:max-content;margin:0 auto 8px !important;font-size:16px;font-weight:700 !important;padding:0px 16px !important;border-radius:3px !important}
+body section.sec .bangou p &gt; span:first-child{background:#004A7C !important;color:var(--letter-white) !important;font-size:20px;font-weight:700 !important;padding:8px 24px !important;border-radius:3px !important;margin:0 !important;line-height:1.5}
+body section.sec .bangou strong, body section.sec .bangou strong span{color:var(--letter-navy) !important;font-size:48px;font-weight:900;line-height:1.3;letter-spacing:.02em}
+body section.sec[style*=&quot;background:#004A7C&quot;] .bangou strong, body section.sec[style*=&quot;background:#004A7C&quot;] .bangou strong span{color:var(--letter-white) !important}
+body section.sec[style*=&quot;background:#A8171B&quot;] .bangou strong, body section.sec[style*=&quot;background:#A8171B&quot;] .bangou strong span{color:var(--letter-white) !important}
+body section.sec[style*=&quot;background:#004A7C&quot;] .bangou p &gt; span:first-child{background:#ffffff !important;color:var(--letter-navy) !important}
+body section.sec[style*=&quot;background:#A8171B&quot;] .bangou p &gt; span:first-child{background:#ffffff !important;color:var(--letter-red) !important}
+body section.sec .bangou-ko{background:transparent !important;border:0 !important;text-align:center !important;font-size:30px !important;font-weight:900 !important;line-height:1.5 !important;color:var(--letter-navy) !important;padding:0 !important;margin:48px auto 24px !important}
+body section.sec[style*=&quot;background:#004A7C&quot;] .bangou-ko{color:var(--letter-white) !important}
+body section.sec[style*=&quot;background:#A8171B&quot;] .bangou-ko{color:var(--letter-white) !important}
+body section.sec[style*=&quot;background:#004A7C&quot;] .bangou-ko &gt; span:first-child:not(#z):not(#z){background:#ffffff !important;color:var(--letter-navy) !important}
+body section.sec[style*=&quot;background:#A8171B&quot;] .bangou-ko &gt; span:first-child:not(#z):not(#z){background:#ffffff !important;color:var(--letter-red) !important}
+body section.sec .bangou-ko &gt; span:first-child:not(#z):not(#z){display:block !important;background:#004A7C !important;color:var(--letter-white) !important;width:max-content;margin:0 auto 8px !important;font-size:16px;font-weight:700 !important;padding:0px 16px !important;border-radius:3px !important}
 body section.sec .row[style*=&quot;background:#ffffff&quot;]{padding:48px 72px !important;border-radius:6px !important}
 @media (max-width:640px){body section.sec{padding:32px 16px !important}
  body section.sec .bangou strong, body section.sec .bangou strong span{font-size:30px}
@@ -928,7 +934,7 @@ body section.sec .row[style*=&quot;background:#ffffff&quot;]{padding:48px 72px !
 
 /* 区画6 の白い札の見出し（class midashi）は白い札のまま残す（赤・紺の区画の上で読めるように） */
 body section.sec .bangou.bangou-ko.midashi{background:#ffffff !important;border-radius:6px !important;padding:16px 16px 16px !important;margin:24px auto 16px !important;max-width:860px}
-body section.sec .bangou-ko.midashi &gt; span:first-child:not(#z):not(#z):not(#y){background:#004A7C !important;color:#ffffff !important}
+body section.sec .bangou-ko.midashi &gt; span:first-child:not(#z):not(#z):not(#y){background:#004A7C !important;color:var(--letter-white) !important}
 </code></pre>
 <h3>7. <code>kn-jump</code></h3>
 <pre><code class="language-css">/* 24機能の一覧のマスを押すと、その機能の箱へ飛ぶ（2026-12-09 Mits様「店舗プロのように…一つ一つをクリックすると各機能にジャンプするように」・手本 https://tenpo-pro.jp/lp-2604-end/ の17機能） */
@@ -939,34 +945,34 @@ html{scroll-behavior:smooth}
 .kn-card{display:grid;grid-template-columns:1fr 1fr;background:#ffffff;border-radius:6px;overflow:hidden;margin:0 auto 16px;max-width:860px;scroll-margin-top:72px}
 .kn-card:nth-child(even) .kn-txt{order:2}
 .kn-txt{padding:32px}
-.kn-no{margin:0 0 16px;background:#004A7C;color:#ffffff;text-align:center;border-radius:3px;padding:8px;font-size:16px;font-weight:700}
-.kn-name{margin:0 0 8px;color:#004A7C;text-align:center;font-size:24px;font-weight:900;line-height:1.5}
-.kn-bn{margin:0 0 16px;color:#333333;font-size:20px;font-weight:700;line-height:1.7}
-.kn-data{margin:0 0 16px;color:#333333;font-size:16px;line-height:1.7}
-.kn-modoru{display:inline-block;color:#0160A1;font-size:var(--letter-note);font-weight:700;text-decoration:none}
+.kn-no{margin:0 0 16px;background:#004A7C;color:var(--letter-white);text-align:center;border-radius:3px;padding:8px;font-size:16px;font-weight:700}
+.kn-name{margin:0 0 8px;color:var(--letter-navy);text-align:center;font-size:24px;font-weight:900;line-height:1.5}
+.kn-bn{margin:0 0 16px;color:var(--letter-ink);font-size:20px;font-weight:700;line-height:1.7}
+.kn-data{margin:0 0 16px;color:var(--letter-ink);font-size:16px;line-height:1.7}
+.kn-modoru{display:inline-block;color:var(--letter-navy);font-size:var(--letter-note);font-weight:700;text-decoration:none}
 .kn-pic{display:flex;align-items:center;justify-content:center;padding:24px;background:#F5F6F6}
-.kn-shashin{width:100%;min-height:200px;border:2px dashed #b8c4d0;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;color:#5b616b;font-size:16px;line-height:1.7}
+.kn-shashin{width:100%;min-height:200px;border:2px dashed #b8c4d0;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--letter-ink);font-size:16px;line-height:1.7}
 .kn-fig{margin:0;width:100%}
 .kn-fig img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-.kn-fig figcaption{margin:8px 0 0;text-align:center;color:#5b616b;font-size:var(--letter-note);line-height:1.6}
+.kn-fig figcaption{margin:8px 0 0;text-align:center;color:var(--letter-ink);font-size:var(--letter-note);line-height:1.6}
 #kn-ichiran{scroll-margin-top:72px}
 @media (max-width:640px){.kn-card{grid-template-columns:1fr}.kn-card:nth-child(even) .kn-txt{order:0}.kn-txt{padding:24px}}
 </code></pre>
 <h3>8. <code>plan-hyou</code></h3>
 <pre><code class="language-css">/* すべてのプランの表（アプリの 設定 › すべてのプラン から写した・2026-12-09 Mits様「プランの一覧表をHTML用に作って適切な場所に入れて」） */
 .plan-waku{max-width:1080px;margin:0 auto;background:#ffffff;border-radius:6px;padding:32px;overflow-x:auto}
-.plan-dai{margin:0 0 16px;text-align:center;color:#004A7C;font-size:30px;font-weight:900}
-.plan-hyou{width:100%;table-layout:fixed;border-collapse:collapse;font-size:16px;line-height:1.6;color:#1f2328}
+.plan-dai{margin:0 0 16px;text-align:center;color:var(--letter-navy);font-size:30px;font-weight:900}
+.plan-hyou{width:100%;table-layout:fixed;border-collapse:collapse;font-size:16px;line-height:1.6;color:var(--letter-ink)}
 .plan-hyou th,.plan-hyou td{padding:16px 8px;border-bottom:1px solid #dde3ea;text-align:center;vertical-align:top}
 .plan-hyou th:first-child,.plan-hyou td:first-child{text-align:left;width:28%}
 .plan-hyou th:not(:first-child),.plan-hyou td:not(:first-child){width:24%}
-.plan-hyou thead th{background:#F1F6FB;color:#004A7C;font-weight:700}
+.plan-hyou thead th{background:#F1F6FB;color:var(--letter-navy);font-weight:700}
 .plan-hyou .sec td,.plan-hyou tr.sec td,.plan-hyou td.sec{background:#F5F6F6;font-weight:700;text-align:left}
-.plan-hyou .pk-sub,.plan-hyou small{display:block;font-size:var(--letter-note);color:#5b616b;font-weight:400}
-.plan-hyou .pk-hyoujun{display:block;font-size:var(--letter-note);color:#1a7f37;font-weight:700}
-.plan-hyou .pk-mitei{font-size:var(--letter-note);color:#5b616b}
-.plan-hyou .nmark,.plan-hyou .ymark{color:#A8171B;font-weight:700}
-.plan-chuu{margin:16px 0 0;font-size:var(--letter-note);line-height:1.7;color:#5b616b}
+.plan-hyou .pk-sub,.plan-hyou small{display:block;font-size:var(--letter-note);color:var(--letter-ink);font-weight:400}
+.plan-hyou .pk-hyoujun{display:block;font-size:var(--letter-note);color:var(--letter-green);font-weight:700}
+.plan-hyou .pk-mitei{font-size:var(--letter-note);color:var(--letter-ink)}
+.plan-hyou .nmark,.plan-hyou .ymark{color:var(--letter-red);font-weight:700}
+.plan-chuu{margin:16px 0 0;font-size:var(--letter-note);line-height:1.7;color:var(--letter-ink)}
 </code></pre>
 <h3>9. <code>iremono-dan</code></h3>
 <pre><code class="language-css">/* 入れ物の段（2026-12-09 Mits様「#54 竹レターの入れ物を文字と同じ段でそろえる案　ｇ」）：ブロック 上下72 左右24／ブロックの題 下48／箱の題 上48 下24／白い札の題 24 32／白い本文の囲い 48 */
@@ -1035,8 +1041,8 @@ section.blk .hako .plan-waku{background:transparent !important;padding:0 !import
 section.blk .hako .kakera &gt; .row.aki-row{display:none !important}
 section.blk .hako .kobako:not(.col), section.blk .hako .kakera &gt; .row:has(&gt; .col.kobako){margin-top:0 !important;margin-bottom:32px !important}
 section.blk .hako .kakera &gt; .row:has(&gt; .col.kobako) &gt; .col.kobako{margin:0 !important}
-section.blk .hako .feat{background:transparent !important;color:#1F2328 !important}
-section.blk .hako .feat *{color:#1F2328 !important}
+section.blk .hako .feat{background:transparent !important;color:var(--letter-ink) !important}
+section.blk .hako .feat *{color:var(--letter-ink) !important}
 </code></pre>
 <h3>18. <code>midori-nashi</code></h3>
 <pre><code class="language-css">/* 列を使う必然性のない文字は、緑の枠（小箱）から出して箱に直に書く。背景・枠・角の丸みを外し、文の始まりを赤の枠から 104 にそろえる（2026-12-09 Mits様「列を使う必然性のない文字、そとに出して」「これも緑にいれる必然性無い」） */
@@ -1051,7 +1057,7 @@ section.blk .hako .hako-nashi{background:transparent !important;background-color
 <h3>20. <code>kachi-nuri-nashi</code></h3>
 <pre><code class="language-css">/* 6-4 価値の合計の表だけ、緑の枠の中の背景の塗りを外す。白だった文字は読めるように紺にする（2026-12-09 Mits様「添付の部分だけ、緑枠の中の背景塗り解除して」） */
 section.blk [data-hako=&quot;6-4&quot;] .kobako{background:transparent !important;background-color:transparent !important}
-section.blk [data-hako=&quot;6-4&quot;] .kobako span[style*=&quot;color:#ffffff&quot;]:not([style*=&quot;background&quot;]), section.blk [data-hako=&quot;6-4&quot;] .kobako p[style*=&quot;color:#ffffff&quot;]{color:#004A7C !important}
+section.blk [data-hako=&quot;6-4&quot;] .kobako span.letter-white:not([style*=&quot;background&quot;]), section.blk [data-hako=&quot;6-4&quot;] .kobako p.letter-white{color:var(--letter-navy) !important}
 </code></pre>
 <h3>21. <code>nakami-chikaku</code></h3>
 <pre><code class="language-css">/* 「中身を見る」をそれが指す行のすぐ下に付ける。緑の枠の下の空き 32 を、次に「中身を見る」が来る行では 0 にする（2026-12-09 Mits様「中身を見るが指しているモノから離れすぎている」） */
@@ -1061,7 +1067,7 @@ section.blk .hako .kakera &gt; .row:has(&gt; .col &gt; .acc){margin-top:0 !impor
 <h3>22. <code>blk6-nuri-nashi</code></h3>
 <pre><code class="language-css">/* ブロック6「付く物と価値の合計」だけ、緑の枠の中の背景の塗りを外す。白だった文字は読めるように紺にする（2026-12-09 Mits様「6　付く物と価値の合計　だけ　緑枠の背景塗り解除して」） */
 section.blk:has(&gt; [data-hako=&quot;6-5&quot;]) .kobako{background:transparent !important;background-color:transparent !important}
-section.blk:has(&gt; [data-hako=&quot;6-5&quot;]) .kobako span[style*=&quot;color:#ffffff&quot;]:not([style*=&quot;background&quot;]), section.blk:has(&gt; [data-hako=&quot;6-5&quot;]) .kobako p[style*=&quot;color:#ffffff&quot;]{color:#004A7C !important}
+section.blk:has(&gt; [data-hako=&quot;6-5&quot;]) .kobako span.letter-white:not([style*=&quot;background&quot;]), section.blk:has(&gt; [data-hako=&quot;6-5&quot;]) .kobako p.letter-white{color:var(--letter-navy) !important}
 </code></pre>
 <h3>23. <code>blk6-tsume</code></h3>
 <pre><code class="language-css">/* ブロック6「付く物と価値の合計」の項目の緑の箱（6-4 の表は除く）を上下に詰める：箱と箱の間 32→8、箱の中の上下 24→16（2026-12-09 Mits様「付く物と価値の合計　の中のブレット形式の緑の箱は上下もっと詰めて」） */
@@ -1111,11 +1117,11 @@ body section.blk &gt; .hako &gt; .t.bangou-ko + *{margin-top:0 !important}
 body section.blk &gt; .hako &gt; .t.bangou-ko + * &gt; :first-child, body section.blk &gt; .hako &gt; .t.bangou-ko + * &gt; :first-child &gt; :first-child, body section.blk &gt; .hako &gt; .t.bangou-ko + * &gt; :first-child &gt; :first-child &gt; :first-child{margin-top:0 !important;padding-top:0 !important}
 </code></pre>
 <h3>30. <code>monthly-consult-layout</code></h3>
-<pre><code class="language-css">#monthly-consult{margin:0 0 8px;background:#fff;border-radius:6px;padding:clamp(16px,3vw,32px);color:#243844}
+<pre><code class="language-css">#monthly-consult{margin:0 0 8px;background:#fff;border-radius:6px;padding:clamp(16px,3vw,32px);color:var(--letter-ink)}
 #monthly-consult &gt; div &gt; .letter-box-title{margin:0 0 16px}
 #monthly-consult .screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 #monthly-consult .screen{padding:14px;background:#f3f7f9;border-top:3px solid #64a2c2}
-#monthly-consult h4{font-size:20px;color:#004a7c;margin:0 0 8px;line-height:1.5}
+#monthly-consult h4{font-size:20px;color:var(--letter-navy);margin:0 0 8px;line-height:1.5}
 #monthly-consult .screen p,#monthly-consult .next-action{margin:8px 0;line-height:1.7}
 #monthly-consult figure{margin:12px 0 0}
 #monthly-consult img{display:block;width:100%;height:auto}
@@ -1125,38 +1131,38 @@ body section.blk &gt; .hako &gt; .t.bangou-ko + * &gt; :first-child, body sectio
 @media(max-width:720px){#monthly-consult .screens{grid-template-columns:1fr;gap:12px}}
 </code></pre>
 <h3>31. <code>idなし</code></h3>
-<pre><code class="language-css">#app-trial-intro .offer-includes{display:grid;gap:0;margin:0;background:white;color:#243844}
+<pre><code class="language-css">#app-trial-intro .offer-includes{display:grid;gap:0;margin:0;background:white;color:var(--letter-ink)}
 #app-trial-intro .offer-includes&gt;div{display:grid;grid-template-columns:minmax(8em,auto) 1fr;gap:1em;padding:.65em .85em;text-align:left;border-bottom:1px solid #d5dde5;line-height:1.6}
-#app-trial-intro .offer-includes dt{font-weight:700;color:#004a7c}
+#app-trial-intro .offer-includes dt{font-weight:700;color:var(--letter-navy)}
 #app-trial-intro .offer-includes dd{margin:0}
 @media(max-width:600px){#app-trial-intro .offer-includes&gt;div{grid-template-columns:1fr;gap:.1em}}
 </code></pre>
 <h3>32. <code>idなし</code></h3>
-<pre><code class="language-css">#letter-opening{--opening-top:10px;box-sizing:border-box;padding:var(--opening-top) 16px 16px;text-align:center;color:#143f58;background:linear-gradient(180deg,#dbefef,#f5f8f8 76%);line-height:1.45}
+<pre><code class="language-css">#letter-opening{--opening-top:10px;box-sizing:border-box;padding:var(--opening-top) 16px 16px;text-align:center;color:var(--letter-navy);background:linear-gradient(180deg,#dbefef,#f5f8f8 76%);line-height:1.45}
 #letter-opening p,#letter-opening h1,#letter-opening h2{margin:0}
 #letter-opening .author{font-weight:700;font-size:clamp(15px,2vw,21px)}
-#letter-opening .offer-name{font-size:clamp(28px,4.6vw,62px);line-height:1.15;letter-spacing:-.035em;color:#004a7c}
+#letter-opening .offer-name{font-size:clamp(28px,4.6vw,62px);line-height:1.15;letter-spacing:-.035em;color:var(--letter-navy)}
 #letter-opening .offer-name &gt; span{display:inline-block}
-#letter-opening .edition{display:inline-block;margin:4px auto;padding:2px 12px;border-radius:999px;background:#004a7c;color:white;font-size:var(--letter-note);font-weight:700}
+#letter-opening .edition{display:inline-block;margin:4px auto;padding:2px 12px;border-radius:999px;background:#004a7c;color:var(--letter-white);font-size:var(--letter-note);font-weight:700}
 #letter-opening .audience{font-size:clamp(14px,1.5vw,18px)}
 #letter-opening .video-recap{margin-top:8px;font-size:clamp(16px,2vw,23px)}
 #letter-opening .question{margin:8px auto 12px;font-weight:800;font-size:clamp(20px,2.6vw,32px);line-height:1.3;text-wrap:balance}
 #letter-opening .terms-card{max-width:740px;box-sizing:border-box;margin:auto;padding:12px 16px;background:white;border:1px solid #acc8ce;border-radius:8px}
 #letter-opening .terms-card h2{font-size:clamp(17px,1.8vw,22px)}
 #letter-opening .price{font-weight:bold;font-size:18px}
-#letter-opening .price strong{font-size:clamp(32px,4vw,48px);line-height:1.15;color:#004a7c}
+#letter-opening .price strong{font-size:clamp(32px,4vw,48px);line-height:1.15;color:var(--letter-navy)}
 #letter-opening .renew{font-size:var(--letter-note)}
 #letter-opening .extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px auto 0}
 #letter-opening .extras p{padding:8px;background:#eef5f5;font-size:var(--letter-note);text-wrap:pretty}
-#letter-opening .extras strong{display:block;color:#004a7c;font-size:17px}
+#letter-opening .extras strong{display:block;color:var(--letter-navy);font-size:17px}
 #letter-opening .direct{margin:8px auto;font-weight:700}
-#letter-opening .direct strong{color:#004a7c;font-size:1.25em}
-#letter-opening .extras a{color:#004a7c;text-underline-offset:3px}
-#letter-opening .apply-now{color:#004a7c;font-size:var(--letter-note);font-weight:700}
+#letter-opening .direct strong{color:var(--letter-navy);font-size:1.25em}
+#letter-opening .extras a{color:var(--letter-navy);text-underline-offset:3px}
+#letter-opening .apply-now{color:var(--letter-navy);font-size:var(--letter-note);font-weight:700}
 #letter-opening .apply-name{font-size:clamp(18px,2vw,26px);font-weight:750;margin-bottom:4px}
 #opening-refund-details{scroll-margin-top:120px}
-#opening-apply{min-width:min(100%,360px);box-sizing:border-box;max-width:100%;font-size:clamp(16px,2vw,21px);color:white;text-wrap:balance}
-.opening-line{margin:0;padding:16px;text-align:center;color:#004a7c;font-size:clamp(16px,2vw,20px);font-weight:700}
+#opening-apply{min-width:min(100%,360px);box-sizing:border-box;max-width:100%;font-size:clamp(16px,2vw,21px);color:var(--letter-white);text-wrap:balance}
+.opening-line{margin:0;padding:16px;text-align:center;color:var(--letter-navy);font-size:clamp(16px,2vw,20px);font-weight:700}
 @media(max-width:640px){
  .seisakuchuu-jump{--jump-wrap:nowrap;--jump-align:flex-start;overflow-x:auto}
  .seisakuchuu-jump &gt; *{flex:none}
@@ -1176,7 +1182,7 @@ body section.blk &gt; .hako &gt; .t.bangou-ko + * &gt; :first-child, body sectio
 }
 </code></pre>
 <h3>33. <code>intro-offer-frame-layout</code></h3>
-<pre><code class="language-css">:is(#intro-offer-frame,#owner-question,.owner-question-part){max-width:1080px;box-sizing:border-box;margin:0 auto 16px;padding:clamp(18px,4vw,48px);border:3px solid #D62828;border-radius:6px;background:#fff;color:#232b32}
+<pre><code class="language-css">:is(#intro-offer-frame,#owner-question,.owner-question-part){max-width:1080px;box-sizing:border-box;margin:0 auto 16px;padding:clamp(18px,4vw,48px);border:3px solid #D62828;border-radius:6px;background:#fff;color:var(--letter-ink)}
 :is(#intro-offer-frame,#owner-question,.owner-question-part) &gt; :is(h2,p){max-width:43em;margin:0 auto;padding:0;background:transparent;color:inherit;text-align:left;text-decoration:none;text-shadow:none}
 :is(#owner-question,.owner-question-part) &gt; :is(h2,p){font:400 clamp(16px,1.4vw,19px)/1.85 sans-serif}
 :is(#intro-offer-frame,#owner-question,.owner-question-part) &gt; h2{font-size:clamp(21px,2.2vw,28px);line-height:1.5;max-width:none}
@@ -1251,7 +1257,7 @@ body section.sec .bangou #opening-story-title &gt; span { display:inline-block; 
 <h3>37. <code>idなし</code></h3>
 <pre><code class="language-css">.restored-copy{margin-block:1em}.restored-copy img{max-width:100%;height:auto}.restored-copy p{margin-block:.8em}
 /* 検収用：今回追加した中見出しの文字色 */
-body section.sec.blk &gt; .blk-dai[data-review-subheading] :is(.bangou strong,.sub-copy p){color:#b42324 !important}
+body section.sec.blk &gt; .blk-dai[data-review-subheading] :is(.bangou strong,.sub-copy p){color:var(--letter-red) !important}
 
 .trial-apply .btnwrap,.trial-related{text-align:center}
 .trial-apply .btnwrap p{max-width:640px;margin:0 auto 12px}
@@ -1278,7 +1284,7 @@ body section.sec.blk &gt; .blk-dai[data-review-subheading] :is(.bangou strong,.s
 <pre><code class="language-css">.letter-heading-group {padding:48px 0 24px}
 section.blk .letter-box-title {
   margin:0;
-  color:#004a7c;
+  color:var(--letter-navy);
   font-family:inherit;
   font-size:clamp(22px,3vw,var(--letter-heading));
   font-weight:700;
@@ -1295,7 +1301,7 @@ section.blk .letter-box-title {
   list-style:none;
   cursor:pointer;
   background:transparent;
-  color:#1f2328;
+  color:var(--letter-ink);
   border-radius:4px;
   padding:8px 16px;
   font:inherit;
@@ -1315,6 +1321,24 @@ section.blk .letter-box-title {
   transform:translateY(-50%);
 }
 #value-breakdown details[open] &gt; summary::before {transform:translateY(-50%) rotate(90deg)}
+</code></pre>
+<h3>41. <code>letter-text-colors</code></h3>
+<pre><code class="language-css">:root {
+  --letter-ink: #333333;
+  --letter-navy: #004a7c;
+  --letter-red: #a8171b;
+  --letter-white: #ffffff;
+  --letter-green: #1a7f37;
+}
+.letter-ink {color:var(--letter-ink)}
+.letter-navy, :where(a:any-link) {color:var(--letter-navy)}
+.letter-red {color:var(--letter-red)}
+.letter-white {color:var(--letter-white)}
+.letter-green {color:var(--letter-green)}
+.seisakuchuu-jump &gt; span {color:var(--letter-white)}
+.seisakuchuu-jump &gt; a {color:var(--letter-navy)}
+.kakera.kurai-moto .letter-readable,
+#value-breakdown .row :is(p,span,summary,strong,small) {color:var(--letter-ink) !important}
 </code></pre>
 <h3>指定された原典</h3>
 <p>会話の引用は以下のjsonlのtype=user、message.contentのテキストから取り、UTCへ9時間足して記載しました。自動の要約・通知・別セッションの報告はMits様の直接の発言として引用していません。</p>
