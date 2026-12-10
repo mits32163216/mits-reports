@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>レターの箱を整理する定型手順</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#ffffff;color:#1f2328;font-family:"Hiragino Sans",sans-serif;font-size:17px;line-height:1.85}main{max-width:1160px;margin:auto;padding:32px 24px 72px}a{color:#004A7C}h1{font-size:32px;line-height:1.5}h2{font-size:26px;border-bottom:2px solid #004A7C;padding-bottom:8px;margin-top:56px}h3{font-size:21px;margin-top:32px}table{border-collapse:collapse;width:100%;margin:24px 0;display:block;overflow-x:auto}th,td{border:1px solid #d5dde5;padding:12px 16px;text-align:left;vertical-align:top}th{background:#F5F6F6}blockquote{border-left:4px solid #004A7C;background:#F5F6F6;padding:8px 20px;margin:16px 0}pre{border:1px solid #d5dde5;background:#F5F6F6;padding:16px;overflow-x:auto;line-height:1.6;font-size:14px}code{overflow-wrap:anywhere}p,li,td{overflow-wrap:anywhere}nav{border:1px solid #d5dde5;padding:16px}@media(max-width:640px){main{padding:20px 16px}h1{font-size:26px}h2{font-size:23px}}</style></head><body><main><nav><a href="../">← 竹レターの完成の手順書</a><p>章へ移動：<a href="#s1">1</a> ／ <a href="#s2">2</a> ／ <a href="#s3">3</a> ／ <a href="#s4">4</a> ／ <a href="#s5">5</a> ／ <a href="#s6">6</a> ／ <a href="#s7">7</a> ／ <a href="#s8">8</a> ／ <a href="#s9">9</a></p></nav><h1>レターの箱を整理する定型手順</h1>
+<p>✅ 事前調査済み：指定の記録・道具・現行HTMLのCSSを読んだ範囲。画面の実測はこの作業では行っていません。</p>
+<p>竹レターで決めた、ブロック・箱・小箱の呼び名、編集用の色、文字、幅、空きを、次のレターで順に適用するための手順です。本文の主張を変える作業と、入れ物を整える作業は、それぞれ依頼された範囲で行います。数値は現行の実物を優先し、過去の値と個別指定を併記しています。</p>
+<p>この手順の色分けと3pxの枠線は編集用です。お客様向けに仕上げるときの表示は別途決めます。</p>
+<h2 id="s1">1. 呼び名と番号を決め、中身の構成をそろえる</h2>
+<h3>1-1. 共通の呼び名を一覧にする</h3>
+<table>
+<thead>
+<tr>
+<th>呼び名</th>
+<th>指す物・HTMLとの対応</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ブロック</td>
+<td>1つの大きな題と次の大きな題までの内容。<code>section.sec.blk[data-blk]</code>。元の番号1〜13から追加・欠番が発生しているので、現在の数を13に固定しない</td>
+</tr>
+<tr>
+<td>ブロックの題</td>
+<td>番号とメインコピー、サブコピー。<code>div.blk-dai</code> 内の <code>.bangou:not(.bangou-ko)</code> と <code>.sub-copy</code></td>
+</tr>
+<tr>
+<td>箱</td>
+<td>ブロック内で自分の題と主張を持つまとまり。<code>div.hako[data-hako]</code>、5-1・5-2など</td>
+</tr>
+<tr>
+<td>小箱</td>
+<td>箱内に同じ形で並ぶ項目・声・写真と説明など。<code>.kobako</code>。箱の内容全体を囲むだけの入れ物は小箱にしない</td>
+</tr>
+<tr>
+<td>番号（バッジ）</td>
+<td>ブロックや箱の名前を示す数字。箱は <code>.t.bangou-ko</code> 内の最初の <code>span</code>。見た目の大きさを変えても番号は維持する</td>
+</tr>
+<tr>
+<td>題（メイン・サブ）</td>
+<td>メイン＝大きなコピー、サブ＝その下の説明。箱から移した同じ文は、元の箱から外して繰り返さない</td>
+</tr>
+<tr>
+<td>中見出し・小見出し</td>
+<td>箱の中で文章を分ける題。見出しがあることだけを理由に新しい箱番号を付けない</td>
+</tr>
+<tr>
+<td>ターゲティングコール</td>
+<td>誰に向けた案内かを示す文。竹では1-0。タイトルコールの仮の文は後から不要とされ、現在はターゲティングコールのみ</td>
+</tr>
+<tr>
+<td>元の区画の情報</td>
+<td><code>.kakera</code> に元の区画のclass・data-nameを残す。元の区画別CSSを効かせるための情報</td>
+</tr>
+<tr>
+<td>要素</td>
+<td>テキスト・画像・ボレット・表・アコーディオンなど。小箱を必要としない文字は箱に直接記す</td>
+</tr>
+</tbody>
+</table>
+<p>Mits様の原文（2026-12-08 12:32:31 JST、会話記録 5128行）：</p>
+<blockquote>
+<p>ブロックごとに、この5の1、5の2、5の3のように分かれているところは同じようにして。今後の私の言い方として、大きなのをブロックと言って、5の1、5の2のいうのを箱というので、共通用語として記録して。</p>
+</blockquote>
+<p>Mits様の原文（2026-12-09 17:05:48 JST、会話記録 16640行）：</p>
+<blockquote>
+<p>UTAGEだと
+ブロック→セクション
+箱→行
+小箱→列　
+そして小箱の中に
+　・テキスト
+　・画像
+　・ボレット
+　　etc
+となっている、であっているか
+中見出し、小見出しは　テキストを使ったり行を使うこともありそう</p>
+</blockquote>
+<p>UTAGEの「ブロック→セクション、箱→行、小箱→列」はMits様が対応を質問した原文です。実際の複製HTMLでは小箱が行になることもあり、箱が複数行を含むこともあります。UTAGEの型だけで文章の構成を決めないでください。</p>
+<h3>1-2. 番号を維持し、欠番と移動を記録する</h3>
+<p>番号は並び順ではなく名前です。動かした箱は移動先でも元の番号を維持します。新しい箱には未使用の番号を付け、消した番号を再利用しません。竹の記録例は、ブロック10と10-1〜10-3、保証を9-1にまとめた後の9-2〜9-6、4-1にまとめた4-2、11-1にまとめた11-2、13-1にまとめた13-2〜13-4です。8842の途中の統合で1-4・3-2・7-5・2-2・1-2も欠番になりましたが、8841から作り直した経過があるため、途中の欠番を現行一覧へ機械的に写さず、採用版と番号台帳を照合します。</p>
+<p>Mits様の原文（2026-12-08 12:28:03 JST、会話記録 4959行）：</p>
+<blockquote>
+<p>今からそのブロックを大きく移動をお願いするけど、そのブロックの番号を変えないで、今後もずっと使い続けて。それを通し番号に振り直すことをしないで</p>
+</blockquote>
+<p>使う道具・参照する実物：</p>
+<ul>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_honbun_20261207/bangou_no_wariate.md</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_kouzou.py</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_tsumiage_20261210/index.html</code></li>
+</ul>
+<h3>1-3. 上から下まで、同じ内容を同じ入れ物にする</h3>
+<p>ブロックの題→箱→小箱→要素を全件一覧にして確認します。保証の期間・条件は9-1の中の小見出し、質問の分類は13-1の中の小見出しにします。文章だけのために白い囲いを重ねず、11-1・11-3・12-1とプラン表の外側の囲いも外します。文字だけのQ&amp;Aは小箱から出し、区切りの罫線は残します。</p>
+<p>Mits様の原文（2026-12-09 17:00:27 JST、会話記録 16510行）：</p>
+<blockquote>
+<p>中のコンテンツをいじることなく、どの箱に何が入ったらいいのかを任せるので、整理して箱の構造を整えて。</p>
+</blockquote>
+<p>Mits様の原文（2026-12-09 17:59:53 JST、会話記録 18252行）：</p>
+<blockquote>
+<p>保証は赤枠一箱でいいだろ</p>
+</blockquote>
+<p>Mits様の原文（2026-12-09 18:03:47 JST、会話記録 18570行）：</p>
+<blockquote>
+<p>ブロックは背景で交互にわけろっていっただろ</p>
+</blockquote>
+<p>Mits様の原文（2026-12-09 18:17:04 JST、会話記録 19416行）：</p>
+<blockquote>
+<p>列を使う必然性のない文字、そとに出して</p>
+</blockquote>
+<p>Mits様の原文（2026-12-09 18:22:45 JST、会話記録 19671行）：</p>
+<blockquote>
+<p>オレンジ、？茶？　の箱も入っている必然性無い、フォントとサイズだけ守ってそとに出して</p>
+</blockquote>
+<p><code>take_letter_kouzou.py</code> は題の位置で元の行・列を分けて構造を作る道具です。<code>.bangou</code>・<code>.bangou-ko</code>・<code>.band</code>を認識し、番号は最初のspanから取得します。しかし番号のハイフンで機械的に分類するため、6-2・14-2の大きな題を箱内に入れた過去の直しは、人が構成を見て補っています。実行しただけで整理が終わったとはしません。</p>
+<h2 id="s2">2. 線・色・透過をそろえる</h2>
+<h3>2-1. 編集用の色と枠線を付ける</h3>
+<table>
+<thead>
+<tr>
+<th>対象</th>
+<th>現行の値</th>
+<th>適用のしかた</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ブロックの地</td>
+<td>灰 <code>#F5F6F6</code> ／クリーム <code>#FFF6DC</code></td>
+<td>上から交互。section.blkのstyleに設定。元の緑・紺・赤もこの2色にする</td>
+</tr>
+<tr>
+<td>箱と題の地</td>
+<td>白 <code>#FFFFFF</code> ／薄い青 <code>#E6F0FA</code></td>
+<td><code>.hako-a/.hako-b</code>と<code>.dai-a/.dai-b</code>。題の箱を含めた表示順で交互に付け直す</td>
+</tr>
+<tr>
+<td>追伸由来</td>
+<td>緑 <code>#B9F0B0</code> と赤文字 <code>#d40000</code></td>
+<td><code>.tsuishin-kara</code>。独自の背景を持つ箱は交互の塗りの対象から外す</td>
+</tr>
+<tr>
+<td>ブロックの枠</td>
+<td>濃い青 <code>#0B2E59</code></td>
+<td>3px、内側の影</td>
+</tr>
+<tr>
+<td>箱とブロックの題の枠</td>
+<td>赤 <code>#D62828</code></td>
+<td>3px、内側の影</td>
+</tr>
+<tr>
+<td>小箱の枠</td>
+<td>濃い緑 <code>#1B5E20</code></td>
+<td>3px、内側の影</td>
+</tr>
+<tr>
+<td>小箱の一時的な地</td>
+<td><code>#FF9C9C</code></td>
+<td>小箱を見つける色。後の個別指定で透過にした所を除く</td>
+</tr>
+<tr>
+<td>背景を持つ要素の一時的な地</td>
+<td><code>#FFC98A</code></td>
+<td><code>.youso-iro</code>。入れ物と要素を区別するため</td>
+</tr>
+<tr>
+<td>Mits様が直す所</td>
+<td>黄 <code>#fff176</code> と赤文字 <code>#d40000</code></td>
+<td><code>.mits-naosu</code>。AIが書いた所を示す。太さ900</td>
+</tr>
+<tr>
+<td>絵の試作</td>
+<td>紫 <code>#7B3FE4</code></td>
+<td><code>.gz-shisaku</code> の3pxの点線と名前。恒常的な装飾と混同しない</td>
+</tr>
+<tr>
+<td>番号の背景・文字</td>
+<td>紺 <code>#004A7C</code> ／白 <code>#ffffff</code></td>
+<td>明るい地は紺背景・白文字。暗い旧区画では白背景・紺またはえんじ <code>#A8171B</code> の文字の指定がある</td>
+</tr>
+</tbody>
+</table>
+<p>Mits様の原文（2026-12-09 16:16:46 JST、会話記録 15402行）：</p>
+<blockquote>
+<p>あ、全ブロックを上から下まで交互に
+今だと、どこがブロックの境目かわからないところがある</p>
+</blockquote>
+<p>Mits様の原文（2026-12-09 16:50:20 JST、会話記録 16254行）：</p>
+<blockquote>
+<p>追伸にあったものを動かしたときに背景色指定したようなモノ以外、箱の色は2色にして必ず交互にして</p>
+</blockquote>
+<p>Mits様の原文（2026-12-08 20:30:03 JST、会話記録 9619行）：</p>
+<blockquote>
+<p>そこはAIが入れたところは黄色マーカーで赤字にしといて、そうするとわかるから</p>
+</blockquote>
+<p>Mits様の原文（2026-12-08 22:37:27 JST、会話記録 11798行）：</p>
+<blockquote>
+<p>追伸、7をその提案のように全部実装して、そしてもともと追伸にあったということがわかるように、背景を緑マーカーで赤字にしてもらおうかな</p>
+</blockquote>
+<p>枠は <code>box-shadow:inset 0 0 0 3px …</code> で付けます。枠の分だけ横幅や並びを動かさないためです。題の赤枠は <code>dai-hako</code> で後から付けます。題のメインとサブを移した後に、箱内の同じ文を外します。</p>
+<p>Mits様の原文（2026-12-09 19:08:57 JST、会話記録 21080行）：</p>
+<blockquote>
+<p>ブロックの一番大きなコピーを赤枠に入れて　たとえば
+7　なぜ今（成長期の2年）　を一つの箱に入れる
+そして、そのあと、すべてのブロックヘッドコピーにサブコピーを付ける準備作業</p>
+</blockquote>
+<p>Mits様の原文（2026-12-09 19:11:56 JST、会話記録 21149行）：</p>
+<blockquote>
+<p>箱から持ってきたものは消す</p>
+</blockquote>
+<p>使う道具・参照する実物：</p>
+<ul>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_tsumiage_20261210/index.html</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_honbun_20261207/bangou_no_wariate.md</code></li>
+</ul>
+<h3>2-2. 声と価値の表の例外を適用する</h3>
+<p>声の箱14-1・14-2と、それぞれのブロックの題は赤枠と地を外し、透過にします。声内の小箱も枠・背景を外します。14-3「こんな方に向いています」はこの例外の対象にしません。6-4の表は小箱内の背景を外し、白い文字を紺に直します。「付く物と価値の合計」の小箱も背景を外します。現行CSSはそのブロックを <code>:has(&gt; [data-hako="6-5"])</code> で指定しているため、移動後は対象の中身と指定が合うかを確認します。</p>
+<p>Mits様の原文（2026-12-09 19:24:21 JST、会話記録 21668行）：</p>
+<blockquote>
+<p>声は赤枠取って</p>
+</blockquote>
+<p>Mits様の原文（2026-12-09 19:26:20 JST、会話記録 21777行）：</p>
+<blockquote>
+<p>14，14-2は赤枠もとり、箱内の背景を透過にして</p>
+</blockquote>
+<p>Mits様の原文（2026-12-09 18:45:13 JST、会話記録 20639行）：</p>
+<blockquote>
+<p>声の緑枠解除</p>
+</blockquote>
+<p>Mits様の原文（2026-12-09 18:28:06 JST、会話記録 19815行）：</p>
+<blockquote>
+<p>添付の部分だけ、緑枠の中の背景塗り解除して</p>
+</blockquote>
+<p>暗い背景を明るくした後は、白い字が読めるかを確認します。<code>kurai-moto-ji</code> が <code>.kakera.kurai-moto</code> 内の背景と文字色を調べて濃い字へ変えるので、CSSだけでなく実行後の画面でも測ります。</p>
+<h2 id="s3">3. CSSを適用順に整理する</h2>
+<h3>3-1. 土台、文字、幅、構造、個別指定の順で適用する</h3>
+<p>元の <code>&lt;style&gt;</code>（id無し）に基本の行・列・ボタンと <code>.m8/.m11/.m13</code> の規則があります。次に以下の30個のid付きstyleが、この表の順で現行HTMLに入っています。同じ順で引き継ぎ、今回必要な構造と対象番号へ合わせます。全文は第8章に収録しました。</p>
+<table>
+<thead>
+<tr>
+<th>順</th>
+<th>styleのid</th>
+<th>何を直すか</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>oboe</code></td>
+<td>内部の覚書を赤字24px・太さ900・行高1.5にする。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>jouchou</code></td>
+<td>冗長と見た所を覚書と同じ赤字で示す。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>mits-naosu</code></td>
+<td>AIの加筆を黄色背景・赤字・太さ900で示す。ボタンの子は文字色の対象から外す。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>tsuishin-kara</code></td>
+<td>追伸から移した所を緑背景・赤字にし、内部の背景と影を外す。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>gz-shisaku-shirushi</code></td>
+<td>試作の絵を紫の点線と名前で示す。番号の飾りは上側に出す。</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>haba-tenpo</code></td>
+<td>全幅、1080px・860px、ブロックと箱の題、暗い背景に対する文字色を設定する。</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>kn-jump</code></td>
+<td>24機能の一覧から飛ぶ先、左右2列の写真と説明、戻るリンクを整える。</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>plan-hyou</code></td>
+<td>すべてのプランの表の幅・罫線・列幅・文字を整える。</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>iremono-dan</code></td>
+<td>空きの値を統一し、白い本文の囲いを48pxにする。</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>kouzou</code></td>
+<td>ブロック・箱・小箱・背景のある要素の構造と編集用の色を設定する。</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>wakusen</code></td>
+<td>ブロック濃青・箱赤・小箱濃緑の3pxの内側の影を付ける。</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>aki-6-1</code></td>
+<td>小箱の外側を24pxにして箱の端から56pxにする。追伸由来を除く。</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>moji-sen</code></td>
+<td>直書きの文と小箱内の文の始まりを、箱の端から104pxにそろえる。</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>midori-dasu</code></td>
+<td>11-1・11-3・12-1の中身全体を囲っていたカードの背景・影・空きを外す。</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>dai-touitsu</code></td>
+<td>長いブロックの題の行の長さをtext-wrap:balanceで整える。</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>plan-waku-dasu</code></td>
+<td>すべてのプランの表の白い入れ物を外す。</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>midori-aida</code></td>
+<td>空の行を隠し、小箱の間を32pxにする。5つの特徴の背景を外し濃い文字にする。</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>midori-nashi</code></td>
+<td>列を使う必要のない文字を箱に直書きする。質問の区切りの罫線は残す。</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>hako-nashi</code></td>
+<td>背景のある文字の囲いを外し、文字の大きさと太さを維持する。</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>kachi-nuri-nashi</code></td>
+<td>6-4の表の小箱の背景を透過にし、白い文字を紺に替える。</td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>nakami-chikaku</code></td>
+<td>「中身を見る」の直前の下の空きを0にして、指す行に近付ける。</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>blk6-nuri-nashi</code></td>
+<td>6-5を直下に持つブロックの小箱の背景を透過にし、白い文字を紺に替える。</td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>blk6-tsume</code></td>
+<td>同じ対象の項目間を8px、中の上下を16pxにする。6-4を除く。</td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>koe-shashin</code></td>
+<td>14-1・14-2の写真を列いっぱいに広げ、写真:文を4:8にし、小箱の枠と地を外す。</td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>dai-hako</code></td>
+<td>ブロックの題を赤枠の箱に入れ、題の下の余白を0にする。</td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>sub-ichigyou</code></td>
+<td>サブコピーをwhite-space:nowrapで改行しない設定にする。</td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>dai-7-ni-soroeru</code></td>
+<td>ブロックのメインを48px・行高1.3に固定する。</td>
+</tr>
+<tr>
+<td>28</td>
+<td><code>call-zenpuku</code></td>
+<td>1-0のターゲティングコールの左右の72pxを外し、箱内の全幅にする。</td>
+</tr>
+<tr>
+<td>29</td>
+<td><code>koe-akawaku-nashi</code></td>
+<td>声14-1・14-2と、そのブロックの題の赤枠・背景を外す。</td>
+</tr>
+<tr>
+<td>30</td>
+<td><code>hako-bangou-hidariue</code></td>
+<td>箱番号を左上8px・小さな11pxにして、直後の中身を上詰めにする。</td>
+</tr>
+</tbody>
+</table>
+<p><code>haba-tenpo</code> の中には、同じ対象への複数の指定とスマホ用の指定があります。後から <code>iremono-dan</code>、構造用、個別用の規則が上書きします。例えばブロックの題の下48pxは、現在の題の箱内では <code>dai-hako</code> により0になります。古い値だけを拾って一括で戻しません。</p>
+<p>文字の書き換え道具を適用するなら、左上の小さな箱番号を付ける前に行います。全般の文字の決まりを適用した後、メイン48px・サブ24px・声の注16px・箱番号11pxをそれぞれの指定として確かめます。</p>
+<p>Mits様の原文（2026-12-09 15:41:55 JST、会話記録 14063行）：</p>
+<blockquote>
+<p>だんだん仕上げに入っていくので、まずはCSSで文字サイズと文字種類と、文字サイズの数をカウントして整えたい。</p>
+</blockquote>
+<p>Mits様の原文（2026-12-09 16:34:28 JST、会話記録 15779行）：</p>
+<blockquote>
+<p>ブロックの中の箱に入っているけど背景が塗られていないモノもどこまでが箱か境界が分かるように薄い青にして</p>
+</blockquote>
+<p>Mits様の原文（2026-12-09 18:06:55 JST、会話記録 18694行）：</p>
+<blockquote>
+<p>ブロック分け終わったら、表示の仕方も統一</p>
+</blockquote>
+<p>使う道具・参照する実物：</p>
+<ul>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_moji.py</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_haba.py</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_iremono.py</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_tsumiage_20261210/index.html</code></li>
+</ul>
+<h3>3-2. <code>!important</code> と指定の強さを維持する</h3>
+<p>元HTMLのstyle属性に書かれた値より、幅・空き・枠・透過の共通設定を優先するために <code>!important</code> を使っています。番号の色には <code>:not(#z):not(#z)</code>、白い題の番号にはさらに <code>:not(#y)</code> があり、ほかの強い規則に負けないようにしています。これらは対象となる要素を足すためのidではありません。必要な対象に限定し、単にすべての指定へ <code>!important</code> を足す方法にはしません。</p>
+<p>例外を効かせるため、<code>koe-akawaku-nashi</code> は <code>dai-hako</code> より後、<code>hako-bangou-hidariue</code> は全体の末尾に置きます。図の試作のoutlineは、土台の全要素 <code>outline:0 !important</code> に消され得ます。styleの存在だけで表示が出たと判断せず、画面で調べます。</p>
+<h3>3-3. CSS以外の色の設定も残す</h3>
+<p>ブロック背景はHTMLのstyle属性、箱と題の交互の地はclassです。<code>kobako-css</code> は画面で背景を持つ行・列を調べて <code>.kobako</code> を付けます。<code>seisakuchuu-jump</code> は題ごとに飛ぶボタンを作り、上に固定し、飛び先の空きをボタンの高さ＋16pxにします。同じ番号のブロックが離れて出てくる場合も、題ごとに飛び先を作ります。製作終了時に外す対象として記録されています。</p>
+<h2 id="s4">4. 文字をそろえ、題と本文を区別する</h2>
+<h3>4-1. 一般の大きさ・太さ・書体をそろえる</h3>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>大きさ</th>
+<th>太さ・行高・寄せ方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ブロックのメイン</td>
+<td>48px</td>
+<td>strongの太さ900、行高1.3、中央。1行に入らなくても30pxへ自動縮小しない</td>
+</tr>
+<tr>
+<td>ブロックのサブ</td>
+<td>24px</td>
+<td>太さ700、行高1.7、中央。<code>sub-ichigyou</code> により改行しない</td>
+</tr>
+<tr>
+<td>一般の見出し</td>
+<td>30px</td>
+<td>見出し用900を使う規則。部分によって700が残るので対象の実物を見る</td>
+</tr>
+<tr>
+<td>強調・箱の中の小見出し</td>
+<td>24px</td>
+<td>700または900。通常の小見出しは下16px、大きい見出しは下24pxという整理案を元に個別指定を優先する</td>
+</tr>
+<tr>
+<td>本文の基準</td>
+<td>20px</td>
+<td>400、通常左寄せ。実物に16pxの本文があるため、全文章を20pxにする決まりとはしない</td>
+</tr>
+<tr>
+<td>注・補足</td>
+<td>16px</td>
+<td>通常400。声の注も16pxで、サブの24px・700とは区別する</td>
+</tr>
+<tr>
+<td>小さな説明・印</td>
+<td>13px</td>
+<td>用途により400または700</td>
+</tr>
+<tr>
+<td>編集用の箱番号</td>
+<td>11px（例外）</td>
+<td>700、行高1.4、左上。番号と一緒に出す題は12pxで同じ行</td>
+</tr>
+</tbody>
+</table>
+<p>一般の6種類は13/16/20/24/30/48px、太さは400/700/900です。基準の20pxに0.65/0.8/1/1.2/1.5/2.4を掛けています。書体はヒラギノ角ゴを優先し、実物のfont-familyは <code>"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif</code> です。「1種類」は優先書体の統一で、後続の代替書体を消す意味ではありません。</p>
+<p>本文の行高は現行の通常の <code>.t</code> に1.85などがあり、特徴の説明は1.8、機能の説明は1.7、写真の補足は1.6などです。全体を一律1.7へ変える指定は記録にありません。現行の8843には、組み直した箱1-1・1-5・2-1・2-3・2-5・7-1・15-1〜15-3や追加した9-1・7-4の文に18px・行高1.9、6-2の特徴3の追加文に17px・行高1.8もあります。これらは実物に残る一般値との差であり、17px・18pxを新しい共通の決まりとして採用した記録とはしません。中央に置くのはメイン・サブ・番号・機能名・表の数値など、文章と説明は左寄せを維持します。金額やボタンなど、既存の中央寄せはその対象のCSSを確認します。</p>
+<p>Mits様の原文（2026-12-09 19:16:05 JST、会話記録 21321行）：</p>
+<blockquote>
+<p>メインコピーやはり　48px　で</p>
+</blockquote>
+<p>Mits様の原文（2026-12-09 19:14:13 JST、会話記録 21239行）：</p>
+<blockquote>
+<p>13　よくあるご質問</p>
+<p>始める前に、よくいただく質問です</p>
+<p>以降　7の　フォントサイズと行間設定　踏襲</p>
+</blockquote>
+<p>Mits様の原文（2026-12-09 19:11:41 JST、会話記録 21140行）：</p>
+<blockquote>
+<p>AI時代の成長期は2年　倍かかっても4年　をサブコピー　　改行しない
+すべてヘッド、サブで2行</p>
+</blockquote>
+<p>使う道具・参照する実物：</p>
+<ul>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_moji.py</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_moji_mihari.py</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_tsumiage_20261210/index.html</code></li>
+</ul>
+<h3>4-2. 声の注を通常の文字にする</h3>
+<p>14-2のサブの下の注は16px・通常の文字です。14-1側にも同じ扱いを適用し、箱から同じ2行を外しています。メインとサブの2行を作る指示より後で48pxが再指定されており、長いメインは2行になる場合があります。縮小して形式的に2行へ押し込まず、実測して扱いを記録します。</p>
+<p>Mits様の原文（2026-12-09 19:18:05 JST、会話記録 21449行）：</p>
+<blockquote>
+<p>以下をここは例外で通常フォントで挿入
+※（2ヶ月コンサル・コンサルティングを受けた方の声です。経営アプリ＆サブスク会員（仮）を使った方の声ではありません）</p>
+</blockquote>
+<h2 id="s5">5. 幅をそろえ、全幅にする物を区別する</h2>
+<h3>5-1. 全幅・1080px・860pxを適用する</h3>
+<table>
+<thead>
+<tr>
+<th>対象</th>
+<th>幅の指定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ページとブロックの背景</td>
+<td><code>.page</code> のmax-widthをnone、背景を透過。ブロックの地は画面幅いっぱい</td>
+</tr>
+<tr>
+<td>ブロック直下の題と箱</td>
+<td>最大1080px・中央。箱を途中の狭い入れ物に閉じ込めず、縦に並べる</td>
+</tr>
+<tr>
+<td>旧来の本文と白い行の囲い</td>
+<td>最大860px。現行構造では <code>moji-sen</code> でmax-width:noneにし、箱内の左右位置でそろえる所がある</td>
+</tr>
+<tr>
+<td>通常の画像</td>
+<td><code>max-width:min(100%,860px)</code>。大きくしても縦横比を維持する</td>
+</tr>
+<tr>
+<td>試作の絵</td>
+<td>通常最大860px。<code>.gz-2x2</code>を持つ場合は1080px、2列の間32px</td>
+</tr>
+<tr>
+<td>ターゲティングコール1-0</td>
+<td><code>.t.sub-copy</code>の左右marginを0にして箱内の幅いっぱい。画面の左右端まで広げる指定ではない</td>
+</tr>
+<tr>
+<td>声の写真</td>
+<td>写真の列の100%。最大180pxの固定をやめ、写真:文章を4:8にする</td>
+</tr>
+</tbody>
+</table>
+<p>全幅にするのはページの地とブロックの地、および指示された箱内の文です。すべての本文・画像・写真・表を画面いっぱいへ広げません。</p>
+<p>Mits様の原文（2026-12-09 12:31:38 JST、会話記録 13096行）：</p>
+<blockquote>
+<p>竹レターの全幅と箱の大きさを　このレターを参考に、もう一つ作って別名で見せて</p>
+</blockquote>
+<p>Mits様の原文（2026-12-09 12:35:56 JST、会話記録 13334行）：</p>
+<blockquote>
+<p>別版でブロック、小見出し、箱の大きさも最適化してみて</p>
+</blockquote>
+<p>Mits様の原文（2026-12-09 19:23:18 JST、会話記録 21602行）：</p>
+<blockquote>
+<p>これを要約して　全幅で収まるように入れて</p>
+</blockquote>
+<p>Mits様の原文（2026-12-09 18:39:58 JST、会話記録 20363行）：</p>
+<blockquote>
+<p>次は声　顔写真をできる限り列の1列最大に使いえるように緑枠内設定し直して</p>
+</blockquote>
+<p>使う道具・参照する実物：</p>
+<ul>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_haba.py</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_iremono.py</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_tsumiage_20261210/index.html</code></li>
+</ul>
+<h3>5-2. 2つの道具が変える値を区別する</h3>
+<p><code>take_letter_haba.py</code> は入力・出力の2つのパスを受けます。旧版の見た目に幅のCSSを追加し、済み・未済の塗り用 <code>shuusei-iro</code> を外し、題や箱へ <code>b番号</code> のidを付けます。入力に <code>haba-tenpo</code> が既にあれば幅のCSSを重ねず、<code>haba-betsu</code> を追加して <code>.hako-iro</code> の背景・空きだけを外します。この追加styleは生成物側のものなので、現行編集元の30個には含めません。</p>
+<p>幅の道具の初期値には、73pxの上下の空き、43px/64.5pxの白い囲いの空き、40pxのブロックの題、28pxの箱の題があります。現行編集元では文字整理と入れ物整理、後の個別指定で変わっています。次のレターに初期値をそのまま最終値として使いません。</p>
+<p><code>take_letter_iremono.py</code> は指定ファイルをその場で書き換えます。paddingとmarginのpxを0/8/16/24/32/48/72の近い値へ、emは20px換算して近い値へ変えます。同距離なら大きい方、負の値は符号を残します。角の丸みは0/3/6、50px以上と丸ボタンの50%などは維持します。max-widthは940px以上を1080px、600〜939pxを860px、600px未満は維持します。<code>min(100%,860px)</code>のような式の中の数字はこの幅変換の対象外です。</p>
+<p>この道具が変えるのはpadding・margin・丸み・指定形式に合うmax-widthです。gap、top、left、font-sizeまで自動でそろえる道具ではありません。試作の絵などのCSSが別ファイルなら、HTMLだけの書き換えではその内容は変わりません。</p>
+<h2 id="s6">6. 空きをそろえ、中身と番号を上詰めにする</h2>
+<h3>6-1. 基本の空きと文字の開始位置をそろえる</h3>
+<table>
+<thead>
+<tr>
+<th>対象</th>
+<th>現行の値・適用順</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空きの一般値</td>
+<td>0/8/16/24/32/48/72px</td>
+</tr>
+<tr>
+<td>ブロック</td>
+<td>上下72px・左右24px。640px以下は上下32px・左右16px</td>
+</tr>
+<tr>
+<td>題の外側の下</td>
+<td>初期48px。その後、赤い題の箱内の <code>.bangou</code> の下は0</td>
+</tr>
+<tr>
+<td>箱</td>
+<td>padding32px。題と箱の外側の下は8px</td>
+</tr>
+<tr>
+<td>旧来の箱の題</td>
+<td>上48px・下24px。その後、番号の左上配置でmargin0・padding0へ</td>
+</tr>
+<tr>
+<td>白い本文の囲い</td>
+<td>padding48px。640px以下は24px</td>
+</tr>
+<tr>
+<td>小箱までの距離</td>
+<td>箱のpadding32px＋外のmargin24px＝箱の端から56px</td>
+</tr>
+<tr>
+<td>本文の開始</td>
+<td>箱直書きは32＋72＝104px。小箱内は56＋48＝104px</td>
+</tr>
+<tr>
+<td>小箱どうし</td>
+<td>通常は下32px。空の <code>.aki-row</code> は非表示</td>
+</tr>
+<tr>
+<td>付く物の項目</td>
+<td>6-5を直下に持つブロックで、6-4を除き、間8px・中の上下16px</td>
+</tr>
+<tr>
+<td>「中身を見る」の前</td>
+<td>指す行の下の空きを0。説明の行の後は32px</td>
+</tr>
+<tr>
+<td>声の写真まわり</td>
+<td>中の上下24px。編集元の左padding20pxは生成時24pxに丸まり、台帳の要確認#62は後に24pxで了承</td>
+</tr>
+<tr>
+<td>丸み</td>
+<td>一般0/3/6px。丸い印・ボタンは個別指定を維持</td>
+</tr>
+</tbody>
+</table>
+<p>Mits様の原文（2026-12-09 16:42:15 JST、会話記録 16009行）：</p>
+<blockquote>
+<h1>54 竹レターの入れ物を文字と同じ段でそろえる案　ｇ</h1>
+</blockquote>
+<p>Mits様の原文（2026-12-09 17:38:37 JST、会話記録 17580行）：</p>
+<blockquote>
+<p>左から空きが一番狭いのと広いののちょうど半分くらいがいい54〜60くらいになるように</p>
+</blockquote>
+<p>Mits様の原文（2026-12-09 17:47:55 JST、会話記録 17768行）：</p>
+<blockquote>
+<p>つまり、緑の枠はすべて同じ設定にして</p>
+</blockquote>
+<p>Mits様の原文（2026-12-09 18:30:50 JST、会話記録 19929行）：</p>
+<blockquote>
+<p>中身を見るが指しているモノから離れすぎている</p>
+</blockquote>
+<p>Mits様の原文（2026-12-09 18:38:19 JST、会話記録 20316行）：</p>
+<blockquote>
+<p>付く物と価値の合計　の中のブレット形式の緑の箱は上下もっと詰めて</p>
+</blockquote>
+<p>使う道具・参照する実物：</p>
+<ul>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_iremono.py</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_iremono_mihari.py</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_tsumiage_20261210/index.html</code></li>
+</ul>
+<p>同じ空きに見せるために、入れ子の数だけ左右paddingを加算しません。<code>moji-sen</code>では小箱の中の本文marginを0にし、直下の列のpaddingも0にします。横に2つ並ぶ小箱の2つ目の左右24px、声の写真の列などの個別指定も確認します。</p>
+<p>声の左の空きについては、台帳の2026-12-09 20:30「要確認 済み：#62」に、Mits様「#62　ok」→24のままとあります。編集元CSSの20と生成後24を区別してください。</p>
+<h3>6-2. 箱番号を左上にし、直後の中身を詰める</h3>
+<p>現行の <code>hako-bangou-hidariue</code> を最後に適用します。箱をposition:relative、padding-top32pxにし、直下の番号をposition:absolute・top8px・left8px、最大幅calc(100% - 16px)にします。番号は11px、横にある題は12px、flexで同じ行に左寄せ、nowrap、はみ出す題は省略します。直後の要素と、その先頭の子を3階層までmargin-top/padding-top0にします。番号と中身の重なりがないかを測ります。</p>
+<p>Mits様の原文（2026-12-09 20:01:32 JST、会話記録 23198行）：</p>
+<blockquote>
+<p>1-1　のバッジ？アイコン？これを左上に小さくわかるように上詰めにしてすべて</p>
+</blockquote>
+<p>ここには <code>padding:2px 6px</code>、番号の右margin6pxという個別指定があります。入れ物の道具を通すと2→0、6→8へ変わります。一般値と末尾の個別指定の差を記録し、道具をもう一度通す際にも画面で番号と題の位置を調べます。</p>
+<h2 id="s7">7. 元を残して版を作り、確かめる</h2>
+<h3>7-1. 前の版を残し、編集元と見るファイルを区別する</h3>
+<p>先に採用版のHTMLをその版の <code>kesu_mae/</code> に控え、別の版へ複製してから直します。移動・追加・統合・欠番と理由を番号台帳や各版の記録へ残します。次のレターでは同じ手順で別の編集元・生成先を用意し、既存の竹用道具の固定パスをそのまま使わないでください。</p>
+<p>Mits様の原文（2026-12-09 18:36:36 JST、会話記録 20252行）：</p>
+<blockquote>
+<p>細かい編集繰り返すからここからローカルでhtml編集がいいな</p>
+</blockquote>
+<p>Mits様の原文（2026-12-09 19:50:07 JST、会話記録 22754行）：</p>
+<blockquote>
+<p>再構成して、今のレター趣旨に向けて組み直して
+ブロック、箱、小箱、全部かえても構わない
+8842を立てて</p>
+</blockquote>
+<p>タブ名の番号による区別と旧版を保存する指示は、引き継ぎ書と各版の記録にも記載されています。ここではjsonlの直接発言に時刻付きで確認できた引用を添えています。</p>
+<table>
+<thead>
+<tr>
+<th>ポート</th>
+<th>編集元</th>
+<th>生成先</th>
+<th>タブの名前</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8840</td>
+<td><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_honbun_20261207/index.html</code></td>
+<td><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_haba_local/index.html</code></td>
+<td>8840 元のレター</td>
+</tr>
+<tr>
+<td>8841</td>
+<td><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_narabikae_20261209/index.html</code></td>
+<td><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_narabikae_local/index.html</code></td>
+<td>8841 並べ替え</td>
+</tr>
+<tr>
+<td>8842</td>
+<td><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_kumikae_20261209/index.html</code></td>
+<td><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_kumikae_local/index.html</code></td>
+<td>8842 エキスパートの組み直し</td>
+</tr>
+<tr>
+<td>8843</td>
+<td><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_tsumiage_20261210/index.html</code></td>
+<td><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_tsumiage_local/index.html</code></td>
+<td>8843 弱い所から積み上げ</td>
+</tr>
+</tbody>
+</table>
+<p>8840→8841→8842→8843は版の経過です。8842の途中の版をそのまま材料にせず、8841から作り直した記録もあります。次のレターの文章や番号をこの竹の並びへ固定する意味ではありません。</p>
+<h3>7-2. 手元の生成と見張りを使う</h3>
+<p>手元用shは画像と絵のCSS/JSを生成先へ写し、画像の相対参照を直し、<code>take_letter_haba.py</code>→<code>take_letter_iremono.py</code>→タブのtitle変更→一時ファイルからindex.htmlへ移動、の順です。生成したindex.htmlは次の更新で作り直されるため、編集するのは表の編集元です。</p>
+<p>使う道具・参照する実物：</p>
+<ul>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_haba_local.sh</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_narabikae_local.sh</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_kumikae_local.sh</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_tsumiage_local.sh</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_haba_local_mihari.sh</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_narabikae_local_mihari.sh</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_kumikae_local_mihari.sh</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_tsumiage_local_mihari.sh</code></li>
+</ul>
+<p>見張りは <code>md5 -q</code> で中身の変化を2秒ごとに調べて、変わったときに手元用shを走らせます。Google Drive上の更新時刻の遅れを避ける作りです。これは画面検査ではありません。失敗のときもlastへ値を記録する実装なので、失敗の出力があれば直して作り直し、ログの「手元版を作った」の行を確認します。</p>
+<p>見るときは生成先をルートに、該当ポートで <code>python3 -m http.server</code> を起動する手順が記録されています。8843の生成先を使う場合のコマンドは次の形です。今回の文書作成では起動していません。</p>
+<pre><code class="language-bash">python3 -m http.server 8843 --directory &quot;/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_tsumiage_local&quot;
+</code></pre>
+<h3>7-3. 道具の出力と画面の測定を分けて記録する</h3>
+<p>入れ物と文字の見張りを、調べたいHTMLの絶対パスを引数にしてそれぞれ実行し、コマンド・終了値・出力を残します。文字の見張りは13/16/20/24/30/48以外、太さ400/700/900以外、別の書体、font-size内のclamp/calc/min/maxを検出します。ただし現行の左上番号の11px・12pxに加え、加筆の17px・18pxもその許容値に含まれません。箱番号の個別指定を維持したまま、見張りが通ると報告しないでください。</p>
+<p>入れ物の見張りもCSSの文字列を調べる物で、画面の最終値を測る物ではありません。現行編集元の番号用2px/6pxや声の20pxなど、生成で丸められる値を検出します。落ちた出力はそのまま記録し、元の個別指定を消して済ませません。</p>
+<p>使う道具・参照する実物：</p>
+<ul>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_iremono_mihari.py</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_moji_mihari.py</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_haba_kousin.sh</code></li>
+</ul>
+<p><code>take_letter_haba_kousin.sh</code>は手元生成の代わりに走らせません。ファイル同期の後にgit add・commit・push、外部への反映まで行う道具です。次のレターでも公開はその依頼を受けた際に担当が行います。今回の発注は文書作成までで、公開は参謀がまとめます。</p>
+<p>Chromeのサイドカーで担当が測る項目は次のとおりです。この発注ではChromeを使わず、測定項目を手順として記載しています。</p>
+<table>
+<thead>
+<tr>
+<th>測る物</th>
+<th>確かめる内容・記録する値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>構造</td>
+<td>ブロック・箱・小箱・要素の全件一覧。題の所在、保証と質問のまとまり、欠番・新番号・移動先</td>
+</tr>
+<tr>
+<td>重なり</td>
+<td>番号と題と本文、絵と元の見出しが重なる所0。各要素の画面上の位置と幅・高さで確認</td>
+</tr>
+<tr>
+<td>画像</td>
+<td>読み込み後にcompleteとnaturalWidthを確認し、壊れた画像0</td>
+</tr>
+<tr>
+<td>地の交互</td>
+<td>通常のブロック、題と箱を表示順で数え、同じ色の連続0。追伸の独自の地と声の透過は対象を分けて列挙</td>
+</tr>
+<tr>
+<td>枠・透過</td>
+<td>ブロック3px・箱3px・小箱3pxの色。声は題と箱と小箱の枠・背景が外れているか</td>
+</tr>
+<tr>
+<td>幅</td>
+<td>画面幅を記録し、1080/860の対象、1-0の全幅、写真列100%、狭い入れ物に閉じ込められた箱を測る</td>
+</tr>
+<tr>
+<td>空き</td>
+<td>小箱56px、文の開始104px、一般値と個別指定、番号top/left8px、直後の中身の開始位置</td>
+</tr>
+<tr>
+<td>文字</td>
+<td>getComputedStyleでメイン48px/1.3、サブ24px/700/1.7、注16px、通常の本文・見出し・番号の大きさと寄せ方</td>
+</tr>
+<tr>
+<td>横のはみ出し・飛び先</td>
+<td>改行しないサブのはみ出し、スマホ幅640px以下の並び、上固定のボタンで題が隠れないか</td>
+</tr>
+</tbody>
+</table>
+<p>調査記録には幅1468pxで測った結果があります。同じ幅で比較する場合も、その回の画面幅を実測して添えます。上の0は次回確認する目標値で、今回達成したという報告ではありません。</p>
+<h2 id="s8">8. 現行のid付きstyle全文と参照原典</h2>
+<p>この全文は、実物の指定順と値を残すための参照です。第1〜7章に沿って構造と番号を決めてから適用します。style全文には過去の値を記したコメントと編集用の規則も含まれます。</p>
+<p>使う道具・参照する実物：</p>
+<ul>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_tsumiage_20261210/index.html</code></li>
+</ul>
+<h3><code>oboe</code></h3>
+<pre><code class="language-css">/* 内部向け・Mits様への覚書（2026-12-08 Mits様「内部向け、私への覚書は大きく赤字にして」） */
+body .oboe, body .oboe *{color:#d40000 !important;font-size:24px !important;font-weight:900 !important;line-height:1.5 !important}
+</code></pre>
+<h3><code>jouchou</code></h3>
+<pre><code class="language-css">/* 冗長と見た所（2026-12-08 Mits様「リダンダント、冗長と言えるところを赤字でわざと大きくして」） */
+body .jouchou, body .jouchou *{color:#d40000 !important;font-size:24px !important;font-weight:900 !important;line-height:1.5 !important}
+</code></pre>
+<h3><code>mits-naosu</code></h3>
+<pre><code class="language-css">/* AI が入れた所＝Mits様が読んで直す所（2026-12-08 Mits様「AIが入れたところは黄色マーカーで赤字にしといて」） */
+body .mits-naosu{background:#fff176 !important;border-radius:3px}
+body .mits-naosu, body .mits-naosu *:not(.btn):not(.btn *){color:#d40000 !important;font-weight:900 !important}
+</code></pre>
+<h3><code>tsuishin-kara</code></h3>
+<pre><code class="language-css">/* もとは追伸にあった所（2026-12-08 Mits様「もともと追伸にあったということがわかるように、背景を緑マーカーで赤字に」） */
+body .tsuishin-kara{background:#B9F0B0 !important;border-radius:6px}
+body .tsuishin-kara *:not(.bangou-ko):not(.bangou-ko *){background:transparent !important;background-color:transparent !important;box-shadow:none !important}
+body .tsuishin-kara *:not(.bangou-ko):not(.bangou-ko *){color:#d40000 !important}
+</code></pre>
+<h3><code>gz-shisaku-shirushi</code></h3>
+<pre><code class="language-css">/* 画像の試作の印（2026-12-08・Gemini の試作を試しに入れた所） */
+body .gz-shisaku{position:relative;outline:3px dashed #7B3FE4;outline-offset:4px;margin:24px auto;max-width:860px;border-radius:6px}
+body .gz-shisaku::before{content:attr(data-gz);position:absolute;top:-16px;left:10px;background:#7B3FE4;color:#fff;font-size:13px;font-weight:700;padding:0px 8px;border-radius:6px;z-index:3}
+body .gz-shisaku .gz-fuda{background:#A8171B !important;color:#fff !important}
+body .gz-shisaku .gz-dai{color:#004A7C !important}body .gz-shisaku .gz-dai.aka{color:#A8171B !important}
+</code></pre>
+<h3><code>haba-tenpo</code></h3>
+<pre><code class="language-css">/* 全幅・ブロック・小見出し・箱を TENPO PRO（https://tenpo-pro.jp/lp-2604-end/）に寄せた形（2026-12-09 Mits様「広くした方を採用しよう」） */
+body .page{max-width:none !important;background:transparent !important}
+body section.sec{padding:48px 24px !important}
+body section.sec &gt; *{max-width:1080px;margin-left:auto !important;margin-right:auto !important}
+body section.sec .t:not(.bangou):not(.bangou-ko), body section.sec .h{max-width:860px;margin-left:auto;margin-right:auto}
+body section.sec .row[style*=&quot;background:#ffffff&quot;]{max-width:860px;margin-left:auto !important;margin-right:auto !important;padding:48px !important;border-radius:6px !important}
+body section.sec .col[style*=&quot;border:1px solid #d5dde5&quot;]{padding:24px 32px !important;border-radius:6px !important}
+body section.sec .col[style*=&quot;background:#FFF7DF&quot;]{padding:48px !important;border-radius:6px !important}
+body section.sec img{max-width:min(100%,860px)}
+body .gz-shisaku{max-width:860px !important}
+body .gz-shisaku:has(.gz-2x2){max-width:1080px !important}
+body .gz-2x2{gap:32px !important}
+@media (max-width:640px){body section.sec{padding:32px 16px !important}
+ body section.sec .row[style*=&quot;background:#ffffff&quot;], body section.sec .col[style*=&quot;background:#FFF7DF&quot;]{padding:24px !important}
+ body section.sec .col[style*=&quot;border:1px solid #d5dde5&quot;]{padding:16px 16px !important}}
+/* ブロック・小見出し・箱（2026-12-09 Mits様「別版でブロック、小見出し、箱の大きさも最適化してみて」）
+   TENPO PRO の実測：上下の余白 73px／大見出し 40px・太さ 900・中央・#0160A1／その上の小さな札 20px・太さ 700・余白 5px 20px
+   ／小見出し 28px・太さ 900・中央・#004A7C／特徴の箱 860px・余白 43px 64.5px・角 6px・中の見出し 28px 太さ 700 */
+body section.sec{padding:72px 24px !important}
+body section.sec .bangou{background:transparent !important;border:0 !important;margin:0 auto 48px !important}
+body section.sec .bangou p{display:flex !important;flex-direction:column;align-items:center;gap:14px;padding:0 !important}
+body section.sec .bangou p &gt; span:first-child{background:#004A7C !important;color:#ffffff !important;font-size:20px;font-weight:700 !important;padding:8px 24px !important;border-radius:3px !important;margin:0 !important;line-height:1.5}
+body section.sec .bangou strong, body section.sec .bangou strong span{color:#0160A1 !important;font-size:48px;font-weight:900;line-height:1.3;letter-spacing:.02em}
+body section.sec[style*=&quot;background:#004A7C&quot;] .bangou strong, body section.sec[style*=&quot;background:#004A7C&quot;] .bangou strong span{color:#ffffff !important}
+body section.sec[style*=&quot;background:#A8171B&quot;] .bangou strong, body section.sec[style*=&quot;background:#A8171B&quot;] .bangou strong span{color:#ffffff !important}
+body section.sec[style*=&quot;background:#004A7C&quot;] .bangou p &gt; span:first-child{background:#ffffff !important;color:#004A7C !important}
+body section.sec[style*=&quot;background:#A8171B&quot;] .bangou p &gt; span:first-child{background:#ffffff !important;color:#A8171B !important}
+body section.sec .bangou-ko{background:transparent !important;border:0 !important;text-align:center !important;font-size:30px !important;font-weight:900 !important;line-height:1.5 !important;color:#004A7C !important;padding:0 !important;margin:48px auto 24px !important}
+body section.sec[style*=&quot;background:#004A7C&quot;] .bangou-ko{color:#ffffff !important}
+body section.sec[style*=&quot;background:#A8171B&quot;] .bangou-ko{color:#ffffff !important}
+body section.sec[style*=&quot;background:#004A7C&quot;] .bangou-ko &gt; span:first-child:not(#z):not(#z){background:#ffffff !important;color:#004A7C !important}
+body section.sec[style*=&quot;background:#A8171B&quot;] .bangou-ko &gt; span:first-child:not(#z):not(#z){background:#ffffff !important;color:#A8171B !important}
+body section.sec .bangou-ko &gt; span:first-child:not(#z):not(#z){display:block !important;background:#004A7C !important;color:#ffffff !important;width:max-content;margin:0 auto 8px !important;font-size:16px;font-weight:700 !important;padding:0px 16px !important;border-radius:3px !important}
+body section.sec .row[style*=&quot;background:#ffffff&quot;]{padding:48px 72px !important;border-radius:6px !important}
+@media (max-width:640px){body section.sec{padding:32px 16px !important}
+ body section.sec .bangou strong, body section.sec .bangou strong span{font-size:30px}
+ body section.sec .bangou p &gt; span:first-child{font-size:16px}
+ body section.sec .bangou-ko{font-size:20px !important;margin:32px auto 16px !important}
+ body section.sec .row[style*=&quot;background:#ffffff&quot;]{padding:24px !important}}
+
+/* 区画6 の白い札の見出し（class midashi）は白い札のまま残す（赤・紺の区画の上で読めるように） */
+body section.sec .bangou.bangou-ko.midashi{background:#ffffff !important;border-radius:6px !important;padding:16px 16px 16px !important;margin:24px auto 16px !important;max-width:860px}
+body section.sec .bangou-ko.midashi &gt; span:first-child:not(#z):not(#z):not(#y){background:#004A7C !important;color:#ffffff !important}
+</code></pre>
+<h3><code>kn-jump</code></h3>
+<pre><code class="language-css">/* 24機能の一覧のマスを押すと、その機能の箱へ飛ぶ（2026-12-09 Mits様「店舗プロのように…一つ一つをクリックすると各機能にジャンプするように」・手本 https://tenpo-pro.jp/lp-2604-end/ の17機能） */
+html{scroll-behavior:smooth}
+.m8 a.cell.kn-ichi{text-decoration:none;cursor:pointer;transition:background .15s,transform .15s}
+.m8 a.cell.kn-ichi:hover{background:#EEF3F8;transform:translateY(-2px)}
+.kn-mure{margin:16px 0 0}
+.kn-card{display:grid;grid-template-columns:1fr 1fr;background:#ffffff;border-radius:6px;overflow:hidden;margin:0 auto 16px;max-width:860px;scroll-margin-top:72px}
+.kn-card:nth-child(even) .kn-txt{order:2}
+.kn-txt{padding:32px}
+.kn-no{margin:0 0 16px;background:#004A7C;color:#ffffff;text-align:center;border-radius:3px;padding:8px;font-size:16px;font-weight:700}
+.kn-name{margin:0 0 8px;color:#004A7C;text-align:center;font-size:24px;font-weight:900;line-height:1.5}
+.kn-bn{margin:0 0 16px;color:#333333;font-size:20px;font-weight:700;line-height:1.7}
+.kn-data{margin:0 0 16px;color:#333333;font-size:16px;line-height:1.7}
+.kn-modoru{display:inline-block;color:#0160A1;font-size:13px;font-weight:700;text-decoration:none}
+.kn-pic{display:flex;align-items:center;justify-content:center;padding:24px;background:#F5F6F6}
+.kn-shashin{width:100%;min-height:200px;border:2px dashed #b8c4d0;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;color:#5b616b;font-size:16px;line-height:1.7}
+.kn-fig{margin:0;width:100%}
+.kn-fig img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.kn-fig figcaption{margin:8px 0 0;text-align:center;color:#5b616b;font-size:13px;line-height:1.6}
+#kn-ichiran{scroll-margin-top:72px}
+@media (max-width:640px){.kn-card{grid-template-columns:1fr}.kn-card:nth-child(even) .kn-txt{order:0}.kn-txt{padding:24px}}
+</code></pre>
+<h3><code>plan-hyou</code></h3>
+<pre><code class="language-css">/* すべてのプランの表（アプリの 設定 › すべてのプラン から写した・2026-12-09 Mits様「プランの一覧表をHTML用に作って適切な場所に入れて」） */
+.plan-waku{max-width:1080px;margin:0 auto;background:#ffffff;border-radius:6px;padding:32px;overflow-x:auto}
+.plan-dai{margin:0 0 16px;text-align:center;color:#004A7C;font-size:30px;font-weight:900}
+.plan-hyou{width:100%;table-layout:fixed;border-collapse:collapse;font-size:16px;line-height:1.6;color:#1f2328}
+.plan-hyou th,.plan-hyou td{padding:16px 8px;border-bottom:1px solid #dde3ea;text-align:center;vertical-align:top}
+.plan-hyou th:first-child,.plan-hyou td:first-child{text-align:left;width:28%}
+.plan-hyou th:not(:first-child),.plan-hyou td:not(:first-child){width:24%}
+.plan-hyou thead th{background:#F1F6FB;color:#004A7C;font-weight:700}
+.plan-hyou .sec td,.plan-hyou tr.sec td,.plan-hyou td.sec{background:#F5F6F6;font-weight:700;text-align:left}
+.plan-hyou .pk-sub,.plan-hyou small{display:block;font-size:13px;color:#5b616b;font-weight:400}
+.plan-hyou .pk-hyoujun{display:block;font-size:13px;color:#1a7f37;font-weight:700}
+.plan-hyou .pk-mitei{font-size:13px;color:#5b616b}
+.plan-hyou .nmark,.plan-hyou .ymark{color:#A8171B;font-weight:700}
+.plan-chuu{margin:16px 0 0;font-size:13px;line-height:1.7;color:#5b616b}
+</code></pre>
+<h3><code>iremono-dan</code></h3>
+<pre><code class="language-css">/* 入れ物の段（2026-12-09 Mits様「#54 竹レターの入れ物を文字と同じ段でそろえる案　ｇ」）：ブロック 上下72 左右24／ブロックの題 下48／箱の題 上48 下24／白い札の題 24 32／白い本文の囲い 48 */
+body section.sec{padding:72px 24px !important}
+body section.sec .bangou:not(.bangou-ko){margin-bottom:48px !important}
+body section.sec .bangou-ko{margin-top:48px !important;margin-bottom:24px !important}
+body section.sec .bangou.bangou-ko.midashi{padding:24px 32px !important}
+body .sec .row[style*=&quot;background:#ffffff&quot;]{padding:48px !important}
+body section.sec .bangou.bangou-ko.midashi{margin-top:48px !important;margin-bottom:24px !important}
+body section.sec ul,body section.sec ol{padding-left:24px}
+@media (max-width:640px){body section.sec{padding:32px 16px !important}body .sec .row[style*=&quot;background:#ffffff&quot;]{padding:24px !important}}
+</code></pre>
+<h3><code>kouzou</code></h3>
+<pre><code class="language-css">/* 入れ物の組み替え（2026-12-09 Mits様「整理して箱の構造を整えて」）：ブロック section.blk／ブロックの題 div.blk-dai／箱 div.hako／元の区画のかけら div.kakera／小箱 .kobako */
+section.blk &gt; .blk-dai, section.blk &gt; .hako{max-width:1080px;margin:0 auto 8px;box-sizing:border-box}
+section.blk &gt; .hako{border-radius:6px;padding:32px}
+section.blk &gt; .hako.hako-a{background:#FFFFFF}
+section.blk &gt; .hako.hako-b{background:#E6F0FA}
+section.blk &gt; .hako.hako-jibun{padding:0}
+/* 一時的：小箱を赤くして見つける（2026-12-09 Mits様「小箱があれば、一時的に背景を赤にして」） */
+section.blk .kobako{background-color:#FF9C9C !important}
+/* 一時的：背景色を持つ要素（見出し・テキストなど）をオレンジにして小箱と見分ける（2026-12-09 Mits様「ではそれも色を付けて」） */
+section.blk .youso-iro{background-color:#FFC98A !important}
+</code></pre>
+<h3><code>wakusen</code></h3>
+<pre><code class="language-css">/* 一時的：入れ物の枠線（2026-12-09 Mits様「ブロックには枠線濃い青で太線を3px　箱には枠線太線赤3px　小箱には濃い緑で太線3pxつけて」）。並びを動かさないよう内側の影で描く */
+section.blk{box-shadow:inset 0 0 0 3px #0B2E59 !important}
+section.blk &gt; .hako{box-shadow:inset 0 0 0 3px #D62828 !important}
+section.blk .kobako{box-shadow:inset 0 0 0 3px #1B5E20 !important}
+</code></pre>
+<h3><code>aki-6-1</code></h3>
+<pre><code class="language-css">/* 緑の枠（小箱）はすべて同じ置き方：箱の端から左右 56（箱の空き 32＋外側の空き 24）。横に並ぶ小箱は、並び全体で 56（2026-12-09 Mits様「つまり、緑の枠はすべて同じ設定にして」）。追伸から動かした物（.tsuishin-kara）は除く */
+section.blk .hako .kakera &gt; .row.kobako:not(.tsuishin-kara),
+section.blk .hako .kakera &gt; .row:has(&gt; .col.kobako):not(.tsuishin-kara),
+section.blk [data-hako=&quot;6-4&quot;] .kakera &gt; .row,
+section.blk .hako .kn-card.kobako{max-width:none !important;margin-left:24px !important;margin-right:24px !important}
+section.blk .hako .kakera &gt; .row:has(&gt; .col.kobako) *:not(img):not(svg):not(figure),section.blk .hako .kakera &gt; .row.kobako *:not(img):not(svg):not(figure){max-width:none !important}
+</code></pre>
+<h3><code>moji-sen</code></h3>
+<pre><code class="language-css">/* 文の始まりの線を、入れ物の深さによらず赤の枠（箱）の端から 104 にそろえる（2026-12-09 Mits様「いれものに入れる度に赤枠の左から遠くなる、それがバラバラになる」）
+   箱に直に書いた文：箱の空き 32＋文の空き 72＝104。緑の中の文：緑の置き方 56＋緑の中の空き 48＝104 */
+section.blk .hako .t:not(.bangou):not(.bangou-ko), section.blk .hako .h{max-width:none !important;margin-left:72px !important;margin-right:72px !important}
+section.blk .hako .kobako .t:not(.bangou):not(.bangou-ko), section.blk .hako .kobako .h{margin-left:0 !important;margin-right:0 !important}
+section.blk .hako .kakera &gt; .row.kobako:not(.tsuishin-kara), section.blk .hako .kakera &gt; .row:not(.tsuishin-kara) &gt; .col.kobako{padding-left:48px !important;padding-right:48px !important}
+section.blk .hako .kakera &gt; .row.kobako:not(.tsuishin-kara) &gt; .col, section.blk .hako .kakera &gt; .row &gt; .col.kobako &gt; div{padding-left:0 !important;padding-right:0 !important}
+section.blk .hako .kakera &gt; .row:has(&gt; .col.kobako + .col.kobako) &gt; .col.kobako + .col.kobako{padding-left:24px !important;padding-right:24px !important}
+</code></pre>
+<h3><code>midori-dasu</code></h3>
+<pre><code class="language-css">/* 箱の中身そのもの（題と本文）を包んでいた入れ物を外し、箱に直に書く形にする（2026-12-09 Mits様「言っていること分かったら不適切に緑枠に入っているモノ出して　整理」）
+   11-11 ここまでの中身を、1つずつ値段にすると／11-3 はじめの30日の流れ。中の物は文の線 104（箱の空き 32＋72）にそろえる */
+section.blk [data-hako=&quot;11-1&quot;] .card, section.blk [data-hako=&quot;11-3&quot;] .card, section.blk [data-hako=&quot;12-1&quot;] .card{background:transparent !important;border-radius:0 !important;padding:0 !important;box-shadow:none !important}
+section.blk [data-hako=&quot;11-1&quot;] .card &gt; *, section.blk [data-hako=&quot;11-3&quot;] .card &gt; *, section.blk [data-hako=&quot;12-1&quot;] .card &gt; *{margin-left:72px !important;margin-right:72px !important;max-width:none !important}
+</code></pre>
+<h3><code>dai-touitsu</code></h3>
+<pre><code class="language-css">/* ブロックの題は札の書き方1つにそろえる。長い題は行の長さをそろえて、最後の1字だけが次の行に落ちないようにする（2026-12-09 Mits様「ブロック分け終わったら、表示の仕方も統一」） */
+section.blk &gt; .blk-dai .bangou strong, section.blk &gt; .blk-dai .bangou strong span{text-wrap:balance}
+section.blk &gt; .blk-dai .bangou p{text-wrap:balance}
+</code></pre>
+<h3><code>plan-waku-dasu</code></h3>
+<pre><code class="language-css">/* 6. すべてのプランの表の白い入れ物を外し、箱に直に置く（2026-12-09 Mits様「同じレイヤーのコンテンツが違うレイヤーの入れ物に入れてしまっていたら、直す、全部」） */
+section.blk .hako .plan-waku{background:transparent !important;padding:0 !important;border-radius:0 !important}
+</code></pre>
+<h3><code>midori-aida</code></h3>
+<pre><code class="language-css">/* 緑の枠（小箱）と緑の枠の上下の間を 32 にそろえる。間に入っていた空の行は使わない（2026-12-09 Mits様「緑の枠と枠の↑↓の間隔もう少しあけて」）
+   5つの特徴の緑の中の青い背景を外して黒文字にする（同日 Mits様「5つの特徴　の緑の中の入れ物のコンテンツの背景取って黒文字にして」） */
+section.blk .hako .kakera &gt; .row.aki-row{display:none !important}
+section.blk .hako .kobako:not(.col), section.blk .hako .kakera &gt; .row:has(&gt; .col.kobako){margin-top:0 !important;margin-bottom:32px !important}
+section.blk .hako .kakera &gt; .row:has(&gt; .col.kobako) &gt; .col.kobako{margin:0 !important}
+section.blk .hako .feat{background:transparent !important;color:#1F2328 !important}
+section.blk .hako .feat *{color:#1F2328 !important}
+</code></pre>
+<h3><code>midori-nashi</code></h3>
+<pre><code class="language-css">/* 列を使う必然性のない文字は、緑の枠（小箱）から出して箱に直に書く。背景・枠・角の丸みを外し、文の始まりを赤の枠から 104 にそろえる（2026-12-09 Mits様「列を使う必然性のない文字、そとに出して」「これも緑にいれる必然性無い」） */
+section.blk .hako .midori-nashi{background:transparent !important;box-shadow:none !important;border:0 !important;border-radius:0 !important;padding-left:0 !important;padding-right:0 !important;margin-left:72px !important;margin-right:72px !important;max-width:none !important}
+section.blk .hako .midori-nashi .t, section.blk .hako .midori-nashi .h{margin-left:0 !important;margin-right:0 !important}
+section.blk .hako .qa.midori-nashi{padding-top:16px !important;padding-bottom:16px !important;margin-bottom:0 !important;border-bottom:1px solid #d5dde5 !important}
+</code></pre>
+<h3><code>hako-nashi</code></h3>
+<pre><code class="language-css">/* 文字を囲っていたオレンジ・茶の箱を外して箱に直に書く。文字の大きさ・太さ・書体はそのまま（2026-12-09 Mits様「オレンジ、？茶？　の箱も入っている必然性無い、フォントとサイズだけ守ってそとに出して」） */
+section.blk .hako .hako-nashi{background:transparent !important;background-color:transparent !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;padding-left:0 !important;padding-right:0 !important}
+</code></pre>
+<h3><code>kachi-nuri-nashi</code></h3>
+<pre><code class="language-css">/* 6-4 価値の合計の表だけ、緑の枠の中の背景の塗りを外す。白だった文字は読めるように紺にする（2026-12-09 Mits様「添付の部分だけ、緑枠の中の背景塗り解除して」） */
+section.blk [data-hako=&quot;6-4&quot;] .kobako{background:transparent !important;background-color:transparent !important}
+section.blk [data-hako=&quot;6-4&quot;] .kobako span[style*=&quot;color:#ffffff&quot;]:not([style*=&quot;background&quot;]), section.blk [data-hako=&quot;6-4&quot;] .kobako p[style*=&quot;color:#ffffff&quot;]{color:#004A7C !important}
+</code></pre>
+<h3><code>nakami-chikaku</code></h3>
+<pre><code class="language-css">/* 「中身を見る」をそれが指す行のすぐ下に付ける。緑の枠の下の空き 32 を、次に「中身を見る」が来る行では 0 にする（2026-12-09 Mits様「中身を見るが指しているモノから離れすぎている」） */
+section.blk .hako .kakera &gt; .row:has(+ .row &gt; .col &gt; details.acc){margin-bottom:0 !important}
+section.blk .hako .kakera &gt; .row:has(&gt; .col &gt; details.acc){margin-top:0 !important;margin-bottom:32px !important}
+</code></pre>
+<h3><code>blk6-nuri-nashi</code></h3>
+<pre><code class="language-css">/* ブロック6「付く物と価値の合計」だけ、緑の枠の中の背景の塗りを外す。白だった文字は読めるように紺にする（2026-12-09 Mits様「6　付く物と価値の合計　だけ　緑枠の背景塗り解除して」） */
+section.blk:has(&gt; [data-hako=&quot;6-5&quot;]) .kobako{background:transparent !important;background-color:transparent !important}
+section.blk:has(&gt; [data-hako=&quot;6-5&quot;]) .kobako span[style*=&quot;color:#ffffff&quot;]:not([style*=&quot;background&quot;]), section.blk:has(&gt; [data-hako=&quot;6-5&quot;]) .kobako p[style*=&quot;color:#ffffff&quot;]{color:#004A7C !important}
+</code></pre>
+<h3><code>blk6-tsume</code></h3>
+<pre><code class="language-css">/* ブロック6「付く物と価値の合計」の項目の緑の箱（6-4 の表は除く）を上下に詰める：箱と箱の間 32→8、箱の中の上下 24→16（2026-12-09 Mits様「付く物と価値の合計　の中のブレット形式の緑の箱は上下もっと詰めて」） */
+section.blk:has(&gt; [data-hako=&quot;6-5&quot;]) .hako:not([data-hako=&quot;6-4&quot;]) .kakera &gt; .row:has(&gt; .col.kobako){margin-bottom:8px !important}
+section.blk:has(&gt; [data-hako=&quot;6-5&quot;]) .hako:not([data-hako=&quot;6-4&quot;]) .col.kobako{padding-top:16px !important;padding-bottom:16px !important}
+</code></pre>
+<h3><code>koe-shashin</code></h3>
+<pre><code class="language-css">/* 声（14-1・14-2）の顔写真を、写真の列の幅いっぱいに使う（180px 固定をやめる）（2026-12-09 Mits様「次は声　顔写真をできる限り列の1列最大に使いえるように緑枠内設定し直して」） */
+section.blk [data-hako=&quot;14-1&quot;] .kobako &gt; .col:first-child .img, section.blk [data-hako=&quot;14-2&quot;] .kobako &gt; .col:first-child .img{width:100% !important;padding:0 !important;margin:0 !important;text-align:left !important}
+section.blk .hako[data-hako=&quot;14-1&quot;] .kakera &gt; .row.kobako:not(.tsuishin-kara), section.blk .hako[data-hako=&quot;14-2&quot;] .kakera &gt; .row.kobako:not(.tsuishin-kara){padding-left:20px !important;padding-top:24px !important;padding-bottom:24px !important}
+section.blk [data-hako=&quot;14-1&quot;] .kobako &gt; .col:first-child img, section.blk [data-hako=&quot;14-2&quot;] .kobako &gt; .col:first-child img{width:100% !important;max-width:none !important;height:auto !important;display:block !important;margin:0 !important}
+section.blk .hako[data-hako=&quot;14-1&quot;] .kakera &gt; .row.kobako &gt; .col:first-child, section.blk .hako[data-hako=&quot;14-2&quot;] .kakera &gt; .row.kobako &gt; .col:first-child{flex:4 1 0 !important}
+section.blk .hako[data-hako=&quot;14-1&quot;] .kakera &gt; .row.kobako &gt; .col:nth-child(2), section.blk .hako[data-hako=&quot;14-2&quot;] .kakera &gt; .row.kobako &gt; .col:nth-child(2){flex:8 1 0 !important}
+section.blk .hako[data-hako=&quot;14-1&quot;] .kobako, section.blk .hako[data-hako=&quot;14-2&quot;] .kobako{background:transparent !important;background-color:transparent !important;box-shadow:none !important;border:0 !important}
+</code></pre>
+<h3><code>dai-hako</code></h3>
+<pre><code class="language-css">/* ブロックのいちばん大きいコピー（番号と題）を赤い枠の箱に入れる。地の色は箱と同じく上から交互（2026-12-09 Mits様「ブロックの一番大きなコピーを赤枠に入れて　たとえば 7　なぜ今（成長期の2年）　を一つの箱に入れる」）
+   サブコピーの置き場（.sub-copy）は、文が入るまで灰色の仮の文字（同日「すべてのブロックヘッドコピーにサブコピーを付ける準備作業」） */
+section.blk &gt; .blk-dai{border-radius:6px;padding:32px;box-shadow:inset 0 0 0 3px #D62828 !important}
+section.blk &gt; .blk-dai.dai-a{background:#FFFFFF}
+section.blk &gt; .blk-dai.dai-b{background:#E6F0FA}
+section.blk &gt; .blk-dai .bangou:not(.bangou-ko){margin-bottom:0 !important}
+</code></pre>
+<h3><code>sub-ichigyou</code></h3>
+<pre><code class="language-css">section.blk &gt; .blk-dai .sub-copy, section.blk &gt; .blk-dai .sub-copy p{white-space:nowrap}
+</code></pre>
+<h3><code>dai-7-ni-soroeru</code></h3>
+<pre><code class="language-css">/* ブロックの題（ヘッド）とサブコピーの大きさ・行間を、全ブロックでブロック7 にそろえる：ヘッド 48px（同日 Mits様「メインコピーやはり　48px　で」）・行間 1.3、サブ 24px・太さ 700・行間 1.7（2026-12-09 Mits様「以降　7の　フォントサイズと行間設定　踏襲」） */
+body section.sec.blk &gt; .blk-dai .bangou:not(.bangou-ko) strong, body section.sec.blk &gt; .blk-dai .bangou:not(.bangou-ko) strong span{font-size:48px !important;line-height:1.3 !important}
+</code></pre>
+<h3><code>call-zenpuku</code></h3>
+<pre><code class="language-css">/* 1-0 のタイトルコール・ターゲティングコールは箱の幅いっぱいに置く（文の始まりの線 104 の決まりの外）（2026-12-09 Mits様「全幅で収まるように入れて」） */
+section.blk .hako[data-hako=&quot;1-0&quot;] .t.sub-copy:not(.bangou):not(.bangou-ko){margin-left:0 !important;margin-right:0 !important;max-width:none !important}
+</code></pre>
+<h3><code>koe-akawaku-nashi</code></h3>
+<pre><code class="language-css">/* 声の箱（14-1・14-2）は赤い枠を外す（2026-12-09 Mits様「声は赤枠取って」） */
+section.blk &gt; .hako[data-hako=&quot;14-1&quot;], section.blk &gt; .hako[data-hako=&quot;14-2&quot;]{box-shadow:none !important;background:transparent !important;background-color:transparent !important}
+section.blk:has(&gt; .hako[data-hako=&quot;14-1&quot;]) &gt; .blk-dai, section.blk:has(&gt; .hako[data-hako=&quot;14-2&quot;]) &gt; .blk-dai{box-shadow:none !important;background:transparent !important;background-color:transparent !important}
+</code></pre>
+<h3><code>hako-bangou-hidariue</code></h3>
+<pre><code class="language-css">body section.blk &gt; .hako{position:relative !important;padding-top:32px !important}
+body section.blk &gt; .hako &gt; .t.bangou-ko{position:absolute !important;top:8px !important;left:8px !important;right:auto !important;margin:0 !important;padding:0 !important;max-width:calc(100% - 16px) !important;width:auto !important;background:transparent !important;border:0 !important;z-index:2;display:flex !important;align-items:center !important;justify-content:flex-start !important;text-align:left !important;font-size:12px !important;line-height:1.4 !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important}
+body section.blk &gt; .hako &gt; .t.bangou-ko span{display:inline-block !important;width:auto !important;font-size:11px !important;padding:2px 6px !important;margin:0 6px 0 0 !important;line-height:1.4 !important;flex:none !important}
+body section.blk &gt; .hako &gt; .t.bangou-ko + *{margin-top:0 !important}
+body section.blk &gt; .hako &gt; .t.bangou-ko + * &gt; :first-child, body section.blk &gt; .hako &gt; .t.bangou-ko + * &gt; :first-child &gt; :first-child, body section.blk &gt; .hako &gt; .t.bangou-ko + * &gt; :first-child &gt; :first-child &gt; :first-child{margin-top:0 !important;padding-top:0 !important}
+</code></pre>
+<h3>指定された原典</h3>
+<p>会話の引用は以下のjsonlのtype=user、message.contentのテキストから取り、UTCへ9時間足して記載しました。自動の要約・通知・別セッションの報告はMits様の直接の発言として引用していません。</p>
+<ul>
+<li><code>/Users/nishidamitsuhiro/.claude/projects/-Users-nishidamitsuhiro-My-Drive-claude-nishida-MITS-ALL-------------/b83c5011-c660-46be-bed2-528e61a56d38.jsonl</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/.claude/memory/project_take_letter_block_to_hako.md</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/司令塔/決定台帳_6セッション共通.md</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/.claude/session-log/2026-12-07_2305_take-letter-honbun-fukusei.md</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/.claude/session-log/2026-12-09_1931_take-letter-haba-local.md</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_honbun_20261207/bangou_no_wariate.md</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_iremono_chousa_20261209.md</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_kumikae_20261209/kumikae_no_kiroku.md</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_narabikae_20261209/narabikae_no_kiroku.md</code></li>
+<li><code>/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/01_The Innovation/_wip/linchpin_nou_no_naka_20261005/level1_local_20261029/take_letter_tsumiage_20261210/tsumiage_no_kiroku.md</code></li>
+</ul>
+<h2 id="s9">9. 次のレターで使うときの順番</h2>
+<ol>
+<li>採用版を決め、元のHTMLをkesu_maeに控え、別の版を作る。</li>
+<li>ブロック・箱・小箱・要素と番号を一覧にし、欠番を維持する。</li>
+<li>内容の構成で入れ物を直し、不要な二重の囲いを外す。</li>
+<li>文字の6種類・太さ・書体を整理し、メイン48px・サブ24px・注16pxを適用する。</li>
+<li>幅1080px・860px・全幅の対象を決める。</li>
+<li>空きと小箱56px・文の開始104pxをそろえる。</li>
+<li>地を交互にし、枠線・黄色の加筆・追伸の緑・声の透過を適用する。</li>
+<li>箱番号を左上にして、題と同じ行・中身の上詰めを適用する。</li>
+<li>別の生成先とポート・タブ名を用意し、道具の出力を記録する。</li>
+<li>担当がChromeのサイドカーで位置・画像・色・幅・文字を測り、変更記録を残す。</li>
+</ol></main></body></html>
