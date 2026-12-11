@@ -1,0 +1,26 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow"><title>新しい版の知らせの説明の字を暗い画面で読める濃さに</title><style>
+:root{--bg:#ffffff;--card2:#f7f8fc;--line:#e3e6f0;--tx:#212529;--sub:#505461;--link:#1a5fd0;--f-body:17px;--f-note:13.6px;--f-num:20.4px;--r:6px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:var(--f-body);line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+.an{font-size:var(--f-note);color:var(--sub);margin:0 0 6px}
+h1{font-size:var(--f-num);font-weight:700;margin:0 0 18px}
+dl.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 18px;margin:0 0 26px;border-top:1px solid var(--line);padding-top:14px}
+dl.kv dt{color:var(--sub);font-size:var(--f-note)}
+dl.kv dd{margin:0}
+.pair{display:grid;grid-template-columns:1fr;gap:20px}
+.pair figure{margin:0}.pair figcaption{font-size:var(--f-note);font-weight:700;color:var(--sub);margin:0 0 8px}
+.pair img{width:100%;border:1px solid var(--line);border-radius:var(--r)}
+a{color:var(--link)}
+</style></head><body><div class="wrap">
+<p class="an">UI の教科書のモック ／ 2026-12-12 ／ 確認版 2.1.28（8831）で見た ／ ダッシュボード版に入れた</p>
+<h1>新しい版の知らせ：暗い画面で説明の字を読める濃さに（色5）</h1>
+<dl class="kv">
+<dt>本の手法（ページ）</dt><dd>CHAPTER 3 の 04「ダークモードを作るとき」（p46〜47）：部品の色が明るい・暗いの2つの値を持っているか。dark_mode_kijun.md 基準3・4。WCAG 2.2 AA ふつうの字 4.5</dd>
+<dt>今（場所・字）</dt><dd>アプリを開いたときの「新しい版になりました v2.1.28」の知らせ。暗い画面では地が #0c0f17 に替わるのに、カードの説明・分けの見出し（裏・ホーム・お知らせ）・前書き・✕ が明るい画面用の #5b6170 のまま。比 3.09（10か所）</dd>
+<dt>分け方</dt><dd>必要不可欠：題・版・カードの題・「了解」／必要：カードの説明・分けの見出し・✕ ／ない方がいい：暗い地に明るい画面用の薄い字が残ること</dd>
+<dt>案</dt><dd>暗い画面だけ、説明の字の色をアプリの案内の字の色 #a5a9b6（右の欄の入力欄の案内と同じ色・新しい色ではない）に。比 3.09→8.16。明るい画面は #5b6170 のまま。知らせの色は src/index.html（触らないファイル）にあるので、src/aimits_iro.css に1行足して上書き。同じ型の通知の画面も一緒に直る</dd>
+<dt>戻すとき</dt><dd>「色5 戻して」（design-1206 2a50dfd2 を戻す）</dd>
+</dl>
+<div class="pair"><figure><figcaption>今（8831・暗い画面）</figcaption><img src="./mae_iro5.jpg" alt="今"></figure><figure><figcaption>案（ダッシュボード版に入った後・暗い画面）</figcaption><img src="./jissou_iro5.jpg" alt="案"></figure></div>
+</div></body></html>
