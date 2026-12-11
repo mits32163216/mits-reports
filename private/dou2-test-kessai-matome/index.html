@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>テスト決済のまとめ（道2・2026-12-11）</title>
+<style>
+  :root { --ink:#1f2933; --sub:#52606d; --line:#d9e2ec; --bg:#ffffff; --soft:#f5f7fa; --ok:#1f7a4d; --ng:#b42318; --wait:#8a5a00; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Hiragino Sans","Noto Sans JP",sans-serif; font-size:16px; line-height:1.7; }
+  .w { max-width:960px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { font-size:24px; margin:0 0 6px; }
+  .meta { color:var(--sub); font-size:14px; margin-bottom:24px; }
+  h2 { font-size:19px; margin:36px 0 10px; padding-bottom:6px; border-bottom:2px solid var(--line); }
+  h3 { font-size:16px; margin:20px 0 6px; }
+  .box { background:var(--soft); border:1px solid var(--line); border-radius:8px; padding:14px 18px; }
+  table { width:100%; border-collapse:collapse; font-size:14.5px; margin:8px 0; }
+  th, td { border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top; }
+  th { background:var(--soft); white-space:nowrap; }
+  .ok { color:var(--ok); font-weight:bold; }
+  .ng { color:var(--ng); font-weight:bold; }
+  .wait { color:var(--wait); font-weight:bold; }
+  code { font-family:Menlo,monospace; font-size:13px; background:var(--soft); padding:1px 4px; border-radius:3px; word-break:break-all; }
+  ol, ul { padding-left:22px; margin:6px 0; }
+  li { margin:3px 0; }
+  .small { font-size:13.5px; color:var(--sub); }
+  .path { font-family:Menlo,monospace; font-size:12.5px; word-break:break-all; color:var(--sub); }
+</style>
+</head>
+<body>
+<div class="w">
+
+<h1>テスト決済のまとめ</h1>
+<div class="meta">道2の決済とアカウントの画面の状態 が作成 ／ 2026-12-11 ／ 宛先：FHL 2026 Notes<br>
+もとにした記録：LEVEL1テスト申込トラッカー（10-30）・道2 の設計のページ3枚（10-29〜11-03）・報告_道2.md・決定台帳</div>
+
+<h2>1. いまどこまで来ているか</h2>
+<div class="box">
+<ul>
+  <li><span class="ok">試験側では通っている</span>：レターのボタン → メアド → 確認のメール → パスワード → カード → 決済。そのあとの 31日目の請求、紹介者が付くこと、梅の救済、解約、再開も、試験の Stripe で通した。</li>
+  <li><span class="ng">本番ではまだ通らない</span>：本番の中継には申し込みの入口が無い（<code>/moushikomi</code> は 404）。本番へ移すのは、Mits様の合図「本番へ移す」（手順書の P0-7）から。</li>
+  <li><span class="wait">まだ無い画面</span>：申込みのあとに LINE を集める画面と、サンクスからダウンロードのページへのつなぎ。オプトインで入れたメアドを申込みへ持っていく作りもまだ無い。</li>
+</ul>
+</div>
+
+<h2>2. 試験に使っている物</h2>
+<table>
+  <tr><th>物</th><th>名前・ID</th><th>メモ</th></tr>
+  <tr><td>試験のファネル</td><td><code>X4ABqHpBgOXh</code></td><td>UTAGE。試験のページはここに集めてある</td></tr>
+  <tr><td>竹の申込みのページ</td><td><code>JPXIqkWvWxUt</code>（竹_申込）</td><td>12-11 から。前は <code>hSOOAoLvH8Q1</code>。<code>?t=&lt;印&gt;</code> が無いとボタンが止まる</td></tr>
+  <tr><td>申込みのあと</td><td><code>Vb1HpXQgpxii</code>（竹_申込_サンクス）</td><td>文字は「お申し込みが済みました（試験）」だけ。リンクは0本</td></tr>
+  <tr><td>続けない人のページ</td><td><code>uUySUbJAdAnL</code>（意思表示のページ）</td><td>フリープラン か 梅の救済 を選ぶ</td></tr>
+  <tr><td>再開用のページ</td><td><code>qN3Ap6fUpepX</code></td><td>解約した人がもう一度申し込む</td></tr>
+  <tr><td>試験の中継</td><td><code>aimits-report-proxy-test</code></td><td>入口 <code>/moushikomi</code>。行き先は 12-11 から <code>JPXIqkWvWxUt</code>。アカウントの記録は本番とは別（<code>aimits_identity_TEST_dou2</code>）</td></tr>
+  <tr><td>試験の Stripe</td><td>SDL の Stripe のテストモード</td><td>本当のお金は動かない。時計を進めて31日目を試せる</td></tr>
+  <tr><td>試験のアドレス</td><td><code>3216.fun+&lt;用途&gt;&lt;日付&gt;@gmail.com</code></td><td>数え方の除外に入る形</td></tr>
+  <tr><td>試験のカード</td><td>4242 4242 4242 4242（通る）／4000 0000 0000 0002（断られる）／4000 0025 0000 3155（本人確認）／4000 0000 0000 0341（登録は通り、請求で落ちる）</td><td>入れるのは Mits様</td></tr>
+</table>
+
+<h2>3. お客様が通る順（試験側の今の作り）</h2>
+<ol>
+  <li>オプトイン（UTAGE のフォーム）でメアドを入れる → UTAGE の読者になる</li>
+  <li>竹レターのボタン → 中継の <code>/moushikomi</code>「竹の30日お試しのお申し込み」で、<b>もう一度メアドを入れる</b></li>
+  <li>届いたメールのリンクを押す（15分で切れる）</li>
+  <li><b>パスワードを決める</b>（アプリのアカウントが既にある人には、ログインの画面が出る）。このパスワードが、そのままアプリにログインするパスワードになる</li>
+  <li>竹_申込 <code>JPXIqkWvWxUt?t=&lt;印&gt;</code> でカードを入れる → 30日のお試しが始まる（0円）</li>
+  <li>竹_申込_サンクス <code>Vb1HpXQgpxii</code></li>
+  <li>（まだ無い）LINE → ダウンロードのページ <code>oHtrsl52qpXg</code>（Mac 版・Windows 版のボタンはある）</li>
+  <li>アプリを入れて、メアドと手順4のパスワードでログインする</li>
+</ol>
+<h3>まだ無い所</h3>
+<ul>
+  <li><code>/moushikomi</code> がオプトインのメアドを受け取って欄に入れておく直し（URL の <code>?m=</code>）。道2 の持ち場で直せる。確認のメールは外さない（カードとアカウントを結ぶ前の本人の確かめ）</li>
+  <li>竹レターのボタンに <code>?m=</code> を付けること。メールのリンクなら UTAGE の <code>%mail%</code> で付く。オプトインのあとの UTAGE のページから付けられるかは確かめていない</li>
+  <li>サンクスに LINE の入口とダウンロードのページへのつなぎ（UTAGE のページ）</li>
+  <li>LINE の入口そのもの（LINE解剖の持ち場）</li>
+</ul>
+
+<h2>4. 試した結果の履歴</h2>
+<table>
+  <tr><th>日</th><th>試したこと</th><th>結果</th></tr>
+  <tr><td>10-29</td><td>申し込みのページが <code>?t=&lt;印&gt;</code> からだけメアドを入れる作り（E4）。印が無いと確定できない</td><td class="ok">通った</td></tr>
+  <tr><td>10-29</td><td>作り替え：竹の30日お試し・梅の救済・意思表示のページ・7日前の知らせ・フリープラン</td><td class="ok">試験側に入れた（知らせはテストで1通届いた）</td></tr>
+  <tr><td>10-30</td><td>入口 → 確認のメール → パスワード → 申し込みのページ（a2）／印なしでボタンが止まる（a5）／申し込み → サンクス（a6）／試験の Stripe にお試しの契約・中継に記録（a7）／0円でも7日前の知らせのシナリオに入る（a8）</td><td class="ok">通った</td></tr>
+  <tr><td>10-30</td><td>パスワードを決めてある人が入口から来る → ログインの画面（a3）／確認のリンクが15分で切れる・2回使えない（a4）</td><td class="ok">通った</td></tr>
+  <tr><td>10-30</td><td>断られるカード（a9）</td><td class="ok">「カード登録処理時にエラー…」が出て、正しいカードに直すと通った</td></tr>
+  <tr><td>10-30</td><td>本人確認のカードをスマホで（a10・a11）</td><td class="ng">本人確認の画面が出ずにエラーで止まった（スマホで申し込みのページまでは表示できた）</td></tr>
+  <tr><td>10-30</td><td>申し込み直後のメール「竹の30日お試しが始まりました」（b1）</td><td class="ok">入れて届いた</td></tr>
+  <tr><td>10-30</td><td>31日目の請求（時計を進める・d1）</td><td class="ok">お試し → 竹の請求が自動で始まった</td></tr>
+  <tr><td>10-30</td><td>31日目にカードが落ちる（d3）</td><td class="wait">落ちることは確かめた。落ちたあとの表示は C14 の決まり待ち</td></tr>
+  <tr><td>10-30〜31</td><td>梅の救済（c4）・アプリの竹の機能（b3）・フリープランに切り替える（c5）</td><td class="ok">10-31 に開発版の画面で b3・c5 合格</td></tr>
+  <tr><td>10-31</td><td>中継の手元の試験5本</td><td class="ok">合わなかった数 0</td></tr>
+  <tr><td>11-02</td><td>試験側の Stripe の後片付け・自動キャンセルの出どころ・「カードを直す」の行き先</td><td class="ok">済</td></tr>
+  <tr><td>11-21</td><td>紹介：紹介リンクを踏んだブラウザで申し込むと紹介者が付くか</td><td class="ok">付いた。初回支払・2回目の支払も紹介者に付いた</td></tr>
+  <tr><td>11-21</td><td>紹介：梅の救済・再開用でも付くか／あとから踏んだ紹介者に付くか</td><td class="ok">どれも付いた（紹介者の印は商品をまたいで効く）</td></tr>
+  <tr><td>11-21</td><td>まっさらなブラウザで竹のカード登録</td><td class="ng">500 で止まった</td></tr>
+  <tr><td>11-21</td><td>↑の原因と直し：ページの仕掛けがメアドを UTAGE に渡していなかった。3ページに1行足した</td><td class="ok">直したあと、まっさらなブラウザで紹介リンク → 申し込み → カード → 決済まで通り、紹介者も付いた</td></tr>
+  <tr><td>11-21</td><td>本番用の UTAGE の商品を正価に（竹 9,700円・梅 1,980円）。試験の値段の商品（200円・100円）を別に3つ作った</td><td class="ok">済（ファネルを組むあいだは試験の値段の商品をつなぐ）</td></tr>
+  <tr><td>12-07</td><td>本番の決済の今の状態を測った</td><td class="wait">本番の中継・本番の Stripe のお客様用の画面は道2の形になっていない（5章）</td></tr>
+  <tr><td>12-11</td><td>試験の中継の行き先を竹_申込 <code>JPXIqkWvWxUt</code> に替え、試験のアドレスで入口 → 確認 → パスワードまで通した</td><td class="ok">移り先が <code>JPXIqkWvWxUt?t=&lt;印&gt;</code> になった</td></tr>
+</table>
+
+<h2>5. 本番の今の状態（12-07 に測った）</h2>
+<ul>
+  <li>本番の中継：申し込みの入口・印を出す所・Stripe のお客様用の画面へ渡す所が全部 404。だからアプリの「竹にする」を押しても、申し込みのページは開かない</li>
+  <li>本番の Stripe のお客様用の画面：プランの切り替えがオフ・解約がオン。決まり（C7：ポータルで解約させない）と逆なので、本番へ移すときに直す</li>
+  <li>本番の UTAGE の商品：正価の3つ（竹_お試し30日・竹_再開用・梅_救済）と、試験の値段の3つ。6つとも本番の Stripe につながっているので、どれで申し込んでも本当に請求される</li>
+  <li><span class="ng">公開で開いていて、今の決まりと違う値段で請求されるページが2枚</span>：
+    <ul>
+      <li><code>6VLQVfQ5Hwfj</code>（premium 3,300円・お試し90日。ページの文は「30日0円→3ヶ月 3,300円→9,700円」で、商品と食い違っている）</li>
+      <li><code>TimnrFxXOnu1</code>（試験のファネルにあるが、本番の竹 9,700円につながっている）</li>
+    </ul>
+    閉じるか作り直すのは、マーケの作業手順書の手順29（Mits様の合図まで触らない）</li>
+</ul>
+
+<h2>6. まだ試していない物・決まっていない物</h2>
+<h3>試験側（進行表の残り）</h3>
+<table>
+  <tr><th>番号</th><th>中身</th><th>担当</th><th>止まっている理由</th></tr>
+  <tr><td>a10・a11</td><td>本人確認のカード・スマホで最後まで</td><td>FHL</td><td>本人確認の画面が出ずに止まった（10-30）。そのあと試し直していない</td></tr>
+  <tr><td>d3</td><td>カードが落ちたあとの表示とメール</td><td>道2</td><td>C14 の決まり待ち</td></tr>
+  <tr><td>d4・e5・e6・e7</td><td>更新の本人確認／カード替え／アドレス替え／同じアドレスで契約2つ</td><td>道2</td><td>まだ手を付けていない</td></tr>
+  <tr><td>a12</td><td>同じ人がもう一度お試しで申し込む</td><td>道2</td><td>決まってから（C15：お試しは一生に1回か）</td></tr>
+  <tr><td>b4</td><td>The Library の教材に入れる</td><td>FHL</td><td>決まってから（C8：会員サイトへの入り方）</td></tr>
+  <tr><td>c2・c6・d2</td><td>7日前の知らせの本文／続けないを受け付けたメール／支払い開始のメール</td><td>FHL</td><td>本文・入れ先が決まってから</td></tr>
+  <tr><td>e4</td><td>払っている人が止めたあと、払った期間の終わりまで使える</td><td>道2</td><td>取り消しの入口が決まっていない</td></tr>
+  <tr><td>a1</td><td>正式レターのボタン → 入口</td><td>FHL</td><td>レターができてから</td></tr>
+  <tr><td>手順28</td><td>2.1.20 が出たら、試験の決済で申し込みからプランが付くまでを通し直す</td><td>道2</td><td>マーケの作業手順書の手順28</td></tr>
+</table>
+<h3>本番（合図から）</h3>
+<ul>
+  <li>P0-7：Mits様の合図「本番へ移す」（決定台帳に記録なし）</li>
+  <li>そのあと P1 本番の Stripe → P2 本番の中継の載せ替え（4回）→ P3 本番の UTAGE のページ → P4 本番に向けたアプリ → P5 本番で試験の値段で申し込んで確かめる（カード番号6回）。合図から最短5日（見立て）</li>
+  <li>合図の前に要る物：P0-5 お客様に見える文の OK（FHL の手順34）・専門家への質問（特定商取引法・適格請求書・下書きのみで送っていない）</li>
+  <li>f1・f2：本番で登録から解約まで通す／本番の価格に替えてから申し込みのページとレターのボタンを公開する</li>
+</ul>
+
+<h2>7. 元の資料</h2>
+<ul class="small">
+  <li>LEVEL1テスト申込トラッカー（10-30 で止まっている。11-21 以降の試験は入っていない）<br>https://reports.7years.life/private/level1-test-moushikomi/</li>
+  <li>道2 決済の王道プラン（10-29）<br><span class="path">/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/司令塔/道2_決済の王道プラン_20261028.html</span></li>
+  <li>王道プラン 対応表 ビフォーアフター（10-29）<br><span class="path">/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/司令塔/道2_決済の王道プラン_対応表_ビフォーアフター_20261029.html</span></li>
+  <li>決まっていない8つ 素案（11-03）<br><span class="path">/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/司令塔/道2_決まっていない8つ_素案_20261102.html</span></li>
+  <li>アカウントまわりのまとめ 1版目（10-29）<br><span class="path">/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/経営の運転台/_mock/kakunin_20261028_plan_nedan/account_matome_v1.html</span></li>
+  <li>本番へ移す手順書（下書き）<br><span class="path">/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/司令塔/道2_本番へ移す手順書_下書き_20261029.md</span></li>
+  <li>道2 の報告（日ごとの記録）<br><span class="path">/Users/nishidamitsuhiro/My Drive/claude-nishida/MITS-ALL/経営プロジェクト/司令塔/報告_道2.md</span></li>
+</ul>
+
+</div>
+</body>
+</html>
