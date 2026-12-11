@@ -40,7 +40,7 @@
 <ul>
   <li><span class="ok">試験側では通っている</span>：レターのボタン → メアド → 確認のメール → パスワード → カード → 決済。そのあとの 31日目の請求、紹介者が付くこと、梅の救済、解約、再開も、試験の Stripe で通した。</li>
   <li><span class="ng">本番ではまだ通らない</span>：本番の中継には申し込みの入口が無い（<code>/moushikomi</code> は 404）。本番へ移すのは、Mits様の合図「本番へ移す」（手順書の P0-7）から。</li>
-  <li><span class="wait">まだ無い画面</span>：申込みのあとに LINE を集める画面と、サンクスからダウンロードのページへのつなぎ。オプトインで入れたメアドを申込みへ持っていく作りもまだ無い。</li>
+  <li><span class="wait">まだ無い画面</span>：申込みのあとに LINE を集める画面。オプトインで入れたメアドを申込みへ持っていく作りもまだ無い（サンクスからダウンロードのページへのボタンはある）。</li>
 </ul>
 </div>
 
@@ -49,7 +49,7 @@
   <tr><th>物</th><th>名前・ID</th><th>メモ</th></tr>
   <tr><td>試験のファネル</td><td><code>X4ABqHpBgOXh</code></td><td>UTAGE。試験のページはここに集めてある</td></tr>
   <tr><td>竹の申込みのページ</td><td><code>JPXIqkWvWxUt</code>（竹_申込）</td><td>12-11 から。前は <code>hSOOAoLvH8Q1</code>。<code>?t=&lt;印&gt;</code> が無いとボタンが止まる</td></tr>
-  <tr><td>申込みのあと</td><td><code>Vb1HpXQgpxii</code>（竹_申込_サンクス）</td><td>文字は「お申し込みが済みました（試験）」だけ。リンクは0本</td></tr>
+  <tr><td>申込みのあと</td><td><code>Vb1HpXQgpxii</code>（竹_申込_サンクス）</td><td>「次にすること（アプリを入れる・ログインする・7日前にメール）」と、ボタン「AI-Mits＆経営アプリを入れる」（行き先 ダウンロードのページ <code>oHtrsl52qpXg</code>）。LINE の入口は無い</td></tr>
   <tr><td>続けない人のページ</td><td><code>uUySUbJAdAnL</code>（意思表示のページ）</td><td>フリープラン か 梅の救済 を選ぶ</td></tr>
   <tr><td>再開用のページ</td><td><code>qN3Ap6fUpepX</code></td><td>解約した人がもう一度申し込む</td></tr>
   <tr><td>試験の中継</td><td><code>aimits-report-proxy-test</code></td><td>入口 <code>/moushikomi</code>。行き先は 12-11 から <code>JPXIqkWvWxUt</code>。アカウントの記録は本番とは別（<code>aimits_identity_TEST_dou2</code>）</td></tr>
@@ -66,14 +66,14 @@
   <li><b>パスワードを決める</b>（アプリのアカウントが既にある人には、ログインの画面が出る）。このパスワードが、そのままアプリにログインするパスワードになる</li>
   <li>竹_申込 <code>JPXIqkWvWxUt?t=&lt;印&gt;</code> でカードを入れる → 30日のお試しが始まる（0円）</li>
   <li>竹_申込_サンクス <code>Vb1HpXQgpxii</code></li>
-  <li>（まだ無い）LINE → ダウンロードのページ <code>oHtrsl52qpXg</code>（Mac 版・Windows 版のボタンはある）</li>
+  <li>サンクスのボタン「AI-Mits＆経営アプリを入れる」→ ダウンロードのページ <code>oHtrsl52qpXg</code>（Mac 版・Windows 版のボタン）。あいだに入る LINE はまだ無い</li>
   <li>アプリを入れて、メアドと手順4のパスワードでログインする</li>
 </ol>
 <h3>まだ無い所</h3>
 <ul>
   <li><code>/moushikomi</code> がオプトインのメアドを受け取って欄に入れておく直し（URL の <code>?m=</code>）。道2 の持ち場で直せる。確認のメールは外さない（カードとアカウントを結ぶ前の本人の確かめ）</li>
   <li>竹レターのボタンに <code>?m=</code> を付けること。メールのリンクなら UTAGE の <code>%mail%</code> で付く。オプトインのあとの UTAGE のページから付けられるかは確かめていない</li>
-  <li>サンクスに LINE の入口とダウンロードのページへのつなぎ（UTAGE のページ）</li>
+  <li>サンクスに LINE の入口（UTAGE のページ）</li>
   <li>LINE の入口そのもの（LINE解剖の持ち場）</li>
 </ul>
 
