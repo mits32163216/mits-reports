@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ウイスキー・泡盛 コスパ計算</title>
+<meta name="claude:search" content="バーや居酒屋でスマホから使う、ウイスキー・バーボン・泡盛の1杯やボトルキープが割高かを判定する計算ツール。銘柄を選ぶとボトル市価と容量が入り、提供価格を入れると市価に対する倍率と判定が大きく出る。滞在時間と飲むペースから、割高でない中で純アルコールが最も少ない銘柄を選ぶ滞在プラン、自宅で飲む1杯の原価計算、水割りの度数計算、銘柄別の価格例一覧も付いた白黒と赤の時刻表風の画面。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;112,800&family=Noto+Sans+JP:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#d9d9d9,#2c2c2c);--soft:light-dark(#f3f3f3,#1a1a1a);--red:#e4002b;--ok:light-dark(#111,#f2f2f2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Noto Sans JP",system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:1000px;margin:auto;padding:0 16px 48px}
+h1{font:800 32px/1.05 Archivo,"Noto Sans JP",sans-serif;font-stretch:112%;margin:20px 0 6px}
+h2{font:800 24px/1.1 Archivo,"Noto Sans JP",sans-serif;font-stretch:112%;margin:0 0 12px;padding-top:14px;border-top:6px solid var(--ink)}
+section{margin:36px 0}
+small,.note{color:var(--grey);font-size:13px}
+a{color:inherit}
+label{display:grid;gap:4px;font-size:13px;color:var(--grey)}
+input,select{font:16px Archivo,"Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:0;padding:10px;min-height:48px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button{font:600 15px Archivo,"Noto Sans JP",sans-serif;min-height:44px;padding:8px 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.big{font:800 64px/1 Archivo,sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-weight:800;padding:4px 10px;background:var(--ink);color:var(--bg)}
+.tag.bad{background:var(--red);color:#fff}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+th{font-size:13px;color:var(--grey);font-weight:600;border-bottom:2px solid var(--ink)}
+th:first-child,td:first-child{text-align:left}
+pre,.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+nav.scroll{display:flex;gap:16px;white-space:nowrap;padding:8px 0;border-bottom:1px solid var(--line)}
+nav.scroll a{flex:none;text-decoration:none;font-weight:600;font-size:14px;padding:6px 0}
+html{scroll-padding-top:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>ウイスキー・泡盛<br>コスパ計算</h1>
+<p class="note">価格は以前の調査で出た例で、今日の価格は確かめていません。入力欄はすべて書き換えられます。</p>
+<nav class="scroll" aria-label="目次"><a href="#bar">バー・キープ</a><a href="#plan">滞在プラン</a><a href="#home">自宅</a><a href="#mix">水割り</a><a href="#ref-bar">バー倍率表</a><a href="#ref-awa">泡盛</a><a href="#ref-market">市価例</a><a href="#check">価格確認</a><a href="#notes">注意</a></nav>
+
+<style>
+#bar .result{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;padding:16px;background:var(--soft);margin:12px 0}
+#bar .result .label{font-size:13px;color:var(--grey)}
+#bar .lines{font-size:14px;margin-top:6px}
+#bar .lines b{font-variant-numeric:tabular-nums}
+#scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;font-size:12px;margin-top:10px}
+#scale span{padding:4px 6px;background:var(--line);color:var(--ink)}
+#scale span.on{background:var(--ink);color:var(--bg)}
+#scale span.on.bad{background:var(--red);color:#fff}
+</style>
+<section id="bar">
+<h2>バー・ボトルキープ</h2>
+<div class="chips" role="group" aria-label="注文方法"><button id="mGlass" aria-pressed="true">グラス</button><button id="mKeep" aria-pressed="false">ボトルキープ</button></div>
+<div class="grid" style="margin-top:10px">
+<label>酒類<select id="bType"></select></label>
+<label>銘柄<select id="bName"></select></label>
+</div>
+<p class="note" id="bNote"></p>
+<div class="result" aria-live="polite">
+<div><div class="label">市価に対する倍率</div><div class="big" id="bRatio">–</div></div>
+<div id="bTag"></div>
+<div style="grid-column:1/-1"><div class="lines" id="bLines"></div><div id="scale"></div></div>
+</div>
+<div class="grid">
+<label id="lP">1杯の価格 円<input id="p" type="number" inputmode="numeric" min="0"></label>
+<label>ボトル市価 円<input id="b" type="number" inputmode="numeric" min="1"></label>
+<label>容量 ml<input id="c" type="number" inputmode="numeric" min="1"></label>
+<label id="lS">提供量 ml<input id="s" type="number" inputmode="numeric" min="1"></label>
+</div>
+<div class="chips" id="pours" style="margin-top:10px" aria-label="提供量"></div>
+</section>
+
+<style>
+#plan .best{padding:16px;background:var(--soft);margin:12px 0}
+#plan .best .big{font-size:56px}
+#plan .row.top{background:var(--soft)}
+#plan .row{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto}
+#plan details{margin-top:16px;border-top:2px solid var(--ink);padding-top:8px}
+#plan summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}
+#plan .mine{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;border-bottom:1px solid var(--line);padding:4px 0}
+#plan .mine button{min-height:36px;padding:4px 10px;font-size:13px}
+</style>
+<section id="plan">
+<h2>滞在プラン</h2>
+<div class="chips" role="group" aria-label="決め方"><button id="pDose" aria-pressed="true">自分の量まで飲む</button><button id="pTime" aria-pressed="false">時間で決める</button></div>
+<p class="note" id="tIntro"></p>
+<div class="grid">
+<label id="lG">自分の量 純アルコール g<input id="tG" type="number" inputmode="decimal" min="1" step="0.1" value="28.4"></label>
+<label id="lEq">40度30mlで何杯分か<input id="tEq" type="number" inputmode="decimal" min="0.5" step="0.5" value="3"></label>
+<label id="lStay">滞在時間 分<input id="tStay" type="number" inputmode="numeric" min="1" value="120"></label>
+<label id="lPace">1杯を飲む時間 分<input id="tPace" type="number" inputmode="numeric" min="1" value="30"></label>
+<label>倍率の上限<select id="tMax"><option value="4">4倍まで（良好）</option><option value="6" selected>6倍まで（許容）</option><option value="8">8倍まで</option><option value="999">制限なし</option></select></label>
+<label>酒類<select id="tType"></select></label>
+</div>
+<div class="best" id="tBest" aria-live="polite"></div>
+<div class="rows" id="tRows"></div>
+<p class="note" id="tOut"></p>
+<details>
+<summary>お店のメニューを追加</summary>
+<div class="grid">
+<label>銘柄<input id="nName" placeholder="店の泡盛 古酒"></label>
+<label>度数 %<input id="nAbv" type="number" inputmode="decimal" step="0.5" min="0" max="100"></label>
+<label>1杯の原酒 ml<input id="nMl" type="number" inputmode="numeric" min="1" value="30"></label>
+<label>1杯の価格 円<input id="nPrice" type="number" inputmode="numeric" min="0"></label>
+<label>ボトル市価 円（任意）<input id="nBottle" type="number" inputmode="numeric" min="1"></label>
+<label>容量 ml<input id="nCap" type="number" inputmode="numeric" min="1" value="720"></label>
+</div>
+<p><button id="nAdd">候補に追加</button> <small id="nMsg"></small></p>
+<div id="mineList"></div>
+</details>
+<p class="note">純アルコール g＝原酒 ml×度数×0.789。度数は一般的なボトル表示の値なので、お店の瓶で確認してください。1杯の量は30mlとして計算（泡盛の価格例も30ml換算）。水割りやハイボールにしても1杯の純アルコールは同じですが、ゆっくり飲めて杯数が減るので「1杯を飲む時間」を長めに入れてください。参考：節度ある飲酒の目安は1日平均で純アルコール約20g（厚生労働省 健康日本21）。</p>
+</section>
+
+<section id="home">
+<h2>自宅で飲む1杯</h2>
+<div class="grid">
+<label>酒類<select id="hType"></select></label>
+<label>銘柄<select id="hName"></select></label>
+<label>購入価格 円<input id="hb" type="number" inputmode="numeric" min="1"></label>
+<label>容量 ml<input id="hc" type="number" inputmode="numeric" min="1"></label>
+<label>1杯の原酒 ml<input id="hs" type="number" inputmode="numeric" min="1"></label>
+<label>比べるバーの1杯 円<input id="hp" type="number" inputmode="numeric" min="0"></label>
+</div>
+<p id="hr" aria-live="polite" style="font-size:18px"></p>
+<p class="note">15〜18年・6,000〜12,000円が中心候補。18年シングルモルトは15,000円が上限の目安。熟成年数ごとの目安：12年 3,500〜6,000円／15年 5,000〜9,000円／17年 6,000〜11,000円／18年 8,000〜15,000円（市場価格からの仮説で、味の評価ではありません）。</p>
+</section>
+
+<section id="mix">
+<h2>水割りの度数</h2>
+<div class="grid">
+<label>酒類<select id="dType"></select></label>
+<label>銘柄<select id="dName"></select></label>
+<label>原酒度数 %<input id="a" type="number" inputmode="decimal" min="0" max="100" step="0.5"></label>
+<label>原酒 ml<input id="w" type="number" inputmode="numeric" min="1"></label>
+<label>水 ml<input id="v" type="number" inputmode="numeric" min="0"></label>
+<label>溶けた氷 ml<input id="i" type="number" inputmode="numeric" min="0"></label>
+</div>
+<div class="chips" id="waters" style="margin-top:10px" aria-label="水の量"></div>
+<p id="ar" aria-live="polite" style="font-size:18px"></p>
+<p class="note">300mlグラスで液面270ml、氷の水面より下が150mlと仮定すると、水90ml・原酒30ml（実測ではありません）。</p>
+</section>
+
+<style>
+.rows{display:grid;gap:2px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}
+.row .bar{height:12px;background:var(--ink)}
+.row .bar.bad{background:var(--red)}
+.row b{font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+.row .nm{line-height:1.25}
+.row .nm small{display:block}
+</style>
+<section id="ref-bar">
+<h2>バーの倍率表（30ml）</h2>
+<p class="note">倍率＝1杯の価格÷（ボトル市価×30÷容量）。容量は700ml、ブラントンだけ750ml。3〜4倍は良好、4〜6倍は許容、8倍以上は割高（この表だけの独自の目安）。安い銘柄ほど、店の最低価格のせいで倍率が高く出やすい。赤は8倍以上。「目標」はお店の実際の価格ではなく、注文の目安にする価格です。</p>
+<div class="rows" id="barRows"></div>
+</section>
+
+<section id="ref-awa">
+<h2>泡盛</h2>
+<h3 style="font-size:17px">グラス（720ml・30ml換算）</h3>
+<p class="note">60mlなら倍率は半分、90mlなら3分の1。</p>
+<div class="scroll"><table id="awaT"></table></div>
+<h3 style="font-size:17px">ボトルキープ</h3>
+<div class="scroll"><table id="keepT"></table></div>
+<h3 style="font-size:17px">残波黒30度・720ml（市価1,425円が基準）</h3>
+<p class="note">2,500円以下はお得、3,000円前後は適正、3,500円までは許容、4,000円以上は割高。水・氷・席料・保管期限も確認する。600mlなら市価1,153円・上限約2,883円、一升瓶なら市価2,860円・上限7,150円（どちらも2.5倍基準）。</p>
+<table id="zanT"></table>
+</section>
+
+<section id="ref-market">
+<h2>市価例</h2>
+<p class="note">ブランドや希少性で高くなる銘柄もある。値段の差がすべて味の差というわけではない。</p>
+<div class="scroll"><table id="mktT"></table></div>
+</section>
+
+<section id="check">
+<h2>今の価格を確認</h2>
+<div class="grid">
+<label>銘柄<input id="q" placeholder="残波 黒 30度"></label>
+<label>容量 ml<input id="qc" type="number" inputmode="numeric" value="720"></label>
+</div>
+<p class="chips" style="margin-top:10px"><a id="amz" class="tag" href="https://www.amazon.co.jp/" rel="noopener">Amazonで確認</a><a id="rak" class="tag" href="https://search.rakuten.co.jp/" rel="noopener">楽天で確認</a></p>
+<p class="note">同じ銘柄・度数・容量の単品の価格を見て、上の「ボトル市価」に入力してください。セット販売・別容量・送料に注意。</p>
+</section>
+
+<section id="notes">
+<h2>注意</h2>
+<p class="note">価格は以前の調査で出た例と推定をまとめたもので、元の通販や店のページは今回確かめていません。今の価格や仕入れ値ではありません。提供量・税・送料・チャージ・古酒の中身は、その場で確認してください。倍率は味の良し悪しを測るものではありません。ブラントンとミズナラの一部は注文の目安にする価格です。</p>
+</section>
+</main>
+
+<script>
+{
+const fmt=n=>Math.round(n).toLocaleString('ja-JP');
+const $=id=>document.getElementById(id);
+const num=id=>{const v=$(id).value;return v===''?NaN:Number(v)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const market=[['シーバス ミズナラ12年',4085],['ロッホローモンド12年',3839],['グレンフィディック12年',3960],['グレンキンチー12年',4180],['グレンマレイ12年',4248],['ジュラ12年',4279],['ハイランドパーク12年',4380],['グレンリベット12年',4410],['ボウモア12年',4455],['カリラ12年',5420],['グレンファークラス12年',5680],['グレングラント12年',5720],['モートラック12年',6501],['グレンアラヒー12年',6879],['バルヴェニー12年',6898],['アベラワー12年',6980],['ダルモア12年',8480],['マッカラン12年 ダブルカスク',8580],['マッカラン12年 シェリー',11180],['タムデュー12年',11000],['白州12年',26000],['山崎12年',24250],['ジョニーウォーカー緑15年',5148],['バランタイン17年',5800],['グレンフィディック15年',6600],['ボウモア15年',8970],['グレンアラヒー15年',10850],['グレンファークラス15年',8800],['グレンファークラス17年',14500],['ロングモーン16年',19800],['響17年',75400],['シーバス18年',5980],['ジョニーウォーカー18年',8650],['グレンリベット18年',10660],['ボウモア18年',12300],['グレンフィディック18年',9800],['ノッカンドゥ18年',13800],['グレンモーレンジィ18年',13425],['アラン18年',19400],['ハイランドパーク18年',25400],['マッカラン18年 ダブルカスク',39800],['マッカラン18年 シェリー',57750],['白州18年',85300],['山崎18年',105385]];
+const bar=[['グレンモーレンジィ18年',13425,1800],['ラガヴーリン16年',10076,1500],['グレンリベット18年',10660,1600],['グレンフィディック18年',9800,1800],['バルヴェニー12年',6898,1400],['グレンアラヒー12年',6879,1500],['グレンリベット12年',4410,1200],['グレンフィディック12年',3960,1200],['バランタイン17年',5800,1800],['シーバス18年',5980,2200],['トリス',900,600],['ホワイトホース',1200,800],['バランタイン ファイネスト',1300,900],['ブラックニッカ クリア',1000,660],['オールドクロウ',1400,900],['カティサーク',1200,700],['ジムビーム',1400,800],['カナディアンクラブ',1500,800],['ジョニーウォーカー赤',1600,900],['フォアローゼズ',1600,800],['角瓶',1800,800],['デュワーズ白',1800,900],['ジャックダニエル',2500,1000],['ジェムソン',2300,900],['メーカーズマーク',2800,1000],['ブラントン（目標）',13134,1800,750],['ブラントン ブラック（目標）',9350,1500,750],['ブラントン ゴールド（目標）',25800,4000,750],['ミズナラ18年（目標）',9393,1500],['ミズナラ12年（例）',4085,1000]];
+const awa=[['瑞泉 KING 10年',3080,748],['琉球王朝 特選古酒',2750,800],['久米島の久米仙5年',3000,858],['菊之露VIPゴールド',2497,748],['残波プレミアム',2151,682],['琉球王朝',1980,693],['残波白',1896,638],['瑞泉 青龍',1760,638],['残波黒',1540,572],['菊之露ブラウン',1360,605]];
+const keep=[['瑞泉 KING 10年',3080,5038],['菊之露VIPゴールド',2497,4180],['残波白',1896,3718],['瑞泉 青龍',1760,3718],['久米島の久米仙5年',3000,6468],['琉球王朝',1980,4598],['菊之露ブラウン',1360,3000],['残波黒',1540,3900]];
+const degrees={'残波白':25,'残波黒':30,'久米島の久米仙5年':40,'瑞泉 KING 10年':30,'琉球王朝 特選古酒':30,'菊之露VIPゴールド':30,'残波プレミアム':30,'琉球王朝':30,'瑞泉 青龍':30,'菊之露ブラウン':30,'ブラントン':46.5,'ブラントン ブラック':40,'ブラントン ゴールド':51.5,'ミズナラ18年':40,'グレンモーレンジィ18年':43,'ラガヴーリン16年':43,
+'グレンリベット18年':40,'グレンフィディック18年':40,'バルヴェニー12年':40,'グレンアラヒー12年':46,'グレンリベット12年':40,'グレンフィディック12年':40,'バランタイン17年':40,'シーバス18年':40,'トリス':37,'ホワイトホース':40,'バランタイン ファイネスト':40,'ブラックニッカ クリア':37,'オールドクロウ':40,'カティサーク':40,'ジムビーム':40,'カナディアンクラブ':40,'ジョニーウォーカー赤':40,'フォアローゼズ':40,'角瓶':40,'デュワーズ白':40,'ジャックダニエル':40,'ジェムソン':40,'メーカーズマーク':45,'ミズナラ12年':40};
+const bourbon=/ブラントン|オールドクロウ|ジムビーム|フォアローゼズ|メーカーズマーク|ジャックダニエル/;
+
+const catalog=new Map();
+for(const d of market)catalog.set(d[0],{name:d[0],type:'ウイスキー',price:d[1],cap:700,note:'以前の調査の市価例（バー価格の例はありません）'});
+for(const d of bar){const name=d[0].replace(/（目標）|（例）/g,'');catalog.set(name,{name,type:bourbon.test(name)?'バーボン':'ウイスキー',price:d[1],cap:d[3]||700,glass:d[2],note:d[0].includes('目標')?'1杯の価格は注文の目安にする目標価格':'以前の調査の価格例'});}
+for(const d of awa){const k=keep.find(x=>x[0]===d[0]);catalog.set(d[0],{name:d[0],type:'泡盛',price:d[1],cap:720,glass:d[2],keep:k?.[2],note:'以前の調査の価格例'});}
+catalog.set('残波黒',{...catalog.get('残波黒'),price:1425,note:'公式価格として以前の調査で出た1,425円を基準'});
+const types=['ウイスキー','バーボン','泡盛','すべて'];
+
+let S={};try{S=JSON.parse(localStorage.getItem('wa-calc-v1'))||{}}catch(e){}
+const save=()=>{try{const o={mode};for(const id of ['bType','bName','hType','hName','dType','dName','p','b','c','s','hb','hc','hs','hp','a','w','v','i'])o[id]=$(id).value;localStorage.setItem('wa-calc-v1',JSON.stringify(o))}catch(e){}};
+const put=(id,v)=>$(id).value=v??'';
+
+function picker(tId,nId,apply){
+  const t=$(tId),n=$(nId);
+  t.innerHTML=types.map(x=>'<option>'+x+'</option>').join('');
+  const fill=()=>{n.replaceChildren();for(const d of catalog.values())if(t.value==='すべて'||d.type===t.value)n.add(new Option(d.name,d.name));};
+  t.addEventListener('change',()=>{fill();apply(catalog.get(n.value));save()});
+  n.addEventListener('change',()=>{apply(catalog.get(n.value));save()});
+  return {t,n,fill};
+}
+
+/* バー・キープ */
+let mode=S.mode==='keep'?'keep':'glass';
+const glassV=r=>r<=4?['良好',0]:r<=6?['許容',1]:r<8?['要検討',2]:['割高',3];
+const keepV=r=>r<=1.8?['お得',0]:r<=2.2?['適正',1]:r<=2.5?['許容',2]:['割高',3];
+function setMode(m){mode=m;$('mGlass').setAttribute('aria-pressed',m==='glass');$('mKeep').setAttribute('aria-pressed',m==='keep');$('lP').firstChild.textContent=m==='keep'?'キープ価格 円':'1杯の価格 円';$('lS').hidden=m==='keep';$('pours').hidden=m==='keep';}
+function barApply(d){if(!d)return;$('bNote').textContent=d.note||'';put('b',d.price);put('c',d.cap);if(mode==='keep'){put('p',d.keep)}else{put('p',d.glass);if(!$('s').value)put('s',30)}barCalc();}
+function barCalc(){
+  const b=num('b'),c=num('c'),s=mode==='keep'?c:num('s'),p=num('p');
+  const scale=mode==='keep'?['お得 〜1.8','適正 〜2.2','許容 〜2.5','割高 2.5〜']:['良好 〜4','許容 〜6','要検討 〜8','割高 8〜'];
+  let on=-1;
+  if(!(b>0&&c>0&&s>0)){$('bRatio').textContent='–';$('bTag').innerHTML='';$('bLines').textContent='ボトル市価・容量・提供量を入力してください';}
+  else{
+    const cost=b*s/c;
+    const lines=mode==='keep'
+      ?'市価 '+fmt(b)+'円 ／ 許容上限（2.5倍） <b>'+fmt(b*2.5)+'円</b> ／ お得ライン（1.8倍） <b>'+fmt(b*1.8)+'円</b>'
+      :s+'mlの市価換算 <b>'+fmt(cost)+'円</b> ／ 4倍 <b>'+fmt(cost*4)+'円</b> ／ 6倍 <b>'+fmt(cost*6)+'円</b> ／ 8倍 <b>'+fmt(cost*8)+'円</b>';
+    $('bLines').innerHTML=lines;
+    if(Number.isFinite(p)&&p>=0){
+      const r=p/cost,[v,k]=(mode==='keep'?keepV:glassV)(r);on=k;
+      $('bRatio').textContent=r.toFixed(2)+'倍';
+      $('bTag').innerHTML='<span class="tag'+(k===3?' bad':'')+'">'+v+'</span>';
+    }else{$('bRatio').textContent='–';$('bTag').innerHTML='';$('bLines').innerHTML=(mode==='keep'?'キープ価格':'1杯の価格')+'を入力してください（この銘柄の価格例はありません）<br>'+lines;}
+  }
+  $('scale').innerHTML=scale.map((x,k)=>'<span class="'+(k===on?'on':'')+(k===3?' bad':'')+'">'+x+'</span>').join('');
+}
+const bp=picker('bType','bName',barApply);
+$('pours').innerHTML=[30,45,60,90].map(x=>'<button data-ml="'+x+'">'+x+'ml</button>').join('');
+$('pours').addEventListener('click',e=>{const m=e.target.dataset?.ml;if(m){put('s',m);barCalc();save()}});
+$('mGlass').onclick=()=>{setMode('glass');barApply(catalog.get(bp.n.value));save()};
+$('mKeep').onclick=()=>{setMode('keep');barApply(catalog.get(bp.n.value));save()};
+for(const id of ['p','b','c','s'])$(id).addEventListener('input',()=>{barCalc();save()});
+
+/* 自宅 */
+function homeCalc(){const b=num('hb'),c=num('hc'),q=num('hs'),p=num('hp');if(!(b>0&&c>0&&q>0&&q<=c)){$('hr').textContent='価格・容量・1杯の量を入力してください';return;}const cost=b*q/c;$('hr').innerHTML='1杯 <b>'+fmt(cost)+'円</b> ／ 約'+(c/q).toFixed(1)+'杯分'+(Number.isFinite(p)&&p>=0?' ／ バーとの差 <b>'+fmt(p-cost)+'円</b>／杯':'');}
+const hp=picker('hType','hName',d=>{if(!d)return;put('hb',d.price);put('hc',d.cap);put('hp',d.glass);if(!$('hs').value)put('hs',30);homeCalc();});
+for(const id of ['hb','hc','hs','hp'])$(id).addEventListener('input',()=>{homeCalc();save()});
+
+/* 水割り */
+function mixCalc(){const a=num('a'),w=num('w'),v=num('v')||0,i=num('i')||0,t=w+v+i;if(!(a>=0)){$('ar').textContent='ボトルに書かれた度数を入力してください';return;}if(!(w>0)){$('ar').textContent='原酒の量を入力してください';return;}$('ar').innerHTML='度数 <b>'+(a*w/t).toFixed(1)+'%</b> ／ 純アルコール <b>'+(a/100*w*.789).toFixed(1)+'g</b>';}
+const dp=picker('dType','dName',d=>{if(!d)return;put('a',degrees[d.name]);mixCalc();});
+$('waters').innerHTML=['水なし',60,90,120].map(x=>'<button data-v="'+(x==='水なし'?0:x)+'">'+(x==='水なし'?x:'水'+x+'ml')+'</button>').join('');
+$('waters').addEventListener('click',e=>{const v=e.target.dataset?.v;if(v!==undefined){put('v',v);mixCalc();save()}});
+for(const id of ['a','w','v','i'])$(id).addEventListener('input',()=>{mixCalc();save()});
+
+/* 状態の復元 */
+function restore(p,tk,nk,def){p.t.value=types.includes(S[tk])?S[tk]:def;p.fill();if(S[nk]&&catalog.has(S[nk])&&[...p.n.options].some(o=>o.value===S[nk]))p.n.value=S[nk];}
+setMode(mode);
+restore(bp,'bType','bName','泡盛');restore(hp,'hType','hName','ウイスキー');restore(dp,'dType','dName','泡盛');
+if(S.b!==undefined){for(const id of ['p','b','c','s','hb','hc','hs','hp','a','w','v','i'])put(id,S[id]);}
+else{barApply(catalog.get(bp.n.value));const h=catalog.get(hp.n.value);put('hb',h.price);put('hc',h.cap);put('hp',h.glass??1500);put('hs',30);put('a',degrees[dp.n.value]??40);put('w',30);put('v',90);put('i',0);}
+if(mode==='glass'&&!$('s').value)put('s',30);
+barCalc();homeCalc();mixCalc();
+
+/* 参照表 */
+const ratio=d=>d[2]*(d[3]||700)/30/d[1];
+$('barRows').innerHTML=[...bar].sort((x,y)=>ratio(x)-ratio(y)).map(d=>{const r=ratio(d);return '<div class="row"><span class="nm">'+esc(d[0])+'<small>市価'+fmt(d[1])+'円・1杯'+fmt(d[2])+'円</small></span><span><span class="bar'+(r>=8?' bad':'')+'" style="display:block;width:'+Math.min(100,r/13*100)+'%"></span></span><b>'+r.toFixed(1)+'</b></div>'}).join('');
+const tbl=(id,head,rows)=>$(id).innerHTML='<thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody>';
+tbl('awaT',['銘柄','市価','1杯','30ml倍率','60ml倍率'],[...awa].sort((x,y)=>x[2]/x[1]-y[2]/y[1]).map(d=>[esc(d[0]),fmt(d[1]),fmt(d[2]),(d[2]*24/d[1]).toFixed(2),(d[2]*12/d[1]).toFixed(2)]));
+tbl('keepT',['銘柄','市価','店の価格','倍率'],[...keep].sort((x,y)=>x[2]/x[1]-y[2]/y[1]).map(d=>[esc(d[0]),fmt(d[1]),fmt(d[2]),(d[2]/d[1]).toFixed(2)]));
+tbl('zanT',['キープ価格 円','倍率'],[2000,2300,2500,2800,3000,3500,4000,4500,5000].map(p=>[fmt(p),(p/1425).toFixed(2)]));
+tbl('mktT',['銘柄','市価例 円'],market.map(d=>[esc(d[0]),fmt(d[1])]));
+
+/* 滞在プラン */
+let P={};try{P=JSON.parse(localStorage.getItem('wa-plan-v1'))||{}}catch(e){}
+let mine=Array.isArray(P.mine)?P.mine:[];
+let pmode=P.pmode==='time'?'time':'dose';
+const G1=30*.4*.789;
+function setPmode(m){pmode=m;$('pDose').setAttribute('aria-pressed',m==='dose');$('pTime').setAttribute('aria-pressed',m==='time');for(const id of ['lG','lEq'])$(id).hidden=m!=='dose';for(const id of ['lStay','lPace'])$(id).hidden=m!=='time';$('tIntro').textContent=m==='dose'?'酔いが回る量は自分の体で決まっている前提で、その量まで飲みます。倍率（市価に対する割安さ）のいい順に、何杯で届くかと合計金額を出します。':'同じ時間・同じペースなら杯数は同じ。倍率の上限内で、合計の純アルコールが一番少ない1杯を選びます。';}
+const savePlan=()=>{try{localStorage.setItem('wa-plan-v1',JSON.stringify({pmode,g:$('tG').value,stay:$('tStay').value,pace:$('tPace').value,max:$('tMax').value,type:$('tType').value,mine}))}catch(e){}};
+$('tType').innerHTML=['すべて','ウイスキー','バーボン','泡盛','お店で追加'].map(x=>'<option>'+x+'</option>').join('');
+if(P.stay)put('tStay',P.stay);if(P.pace)put('tPace',P.pace);if(P.max)$('tMax').value=P.max;if(P.type)$('tType').value=P.type;
+function candidates(){
+  const list=[];
+  for(const d of catalog.values()){const abv=degrees[d.name];if(d.glass>0&&abv>0)list.push({name:d.name,type:d.type,abv,ml:30,price:d.glass,ratio:d.glass/(d.price*30/d.cap),est:/目標/.test(d.note||'')});}
+  mine.forEach((m,k)=>list.push({name:m.name,type:'お店で追加',abv:m.abv,ml:m.ml,price:m.price,ratio:m.bottle>0?m.price/(m.bottle*m.ml/m.cap):NaN,k}));
+  return list;
+}
+function plan(){
+  if(pmode==='dose')return dose();
+  const stay=num('tStay'),pace=num('tPace'),max=Number($('tMax').value),t=$('tType').value;
+  if(!(stay>0&&pace>0)){$('tBest').textContent='滞在時間と1杯を飲む時間を入力してください';$('tRows').innerHTML='';$('tOut').textContent='';return;}
+  const n=Math.max(1,Math.round(stay/pace));
+  const all=candidates().filter(c=>t==='すべて'||c.type===t);
+  const ok=all.filter(c=>!(c.ratio>max)).map(c=>({...c,g:c.ml*c.abv/100*.789,total:c.price*n})).sort((x,y)=>x.g-y.g||x.total-y.total);
+  const out=all.length-ok.length;
+  $('tOut').textContent=out?out+'件は倍率'+max+'倍を超えるので候補から外しています。':'';
+  if(!ok.length){$('tBest').textContent='条件に合う候補がありません。倍率の上限を上げるか、お店のメニューを追加してください。';$('tRows').innerHTML='';return;}
+  const b=ok[0],G=b.g*n,slow=Math.max(1,Math.round(stay/(pace+10)));
+  $('tBest').innerHTML='<div class="note">'+n+'杯（'+stay+'分÷'+pace+'分）でいちばん少ない</div><div style="font-size:20px;font-weight:800;margin:4px 0">'+esc(b.name)+'</div><div class="big">'+G.toFixed(1)+'g</div>'
+    +'<div class="lines" style="font-size:14px;margin-top:6px">1杯 '+b.g.toFixed(1)+'g（'+b.abv+'度・'+b.ml+'ml） ／ 合計 <b>'+fmt(b.total)+'円</b> ／ 倍率 '+(Number.isFinite(b.ratio)?b.ratio.toFixed(1)+'倍':'市価不明')+(b.est?'（目標価格）':'')
+    +'<br>1杯を'+(pace+10)+'分かけると '+slow+'杯・<b>'+(b.g*slow).toFixed(1)+'g</b> ／ 1日の目安20gの <b>'+Math.round(G/20*100)+'%</b></div>';
+  const top=ok[ok.length-1].g*n;
+  $('tRows').innerHTML=ok.map((c,k)=>'<div class="row'+(k===0?' top':'')+'"><span class="nm">'+esc(c.name)+'<small>'+c.abv+'度・'+c.ml+'ml・1杯'+fmt(c.price)+'円・'+(Number.isFinite(c.ratio)?c.ratio.toFixed(1)+'倍':'市価不明')+' ／ 合計'+fmt(c.total)+'円</small></span><span><span class="bar" style="display:block;width:'+(c.g*n/top*100)+'%"></span></span><b>'+(c.g*n).toFixed(0)+'g</b></div>').join('');
+}
+function dose(){
+  const G=num('tG'),max=Number($('tMax').value),t=$('tType').value;
+  if(!(G>0)){$('tBest').textContent='自分の量を入力してください';$('tRows').innerHTML='';$('tOut').textContent='';return;}
+  const all=candidates().filter(c=>t==='すべて'||c.type===t);
+  const ok=all.filter(c=>!(c.ratio>max)).map(c=>{const g=c.ml*c.abv/100*.789,n=G/g;return {...c,g,n,whole:Math.round(n)||1,total:c.price*n}}).sort((x,y)=>(Number.isFinite(x.ratio)?x.ratio:99)-(Number.isFinite(y.ratio)?y.ratio:99)||x.total-y.total);
+  const out=all.length-ok.length;
+  $('tOut').textContent=(out?out+'件は倍率'+max+'倍を超えるので外しています。':'')+(ok.some(c=>!Number.isFinite(c.ratio))?'ボトル市価のない追加メニューは倍率が出せないので最後に並びます。':'');
+  if(!ok.length){$('tBest').textContent='条件に合う候補がありません。倍率の上限を上げるか、お店のメニューを追加してください。';$('tRows').innerHTML='';return;}
+  const b=ok[0];
+  $('tBest').innerHTML='<div class="note">'+G.toFixed(1)+'gまで、倍率がいちばんいい</div><div style="font-size:20px;font-weight:800;margin:4px 0">'+esc(b.name)+'</div><div class="big">'+(Number.isFinite(b.ratio)?b.ratio.toFixed(1)+'倍':'–')+'</div>'
+    +'<div class="lines" style="font-size:14px;margin-top:6px">約'+b.n.toFixed(1)+'杯で届く（1杯 '+b.g.toFixed(1)+'g・'+b.abv+'度・'+b.ml+'ml） ／ <b>'+b.whole+'杯 '+fmt(b.price*b.whole)+'円</b>・'+(b.g*b.whole).toFixed(1)+'g'+(b.est?'<br>1杯の価格は目標価格（お店の実際の値段ではありません）':'')+'</div>';
+  $('tRows').innerHTML=ok.map((c,k)=>'<div class="row'+(k===0?' top':'')+'"><span class="nm">'+esc(c.name)+'<small>'+c.abv+'度・1杯'+fmt(c.price)+'円 ／ '+c.whole+'杯 '+fmt(c.price*c.whole)+'円・'+(c.g*c.whole).toFixed(0)+'g</small></span><span><span class="bar'+(c.ratio>=8?' bad':'')+'" style="display:block;width:'+(Number.isFinite(c.ratio)?Math.min(100,c.ratio/13*100):0)+'%"></span></span><b>'+(Number.isFinite(c.ratio)?c.ratio.toFixed(1)+'倍':'不明')+'</b></div>').join('');
+}
+function renderMine(){$('mineList').innerHTML=mine.map((m,k)=>'<div class="mine"><span>'+esc(m.name)+'　'+m.abv+'度・'+m.ml+'ml・'+fmt(m.price)+'円</span><button data-del="'+k+'">削除</button></div>').join('');}
+$('mineList').addEventListener('click',e=>{const k=e.target.dataset?.del;if(k!==undefined){mine.splice(Number(k),1);renderMine();plan();savePlan();}});
+$('nAdd').onclick=()=>{
+  const name=$('nName').value.trim(),abv=num('nAbv'),ml=num('nMl'),price=num('nPrice'),bottle=num('nBottle'),cap=num('nCap');
+  if(!name||!(abv>0)||!(ml>0)||!(price>=0)){$('nMsg').textContent='銘柄・度数・量・価格を入れてください';return;}
+  mine.push({name,abv,ml,price,bottle:bottle>0?bottle:null,cap:cap>0?cap:720});
+  for(const id of ['nName','nAbv','nPrice','nBottle'])put(id,'');
+  $('nMsg').textContent=name+'を追加しました';renderMine();plan();savePlan();
+};
+if(P.g)put('tG',P.g);put('tEq',(num('tG')/G1).toFixed(1));
+$('tG').addEventListener('input',()=>{put('tEq',num('tG')>0?(num('tG')/G1).toFixed(1):'');plan();savePlan()});
+$('tEq').addEventListener('input',()=>{if(num('tEq')>0)put('tG',(num('tEq')*G1).toFixed(1));plan();savePlan()});
+$('pDose').onclick=()=>{setPmode('dose');plan();savePlan()};$('pTime').onclick=()=>{setPmode('time');plan();savePlan()};
+setPmode(pmode);
+for(const id of ['tStay','tPace'])$(id).addEventListener('input',()=>{plan();savePlan()});
+for(const id of ['tMax','tType'])$(id).addEventListener('change',()=>{plan();savePlan()});
+renderMine();plan();
+
+/* 価格確認リンク */
+const links=()=>{const q=encodeURIComponent(($('q').value||'').trim()+' '+$('qc').value+'ml');$('amz').href='https://www.amazon.co.jp/s?k='+q;$('rak').href='https://search.rakuten.co.jp/search/mall/'+q+'/';};
+$('q').addEventListener('input',links);$('qc').addEventListener('input',links);links();
+}
+</script>
+</body>
+</html>
