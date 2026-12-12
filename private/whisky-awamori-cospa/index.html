@@ -27,6 +27,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .recalc{display:block;width:100%;margin-top:10px;background:var(--ink);color:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.viewc{margin:10px 0 4px}.viewc button{flex:1}
 .sortc{align-items:center;margin-top:8px}.sortc .label{margin-right:4px;font-size:13px;color:var(--grey)}.sortc button{min-height:36px;padding:4px 10px;font-size:13px}
 .big{font:800 64px/1 Archivo,sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums}
 .big small{font-size:.45em;font-weight:800}
@@ -47,8 +48,10 @@ html{scroll-padding-top:16px}
 <body>
 <main>
 <h1>ウイスキー・泡盛<br>コスパ計算</h1>
-<p class="note">価格は以前の調査で出た例で、今日の価格は確かめていません。入力欄はすべて書き換えられます。</p>
-<nav class="scroll" aria-label="目次"><a href="#bar">バー・キープ</a><a href="#plan">滞在プラン</a><a href="#home">自宅</a><a href="#mix">水割り</a><a href="#ref-bar">バー倍率表</a><a href="#ref-awa">泡盛</a><a href="#ref-market">市価例</a><a href="#check">価格確認</a><a href="#notes">注意</a></nav>
+<p class="note">価格は以前の調査で出た例と、2026-12-12に通販・店のメニューで見た例です（銘柄ごとの注記に出典）。今日の価格は確かめていません。入力欄はすべて書き換えられます。</p>
+<div class="chips viewc" role="group" aria-label="表示"><button id="vbCalc" aria-pressed="true">計算機</button><button id="vbRef" aria-pressed="false">資料</button></div>
+<nav class="scroll" id="navCalc" aria-label="計算機の目次"><a href="#bar">バー・キープ</a><a href="#plan">滞在プラン</a><a href="#home">自宅</a><a href="#mix">水割り</a></nav>
+<nav class="scroll" id="navRef" aria-label="資料の目次" hidden><a href="#ref-bar">バー倍率表</a><a href="#ref-awa">泡盛</a><a href="#ref-wkeep">ウイスキーのキープ</a><a href="#ref-market">市価例</a><a href="#check">価格確認</a><a href="#notes">注意</a></nav>
 
 <style>
 #bar .result{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;padding:16px;background:var(--soft);margin:12px 0}
@@ -60,6 +63,7 @@ html{scroll-padding-top:16px}
 #scale span.on{background:var(--ink);color:var(--bg)}
 #scale span.on.bad{background:var(--red);color:#fff}
 </style>
+<div id="vCalc">
 <section id="bar">
 <h2>バー・ボトルキープ</h2>
 <div class="chips" role="group" aria-label="注文方法"><button id="mGlass" aria-pressed="true">グラス</button><button id="mKeep" aria-pressed="false">ボトルキープ</button></div>
@@ -152,7 +156,9 @@ html{scroll-padding-top:16px}
 <p id="ar" aria-live="polite" style="font-size:18px"></p>
 <p class="note">300mlグラスで液面270ml、氷の水面より下が150mlと仮定すると、水90ml・原酒30ml（実測ではありません）。</p>
 </section>
+</div>
 
+<div id="vRef" hidden>
 <style>
 .rows{display:grid;gap:2px}
 .row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}
@@ -175,9 +181,18 @@ html{scroll-padding-top:16px}
 <div class="scroll"><table id="awaT"></table></div>
 <h3 style="font-size:17px">ボトルキープ</h3>
 <div class="scroll"><table id="keepT"></table></div>
+<h3 style="font-size:17px">各ブランドのランク（2026-12-12に足した・古酒を含む）</h3>
+<p class="note">通販の値段を2026-12-12に見たもの。店の1杯・キープの値段はまだ入れていない（店の写真から入れる）。</p>
+<div class="scroll"><table id="awa2T"></table></div>
 <h3 style="font-size:17px">残波黒30度・720ml（市価1,425円が基準）</h3>
 <p class="note">2,500円以下はお得、3,000円前後は適正、3,500円までは許容、4,000円以上は割高。水・氷・席料・保管期限も確認する。600mlなら市価1,153円・上限約2,883円、一升瓶なら市価2,860円・上限7,150円（どちらも2.5倍基準）。</p>
 <table id="zanT"></table>
+</section>
+
+<section id="ref-wkeep">
+<h2>沖縄の店のウイスキーのボトルキープ</h2>
+<p class="note">白木屋 那覇国際通り店（居酒屋）の食べログのドリンクメニュー（2021年10月の掲載）。今の値段は確かめていない。市価は角瓶・ジムビームが以前の調査の例、知多・ジョニーウォーカー黒12年がヨドバシ.com（2026-12-12に見た）。</p>
+<div class="scroll"><table id="wkeepT"></table></div>
 </section>
 
 <section id="ref-market">
@@ -200,6 +215,7 @@ html{scroll-padding-top:16px}
 <h2>注意</h2>
 <p class="note">価格は以前の調査で出た例と推定をまとめたもので、元の通販や店のページは今回確かめていません。今の価格や仕入れ値ではありません。提供量・税・送料・チャージ・古酒の中身は、その場で確認してください。倍率は味の良し悪しを測るものではありません。ブラントンとミズナラの一部は注文の目安にする価格です。</p>
 </section>
+</div>
 </main>
 
 <script>
@@ -215,6 +231,11 @@ const awa=[['瑞泉 KING 10年',3080,748],['琉球王朝 特選古酒',2750,800]
 const keep=[['瑞泉 KING 10年',3080,5038],['菊之露VIPゴールド',2497,4180],['残波白',1896,3718],['瑞泉 青龍',1760,3718],['久米島の久米仙5年',3000,6468],['琉球王朝',1980,4598],['菊之露ブラウン',1360,3000],['残波黒',1540,3900]];
 const degrees={'残波白':25,'残波黒':30,'久米島の久米仙5年':40,'瑞泉 KING 10年':30,'琉球王朝 特選古酒':30,'菊之露VIPゴールド':30,'残波プレミアム':30,'琉球王朝':30,'瑞泉 青龍':30,'菊之露ブラウン':30,'ブラントン':46.5,'ブラントン ブラック':40,'ブラントン ゴールド':51.5,'ミズナラ18年':40,'グレンモーレンジィ18年':43,'ラガヴーリン16年':43,
 'グレンリベット18年':40,'グレンフィディック18年':40,'バルヴェニー12年':40,'グレンアラヒー12年':46,'グレンリベット12年':40,'グレンフィディック12年':40,'バランタイン17年':40,'シーバス18年':40,'トリス':37,'ホワイトホース':40,'バランタイン ファイネスト':40,'ブラックニッカ クリア':37,'オールドクロウ':40,'カティサーク':40,'ジムビーム':40,'カナディアンクラブ':40,'ジョニーウォーカー赤':40,'フォアローゼズ':40,'角瓶':40,'デュワーズ白':40,'ジャックダニエル':40,'ジェムソン':40,'メーカーズマーク':45,'ミズナラ12年':40};
+/* 2026-12-12 に足した銘柄（通販の値段を見た日 2026-12-12・店の値段はまだ入れていない） */
+const awa2=[['瑞泉 古酒 40度',2080,40,'楽天市場の通販 2,080円（送料別）'],['瑞泉 おもろ10年',3960,43,'楽天市場の通販 3,960円（送料込み）'],['菊之露VIPスタンダード',1980,30,'ヨドバシ.com 1,980円'],['菊之露 古酒7年',4040,38,'ヨドバシ.com 4,040円'],['残波プレミアム14年古酒',4620,43,'ヨドバシ.com 4,620円'],['多良川 ブラウン',1240,30,'ヨドバシ.com 1,240円'],['多良川 久遠',5003,35,'楽天市場の通販 5,003円（送料別）'],['久米島の久米仙 ブラウン',1060,30,'楽天市場の12本入り12,720円の1本あたり'],['久米島の久米仙 8年古酒',3980,43,'楽天市場の通販 3,980円（送料込み）']];
+/* 沖縄の店のウイスキーのボトルキープ（白木屋 那覇国際通り店・食べログのドリンクメニュー・2021年10月の掲載） */
+const wkeep=[['角瓶',2957],['ジムビーム',2737],['知多',6587],['ジョニーウォーカー黒12年',5487]];
+const WKEEP_SRC='白木屋 那覇国際通り店（食べログのドリンクメニュー・2021年10月の掲載）';
 const bourbon=/ブラントン|オールドクロウ|ジムビーム|フォアローゼズ|メーカーズマーク|ジャックダニエル/;
 
 const catalog=new Map();
@@ -222,6 +243,10 @@ for(const d of market)catalog.set(d[0],{name:d[0],type:'ウイスキー',price:d
 for(const d of bar){const name=d[0].replace(/（目標）|（例）/g,'');catalog.set(name,{name,type:bourbon.test(name)?'バーボン':'ウイスキー',price:d[1],cap:d[3]||700,glass:d[2],note:d[0].includes('目標')?'1杯の価格は注文の目安にする目標価格':'以前の調査の価格例'});}
 for(const d of awa){const k=keep.find(x=>x[0]===d[0]);catalog.set(d[0],{name:d[0],type:'泡盛',price:d[1],cap:720,glass:d[2],keep:k?.[2],note:'以前の調査の価格例'});}
 catalog.set('残波黒',{...catalog.get('残波黒'),price:1425,note:'公式価格として以前の調査で出た1,425円を基準'});
+for(const d of awa2){catalog.set(d[0],{name:d[0],type:'泡盛',price:d[1],cap:720,note:'市価は'+d[3]+'（2026-12-12に見た）。店の値段はまだ入れていない'});degrees[d[0]]=d[2];}
+catalog.set('知多',{name:'知多',type:'ウイスキー',price:6110,cap:700,note:'市価はヨドバシ.com 6,110円（2026-12-12に見た）'});degrees['知多']=43;
+catalog.set('ジョニーウォーカー黒12年',{name:'ジョニーウォーカー黒12年',type:'ウイスキー',price:2950,cap:700,note:'市価はヨドバシ.com 2,950円（2026-12-12に見た）'});degrees['ジョニーウォーカー黒12年']=40;
+for(const [n,k] of wkeep){const d=catalog.get(n);if(d)catalog.set(n,{...d,keep:k,keepNote:WKEEP_SRC});}
 const types=['ウイスキー','バーボン','泡盛','すべて'];
 
 let S={};try{S=JSON.parse(localStorage.getItem('wa-calc-v1'))||{}}catch(e){}
@@ -230,7 +255,7 @@ const put=(id,v)=>$(id).value=v??'';
 
 /* 銘柄の並び：いつもの／年数／あいうえお（3つの選ぶ欄で共通・wa-sort-v1 に保存） */
 let sortMode='';try{sortMode=localStorage.getItem('wa-sort-v1')||''}catch(e){}
-const YOMI=[['久米島の久米仙','くめじまのくめせん'],['琉球王朝','りゅうきゅうおうちょう'],['菊之露','きくのつゆ'],['瑞泉','ずいせん'],['残波','ざんぱ'],['白州','はくしゅう'],['山崎','やまざき'],['角瓶','かくびん'],['響','ひびき']];
+const YOMI=[['久米島の久米仙','くめじまのくめせん'],['多良川','たらがわ'],['琉球王朝','りゅうきゅうおうちょう'],['菊之露','きくのつゆ'],['瑞泉','ずいせん'],['残波','ざんぱ'],['白州','はくしゅう'],['山崎','やまざき'],['角瓶','かくびん'],['響','ひびき']];
 const yomi=x=>{for(const [k,v] of YOMI)if(x.startsWith(k))return v+x.slice(k.length);return x};
 const coll=new Intl.Collator('ja',{numeric:true});
 const nen=x=>{const m=x.match(/(\d+)年/);return m?+m[1]:0};
@@ -255,7 +280,7 @@ let mode=S.mode==='keep'?'keep':'glass';
 const glassV=r=>r<=4?['良好',0]:r<=6?['許容',1]:r<8?['要検討',2]:['割高',3];
 const keepV=r=>r<=1.8?['お得',0]:r<=2.2?['適正',1]:r<=2.5?['許容',2]:['割高',3];
 function setMode(m){mode=m;$('mGlass').setAttribute('aria-pressed',m==='glass');$('mKeep').setAttribute('aria-pressed',m==='keep');$('lP').firstChild.textContent=m==='keep'?'キープ価格 円':'1杯の価格 円';$('lS').hidden=m==='keep';$('pours').hidden=m==='keep';}
-function barApply(d){if(!d)return;$('bNote').textContent=d.note||'';put('b',d.price);put('c',d.cap);if(mode==='keep'){put('p',d.keep)}else{put('p',d.glass);if(!$('s').value)put('s',30)}barCalc();}
+function barApply(d){if(!d)return;$('bNote').textContent=(d.note||'')+(mode==='keep'&&d.keepNote?' ／ キープ価格は'+d.keepNote:'');put('b',d.price);put('c',d.cap);if(mode==='keep'){put('p',d.keep)}else{put('p',d.glass);if(!$('s').value)put('s',30)}barCalc();}
 function barCalc(){
   const b=num('b'),c=num('c'),s=mode==='keep'?c:num('s'),p=num('p');
   const scale=mode==='keep'?(b>0?['お得 〜'+fmt(b*1.8)+'円','適正 〜'+fmt(b*2.2)+'円','許容 〜'+fmt(b*2.5)+'円','割高 '+fmt(b*2.5)+'円超']:['お得','適正','許容','割高']):['良好 〜4','許容 〜6','要検討 〜8','割高 8〜'];
@@ -280,6 +305,10 @@ function barCalc(){
 const bp=picker('bType','bName',barApply);
 $('pours').innerHTML=[30,45,60,90].map(x=>'<button data-ml="'+x+'">'+x+'ml</button>').join('');
 $('bRecalc').onclick=()=>{barCalc();save();document.activeElement?.blur();$('bResult').scrollIntoView({behavior:'smooth',block:'start'})};
+addEventListener('hashchange',()=>{const t=document.querySelector(location.hash);if(t)setView(t.closest('#vRef')?'ref':'calc')});
+function setView(v){const r=v==='ref';$('vCalc').hidden=r;$('vRef').hidden=!r;$('navCalc').hidden=r;$('navRef').hidden=!r;$('vbCalc').setAttribute('aria-pressed',!r);$('vbRef').setAttribute('aria-pressed',r);try{localStorage.setItem('wa-view-v1',r?'ref':'calc')}catch(e){}}
+$('vbCalc').onclick=()=>{setView('calc');scrollTo(0,0)};$('vbRef').onclick=()=>{setView('ref');scrollTo(0,0)};
+try{if(localStorage.getItem('wa-view-v1')==='ref')setView('ref')}catch(e){}
 $('pours').addEventListener('click',e=>{const m=e.target.dataset?.ml;if(m){put('s',m);barCalc();save()}});
 $('mGlass').onclick=()=>{setMode('glass');barApply(catalog.get(bp.n.value));save()};
 $('mKeep').onclick=()=>{setMode('keep');barApply(catalog.get(bp.n.value));save()};
@@ -311,6 +340,8 @@ const ratio=d=>d[2]*(d[3]||700)/30/d[1];
 $('barRows').innerHTML=[...bar].sort((x,y)=>ratio(x)-ratio(y)).map(d=>{const r=ratio(d);return '<div class="row"><span class="nm">'+esc(d[0])+'<small>市価'+fmt(d[1])+'円・1杯'+fmt(d[2])+'円</small></span><span><span class="bar'+(r>=8?' bad':'')+'" style="display:block;width:'+Math.min(100,r/13*100)+'%"></span></span><b>'+r.toFixed(1)+'</b></div>'}).join('');
 const tbl=(id,head,rows)=>$(id).innerHTML='<thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody>';
 tbl('awaT',['銘柄','市価','1杯','30ml倍率','60ml倍率'],[...awa].sort((x,y)=>x[2]/x[1]-y[2]/y[1]).map(d=>[esc(d[0]),fmt(d[1]),fmt(d[2]),(d[2]*24/d[1]).toFixed(2),(d[2]*12/d[1]).toFixed(2)]));
+tbl('awa2T',['銘柄','度数','市価 円','キープの許容上限 円','出典'],[...awa2].sort((x,y)=>coll.compare(yomi(x[0]),yomi(y[0]))).map(d=>[esc(d[0]),d[2],fmt(d[1]),fmt(d[1]*2.5),esc(d[3])]));
+tbl('wkeepT',['銘柄','市価 円','キープ 円','倍率','許容上限 円'],wkeep.map(([n,k])=>{const d=catalog.get(n);return [esc(n),fmt(d.price),fmt(k),(k/d.price).toFixed(2),fmt(d.price*2.5)]}));
 tbl('keepT',['銘柄','市価','店の価格','倍率'],[...keep].sort((x,y)=>x[2]/x[1]-y[2]/y[1]).map(d=>[esc(d[0]),fmt(d[1]),fmt(d[2]),(d[2]/d[1]).toFixed(2)]));
 tbl('zanT',['キープ価格 円','倍率'],[2000,2300,2500,2800,3000,3500,4000,4500,5000].map(p=>[fmt(p),(p/1425).toFixed(2)]));
 tbl('mktT',['銘柄','市価例 円'],market.map(d=>[esc(d[0]),fmt(d[1])]));
