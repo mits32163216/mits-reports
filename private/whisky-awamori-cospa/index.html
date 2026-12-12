@@ -27,6 +27,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .big{font:800 64px/1 Archivo,sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums}
+.big small{font-size:.45em;font-weight:800}
 .tag{display:inline-block;font-weight:800;padding:4px 10px;background:var(--ink);color:var(--bg)}
 .tag.bad{background:var(--red);color:#fff}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
@@ -66,7 +67,7 @@ html{scroll-padding-top:16px}
 </div>
 <p class="note" id="bNote"></p>
 <div class="result" aria-live="polite">
-<div><div class="label">市価に対する倍率</div><div class="big" id="bRatio">–</div></div>
+<div><div class="label" id="bLabel">市価に対する倍率</div><div class="big" id="bRatio">–</div></div>
 <div id="bTag"></div>
 <div style="grid-column:1/-1"><div class="lines" id="bLines"></div><div id="scale"></div></div>
 </div>
@@ -241,20 +242,22 @@ function setMode(m){mode=m;$('mGlass').setAttribute('aria-pressed',m==='glass');
 function barApply(d){if(!d)return;$('bNote').textContent=d.note||'';put('b',d.price);put('c',d.cap);if(mode==='keep'){put('p',d.keep)}else{put('p',d.glass);if(!$('s').value)put('s',30)}barCalc();}
 function barCalc(){
   const b=num('b'),c=num('c'),s=mode==='keep'?c:num('s'),p=num('p');
-  const scale=mode==='keep'?['お得 〜1.8','適正 〜2.2','許容 〜2.5','割高 2.5〜']:['良好 〜4','許容 〜6','要検討 〜8','割高 8〜'];
+  const scale=mode==='keep'?(b>0?['お得 〜'+fmt(b*1.8)+'円','適正 〜'+fmt(b*2.2)+'円','許容 〜'+fmt(b*2.5)+'円','割高 '+fmt(b*2.5)+'円超']:['お得','適正','許容','割高']):['良好 〜4','許容 〜6','要検討 〜8','割高 8〜'];
+  $('bLabel').textContent=mode==='keep'?'キープ価格の許容上限':'市価に対する倍率';
   let on=-1;
   if(!(b>0&&c>0&&s>0)){$('bRatio').textContent='–';$('bTag').innerHTML='';$('bLines').textContent='ボトル市価・容量・提供量を入力してください';}
   else{
-    const cost=b*s/c;
+    const cost=b*s/c,lim=b*2.5,hasP=Number.isFinite(p)&&p>=0;
     const lines=mode==='keep'
-      ?'市価 '+fmt(b)+'円 ／ 許容上限（2.5倍） <b>'+fmt(b*2.5)+'円</b> ／ お得ライン（1.8倍） <b>'+fmt(b*1.8)+'円</b>'
+      ?(hasP?'キープ価格 '+fmt(p)+'円は、'+(p<=lim?'上限まで あと <b>'+fmt(lim-p)+'円</b>':'上限より <b>'+fmt(p-lim)+'円</b> 高い')+'<br>':'')+'お得ライン <b>'+fmt(b*1.8)+'円</b> ／ 市価 '+fmt(b)+'円（上限は市価の2.5倍・お得は1.8倍）'
       :s+'mlの市価換算 <b>'+fmt(cost)+'円</b> ／ 4倍 <b>'+fmt(cost*4)+'円</b> ／ 6倍 <b>'+fmt(cost*6)+'円</b> ／ 8倍 <b>'+fmt(cost*8)+'円</b>';
     $('bLines').innerHTML=lines;
-    if(Number.isFinite(p)&&p>=0){
+    if(mode==='keep')$('bRatio').innerHTML=fmt(lim)+'<small>円</small>';
+    if(hasP){
       const r=p/cost,[v,k]=(mode==='keep'?keepV:glassV)(r);on=k;
-      $('bRatio').textContent=r.toFixed(2)+'倍';
+      if(mode!=='keep')$('bRatio').textContent=r.toFixed(2)+'倍';
       $('bTag').innerHTML='<span class="tag'+(k===3?' bad':'')+'">'+v+'</span>';
-    }else{$('bRatio').textContent='–';$('bTag').innerHTML='';$('bLines').innerHTML=(mode==='keep'?'キープ価格':'1杯の価格')+'を入力してください（この銘柄の価格例はありません）<br>'+lines;}
+    }else{if(mode!=='keep')$('bRatio').textContent='–';$('bTag').innerHTML='';$('bLines').innerHTML=(mode==='keep'?'キープ価格':'1杯の価格')+'を入力してください（この銘柄の価格例はありません）<br>'+lines;}
   }
   $('scale').innerHTML=scale.map((x,k)=>'<span class="'+(k===on?'on':'')+(k===3?' bad':'')+'">'+x+'</span>').join('');
 }
