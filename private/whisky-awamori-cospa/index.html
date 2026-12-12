@@ -24,6 +24,7 @@ input,select{font:16px Archivo,"Noto Sans JP",sans-serif;color:var(--ink);backgr
 input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 button{font:600 15px Archivo,"Noto Sans JP",sans-serif;min-height:44px;padding:8px 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.recalc{display:block;width:100%;margin-top:10px;background:var(--ink);color:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .big{font:800 64px/1 Archivo,sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums}
@@ -66,7 +67,7 @@ html{scroll-padding-top:16px}
 <label>銘柄<select id="bName"></select></label>
 </div>
 <p class="note" id="bNote"></p>
-<div class="result" aria-live="polite">
+<div class="result" id="bResult" aria-live="polite">
 <div><div class="label" id="bLabel">市価に対する倍率</div><div class="big" id="bRatio">–</div></div>
 <div id="bTag"></div>
 <div style="grid-column:1/-1"><div class="lines" id="bLines"></div><div id="scale"></div></div>
@@ -77,6 +78,7 @@ html{scroll-padding-top:16px}
 <label>容量 ml<input id="c" type="number" inputmode="numeric" min="1"></label>
 <label id="lS">提供量 ml<input id="s" type="number" inputmode="numeric" min="1"></label>
 </div>
+<button id="bRecalc" class="recalc">再計算</button>
 <div class="chips" id="pours" style="margin-top:10px" aria-label="提供量"></div>
 </section>
 
@@ -263,6 +265,7 @@ function barCalc(){
 }
 const bp=picker('bType','bName',barApply);
 $('pours').innerHTML=[30,45,60,90].map(x=>'<button data-ml="'+x+'">'+x+'ml</button>').join('');
+$('bRecalc').onclick=()=>{barCalc();save();document.activeElement?.blur();$('bResult').scrollIntoView({behavior:'smooth',block:'start'})};
 $('pours').addEventListener('click',e=>{const m=e.target.dataset?.ml;if(m){put('s',m);barCalc();save()}});
 $('mGlass').onclick=()=>{setMode('glass');barApply(catalog.get(bp.n.value));save()};
 $('mKeep').onclick=()=>{setMode('keep');barApply(catalog.get(bp.n.value));save()};
