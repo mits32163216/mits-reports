@@ -27,6 +27,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .recalc{display:block;width:100%;margin-top:10px;background:var(--ink);color:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.sortc{align-items:center;margin-top:8px}.sortc .label{margin-right:4px;font-size:13px;color:var(--grey)}.sortc button{min-height:36px;padding:4px 10px;font-size:13px}
 .big{font:800 64px/1 Archivo,sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums}
 .big small{font-size:.45em;font-weight:800}
 .tag{display:inline-block;font-weight:800;padding:4px 10px;background:var(--ink);color:var(--bg)}
@@ -227,10 +228,23 @@ let S={};try{S=JSON.parse(localStorage.getItem('wa-calc-v1'))||{}}catch(e){}
 const save=()=>{try{const o={mode};for(const id of ['bType','bName','hType','hName','dType','dName','p','b','c','s','hb','hc','hs','hp','a','w','v','i'])o[id]=$(id).value;localStorage.setItem('wa-calc-v1',JSON.stringify(o))}catch(e){}};
 const put=(id,v)=>$(id).value=v??'';
 
+/* 銘柄の並び：いつもの／年数／あいうえお（3つの選ぶ欄で共通・wa-sort-v1 に保存） */
+let sortMode='';try{sortMode=localStorage.getItem('wa-sort-v1')||''}catch(e){}
+const YOMI=[['久米島の久米仙','くめじまのくめせん'],['琉球王朝','りゅうきゅうおうちょう'],['菊之露','きくのつゆ'],['瑞泉','ずいせん'],['残波','ざんぱ'],['白州','はくしゅう'],['山崎','やまざき'],['角瓶','かくびん'],['響','ひびき']];
+const yomi=x=>{for(const [k,v] of YOMI)if(x.startsWith(k))return v+x.slice(k.length);return x};
+const coll=new Intl.Collator('ja',{numeric:true});
+const nen=x=>{const m=x.match(/(\d+)年/);return m?+m[1]:0};
+const sortList=a=>sortMode==='kana'?a.sort((x,y)=>coll.compare(yomi(x.name),yomi(y.name))):sortMode==='year'?a.sort((x,y)=>nen(x.name)-nen(y.name)||coll.compare(yomi(x.name),yomi(y.name))):a;
+const pickers=[];
+function setSort(m){sortMode=m;try{localStorage.setItem('wa-sort-v1',m)}catch(e){}for(const q of pickers){const cur=q.n.value;q.fill();if([...q.n.options].some(o=>o.value===cur))q.n.value=cur;q.c.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sort===m));}}
 function picker(tId,nId,apply){
   const t=$(tId),n=$(nId);
   t.innerHTML=types.map(x=>'<option>'+x+'</option>').join('');
-  const fill=()=>{n.replaceChildren();for(const d of catalog.values())if(t.value==='すべて'||d.type===t.value)n.add(new Option(d.name,d.name));};
+  const fill=()=>{n.replaceChildren();for(const d of sortList([...catalog.values()].filter(d=>t.value==='すべて'||d.type===t.value)))n.add(new Option(d.name,d.name));};
+  const c=document.createElement('div');c.className='chips sortc';c.setAttribute('role','group');c.setAttribute('aria-label','銘柄の並び');
+  c.innerHTML='<span class="label">並び</span>'+[['','いつもの'],['year','年数'],['kana','あいうえお']].map(([k,v])=>'<button data-sort="'+k+'" aria-pressed="'+(k===sortMode)+'">'+v+'</button>').join('');
+  c.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSort(b.dataset.sort)});
+  n.closest('.grid').after(c);pickers.push({n,fill,c});
   t.addEventListener('change',()=>{fill();apply(catalog.get(n.value));save()});
   n.addEventListener('change',()=>{apply(catalog.get(n.value));save()});
   return {t,n,fill};
@@ -257,7 +271,7 @@ function barCalc(){
     if(mode==='keep')$('bRatio').innerHTML=fmt(lim)+'<small>円</small>';
     if(hasP){
       const r=p/cost,[v,k]=(mode==='keep'?keepV:glassV)(r);on=k;
-      if(mode!=='keep')$('bRatio').textContent=r.toFixed(2)+'倍';
+      if(mode!=='keep')$('bRatio').innerHTML=r.toFixed(2)+'<small>倍</small>';
       $('bTag').innerHTML='<span class="tag'+(k===3?' bad':'')+'">'+v+'</span>';
     }else{if(mode!=='keep')$('bRatio').textContent='–';$('bTag').innerHTML='';$('bLines').innerHTML=(mode==='keep'?'キープ価格':'1杯の価格')+'を入力してください（この銘柄の価格例はありません）<br>'+lines;}
   }
