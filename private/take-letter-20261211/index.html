@@ -1122,6 +1122,15 @@ body section.blk ul.list-check-aka > li::before{content:"";position:absolute;lef
 /* 2026-12-12 Mits様「再度、ブロック＞箱　にあたる　箱すべてに枠に赤線を入れて」。12-11 の一時の赤線（認知の為に・1px #ff0000）が後の箱の枠の決まりに負けて消えていたので、同じ線を上書きの強い形で入れ直した */
 html body section.blk:is(#z,[data-blk]) div.hako.hako.hako:not(#z1):not(#z2):not(#z3){border:1px solid #ff0000 !important}
 </style>
+<style id="blk-haikei-kougo-20261212">
+/* 2026-12-12 Mits様「ブロックの背景を1ブロック毎に繰り返しにして」「認知のために灰をもっと濃い灰色にして」。ブロック（div.page 直下の section 16本）を上から 灰 #e3e6f0 → 白 #ffffff の繰り返しにした。灰はレターで使っている色（24機能の枠の色）から濃いものを選んだ */
+html body div.page > section.blk:is(#z,[data-blk]):not(#z1):not(#z2):not(#z3):nth-of-type(odd){background:#e3e6f0 !important;background-color:#e3e6f0 !important;background-image:none !important}
+html body div.page > section.blk:is(#z,[data-blk]):not(#z1):not(#z2):not(#z3):nth-of-type(even){background:#ffffff !important;background-color:#ffffff !important;background-image:none !important}
+/* もと紺だった 11・9・12 のブロックの題とサブの字が白のままで読めなくなったので、紺 #004a7c にした */
+html body div.page > section.blk:is(#kakaku,[data-blk="9"],#moushikomi):not(#z1):not(#z2):not(#z3) .blk-dai .t.bangou strong,
+html body div.page > section.blk:is(#kakaku,[data-blk="9"],#moushikomi):not(#z1):not(#z2):not(#z3) .blk-dai .t.bangou strong span,
+html body div.page > section.blk:is(#kakaku,[data-blk="9"],#moushikomi):not(#z1):not(#z2):not(#z3) .blk-dai .t.sub-copy p{color:#004a7c !important}
+</style>
 <meta name="robots" content="noindex,nofollow"/></head><body>
 
 
