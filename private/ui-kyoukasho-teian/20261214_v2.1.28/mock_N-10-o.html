@@ -1,0 +1,26 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow"><title>税のつみたて ①：まとめを「1年の額」だけにする（N-10-o）</title><style>
+:root{--bg:#ffffff;--card2:#f7f8fc;--line:#e3e6f0;--tx:#212529;--sub:#505461;--link:#1a5fd0;--f-body:17px;--f-note:13.6px;--f-num:20.4px;--r:6px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:var(--f-body);line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+.an{font-size:var(--f-note);color:var(--sub);margin:0 0 6px}
+h1{font-size:var(--f-num);font-weight:700;margin:0 0 18px}
+dl.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 18px;margin:0 0 26px;border-top:1px solid var(--line);padding-top:14px}
+dl.kv dt{color:var(--sub);font-size:var(--f-note)}
+dl.kv dd{margin:0}
+.pair{display:grid;grid-template-columns:1fr;gap:20px}
+.pair figure{margin:0}.pair figcaption{font-size:var(--f-note);font-weight:700;color:var(--sub);margin:0 0 8px}
+.pair img{width:100%;border:1px solid var(--line);border-radius:var(--r)}
+a{color:var(--link)}
+</style></head><body><div class="wrap">
+<p class="an">UI の教科書のモック ／ 2026-12-14 ／ 確認版 2.1.28（8831）で見た ／ ダッシュボード版に入れた</p>
+<h1>税のつみたて ①：まとめを「1年の額」だけにする（N-10-o）</h1>
+<dl class="kv">
+<dt>本の手法（ページ）</dt><dd>ニールセンの10原則 8「最小限のデザイン」（p179）。引き算の大前提：引く対象のいちばんは文字の量・同じことを何回も言っている所</dd>
+<dt>今（場所・字）</dt><dd>裏 › お金 › 税のつみたて の ①「実効税率」。棒の右に「約23万円」、まとめに「毎月 約23万円 よけます（1年で 約276万円）。」</dd>
+<dt>分け方</dt><dd>必要不可欠：題・実効税率の欄・棒と棒の右の数・内訳／必要：「1年で 約276万円」（棒に無い数）／ない方がいい：「毎月 約23万円 よけます」（棒の右と同じ）</dd>
+<dt>案</dt><dd>まとめを「1年で 約276万円 よけます。」だけにする（src/dashboard/ura_okane.js）。1年の額が出ないときは「毎月 約23万円 よけます。」を今どおり出す。設定サポーターはこのまとめの文を読んで答える（sapo_taiwa.js）ので、字は消さずに残し、画面で目に見えないだけにした（読み上げにも残る）</dd>
+<dt>戻すとき</dt><dd>「N-10-o 戻して」</dd>
+</dl>
+<div class="pair"><figure><figcaption>今（8831）</figcaption><img src="./mae_N-10-o.jpg" alt="今"></figure><figure><figcaption>案（ダッシュボード版の画面 8824）</figcaption><img src="./jissou_N-10-o.jpg" alt="案"></figure></div>
+</div></body></html>
