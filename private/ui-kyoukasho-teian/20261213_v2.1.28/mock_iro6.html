@@ -1,0 +1,26 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow"><title>会計 › 先月の月次決算：暗い画面で白いまま残る箱を暗い地に（色6）</title><style>
+:root{--bg:#ffffff;--card2:#f7f8fc;--line:#e3e6f0;--tx:#212529;--sub:#505461;--link:#1a5fd0;--f-body:17px;--f-note:13.6px;--f-num:20.4px;--r:6px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:var(--f-body);line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+.an{font-size:var(--f-note);color:var(--sub);margin:0 0 6px}
+h1{font-size:var(--f-num);font-weight:700;margin:0 0 18px}
+dl.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 18px;margin:0 0 26px;border-top:1px solid var(--line);padding-top:14px}
+dl.kv dt{color:var(--sub);font-size:var(--f-note)}
+dl.kv dd{margin:0}
+.pair{display:grid;grid-template-columns:1fr;gap:20px}
+.pair figure{margin:0}.pair figcaption{font-size:var(--f-note);font-weight:700;color:var(--sub);margin:0 0 8px}
+.pair img{width:100%;border:1px solid var(--line);border-radius:var(--r)}
+a{color:var(--link)}
+</style></head><body><div class="wrap">
+<p class="an">UI の教科書のモック ／ 2026-12-13 ／ 確認版 2.1.28（8831）で見た ／ ダッシュボード版に入れた</p>
+<h1>会計 › 先月の月次決算：暗い画面で白いまま残る箱を暗い地に（色6）</h1>
+<dl class="kv">
+<dt>本の手法（ページ）</dt><dd>CHAPTER 3 の 04「ダークモードを作るとき」（p46〜47）：どちらのモードでも見やすいようにテストする・部品の色が明るい・暗いの2つの値を持っているか。dark_mode_kijun.md 基準3・4。WCAG 2.2 AA ふつうの字 4.5</dd>
+<dt>今（場所・字）</dt><dd>表 › 会計 › 先月の月次決算 の詳細のいちばん上「売上と売上総利益」の箱。暗い画面で開くと、この箱だけ地が白 #ffffff のまま、題・期間・目盛りの字は暗い画面用の明るい色に替わる。題「売上と売上総利益」の比 1.37、目盛りの字 2.35、「説明」2.79（23か所）。暗い画面を選んだ状態で読み込み直しても同じ（一時の切り替えだけの話ではない）</dd>
+<dt>分け方</dt><dd>必要不可欠：題・図・期間のボタン／必要：期間の1行・「説明」／ない方がいい：暗い画面に白い面が1枚だけ残ること</dd>
+<dt>案</dt><dd>箱を置く作り（src/sengetsu_oresen.js）が、置くたびに明るい色の style を書き直していた。暗い画面の色の置き換え（src/dashboard/kurai.js）は1回置き換えた部品をもう一度置き換えないので、白に戻ったまま残っていた。前に書いた値と同じなら書き直さないようにした（幅が変わったときだけ書く）。地は下の「損益」の箱と同じ #0c0f17（新しい色ではない）。明るい画面は白のまま。※初めは置き換えの側（kurai.js）を直したが、箱を置く作りと書き換え合いが続いたので戻し、置く側で直した</dd>
+<dt>戻すとき</dt><dd>「色6 戻して」</dd>
+</dl>
+<div class="pair"><figure><figcaption>今（8831・暗い画面）</figcaption><img src="./mae_iro6.jpg" alt="今"></figure><figure><figcaption>案（ダッシュボード版の画面 8824・暗い画面）</figcaption><img src="./jissou_iro6.jpg" alt="案"></figure></div>
+</div></body></html>

@@ -1,0 +1,26 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow"><title>業務効率化の詳細：箱の下の「見本」だけの注を外す（N-10-l）</title><style>
+:root{--bg:#ffffff;--card2:#f7f8fc;--line:#e3e6f0;--tx:#212529;--sub:#505461;--link:#1a5fd0;--f-body:17px;--f-note:13.6px;--f-num:20.4px;--r:6px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:var(--f-body);line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+.an{font-size:var(--f-note);color:var(--sub);margin:0 0 6px}
+h1{font-size:var(--f-num);font-weight:700;margin:0 0 18px}
+dl.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 18px;margin:0 0 26px;border-top:1px solid var(--line);padding-top:14px}
+dl.kv dt{color:var(--sub);font-size:var(--f-note)}
+dl.kv dd{margin:0}
+.pair{display:grid;grid-template-columns:1fr;gap:20px}
+.pair figure{margin:0}.pair figcaption{font-size:var(--f-note);font-weight:700;color:var(--sub);margin:0 0 8px}
+.pair img{width:100%;border:1px solid var(--line);border-radius:var(--r)}
+a{color:var(--link)}
+</style></head><body><div class="wrap">
+<p class="an">UI の教科書のモック ／ 2026-12-13 ／ 確認版 2.1.28（8831）で見た ／ ダッシュボード版に入れた</p>
+<h1>業務効率化の詳細：箱の下の「見本」だけの注を外す（N-10-l）</h1>
+<dl class="kv">
+<dt>本の手法（ページ）</dt><dd>ニールセンの10原則 8「最小限のデザイン」（p179）。引き算の大前提：引く対象のいちばんは文字の量・同じことを何回も言っている所</dd>
+<dt>今（場所・字）</dt><dd>表 › 業務効率化 › やったことの数 の「月ごとの付箋の完了枚数」の箱の下に「見本」の1語だけの注。箱の右上にも「見本」。ほかに「見本。目標の回数はまだ入っていない」「見本（直近6ヶ月）」「…BS：事務や管理（見本）」など、業務効率化の詳細の6か所で同じ「見本」を重ねていた</dd>
+<dt>分け方</dt><dd>必要不可欠：題・図・数字／必要：右上の「見本」の印・「目標の回数はまだ入っていない」など中身のある注／ない方がいい：「見本」だけの注・注の頭やおしりの「見本」</dd>
+<dt>案</dt><dd>注から「見本」を外す（src/dashboard/gyomu_matome.js の6か所）。中身のある注（目標の回数はまだ入っていない・直近6ヶ月）は残す。右上の印は箱の種類から出るので、実データの箱は今どおり「実データ」と出る</dd>
+<dt>戻すとき</dt><dd>「N-10-l 戻して」</dd>
+</dl>
+<div class="pair"><figure><figcaption>今（8831）</figcaption><img src="./mae_N-10-l.jpg" alt="今"></figure><figure><figcaption>案（ダッシュボード版の画面 8824）</figcaption><img src="./jissou_N-10-l.jpg" alt="案"></figure></div>
+</div></body></html>
