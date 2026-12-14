@@ -1,0 +1,52 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow"><title>UI の教科書のモック 2026-12-15</title><style>
+:root{--bg:#ffffff;--card2:#f7f8fc;--line:#e3e6f0;--tx:#212529;--sub:#505461;--link:#1a5fd0;--f-body:17px;--f-note:13.6px;--f-num:20.4px;--r:6px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:var(--f-body);line-height:1.6}
+.wrap{max-width:1400px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:var(--f-num);margin:0 0 4px}
+.s{font-size:var(--f-note);color:var(--sub);margin:0 0 24px}
+.ken{border-top:1px solid var(--line);padding:18px 0 26px}
+.ken h2{font-size:var(--f-body);margin:0 0 2px}
+.basho{font-size:var(--f-note);color:var(--sub);margin:0 0 6px}
+.kawari{margin:0 0 12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:800px){.pair{grid-template-columns:1fr}}
+.pair figure{margin:0}.pair figcaption{font-size:var(--f-note);color:var(--sub);margin:0 0 6px}
+.pair img{width:100%;border:1px solid var(--line);border-radius:var(--r)}
+.waku{position:relative;display:block}
+.waku img{display:block}
+.aka{position:absolute;border:3px solid #c62828;border-radius:6px;pointer-events:none}
+.aka-chu{font-size:13.6px;color:#c62828;margin:6px 0 0}
+.tomari{border:1px solid var(--line);background:var(--card2);border-radius:var(--r);padding:12px 16px;margin:0 0 20px}
+a{color:var(--link)}
+</style></head><body><div class="wrap">
+<h1>3件を作業場 design-1206 に入れました（ダッシュボード版にはまだ入っていません）</h1>
+<p class="s">2026-12-15 ／ 新しい確認版 2.1.29 で見た（版で変わった「つなぐ › 会計ソフト」を回った）／ 前＝確認版 2.1.29（8831）、後＝design-1206 の画面（8828）</p>
+<div class="tomari">ダッシュボード版に入れる道具が止まりました：ダッシュボード版の作業場に、ほかのセッションの書きかけ（src/index.html の6か所・12-14 12:54）が commit されずに残っています。こちらでは解かずに、3件は design-1206 に commit したまま置いてあります。書きかけが片付いたあとの回で、ダッシュボード版に一緒に入ります。</div>
+
+<div class="ken"><h2>1. つなぐ：枠の題を名前だけにした（N-10-p）</h2>
+<p class="basho">裏 › つなぐ の枠の題</p>
+<p class="kawari">「1 会計ソフト ── マネーフォワードか freee のどちらか1つ」の後ろ半分は、すぐ上の一覧の行と同じ字なので引き、「1 会計ソフト」にしました（5つの枠とも）。戻すとき：「N-10-p 戻して」 ／ <a href="./mock_N-10-p.html">モック</a></p>
+<div class="pair">
+<figure><figcaption>前</figcaption><img src="./mae_N-10-p.jpg" alt="前"></figure>
+<figure><figcaption>後</figcaption><div class="waku"><img src="./jissou_N-10-p.jpg" alt="後"><div class="aka" style="left:6.3%;top:48.2%;width:66%;height:5.4%"></div></div><p class="aka-chu">赤い四角：枠の題が名前だけになった所</p></figure>
+</div></div>
+
+<div class="ken"><h2>2. つなぐ：枠の下のまとめを出さない（N-10-q）</h2>
+<p class="basho">裏 › つなぐ の枠の下</p>
+<p class="kawari">「今：見本の帳簿 3,600件（あなたの数字ではありません）」は、上の一覧の同じ行の今の状態と同じなので出さないようにしました（まだの枠の「まだつないでいません。…」も同じ）。戻すとき：「N-10-q 戻して」 ／ <a href="./mock_N-10-q.html">モック</a></p>
+<div class="pair">
+<figure><figcaption>前</figcaption><img src="./mae_N-10-q.jpg" alt="前"></figure>
+<figure><figcaption>後</figcaption><div class="waku"><img src="./jissou_N-10-q.jpg" alt="後"><div class="aka" style="left:6%;top:58.5%;width:66.5%;height:6.6%"></div></div><p class="aka-chu">赤い四角：まとめの1行が無くなった所</p></figure>
+</div></div>
+
+<div class="ken"><h2>3. つなぐ：一覧の「○ まだ」を読める濃さに（色7）</h2>
+<p class="basho">裏 › つなぐ の一覧（配信・お使いの AI の行）</p>
+<p class="kawari">「○ まだ」の字が白の上で比 2.62 と薄かったので、同じ画面の説明の字と同じ濃い灰 #505461 にしました（比 約7.6・新しい色は作っていません）。暗い画面は今のまま。戻すとき：「色7 戻して」 ／ <a href="./mock_iro7.html">モック</a></p>
+<div class="pair">
+<figure><figcaption>前</figcaption><img src="./mae_iro7.jpg" alt="前"></figure>
+<figure><figcaption>後</figcaption><div class="waku"><img src="./jissou_iro7.jpg" alt="後"><div class="aka" style="left:32.6%;top:25.3%;width:7.4%;height:12.6%"></div></div><p class="aka-chu">赤い四角：「○ まだ」の字が濃くなった所</p></figure>
+</div></div>
+
+<p class="s">ほかに見た所（枠の中の小見出し「会計の連携先」が上の行と同じ・「まだつないでいません（見本の数字で動いています）」が2回・新しい版の知らせの説明が長い）は、ほかのセッションのファイル（src/index.html）なので案のままにしました（<a href="./teian.md">teian.md</a>）。</p>
+</div></body></html>
