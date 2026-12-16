@@ -1,0 +1,27 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow"><title>12ヶ月の棒：字の大きさを表と裏でそろえる（N-10-v）</title><style>
+:root{--bg:#ffffff;--card2:#f7f8fc;--line:#e3e6f0;--tx:#212529;--sub:#505461;--link:#1a5fd0;--f-body:17px;--f-note:13.6px;--f-num:20.4px;--r:6px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:var(--f-body);line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+.an{font-size:var(--f-note);color:var(--sub);margin:0 0 6px}
+h1{font-size:var(--f-num);font-weight:700;margin:0 0 18px}
+dl.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 18px;margin:0 0 26px;border-top:1px solid var(--line);padding-top:14px}
+dl.kv dt{color:var(--sub);font-size:var(--f-note)}
+dl.kv dd{margin:0}
+.pair{display:grid;grid-template-columns:1fr;gap:20px}
+.pair figure{margin:0}.pair figcaption{font-size:var(--f-note);font-weight:700;color:var(--sub);margin:0 0 8px}
+.pair img{width:100%;border:1px solid var(--line);border-radius:var(--r)}
+a{color:var(--link)}
+</style></head><body><div class="wrap">
+<p class="an">UI の教科書のモック ／ 2026-12-17 ／ 確認版 2.1.29（8831）で見た ／ design-1206 に入れた（ダッシュボード版への組み立ては止まった）</p>
+<h1>12ヶ月の棒：字の大きさを表と裏でそろえる（N-10-v）</h1>
+<dl class="kv">
+<dt>本の手法（ページ）</dt><dd>ニールセンの10原則 4「一貫性」（p179）。同じ図の同じ役の字は、どの画面でも同じ大きさ</dd>
+<dt>今（場所・字）</dt><dd>裏：ura_kaikei.js の css() に「+」が2つ続き、月の字の大きさの指定が外れて 17px。表：凡例の中の字に dashboard.css の本文の大きさが当たって 17px</dd>
+<dt>分け方</dt><dd>必要不可欠：月の字・凡例／ない方がいい：片方だけ大きい字</dd>
+<dt>案</dt><dd>どちらも作りにある図の字の大きさ --f-mark（11.05px）が効くようにする。新しい大きさは作らない（src/dashboard/ura_kaikei.js・keiei_calendar.js）</dd>
+<dt>戻すとき</dt><dd>「N-10-v 戻して」</dd>
+</dl>
+<div class="pair"><figure><figcaption>今（8831）</figcaption><img src="./mae_N-10-v.jpg" alt="今"></figure><figure><figcaption>案（design-1206 の画面 8828）</figcaption><img src="./jissou_N-10-v.jpg" alt="案"></figure></div>
+<div class="pair"><figure><figcaption>今（8831）</figcaption><img src="./mae_N-10-u.jpg" alt="今"></figure><figure><figcaption>案（design-1206 の画面 8828）</figcaption><img src="./jissou_N-10-u.jpg" alt="案"></figure></div>
+</div></body></html>

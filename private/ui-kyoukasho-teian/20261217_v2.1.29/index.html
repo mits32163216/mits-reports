@@ -1,0 +1,59 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow"><title>UI の教科書のモック 2026-12-17</title><style>
+:root{--bg:#ffffff;--card2:#f7f8fc;--line:#e3e6f0;--tx:#212529;--sub:#505461;--link:#1a5fd0;--f-body:17px;--f-note:13.6px;--f-num:20.4px;--r:6px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:var(--f-body);line-height:1.6}
+.wrap{max-width:1400px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:var(--f-num);margin:0 0 4px}
+.s{font-size:var(--f-note);color:var(--sub);margin:0 0 24px}
+.ken{border-top:1px solid var(--line);padding:18px 0 26px}
+.ken h2{font-size:var(--f-body);margin:0 0 2px}
+.basho{font-size:var(--f-note);color:var(--sub);margin:0 0 6px}
+.kawari{margin:0 0 12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:800px){.pair{grid-template-columns:1fr}}
+.pair figure{margin:0}.pair figcaption{font-size:var(--f-note);color:var(--sub);margin:0 0 6px}
+.pair img{width:100%;border:1px solid var(--line);border-radius:var(--r)}
+.waku{position:relative;display:block}
+.waku img{display:block}
+.aka{position:absolute;border:3px solid #c62828;border-radius:6px;pointer-events:none}
+.aka-chu{font-size:13.6px;color:#c62828;margin:6px 0 0}
+.tomari{border:1px solid var(--line);background:var(--card2);border-radius:var(--r);padding:12px 16px;margin:0 0 20px}
+a{color:var(--link)}
+</style></head><body><div class="wrap">
+<h1>3件を作業場 design-1206 に入れました（ダッシュボード版にはまだ入っていません）</h1>
+<p class="s">2026-12-17 ／ 確認版 2.1.29 の経営カレンダー・税のつみたて・1年の始まりの月・裏の業務効率化を見た ／ 前＝確認版 2.1.29（8831）、後＝design-1206 の画面（8828）／ 字の見えやすさは、経営カレンダー・税のつみたて・裏の業務効率化を開いた所で、明るい・暗いとも足りない所 0件</p>
+<div class="tomari">ダッシュボード版に入れる道具が、12-15・12-16 と同じ所で止まりました：ダッシュボード版の作業場に、ほかのセッションの書きかけ（src/index.html・12-14 12:54）が commit されずに残っています。こちらでは解かずに、12-15 の3件・12-16 の3件・きょうの3件、合わせて9件を design-1206 に commit したまま置いてあります。<br>前の2回：<a href="../20261215_v2.1.29/">2026-12-15 の報告</a>・<a href="../20261216_v2.1.29/">2026-12-16 の報告</a></div>
+
+<div class="ken"><h2>1. 経営カレンダー：今月の枠の「何ヶ月目・残り」を出さない（N-10-u）</h2>
+<p class="basho">表 › 経営カレンダー</p>
+<p class="kawari">「期の 2ヶ月目・残り 11ヶ月（今月を含む）・今月」を「今月」だけにしました。同じ数は、すぐ上の「今は 2ヶ月目、残り 11ヶ月」と、下の「数字の事実」にあります。ほかの月を押したときは、今までどおり「期の 8ヶ月目・残り 5ヶ月（今月を含む）」と出ます。戻すとき：「N-10-u 戻して」 ／ <a href="./mock_N-10-u.html">モック</a></p>
+<div class="pair">
+<figure><figcaption>前</figcaption><img src="./mae_N-10-u.jpg" alt="前"></figure>
+<figure><figcaption>後</figcaption><div class="waku"><img src="./jissou_N-10-u.jpg" alt="後"><div class="aka" style="left:18.5%;top:45.0%;width:3.6%;height:4.0%"></div></div><p class="aka-chu">赤い四角：「今月」だけになった所</p></figure>
+</div>
+</div>
+
+<div class="ken"><h2>2. 12ヶ月の棒：字の大きさを表と裏でそろえる（N-10-v）</h2>
+<p class="basho">裏 › 会計 › 1年の始まりの月 ／ 表 › 経営カレンダー</p>
+<p class="kawari">同じ12ヶ月の棒なのに、裏は月の字だけ、表は凡例（済んだ月・今月・これからの月）だけが、本文の大きさ（17px）になっていました。どちらも図の中の字の大きさ（11.05px）にそろえました。戻すとき：「N-10-v 戻して」 ／ <a href="./mock_N-10-v.html">モック</a></p>
+<div class="pair">
+<figure><figcaption>前</figcaption><img src="./mae_N-10-v.jpg" alt="前"></figure>
+<figure><figcaption>後</figcaption><div class="waku"><img src="./jissou_N-10-v.jpg" alt="後"><div class="aka" style="left:6.0%;top:35.3%;width:65.6%;height:5.6%"></div></div><p class="aka-chu">赤い四角：小さくそろえた月の字と、その下の時期の名前（裏・時期の名前は元のまま）</p></figure>
+</div>
+<div class="pair">
+<figure><figcaption>前</figcaption><img src="./mae_N-10-u.jpg" alt="前"></figure>
+<figure><figcaption>後</figcaption><div class="waku"><img src="./jissou_N-10-u.jpg" alt="後"><div class="aka" style="left:2.7%;top:33.2%;width:17.4%;height:4.2%"></div></div><p class="aka-chu">赤い四角：小さくそろえた凡例（表）</p></figure>
+</div>
+</div>
+
+<div class="ken"><h2>3. 税のつみたて：題と同じ欄の名前を出さない（N-10-w）</h2>
+<p class="basho">裏 › お金 › 税のつみたて ①・②</p>
+<p class="kawari">枠の題「実効税率」「税をよける口座」のすぐ下に、同じ字の欄の名前がもう1回ずつ出ていたので引きました。読み上げのための字は残してあります。戻すとき：「N-10-w 戻して」 ／ <a href="./mock_N-10-w.html">モック</a></p>
+<div class="pair">
+<figure><figcaption>前</figcaption><img src="./mae_N-10-w.jpg" alt="前"></figure>
+<figure><figcaption>後</figcaption><div class="waku"><img src="./jissou_N-10-w.jpg" alt="後"><div class="aka" style="left:6.1%;top:19.7%;width:11.2%;height:5.6%"></div><div class="aka" style="left:5.9%;top:51.3%;width:15.8%;height:4.3%"></div></div><p class="aka-chu">赤い四角：欄の名前が無くなった所（2か所）</p></figure>
+</div>
+</div>
+
+<p class="s">3 の後の写真で、まとめが「1年で 約276万円 よけます。」だけなのは 12-14 に入れた N-10-o の分です。欄の色の違い（緑と茶）は、8831 と 8828 に入っている数字の元（見本か、入れた数字か）の違いです。</p>
+</div></body></html>
