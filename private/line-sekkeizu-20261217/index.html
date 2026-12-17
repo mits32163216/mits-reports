@@ -1,149 +1,549 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>LINE の設計図</title><style>
-*{box-sizing:border-box}:root{color-scheme:light}body{margin:0;background:#fff;color:#222;font-family:-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;font-size:17px;line-height:1.8}
-main{max-width:960px;margin:0 auto;padding:28px 18px 90px}h1{font-size:26px;line-height:1.5;margin:0 0 6px}h2{font-size:22px;line-height:1.5;margin:56px 0 10px;color:#004a7c}h3{font-size:18px;margin:26px 0 6px}
-p{margin:0 0 12px}.sub{color:#5b616e;font-size:15px}a{color:#004a7c;overflow-wrap:anywhere}ul,ol{padding-left:1.4em;margin:0 0 12px}li{margin:0 0 8px}
-.kotae{border-left:6px solid #004a7c;padding:4px 0 4px 18px;margin:22px 0}.kotae p{margin:0 0 8px}
-.zu{border:1px solid #cfd6dd;margin-top:14px}.gyo{display:grid;grid-template-columns:180px 1fr 1fr;border-top:1px solid #cfd6dd}.gyo>div{padding:12px 14px}.gyo>div+div{border-left:1px solid #e3e8ed}
-.gyo.at{border-top:0;background:#f3f6f9;font-weight:700;font-size:15px}.toki{font-weight:700}.ku{background:#004a7c;color:#fff;font-weight:700;padding:9px 14px}
-.ln{background:#e6f6ea}.ln b{color:#0b6b2e}.nashi{color:#7a828c}.smh{display:none}
-.wake{display:grid;grid-template-columns:repeat(4,1fr)}.wake>div{padding:12px 14px}.wake>div+div{border-left:1px solid #e3e8ed}.wake h4{margin:0 0 6px;font-size:17px;line-height:1.5}.wake p{font-size:15.5px;margin:0 0 6px;line-height:1.7}
-.talk{background:#e6f6ea;border-radius:10px;padding:18px 20px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:560px;margin:8px 0 10px}
-.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.7}th,td{border:1px solid #cfd6dd;padding:9px 12px;text-align:left;vertical-align:top}th{background:#f3f6f9;white-space:nowrap}
-@media(max-width:700px){.gyo{grid-template-columns:1fr}.gyo.at{display:none}.gyo>div+div{border-left:0;border-top:1px dashed #e3e8ed}.gyo>.toki{background:#f3f6f9;padding:7px 14px}.smh{display:block;font-size:14px;color:#5b616e;font-weight:700}.wake{grid-template-columns:1fr}.wake>div+div{border-left:0;border-top:1px solid #e3e8ed}table{font-size:15px;min-width:620px}}
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>LINE の設計図・本文・リッチメニュー</title><style>
+*{box-sizing:border-box}:root{color-scheme:light}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:#222;font-family:-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;font-size:17px;line-height:1.8}
+main{max-width:980px;margin:0 auto;padding:28px 18px 90px}h1{font-size:26px;line-height:1.5;margin:0 0 6px}h2{font-size:23px;line-height:1.5;margin:64px 0 10px;color:#004a7c}h3{font-size:19px;line-height:1.5;margin:34px 0 6px;scroll-margin-top:16px}
+p{margin:0 0 12px}.sub{color:#5b616e;font-size:15px}a{color:#004a7c}nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin:18px 0 0}ul{padding-left:1.3em;margin:0 0 12px}li{margin:0 0 8px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.65}th,td{border:1px solid #cfd6dd;padding:9px 12px;text-align:left;vertical-align:top}th{background:#f3f6f9;white-space:nowrap}th.ku{background:#004a7c;color:#fff}.mi{background:#e6f6ea}.nashi{color:#8a919b}
+.ln{display:inline-block;min-width:34px;text-align:center;background:#0b6b2e;color:#fff;font-weight:700;text-decoration:none;border-radius:6px;padding:0 8px;margin:0 8px 4px 0}
+.n{display:inline-block;min-width:42px;text-align:center;background:#0b6b2e;color:#fff;border-radius:6px;padding:1px 10px;margin-right:12px}
+.yaku{font-weight:700;margin:0 0 10px}.talk{background:#8cabd9;border-radius:12px;padding:20px 16px;max-width:430px}.fuki{background:#fff;border-radius:16px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.7}.kei{color:#7a8794;letter-spacing:-.5px;display:inline-block;max-width:100%;overflow:hidden;white-space:nowrap;vertical-align:bottom}
+.e{display:block;width:100%;height:auto;border-radius:12px;margin-top:10px}.saki{font-size:15px;margin:8px 0 0}article{margin:0 0 44px}.ni{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;align-items:start}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin:10px 0 36px}.menu img{width:100%;height:auto;display:block;border:1px solid #cfd6dd}
+@media(max-width:760px){.ni,.menu{grid-template-columns:1fr}table{font-size:15px}th{white-space:normal}.st{min-width:560px}}
 </style></head><body><main>
-<h1>LINE の設計図　経営アプリ　すごいダッシュボード</h1>
-<p class="sub">最終更新 2026-12-17 15:56。全部 AI の案です。UTAGE と LINE の設定は変えていません。1通も送っていません。</p>
+<h1>LINE の設計図・本文・リッチメニュー<br>経営アプリ　すごいダッシュボード</h1>
+<p class="sub">最終更新 2026-12-17 16:15。文と絵は全部 AI の案です。UTAGE と LINE の設定は変えていません。1通も送っていません。</p>
+<p>お猿の LINE（23通・11日分）の進め方を手本に、オプトインのあとから、使い続けている間までを書きました。<br><b>竹レターの前に3通、竹レターへ4通、申し込んだあとに6通</b>です。リッチメニューは、申し込む前と後の2枚です。</p>
+<nav><a href="#s1">1. どのページに LINE が要るか</a><a href="#s2">2. 日ごとの流れ</a><a href="#s3">3. リッチメニュー</a><a href="#s4">4. 本文13通</a><a href="#s5">5. ボタンを押したときの返事</a><a href="#s6">6. お猿から取ったもの・変えたもの</a><a href="#s7">7. UTAGE に入れるとき</a></nav>
 
-<div class="kotae">
-<p><b>案：LINE は、3通だけで始めます。</b></p>
-<p>1通目は LINE の登録の直後に動画、2通目は申し込みの直後に「パソコンで入れてください」、3通目は最初のお支払いの2日前。</p>
-<p>売り込みと説明はメールがします。LINE は、スマホで見落としやすい3つの時だけ知らせます。<br>必要なことは全部メールとページにもあるので、LINE を登録しない方も困りません。</p>
-</div>
+<h2 id="s1">1. どのページに LINE が要るか</h2>
+<p class="sub">ページの番号は、5日間の工程表と同じです。緑の数字を押すと本文へ移ります。</p>
+<div class="tw"><table class="st"><tr><th></th><th>ページ</th><th>LINE</th><th>何をするか</th></tr><tr><th>1</th><td><b>オプトイン</b></td><td>—</td><td>ここではまだ LINE に登録していません。</td></tr><tr><th>2</th><td><b>LINE登録の案内</b></td><td><a class="ln" href="#l1">1</a></td><td>登録した直後に届きます。申し込む前のメニュー（A）も同時に出ます。</td></tr><tr><th>3</th><td><b>長い動画</b></td><td><a class="ln" href="#l2">2</a><a class="ln" href="#l3">3</a></td><td>まだ見ていない方を、動画へお連れします。</td></tr><tr><th>4</th><td><b>セールス（竹レター）</b></td><td><a class="ln" href="#l4">4</a><a class="ln" href="#l5">5</a><a class="ln" href="#l6">6</a><a class="ln" href="#l7">7</a></td><td>竹レターへ4回、違う話でお連れします。申し込んだ方には、残りを送りません。</td></tr><tr><th>5</th><td><b>手続き</b></td><td>—</td><td>カードを入れる所なので、LINE では声をかけません。途中でやめた方には、残りの 4〜7 が届きます。</td></tr><tr><th>5-2</th><td><b>まとめ売り</b></td><td>—</td><td>決済の直後に1回だけ見せるページなので、LINE では触れません。</td></tr><tr><th>5-3</th><td><b>まとめ売りのサンクス</b></td><td><a class="ln" href="#l8-2">8-2</a></td><td>8 の代わりに届きます。メニューは B に替わります。</td></tr><tr><th>6</th><td><b>サンクス</b></td><td><a class="ln" href="#l8">8</a></td><td>申し込みの直後に届きます。メニューは B に替わります。</td></tr><tr><th>7</th><td><b>ダウンロード</b></td><td><a class="ln" href="#l9">9</a><a class="ln" href="#l10">10</a><a class="ln" href="#l11">11</a></td><td>アプリを入れて、使い始めていただくための3通です。</td></tr><tr><th>8</th><td><b>続けないときのページ</b></td><td><a class="ln" href="#l12">12</a></td><td>お支払いの2日前に、続ける方・続けない方の両方へ。まとめ売りの方には送りません。</td></tr><tr><th>8-2</th><td><b>梅のご案内</b></td><td>—</td><td>隠しのプランなので、LINE では一度も触れません。</td></tr><tr><th>8-3</th><td><b>梅のサンクス</b></td><td>—</td><td>LINE は新しく送りません。13 だけ続きます。</td></tr><tr><th>続く方</th><td><b>ページの外</b></td><td><a class="ln" href="#l13">13</a></td><td>毎月5日。お使いの間、ずっと続きます。</td></tr></table></div>
 
-<h2>1. いつ、何が、誰に届くか</h2>
-<p class="sub">緑が LINE です。メール A・B・D・F・H は、お客様に見える文の案（#222・#224）の名前です。</p>
-<div class="zu">
-<div class="gyo at"><div>いつ</div><div>メール（全員に届く）</div><div>LINE（登録した方だけ）</div></div>
-<div class="ku">申し込む前　オプトイン → LINE の登録の案内 → 動画 → ご案内のページ</div>
-<div class="gyo"><div class="toki">登録の直後</div><div><span class="smh">メール</span><b>A</b>　動画のご案内。用意する物2つ</div><div class="ln"><span class="smh">LINE</span><b>1通目</b>　動画のページへ戻るリンク</div></div>
-<div class="gyo"><div class="toki">翌日</div><div><span class="smh">メール</span><b>B-1</b>　家族に「うちは大丈夫？」と聞かれたら</div><div class="nashi"><span class="smh">LINE</span>送りません</div></div>
-<div class="gyo"><div class="toki">3日後</div><div><span class="smh">メール</span><b>B-2</b>　月にいくら売ればいいか。ご案内のページへ</div><div class="nashi"><span class="smh">LINE</span>送りません</div></div>
-<div class="ku">申し込んだあと　30日お試し（0円）</div>
-<div class="gyo"><div class="toki">申し込みの直後</div><div><span class="smh">メール</span><b>D</b>　アプリの入れ方・お支払い・続けないとき</div><div class="ln"><span class="smh">LINE</span><b>2通目</b>　「パソコンで、メールを開いてください」</div></div>
-<div class="gyo"><div class="toki">翌日から7日間</div><div><span class="smh">メール</span>設定の進め方　1日に1通、7通</div><div class="nashi"><span class="smh">LINE</span>送りません</div></div>
-<div class="gyo"><div class="toki">お支払いの7日前<br>朝10時</div><div><span class="smh">メール</span><b>F</b>　あと7日で終わります。続けないときのリンク</div><div class="nashi"><span class="smh">LINE</span>送りません</div></div>
-<div class="gyo"><div class="toki">お支払いの2日前<br>朝10時</div><div class="nashi"><span class="smh">メール</span>ありません</div><div class="ln"><span class="smh">LINE</span><b>3通目</b>　あと2日で終わります。メール F を開いてください</div></div>
-<div class="ku">そのあと　選んだ道で分かれます</div>
-<div class="wake">
-<div><h4>続ける方</h4><p>31日目に9,700円。</p><p>3通目まで届きます。そのあとの LINE は、まだ作りません。</p></div>
-<div><h4>続けない方</h4><p>メール H-1 が届きます。</p><p>LINE は、その時点で全部止めます。</p></div>
-<div><h4>月1,980円に替えた方</h4><p>メール H-2 が届きます。</p><p>LINE は、その時点で全部止めます。隠しのプランなので、LINE では一度も触れません。</p></div>
-<div><h4>まとめ売りの方</h4><p>1通目と2通目は同じです。</p><p>3通目は送りません。まとめて払った方に「あと2日で9,700円」と届くと、二重の請求に見えるからです。</p></div>
-</div></div>
-<p class="sub" style="margin-top:10px">12-17 に申し込んだ方なら、メール F が 1-9、LINE の3通目が 1-14、最初のお支払いが 1-16 です。</p>
+<h2 id="s2">2. 日ごとの流れ</h2>
+<p class="sub">メールは、お客様に見える文の案（#222・#224）と、UTAGE の下書きの設定7通です。同じ日に同じ話が重ならないように並べました。LINE は夜7時半、12 だけ朝10時、13 だけ朝9時です。</p>
+<div class="tw"><table class="st"><tr><th>いつ</th><th>メール</th><th>LINE</th></tr><tr><th colspan="3" class="ku">申し込む前</th></tr><tr><th>登録の直後</th><td>A　動画のご案内</td><td class="mi"><a class="ln" href="#l1">1</a>【動画のご案内】今年いくら残せば、24か月は暮らせますか？</td></tr><tr><th>1日後</th><td>B-1　家族に「うちは大丈夫なの？」と聞かれたら（まだ動画を開いていない方へ）</td><td class="mi"><a class="ln" href="#l2">2</a>【今月、AI に頼んだ仕事】去年なら、誰にお金を払っていましたか？</td></tr><tr><th>2日後</th><td><span class=nashi>なし</span></td><td class="mi"><a class="ln" href="#l3">3</a>【売上が上がれば、お金は残る】・・・本当でしょうか？</td></tr><tr><th>3日後</th><td>B-2　300万円残すには、いくら売ればいいか。竹レターへ</td><td class=""><span class=nashi>なし</span></td></tr><tr><th>4日後</th><td><span class=nashi>なし</span></td><td class="mi"><a class="ln" href="#l4">4</a>【ご案内です】あなたの会社は、何か月暮らせますか？</td></tr><tr><th>5日後</th><td><span class=nashi>なし</span></td><td class="mi"><a class="ln" href="#l5">5</a>【実際の返事です】「いちばん増えた経費は？」と聞いてみたら・・・</td></tr><tr><th>6日後</th><td><span class=nashi>なし</span></td><td class="mi"><a class="ln" href="#l6">6</a>【質問にお答えします】始める前に、気になるところはありませんか？</td></tr><tr><th>7日後</th><td><span class=nashi>なし</span></td><td class="mi"><a class="ln" href="#l7">7</a>【僕の家の話です】押入れに、茶色い箱がありました・・・</td></tr><tr><th colspan="3" class="ku">申し込んだあと　ここで日数を数え直します</th></tr><tr><th>申し込みの直後</th><td>D　お試しが始まりました ／ 設定1通目</td><td class="mi"><a class="ln" href="#l8">8</a>【30日お試しが始まりました】このあとは、パソコンで進みます</td></tr><tr><th>1日後</th><td>設定2通目（会計ソフトをつなぐ・朝8時）</td><td class="mi"><a class="ln" href="#l9">9</a>【1つめの数字】あなたの会社は、何か月でしたか？</td></tr><tr><th>2〜6日後</th><td>設定3〜7通目（毎朝8時）</td><td class=""><span class=nashi>なし</span></td></tr><tr><th>8日後</th><td><span class=nashi>なし</span></td><td class="mi"><a class="ln" href="#l10">10</a>【丸を付けた仕事】もう一件受けたら、手元にいくら残りますか？</td></tr><tr><th>15日後</th><td><span class=nashi>なし</span></td><td class="mi"><a class="ln" href="#l11">11</a>【次に依頼が来たら】返事の前に、数字を開いてみませんか？</td></tr><tr><th>23日後</th><td>F　あと7日で終わります（朝10時）</td><td class=""><span class=nashi>なし</span></td></tr><tr><th>28日後</th><td><span class=nashi>なし</span></td><td class="mi"><a class="ln" href="#l12">12</a>【30日お試しは、あと2日で終わります】</td></tr><tr><th>31日目</th><td>G　お支払いが始まりました</td><td class=""><span class=nashi>なし</span></td></tr><tr><th>毎月5日</th><td><span class=nashi>なし</span></td><td class="mi"><a class="ln" href="#l13">13</a>【今日は5日です】先月の数字を、一緒に見ませんか？</td></tr></table></div>
+<h3>途中で道が分かれる方</h3>
+<ul><li><b>申し込んだ方</b>：その時点で 4〜7 の残りを止めます。</li><li><b>まとめ売りの方</b>：8 の代わりに 8-2。12 は送りません。9・10・11・13 は同じです。</li><li><b>続けない方</b>：LINE を全部止めて、メニューを A に戻します。受け付けのお知らせはメール H-1 がします。</li><li><b>月1,980円に替えた方</b>：12 を止めます。13 は値段に触れないので続けます。</li><li><b>LINE を登録しない方</b>：必要なことは全部メールとページにあるので、困りません。</li></ul>
 
-<h2>2. LINE の文、3通</h2>
-<h3>1通目　LINE の登録の直後</h3>
-<div class="talk">ども西田です。LINE の登録、ありがとうございます。
+<h2 id="s3">3. リッチメニュー</h2>
+<p class="sub">トークの下にいつも出ているメニューです。絵を押すと、UTAGE に入れる大きさ（2500×1686）で開きます。</p>
+<h3>A　申し込む前</h3><div class="menu"><a href="img/menu_a.png"><img src="img/menu_a.jpg" alt="リッチメニュー A"></a><table class="mt"><tr><th>ボタン</th><th>押すと</th></tr><tr><td><b>動画を見る</b></td><td>動画のページが開きます</td></tr><tr><td><b>ご案内を読む</b></td><td>竹レターが開きます</td></tr><tr><td><b>よくある質問</b></td><td>6つの質問と答えが返ります（<a href="#lR1">R1</a>）</td></tr><tr><td><b>西田光弘のこと</b></td><td>自己紹介と、お客様の声が返ります（<a href="#lR2">R2</a>）</td></tr></table></div>
+<p>いちばん大きい所は動画です。申し込む前にしていただきたいことを1つに絞りました。ダウンロードのページは、申し込んだ方だけに見せる決まりなので、A には入れていません。</p>
+<h3>B　申し込んだあと</h3><div class="menu"><a href="img/menu_b.png"><img src="img/menu_b.jpg" alt="リッチメニュー B"></a><table class="mt"><tr><th>ボタン</th><th>押すと</th></tr><tr><td><b>アプリを入れる</b></td><td>ダウンロードのページが開きます</td></tr><tr><td><b>最初にすること</b></td><td>3つの手順が返ります（<a href="#lR3">R3</a>）</td></tr><tr><td><b>AI-Mits に聞く</b></td><td>そのまま使える一文が7つ返ります（<a href="#lR4">R4</a>）</td></tr><tr><td><b>毎月5日の反省会</b></td><td>やり方が返ります（<a href="#lR5">R5</a>）</td></tr><tr><td><b>困ったとき</b></td><td>問い合わせ先が返ります（<a href="#lR6">R6</a>）</td></tr><tr><td><b>お支払いと止め方</b></td><td>日付・金額・止め方が返ります（<a href="#lR7">R7</a>）</td></tr></table></div>
+<p>会員サイト The Innovation のボタンは、入口の URL が記録に見つからなかったので入れていません。</p>
 
-動画は、こちらからいつでも開けます。
-https://change.7years.life/p/qPiAdmnsoOAt
+<h2 id="s4">4. 本文13通</h2>
+<p class="sub">水色の中が、お客様のスマホに出る形です。長い文と、押せる画像を1組で送ります。</p>
+<h3>竹レターの前</h3><div class="ni"><article id="l1"><h3><span class="n">1</span>登録した直後</h3><p class="yaku">この1通で：動画を開いていただく</p><div class="talk"><div class="fuki">【動画のご案内】今年いくら残せば、24か月は暮らせますか？
+
+ども西田です。
+LINE にご登録いただき、ありがとうございます。
+
+さっそくですが、動画はこちらからご覧いただけます。
+▼ 約50分の動画です
+<a href="https://change.7years.life/p/qPiAdmnsoOAt">https://change.7years.life/p/qPiAdmnsoOAt</a>
 
 「売上が止まっても、24か月は暮らせる。その余裕をつくるには、今年いくら残せばいい？」
 
-この答えの出し方を、約50分でお話ししています。
+この答えの出し方を、見本の会社の画面を動かしながらお話ししています。
 
-大事なお知らせがあるときは、この LINE にもお送りします。
+<span class="kei">━━━━━━━━━━</span>
+動画で見ていただく3つ
+<span class="kei">━━━━━━━━━━</span>
+✅ 売上が止まったら、何か月暮らせるかの出し方
+✅ 今年いくら残すかを決めて、月の売上まで下ろすやり方
+✅ 先月の数字を見て、今月どうするかの決め方
 
-西田光弘</div>
-<p><b>役目：動画のページへ戻っていただくこと。</b>LINE を登録した方は、LINE の画面に移ったままになります。ここにリンクが無いと、動画へ戻る道が切れます。</p>
-<p>メール A と同じ日ですが、用意する物と「はじめの9分」はメールだけに書き、LINE には書きません。</p>
-<h3>2通目　申し込みの直後</h3>
-<div class="talk">ども西田です。「経営アプリ　すごいダッシュボード」のお申し込み、ありがとうございます。
+50分続けて時間が取れないときは、はじめの9分だけ先にご覧ください。
+続きは、この画面の下のメニュー「動画を見る」から、いつでも開けます。
 
-アプリは、Mac か Windows のパソコンで入れます。
+明日の夜は、「去年なら、誰にお金を払っていましたか？」というお話をお送りします。
 
-パソコンで、先ほどお送りしたメール「「経営アプリ　すごいダッシュボード」の30日お試しが始まりました」を開いてください。そこから順番に進められます。
+西田光弘</div><img class="e" loading="lazy" src="img/1.jpg" alt="LINE 1 の画像"></div><p class="saki">画像を押した先：<a href="https://change.7years.life/p/qPiAdmnsoOAt">動画のページ</a></p></article><article id="l2"><h3><span class="n">2</span>1日後の夜7時半</h3><p class="yaku">この1通で：自分のことだと気づいていただく</p><div class="talk"><div class="fuki">【今月、AI に頼んだ仕事】去年なら、誰にお金を払っていましたか？
 
-メールが見つからないときは、パソコンでこのページを開いてください。
-https://change.7years.life/p/HWyYN9xQZNnG
+ども西田です。
+今日は、1つだけ思い出してみてください。
 
-ご質問は dai@dmikz.com へどうぞ。
+今月、AI に頼んだ仕事は何でしたか？
 
-西田光弘</div>
-<p><b>役目：スマホで申し込んだ方を、パソコンへ移すこと。</b>メールが迷惑メールに入ったときの、もう1つの道にもなります。</p>
-<h3>3通目　最初のお支払いの2日前、朝10時</h3>
-<div class="talk">ども西田です。「経営アプリ　すごいダッシュボード」の30日お試しは、あと2日で終わります。
+・案内文を一本、直してもらった
+・取引先から届いた契約書を、読んでもらった
+・夜になって気になったことを、聞いてもらった
 
-続ける方は、何もしなくて大丈夫です。31日目に、月額9,700円（税込）のお支払いが、ご登録のカードで自動で始まります。
+去年なら、その仕事で、誰かにお金を払っていたかもしれませんよね。
+今年は、ご自分で済ませました。
 
-続けない方は、30日のうちにお知らせください。お支払いはありません。先週のメール「30日お試しは、あと7日で終わります」のリンクから進めます。
+では・・・
 
+<span class="kei">━━━━━━━━━━</span>
+お客様も、もう AI に頼んでいるとしたら？
+<span class="kei">━━━━━━━━━━</span>
+
+今年あなたにお金を払ってくださった方は、来年も同じ用事で、あなたに頼んでくださるでしょうか。
+
+AI に聞いたあとでも、あなたに頼みたい。そう思っていただける仕事は、どれなのか。
+それを、あなたの請求書を見ながら一緒に探すのが、この動画です。
+
+📍 ご用意いただく物は、過去1年の請求書を一枚だけです。
+
+はじめの9分で、このお話をしています。下の画像を押してご覧ください。
+
+明日の夜は、「売上が上がれば、お金は残る」というお話をします。本当でしょうか？
+
+西田光弘</div><img class="e" loading="lazy" src="img/2.jpg" alt="LINE 2 の画像"></div><p class="saki">画像を押した先：<a href="https://change.7years.life/p/qPiAdmnsoOAt">動画のページ</a></p></article><article id="l3"><h3><span class="n">3</span>2日後の夜7時半</h3><p class="yaku">この1通で：思い込みに気づいていただく</p><div class="talk"><div class="fuki">【売上が上がれば、お金は残る】・・・本当でしょうか？
+
+ども西田です。
+「売上が上がれば、お金は残る」
+そう思って、走り続けてこられた方は多いと思います。
+
+それなのに、「こんなに頑張っているのに、なんでこのくらいしか残っていないんだろう」と思ったことは、ありませんか。
+
+売上が1億円の会社が、2つあるとします。
+
+<span class="kei">━━━━━━━━━━</span>
+10人でやっている会社
+<span class="kei">━━━━━━━━━━</span>
+仕入れが8,000万円。残った売上総利益は2,000万円です。
+1人あたりでは、200万円になります。
+
+<span class="kei">━━━━━━━━━━</span>
+1人でやっている会社
+<span class="kei">━━━━━━━━━━</span>
+仕入れが2,000万円。残った売上総利益は8,000万円です。
+1人あたりでは、8,000万円になります。
+
+同じ1億円でも、1人あたりで見ると40倍違います。
+
+僕は、この1人あたりの売上総利益を「＠（アットマーク）」と呼んで、事業の強さを測る物差しにしています。
+
+✅ 去年の売上から、仕入れや外注に払ったお金を引いて、人数で割ってみてください。それが、あなたの＠です。
+
+この話は、動画の23分ごろからしています。下の画像を押してご覧ください。
+
+あさっての夜は、あなたの会社の数字で試せるご案内をお送りします。
+
+西田光弘</div><img class="e" loading="lazy" src="img/3.jpg" alt="LINE 3 の画像"></div><p class="saki">画像を押した先：<a href="https://change.7years.life/p/qPiAdmnsoOAt">動画のページ</a></p></article></div>
+<h3>竹レターへ</h3><div class="ni"><article id="l4"><h3><span class="n">4</span>4日後の夜7時半</h3><p class="yaku">この1通で：竹レターを読んでいただく</p><div class="talk"><div class="fuki">【ご案内です】あなたの会社は、何か月暮らせますか？
+
+ども西田です。
+ここまでは、見本の会社の話をしてきました。
+今日からは、あなたの会社の番です。
+
+「経営アプリ　すごいダッシュボード」を、30日お試しいただけます。
+ご自分の会社の数字を見ながら、AI-Mits に相談できるアプリです。
+
+<span class="kei">━━━━━━━━━━</span>
+30日で試していただきたい3つ
+<span class="kei">━━━━━━━━━━</span>
+✅ 売上が止まったら、何か月暮らせるかを出す
+手元のお金とひと月の生活費を入れると、目安が出ます。会計ソフトをつなぐ前でも大丈夫です。
+
+✅ 今年いくら残すかを決める
+決めると、そのために月にいくら売ればいいかが見えます。
+
+✅ 先月の数字を見て、今月やることを1行決める
+相談相手の AI-Mits が、あなたの数字を読んで、一緒に考えます。
+
+今日していただくことは、1つだけです。
+下の画像を押して、ご案内を読んでみてください。
+
+📍 カードをご登録いただいて、はじめの30日は0円です。
+📍 31日目から、月額9,700円（税込）で自動で続きます。
+📍 30日のうちに「続けない」とお知らせいただければ、お支払いはありません。
+
+明日の夜は、AI-Mits が実際にどう答えるのかをお見せします。
+
+西田光弘</div><img class="e" loading="lazy" src="img/4.jpg" alt="LINE 4 の画像"></div><p class="saki">画像を押した先：<a href="https://change.7years.life/p/DbnE7XDSsMeH">竹レター</a></p></article><article id="l5"><h3><span class="n">5</span>5日後の夜7時半</h3><p class="yaku">この1通で：AI-Mits の返事を見ていただく</p><div class="talk"><div class="fuki">【実際の返事です】「いちばん増えた経費は？」と聞いてみたら・・・
+
+ども西田です。
+見本の会社の10月の帳簿を開いたまま、AI-Mits に一言だけ聞いてみました。
+
+「いちばん増えた経費は？」
+
+返ってきた答えが、こちらです。
+
+<span class="kei">━━━━━━━━━━</span>
+先月の経費、気になりますよね。いちばん増えたのは旅費交通費です。9月の16,000円から、10月は72,000円になっています。その前の10か月の平均は11,500円なので、先月だけ大きく増えています。
+
+まずは10月の旅費の明細を開いて、1回きりの出張なのか、これから毎月続くものなのかを分けてみてください。1回きりなら、慌てなくて大丈夫です。
+<span class="kei">━━━━━━━━━━</span>
+
+金額だけで終わらずに、いつもの月と比べて、次にどこを見るかまで返ってきます。
+
+ただ、その出張が1回きりなのかどうかは、帳簿には載っていません。ご存じなのは、あなたです。
+ですから、最後に決めるのは、いつもあなたです。
+
+AI-Mits は、僕の1対1の経営相談、延べ1,443回の記録から作りました。だから、僕が相談でお聞きするように、まずあなたの話を聞き返します。
+
+あなたの数字なら、最初に何を聞いてみたいですか？
+下の画像から、ご案内を読んでみてください。
+
+明日の夜は、よくいただく質問にお答えします。
+
+西田光弘</div><img class="e" loading="lazy" src="img/5.jpg" alt="LINE 5 の画像"></div><p class="saki">画像を押した先：<a href="https://change.7years.life/p/DbnE7XDSsMeH">竹レター</a></p></article><article id="l6"><h3><span class="n">6</span>6日後の夜7時半</h3><p class="yaku">この1通で：始める前の心配に答える</p><div class="talk"><div class="fuki">【質問にお答えします】始める前に、気になるところはありませんか？
+
+ども西田です。
+今日は、よくいただく質問にお答えします。
+
+<span class="kei">━━━━━━━━━━</span>
+Q. 会計ソフトを、まだ使っていません
+<span class="kei">━━━━━━━━━━</span>
+始められます。手元のお金とひと月の生活費を、覚えている数字で入れるところからで大丈夫です。
+
+<span class="kei">━━━━━━━━━━</span>
+Q. 税理士さんに帳簿を頼んでいます
+<span class="kei">━━━━━━━━━━</span>
+そのままで使えます。税理士さんがつけた帳簿の数字を、マネーフォワードか freee から取り込みます。税の申告は、これまでどおり税理士さんにお任せください。
+
+<span class="kei">━━━━━━━━━━</span>
+Q. Windows でも使えますか？
+<span class="kei">━━━━━━━━━━</span>
+使えます。パソコンに入れるアプリで、Mac と Windows の両方に対応しています。
+
+<span class="kei">━━━━━━━━━━</span>
+Q. 入れた数字は、どこに置かれますか？
+<span class="kei">━━━━━━━━━━</span>
+あなたのパソコンの中です。僕のところには届きません。AI-Mits に相談したときだけ、その相談の文と、答えるのに要る数字が、外の AI に送られます。
+
+<span class="kei">━━━━━━━━━━</span>
+Q. 機能が多くて、使いこなせるか心配です
+<span class="kei">━━━━━━━━━━</span>
+そう思われますよね。最初の100名の方には、僕が直接サポートします。使い始めの声を僕が直接聞いて、アプリを直し続けたいからです。
+
+<span class="kei">━━━━━━━━━━</span>
+Q. 途中で止められますか？
+<span class="kei">━━━━━━━━━━</span>
+止められます。30日が終わる7日前にメールでお知らせしますので、30日のうちに「続けない」とお知らせいただければ、お支払いはありません。
+お支払いが始まったあとも、最初のお支払いから1か月のうちなら、全額をお返しします。
+
+ほかに気になることがあれば、dai@dmikz.com へお送りください。
+
+ご案内は、下の画像から読めます。
+
+明日の夜は、僕がなぜこのアプリを作ったのかをお話しします。
+
+西田光弘</div><img class="e" loading="lazy" src="img/6.jpg" alt="LINE 6 の画像"></div><p class="saki">画像を押した先：<a href="https://change.7years.life/p/DbnE7XDSsMeH">竹レター</a></p></article><article id="l7"><h3><span class="n">7</span>7日後の夜7時半</h3><p class="yaku">この1通で：西田が作った理由を知っていただく</p><div class="talk"><div class="fuki">【僕の家の話です】押入れに、茶色い箱がありました・・・
+
+ども西田です。
+今日は、僕の家の話をさせてください。
+
+僕の父は、東京の目黒でクリーニング屋をやっていました。
+その店を畳んだあと、契約で仕事をしていた時期があります。
+
+そのころの家の押入れに、道具箱のような、茶色い箱が置いてありました。
+
+その箱をめぐって、父と母はいつも喧嘩をしていました。
+「今月はどうだ、今月はどうだ」と。
+中に入っていたのは、帳簿でした。
+
+小学生だった僕は、「あの箱で喧嘩をしないでほしいな」と思っていました。
+
+家族のために仕事をしているのに、お金のことで、その家族とぶつかってしまう。
+僕が20年以上、ひとりで経営する方のお手伝いを続けてきた根っこは、ここにあります。
+
+<span class="kei">━━━━━━━━━━</span>
+箱の中身を、家族に数字で話せるものにできたら？
+<span class="kei">━━━━━━━━━━</span>
+
+そう思って、「経営アプリ　すごいダッシュボード」を作りました。
+
+ご家族に「うちは大丈夫なの？」と聞かれたとき、「たぶん大丈夫」ではなく、「売上が止まっても、あと何か月は暮らせるよ」と答えていただきたいんです。
+
+はじめの30日は0円です。
+まずは、あなたの会社が何か月なのかを、出してみませんか？
+
+毎晩のご案内は、今日で終わります。
+このあとも、動画とご案内は、下のメニューからいつでも開けます。
+
+西田光弘</div><img class="e" loading="lazy" src="img/7.jpg" alt="LINE 7 の画像"></div><p class="saki">画像を押した先：<a href="https://change.7years.life/p/DbnE7XDSsMeH">竹レター</a></p></article></div>
+<h3>申し込んだあと</h3><div class="ni"><article id="l8"><h3><span class="n">8</span>申し込みの直後</h3><p class="yaku">この1通で：パソコンでアプリを入れていただく</p><div class="talk"><div class="fuki">【30日お試しが始まりました】このあとは、パソコンで進みます
+
+ども西田です。
+「経営アプリ　すごいダッシュボード」にお申し込みいただき、ありがとうございます。
+
+<span class="kei">━━━━━━━━━━</span>
+今日していただくのは、この3つです
+<span class="kei">━━━━━━━━━━</span>
+1️⃣ パソコンで、このページを開く
+<a href="https://change.7years.life/p/HWyYN9xQZNnG">https://change.7years.life/p/HWyYN9xQZNnG</a>
+（Mac でも Windows でも大丈夫です）
+
+2️⃣ アプリを入れて、ログインする
+お申し込みのときのメールアドレスと、ご自分で決めたパスワードで入れます。
+
+3️⃣ 「売上が止まったら、何か月暮らせるか」を見る
+会計ソフトをつなぐ前でも、覚えている数字で出ます。
+
+同じご案内を、メールでもお送りしています。パソコンでそのメールを開くと、そのまま進められます。
+
+📍 この LINE の下のメニューを、お申し込みの方用に切り替えました。「アプリを入れる」「AI-Mits に聞く」「困ったとき」を、いつでも開けます。
+
+明日の夜に、アプリに出た数字のお話をします。
+
+西田光弘</div><img class="e" loading="lazy" src="img/8.jpg" alt="LINE 8 の画像"></div><p class="saki">画像を押した先：<a href="https://change.7years.life/p/HWyYN9xQZNnG">ダウンロードのページ</a></p></article><article id="l8-2"><h3><span class="n">8-2</span>まとめ売りを申し込んだ直後（8 の代わりに届く）</h3><p class="yaku">この1通で：同じ3つをしていただく</p><div class="talk"><div class="fuki">【お申し込みありがとうございます】このあとは、パソコンで進みます
+
+ども西田です。
+「経営アプリ　すごいダッシュボード」を、〔12か月／6か月〕分まとめてお申し込みいただき、ありがとうございます。
+
+📍 はじめの30日は0円のままです。そのあとの〔12か月／6か月〕分は、今日のお支払いで済んでいます。31日目のお支払いはありません。
+
+<span class="kei">━━━━━━━━━━</span>
+今日していただくのは、この3つです
+<span class="kei">━━━━━━━━━━</span>
+1️⃣ パソコンで、このページを開く
+<a href="https://change.7years.life/p/HWyYN9xQZNnG">https://change.7years.life/p/HWyYN9xQZNnG</a>
+（Mac でも Windows でも大丈夫です）
+
+2️⃣ アプリを入れて、ログインする
+お申し込みのときのメールアドレスと、ご自分で決めたパスワードで入れます。
+
+3️⃣ 「売上が止まったら、何か月暮らせるか」を見る
+会計ソフトをつなぐ前でも、覚えている数字で出ます。
+
+この LINE の下のメニューを、お申し込みの方用に切り替えました。「アプリを入れる」「AI-Mits に聞く」「困ったとき」を、いつでも開けます。
+
+明日の夜に、アプリに出た数字のお話をします。
+
+西田光弘</div><img class="e" loading="lazy" src="img/8.jpg" alt="LINE 8-2 の画像"></div><p class="saki">画像を押した先：<a href="https://change.7years.life/p/HWyYN9xQZNnG">ダウンロードのページ</a></p></article><article id="l9"><h3><span class="n">9</span>申し込みの1日後の夜7時半</h3><p class="yaku">この1通で：1つめの数字を出していただく</p><div class="talk"><div class="fuki">【1つめの数字】あなたの会社は、何か月でしたか？
+
+ども西田です。
+アプリは、もう開けましたか？
+
+はじめの設定で短い質問に答えると、最後に「売上が止まっても、約〇か月」という数字が出ます。
+
+<span class="kei">━━━━━━━━━━</span>
+その数字を、今夜ご家族に話してみませんか？
+<span class="kei">━━━━━━━━━━</span>
+
+「うちは、売上が止まっても〇か月は暮らせるみたい」
+この一言だけで大丈夫です。
+
+数字が短くても、がっかりなさらないでください。今いる場所が分かったので、ここから何か月まで増やすかを決められます。
+
+📍 まだアプリを入れていない方は、パソコンで、昨日のメールを開いてみてください。
+📍 途中で止まっている方は、下のメニューの「困ったとき」を押してください。
+
+次は来週、AI-Mits に聞いていただきたい一文をお送りします。
+
+西田光弘</div><img class="e" loading="lazy" src="img/9.jpg" alt="LINE 9 の画像"></div><p class="saki">画像は押せません（見るだけ）。次の行動は、パソコンのアプリの中です。</p></article><article id="l10"><h3><span class="n">10</span>申し込みの8日後の夜7時半</h3><p class="yaku">この1通で：AI-Mits に1つ相談していただく</p><div class="talk"><div class="fuki">【丸を付けた仕事】もう一件受けたら、手元にいくら残りますか？
+
+ども西田です。
+動画の最後で、過去1年の請求書から、これからも受けたい仕事を1つ選んでいただきました。
+まだの方は、いま1つ思い浮かべてみてください。
+
+その仕事のことを、AI-Mits に聞いてみませんか？
+アプリを開いて、右の欄にこの2行を入れるだけです。
+
+<span class="kei">━━━━━━━━━━</span>
+僕は今、（仕事の名前）をもう一件受けるか決めたいです。
+この仕事をもう一件受けたら、手元にいくら残る？
+<span class="kei">━━━━━━━━━━</span>
+
+たとえば、5万円の個別レッスンで計算してみます。
+
+会場代と交通費で5,000円。準備と移動も入れると8時間かかります。
+手元に残る4万5,000円を8時間で割ると、1時間あたり約5,600円です。
+
+オンラインに変えると、会場代も移動も無くなって6時間になります。
+5万円を6時間で割ると、1時間あたり約8,300円です。
+
+同じ5万円の仕事でも、受け方を変えるだけで、これだけ違います。
+
+✅ 聞き方に迷ったら、下のメニューの「AI-Mits に聞く」を押してください。そのまま使える一文が7つ出てきます。
+
+西田光弘</div><img class="e" loading="lazy" src="img/10.jpg" alt="LINE 10 の画像"></div><p class="saki">画像は押せません（見るだけ）。次の行動は、パソコンのアプリの中です。</p></article><article id="l11"><h3><span class="n">11</span>申し込みの15日後の夜7時半</h3><p class="yaku">この1通で：仕事の返事に数字を使っていただく</p><div class="talk"><div class="fuki">【次に依頼が来たら】返事の前に、数字を開いてみませんか？
+
+ども西田です。
+お子さんの運動会の日に、お仕事の依頼が来たとします。
+
+返事は、3つありますよね。
+
+・その日に、お受けする
+・別の日を、ご提案する
+・今回は、お断りする
+
+どれが正しい、ということではありません。
+今月どうしても手元のお金が足りないのなら、ご家族に話して、お受けするという決め方もあります。
+
+でも、売上が止まってもあと何か月は暮らせる、と分かっていたら、どうでしょう。
+
+<span class="kei">━━━━━━━━━━</span>
+「その日は家族との予定があります。翌週の火曜日はいかがでしょうか」
+<span class="kei">━━━━━━━━━━</span>
+
+こう落ち着いてお伝えできますよね。
+
+✅ 次に依頼が来たら、返事をする前に、アプリの「お金」の画面を開いてみてください。見るのは「あと何か月暮らせるか」だけで大丈夫です。
+
+決めかねたら、その画面を開いたまま、AI-Mits に事情を話してみてください。
+
+西田光弘</div><img class="e" loading="lazy" src="img/11.jpg" alt="LINE 11 の画像"></div><p class="saki">画像は押せません（見るだけ）。次の行動は、パソコンのアプリの中です。</p></article><article id="l12"><h3><span class="n">12</span>最初のお支払いの2日前の朝10時</h3><p class="yaku">この1通で：お支払いを知っていただく</p><div class="talk"><div class="fuki">【30日お試しは、あと2日で終わります】
+
+ども西田です。
+「経営アプリ　すごいダッシュボード」の30日お試しは、あと2日で終わります。
+
+<span class="kei">━━━━━━━━━━</span>
+続ける方
+<span class="kei">━━━━━━━━━━</span>
+何もしなくて大丈夫です。31日目に、月額9,700円（税込）のお支払いが、ご登録のカードで自動で始まります。
+
+<span class="kei">━━━━━━━━━━</span>
+続けない方
+<span class="kei">━━━━━━━━━━</span>
+30日のうちにお知らせください。お支払いはありません。
+先日のメール「30日お試しは、あと7日で終わります」のリンクから進めます。
 メールが見つからないときは、dai@dmikz.com へ「続けない」とお送りください。
 
-西田光弘</div>
-<p><b>役目：メール F を見落とした方が、知らないうちに請求されるのを防ぐこと。</b>続けないときのリンクは一人ずつ違うので、LINE には貼らず、メールを開いていただきます。</p>
+お支払いが始まったあとも、最初のお支払いから1か月のうちにお申し出いただければ、全額をお返しします。
 
-<h2>3. 入れなかった物</h2>
-<div class="tw"><table><tr><th>物</th><th>入れない理由</th></tr>
-<tr><td>2日後の、動画の催促</td><td>メールが3日間で3通届いています。それに、LINE の案内からそのまま動画へ進んだ方は「まだ見ていない」と数えられるので、見終えた方に催促が届きます</td></tr>
-<tr><td>画面の下に出るメニュー<br>（リッチメニュー）</td><td>全員に同じメニューが出ます。申し込む前の方にダウンロードを見せない決まり（12-08）と合いません。要るリンクは3通の中にあります。作るなら、申し込んだ方にだけ出す形で、正式公開のあとです。いま UTAGE には1つもありません</td></tr>
-<tr><td>メルマガと同じ中身</td><td>同じ日に同じ話が2回届きます</td></tr>
-<tr><td>アンケートと自動の返事</td><td>動画を見て申し込んでいただくのに要りません</td></tr>
+西田光弘</div></div><p class="saki">画像は付けません。お支払いの大事なお知らせなので、文だけにします。</p></article><article id="l13"><h3><span class="n">13</span>毎月5日の朝9時</h3><p class="yaku">この1通で：毎月の反省会をしていただく</p><div class="talk"><div class="fuki">【今日は5日です】先月の数字を、一緒に見ませんか？
+
+ども西田です。
+毎月5日は、ご自分の会社の反省会の日です。
+
+<span class="kei">━━━━━━━━━━</span>
+していただくのは、この3つです
+<span class="kei">━━━━━━━━━━</span>
+1️⃣ アプリで「先月の月次決算」を開く
+2️⃣ AI-Mits に「いちばん増えた経費は？」と聞く
+3️⃣ 「今月はこうする」を1行書く
+
+1行は、このくらいで大丈夫です。
+
+「10月の出張は1回きり。今月の旅費は元に戻す」
+「この出張は毎月続く。だから、お受けする値段を見直す」
+
+決めたことは、来月の5日に、数字で確かめます。
+
+📍 会計ソフトをまだつないでいない方は、手元のお金を今日の金額に直して、何か月暮らせるかを見るだけで大丈夫です。
+
+これを毎月続けると、1年に12回、ご自分の会社と向き合えます。
+
+西田光弘</div><img class="e" loading="lazy" src="img/13.jpg" alt="LINE 13 の画像"></div><p class="saki">画像は押せません（見るだけ）。次の行動は、パソコンのアプリの中です。</p></article></div>
+
+<h2 id="s5">5. ボタンを押したときの返事</h2>
+<p class="sub">R1・R2 はメニュー A、R3〜R7 はメニュー B です。</p>
+<div class="ni"><article id="lR1"><h3><span class="n">R1</span>「よくある質問」を押したとき</h3><p class="yaku">6 と同じ6つの質問と答えを返します。冒頭と終わりだけ替えます</p><div class="talk"><div class="fuki">始める前に、よくいただく質問です。
+
+（ここに、6 の Q を6つとも、そのまま入れます）
+
+ほかに気になることがあれば、dai@dmikz.com へお送りください。
+
+▼ ご案内はこちらです
+<a href="https://change.7years.life/p/DbnE7XDSsMeH">https://change.7years.life/p/DbnE7XDSsMeH</a></div></div></article><article id="lR2"><h3><span class="n">R2</span>「西田光弘のこと」を押したとき</h3><div class="talk"><div class="fuki">ども西田光弘です。
+
+2003年から20年以上、ひとりで経営する方だけを相手に、経営のコンサルティングをしてきました。
+
+✅ 60業種以上、600社以上の経営相談
+✅ 講座で一緒に学んでくださった方は、8,000人以上
+✅ 著書は3冊。3冊とも国立国会図書館に収められています
+
+AI-Mits は、2018年から録画してきた1対1の経営相談、延べ1,443回の記録から作りました。
+
+<span class="kei">━━━━━━━━━━</span>
+僕のコンサルティングを受けた方の声です
+<span class="kei">━━━━━━━━━━</span>
+※アプリを使った方の声ではありません
+
+「どうしてお金が残っていなかったのかがすごく納得できて、だから何をしたらいいのかも見えてきて、着実に実行していくことで結果的に利益が５倍になりました。」
+ラーメン店経営 屋嘉比さん
+
+「ずっと我慢させていた子供との旅行にいくことができました。」
+経営コンサルタント 下山さん
+
+▼ 僕がこのアプリを作った理由は、こちらのご案内に書きました
+<a href="https://change.7years.life/p/DbnE7XDSsMeH">https://change.7years.life/p/DbnE7XDSsMeH</a></div></div></article><article id="lR3"><h3><span class="n">R3</span>「最初にすること」を押したとき</h3><div class="talk"><div class="fuki">最初にしていただくのは、この3つです。
+
+1️⃣ パソコンで、このページを開いてアプリを入れる
+<a href="https://change.7years.life/p/HWyYN9xQZNnG">https://change.7years.life/p/HWyYN9xQZNnG</a>
+
+2️⃣ お申し込みのときのメールアドレスと、ご自分で決めたパスワードでログインする
+
+3️⃣ 「売上が止まったら、何か月暮らせるか」を見る
+
+そのあとは、アプリの左下に、次にすることが1つだけ出ます。毎朝8時のメールも、1日に1つずつ、同じ順番でご案内しています。</div></div></article><article id="lR4"><h3><span class="n">R4</span>「AI-Mits に聞く」を押したとき</h3><div class="talk"><div class="fuki">アプリの右の欄に、そのまま入れてみてください。
+
+<span class="kei">━━━━━━━━━━</span>
+先月の数字を見ながら
+<span class="kei">━━━━━━━━━━</span>
+1. いちばん増えた経費は？
+2. 今月の数字で気になる所を一緒に見たい
+3. 経費の配分を見直したい
+
+<span class="kei">━━━━━━━━━━</span>
+仕事を受けるか迷ったとき
+<span class="kei">━━━━━━━━━━</span>
+4. この仕事をもう一件受けたら、手元にいくら残る？
+5. この仕事を、移動なしでお受けするとしたら、お客様にどう案内したらいい？
+6. この仕事が月に2件増えたら、今年残したい額に届く？
+
+<span class="kei">━━━━━━━━━━</span>
+もっと残したいとき
+<span class="kei">━━━━━━━━━━</span>
+7. 売上総利益を厚くする打ち手を考えたい
+
+📍 はじめに「僕は今、（仕事の名前）をもう一件受けるか決めたいです」と書くと、あなたの仕事の話として返ってきます。
+📍 返ってきた金額は、左の画面の数字と見比べてみてください。</div></div></article><article id="lR5"><h3><span class="n">R5</span>「毎月5日の反省会」を押したとき</h3><div class="talk"><div class="fuki">毎月5日に、ご自分の会社の反省会をします。
+
+1️⃣ アプリで「先月の月次決算」を開く
+2️⃣ AI-Mits に「いちばん増えた経費は？」と聞く
+3️⃣ 「今月はこうする」を1行書く
+
+5日でなくても大丈夫です。今日していただいても、同じようにできます。
+
+毎月5日の朝に、この LINE でもお知らせします。</div></div></article><article id="lR6"><h3><span class="n">R6</span>「困ったとき」を押したとき</h3><div class="talk"><div class="fuki">止まったところを、メールで教えてください。
+
+dai@dmikz.com
+
+次の3つを書いていただくと、早くお答えできます。
+
+1. お使いのパソコン（Mac か Windows か）
+2. 止まった画面に出ている文字
+3. 何をしようとしていたか
+
+会計ソフトがつながらない、取り込んだ数字が合わない、どこを見ればいいか分からない、という内容でも大丈夫です。
+
+▼ アプリの入れ方は、写真つきでこちらにあります
+<a href="https://change.7years.life/p/HWyYN9xQZNnG">https://change.7years.life/p/HWyYN9xQZNnG</a></div></div></article><article id="lR7"><h3><span class="n">R7</span>「お支払いと止め方」を押したとき</h3><div class="talk"><div class="fuki"><span class="kei">━━━━━━━━━━</span>
+お支払い
+<span class="kei">━━━━━━━━━━</span>
+お試しの30日は0円です。
+お申し込みの日から数えて31日目に、月額9,700円（税込）のお支払いが、ご登録のカードで自動で始まります。
+
+<span class="kei">━━━━━━━━━━</span>
+続けないとき
+<span class="kei">━━━━━━━━━━</span>
+30日が終わる7日前に、メールでお知らせします。30日のうちに、そのメールのリンクからお知らせください。お支払いはありません。
+メールが見つからないときは、dai@dmikz.com へ「続けない」とお送りください。
+
+<span class="kei">━━━━━━━━━━</span>
+返金の保証
+<span class="kei">━━━━━━━━━━</span>
+最初のお支払いから1か月のうちにお申し出いただければ、理由を問わず、お支払いいただいた全額をお返しします。かんたんなアンケートに、お答えいただくことだけお願いしています。
+
+📍 まとめてお申し込みいただいた方は、お申し込みのときのメールの内容をご覧ください。</div></div></article></div>
+
+<h2 id="s6">6. お猿から取ったもの・変えたもの</h2>
+<div class="tw"><table class="st"><tr><th>お猿の LINE</th><th>この設計図</th></tr>
+<tr><td>9-23「いくら使いましたか？」と、耳の痛い問いから入る</td><td>2「去年なら、誰にお金を払っていましたか？」</td></tr>
+<tr><td>10-13「英語力が高い人ほど教えるのが下手」と、常識をひっくり返す</td><td>3「売上が上がれば、お金は残る」・・・本当でしょうか？</td></tr>
+<tr><td>9-22・10-16 募集開始。3つの柱と「やることは1つだけ」</td><td>4 試していただきたい3つと「今日していただくことは、1つだけ」</td></tr>
+<tr><td>10-14 実際の返信の数や声を見せる</td><td>5 AI-Mits の実際の返事を見せる</td></tr>
+<tr><td>9-24 質問6つに答える</td><td>6 質問6つに答える</td></tr>
+<tr><td>9-25 僕の本音。自分の昔の話</td><td>7 お父様と押入れの茶色い箱の話</td></tr>
+<tr><td>最後に次の日の予告を入れる・【】の題名・━━ の線・✅📍・文と画像を1組</td><td>同じ形で使いました</td></tr>
+<tr><td>リッチメニューに特典を5つ（教材・講座・動画・声・自己紹介）</td><td>A に動画・ご案内・質問・自己紹介と声。お猿のメニューの絵そのものは見られなかったので、YouTube の概要欄に書いてある中身だけを手本にしました</td></tr>
+<tr><td><b>変えたもの</b><br>「今夜23:59まで」「定員」「参加した人だけ」「受付終了」で急がせる</td><td>使っていません。締め切りの無いご案内だからです。日付で知らせるのは、お支払いの2日前（12）だけです</td></tr>
+<tr><td><b>変えたもの</b><br>本文の中で、相手の名前を何度も呼ぶ</td><td>「あなた」にしました。オプトインではメールアドレスだけをいただくので、お名前が分からないからです</td></tr>
+<tr><td><b>変えたもの</b><br>申し込んだあとは、当日の案内まで</td><td>申し込んだあとの6通を足しました。30日使ってから続けるかを決めていただくためです</td></tr>
 </table></div>
 
-<h2>4. 送る相手の分け方</h2>
-<p>UTAGE の中で、お客様を3つの名簿（シナリオ）に分けます。前の名簿から次の名簿へは、申し込みのときに自動で移ります。</p>
-<div class="tw"><table><tr><th>名簿</th><th>入るとき</th><th>届く LINE</th><th>届かなくなる条件</th></tr>
-<tr><td>オプトイン<br><span class="sub">今ある FSIRk0AVGB4u を使う</span></td><td>メールアドレスを入れたとき</td><td>1通目</td><td>「申し込み」の名簿に入ったら、メール B-1・B-2 も止まる</td></tr>
-<tr><td>申し込み<br><span class="sub">道2 が作る、7日前の知らせと同じ名簿</span></td><td>手続きのページで申し込んだとき</td><td>2通目・3通目<br>メールアドレスが入っている方だけ</td><td>「続けない」か月1,980円を選んだら、残りが全部止まる</td></tr>
-<tr><td>まとめ売り<br><span class="sub">まだ無い。#226 のあと</span></td><td>まとめ売りを買ったとき</td><td>なし</td><td>この名簿に入ったら、3通目とメール F が止まる</td></tr>
-</table></div>
-<ul>
-<li><b>サンクスのページの LINE のボタンは、2つとも替えないといけません</b>（30日お試しのサンクスと、まとめ売りのサンクス）。今はオプトインの名簿につながっています。このまま1通目を入れると、申し込んだ方に「動画はこちら」が届きます。「申し込み」の名簿につなぎ替えます。</li>
-<li><b>まとめ売りの方には、メール F も止める条件が要ります。</b>今の案では、止めた方と月1,980円の方だけが外れています。</li>
-<li><b>メールと LINE が結ばれなかった方には、1通目だけが届きます。</b>申し込んだかどうかが LINE の側から分からないためです。大事なことはメールで届きます。</li>
-</ul>
-
-<h2>5. LINE を登録しない方が困らないか</h2>
-<div class="tw"><table><tr><th>要ること</th><th>LINE が無くても届く道</th></tr>
-<tr><td>動画を見る</td><td>LINE の案内のページの「動画のページへ進む」／メール A</td></tr>
-<tr><td>アプリを入れる</td><td>サンクスのページのボタン／メール D</td></tr>
-<tr><td>お支払いが始まる日を知る</td><td>手続きのページ／メール D／メール F</td></tr>
-<tr><td>続けないと伝える</td><td>メール F のリンク／dai@dmikz.com</td></tr></table></div>
-<p style="margin-top:12px">LINE だけで知らせる大事なことは、1つもありません。</p>
-
-<h2>6. 7月の古い LINE を止める</h2>
-<p>「7月30日で、第一期の枠を一度閉じます」と SKOOL の案内が入った LINE が、今も送る設定のままです。8月25日にも1通出ています。</p>
-<p><b>案：下書きに戻します。</b>文は残り、いつでも元に戻せます。影響は、昔の無料登録（F0-01）から新しく入った方に、登録直後の LINE が出なくなることだけです。</p>
-
-<h2>7. まだ見ていない設定と、こうする案</h2>
-<p>UTAGE と LINE の管理画面は、ログインが切れていて見ていません。公開の前に1回、次を見ます。</p>
-<div class="tw"><table><tr><th>設定</th><th>案</th><th>理由</th></tr>
-<tr><td>UTAGE「友だち追加後に登録されるシナリオ」</td><td>オプトインの名簿</td><td>ID の検索などで直接来た方にも、古い LINE ではなく1通目が届く</td></tr>
-<tr><td>LINE「あいさつメッセージ」</td><td>オフ</td><td>オンだと、1通目と並んで2つ届く。UTAGE の公式ヘルプもオフをすすめている</td></tr>
-<tr><td>オプトインの名簿の「LINE友だち追加後フォーム経由のメール情報の統合」</td><td>利用しない</td><td>メールが先、LINE があとの順番のときの、公式ヘルプの指定</td></tr>
-<tr><td>LINE の料金プラン</td><td>今のプランを見る</td><td>無料のプランは月200通まで。1人に多くて3通なので、1か月に登録200人で1通目だけで使い切る。次のプランは月5,000円（税別）で5,000通</td></tr>
-</table></div>
-
-<h2>8. 人のスマホで試す手順</h2>
-<p>スマホは2台要ります。すでに友だちになっているスマホと、まだ友だちでないスマホです。確かめる画面は AI が見ます。</p>
-<ol>
-<li><b>スマホでオプトイン → LINE を登録する。</b>1通目が1回だけ届き、リンクで動画が開けば合格。AI は、UTAGE の名簿でメールアドレスと LINE の名前が1行に入ったかを見ます。</li>
-<li><b>パソコンでオプトイン → 出た QR をスマホで読む。</b>合格の条件は同じです。</li>
-<li><b>試験の申し込みをして、サンクスのページから LINE を登録する。</b>2通目が1回だけ届き、「動画はこちら」が届かなければ合格。</li>
-<li><b>3通目の予約を見る。</b>28日後の朝10時に入っているかを AI が見ます。「続けない」を押したあと、予約が消えれば合格。まとめ売りも同じように見ます。</li>
-<li><b>LINE を登録せずに最後まで進む。</b>メールとページだけで、アプリが入れば合格。</li>
-</ol>
-<p>3番と4番は、道2 の試験の決済と同じ回でします。</p>
-
-<h2>根拠</h2>
-<ul class="sub">
-<li>メールと LINE が1行に結ばれるかは、過去の名簿で分かれています。グルコンの申し込みの名簿（20人）は、LINE のある11人が全員、メールと1行でした（どのページから LINE を登録したかは分かっていません）。昔の無料登録（64件）は、LINE のある24件のうち10件だけでした。だから手順1・2 で先に確かめます（UTAGE の名簿を 12-17 に数えた）</li>
-<li>申し込みのあとに LINE を登録すると、申し込みのメールアドレスと結ばれる<br><a href="https://help.utage-system.com/archives/23338">https://help.utage-system.com/archives/23338</a></li>
-<li>直接の友だち追加と「友だち追加後に登録されるシナリオ」<br><a href="https://help.utage-system.com/archives/10139">https://help.utage-system.com/archives/10139</a></li>
-<li>あいさつメッセージ<br><a href="https://help.utage-system.com/archives/17011">https://help.utage-system.com/archives/17011</a></li>
-<li>メールと LINE の統合の設定<br><a href="https://help.utage-system.com/archives/10160">https://help.utage-system.com/archives/10160</a></li>
-<li>LINE の料金プラン<br><a href="https://www.lycbiz.com/jp/service/line-official-account/plan/">https://www.lycbiz.com/jp/service/line-official-account/plan/</a></li>
-</ul>
+<h2 id="s7">7. UTAGE に入れるとき</h2>
+<ul><li><b>名簿は3つ</b>：オプトイン（1〜7）、申し込み（8〜13）、まとめ売り（8-2・9・10・11・13）。申し込みの名簿に入った時に、オプトインの残りを止めて、メニューを A から B に替えます。</li>
+<li><b>リッチメニュー</b>：UTAGE の管理画面で2枚とも入れ、A を「デフォルトメニュー」にします。A は、前からのお友だち（12-07 の時点で60人）にも出ます。出したくないときは、デフォルトにせず、1 を送る時に A を出します。</li>
+<li><b>サンクス（6）と 5-3 の LINE のボタン</b>：今はオプトインの名簿につながっています。つなぎ替える前に 1 を動かすと、申し込んだ方に「動画のご案内」が届きます。</li>
+<li><b>7月の古い LINE</b>（The Library と Skool のご招待）：予約のまま残っているので、下書きに戻します。</li>
+<li><b>送れる数</b>：申し込まない方で1人7通です。LINE の無料プランは月200通なので、1か月に29人目から足りなくなります。次のライトプランは月5,000円（税別）で5,000通です。今のプランは管理画面に入らないと見られません。</li>
+<li><b>まとめ売りの 8-2</b>：〔12か月／6か月〕と支払いの文は、#226 の決めと、決済の試験のあとに直します。</li>
+<li><b>入れたあとに、Mits様の LINE で試すこと</b>：メニューが替わるか。申し込んだあとに 4〜7 が止まるか。「続けない」で 12・13 が止まるか。ボタンの返事が送れる数に入るか。4つとも、まだ試していません。</li></ul>
 </main></body></html>
