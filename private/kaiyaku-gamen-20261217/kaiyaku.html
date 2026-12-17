@@ -71,16 +71,16 @@ label{display:block;padding:8px 0}
 <button type="button" id="susumu" disabled>次へ進む</button>
 </div>
 </main>
-<script>window.fetch=function(u,o){return Promise.resolve(new Response(o&&o.method==="POST"?'{"ok":true}':JSON.stringify({state:"paying",plan:"take",until:"2027-01-06T03:00:00Z"}),{status:200}));};if(location.search.indexOf("t=")<0)history.replaceState(null,"","?t=mihon");</script>
+<script>window.fetch=function(u,o){return Promise.resolve(new Response(o&&o.method==="POST"?'{"ok":true}':JSON.stringify({state:"paying",plan:"take",until:"2027-01-06T03:00:00Z",ume_ok:true}),{status:200}));};if(location.search.indexOf("t=")<0)history.replaceState(null,"","?t=mihon");</script>
 <script>
 (function(){
   // 2026-12-17 道2。?t=<印> を中継に聞き、今の契約の状態で出す文を分ける
   //   trial＝30日のお試し中 → 理由を選ぶ → 梅のご案内のページへ印を付けて進む（止めるのは先のページ）
-  //   paying＝お支払いが始まった人 → 理由を選ぶ → 次の更新を止める予約（stop）
+  //   paying＝お支払いが始まった人 → 理由を選ぶ → 月1,980円のご案内を出してよい人（ume_ok）は 8-4 へ。ほかの人は次の更新を止める予約（stop）
   //   reserved＝解約の予約中 → 取り消し（resume）
-  var PROXY='https://aimits-report-proxy-test.3216-fun.workers.dev', NEXT='https://change.7years.life/p/8sKPFcs0gFL8';
+  var PROXY='https://aimits-report-proxy-test.3216-fun.workers.dev', NEXT='https://change.7years.life/p/8sKPFcs0gFL8', NEXT2='goannai.html';
   var AKENAOSHI='アプリのアカウントの画面から、開き直してください。';
-  var t=new URLSearchParams(location.search).get('t'), state='', hiduke='';
+  var t=new URLSearchParams(location.search).get('t'), state='', hiduke='', ume=false;
   function $(i){return document.getElementById(i);}
   function show(i,on){$(i).hidden=on===false;}
   function hi(iso){var d=new Date(new Date(iso).getTime()+9*3600000);return isNaN(d)?'':d.getUTCFullYear()+'年'+(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日';}
@@ -98,17 +98,18 @@ label{display:block;padding:8px 0}
       });
   }
   function draw(x){
-    state=x.state;hiduke=x.until?hi(x.until):'';
+    state=x.state;ume=!!x.ume_ok;hiduke=x.until?hi(x.until):'';
     [].forEach.call(document.querySelectorAll('.hi'),function(e){e.textContent=hiduke;});
     $('kikan').textContent=x.matome_months?'まとめてお支払いいただいた期間の終わり':'お支払いいただいた期間の終わり';
     show('hen-take',x.plan==='take'&&!x.matome_months);show('hen-ume',x.plan==='ume');
     show('wait',false);show(['trial','paying','reserved'].indexOf(state)>=0?state:'none');
-    if(state==='paying'){$('riyuu-h').textContent='解約の理由を、一つ選んでください';$('susumu').textContent=hiduke+'で解約する';}
+    if(state==='paying'){$('riyuu-h').textContent='解約の理由を、一つ選んでください';$('susumu').textContent=ume?'次へ進む':hiduke+'で解約する';}
   }
   $('stop1').onclick=$('kai1').onclick=function(){this.disabled=true;show('riyuu');$('riyuu').scrollIntoView({block:'center'});};
   document.addEventListener('change',function(e){if(e.target.name==='riyuu')$('susumu').disabled=false;});
   $('susumu').onclick=function(){
     if(state==='trial'){show('trial',false);show('riyuu',false);say('done','（見本はここまでです。本当のページは、ここから月1,980円のご案内へ進みます）');return;}
+    if(ume){location.href=NEXT2+'?t='+encodeURIComponent(t)+'&r='+encodeURIComponent(riyuu());return;}
     send(this,'stop',function(){show('paying',false);show('riyuu',false);
       say('done','解約を受け付けました。'+hiduke+'まで、今のままお使いいただけます。次のお支払いはありません。この日より前なら、アプリのアカウントの画面から取り消せます。');});
   };
