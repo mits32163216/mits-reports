@@ -1,0 +1,26 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow"><title>図の字が箱の端で切れないように（N-10-y）</title><style>
+:root{--bg:#ffffff;--card2:#f7f8fc;--line:#e3e6f0;--tx:#212529;--sub:#505461;--link:#1a5fd0;--f-body:17px;--f-note:13.6px;--f-num:20.4px;--r:6px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:var(--f-body);line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+.an{font-size:var(--f-note);color:var(--sub);margin:0 0 6px}
+h1{font-size:var(--f-num);font-weight:700;margin:0 0 18px}
+dl.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 18px;margin:0 0 26px;border-top:1px solid var(--line);padding-top:14px}
+dl.kv dt{color:var(--sub);font-size:var(--f-note)}
+dl.kv dd{margin:0}
+.pair{display:grid;grid-template-columns:1fr;gap:20px}
+.pair figure{margin:0}.pair figcaption{font-size:var(--f-note);font-weight:700;color:var(--sub);margin:0 0 8px}
+.pair img{width:100%;border:1px solid var(--line);border-radius:var(--r)}
+a{color:var(--link)}
+</style></head><body><div class="wrap"></head><body><div class="wrap">
+<p class="an">UI の教科書のモック ／ 2026-12-18 ／ 確認版の受け手に届いている 2.1.31（8831）で見た ／ design-1206 に入れた</p>
+<h1>図の字が箱の端で切れないように（N-10-y）</h1>
+<dl class="kv">
+<dt>本の手法（ページ）</dt><dd>ニールセンの10原則 4「一貫性」・8「最小限のデザイン」（p179）。字の大きさをそろえた（12-09）結果、縮めて描く図で字がはみ出した</dd>
+<dt>今（場所・字）</dt><dd>表 › 会計 › 移動平均 の図。左の目盛り「89.2万」「66.9万」が頭の1字が切れて「9.2万」「6.9万」、右の「売上総利益 52.6万」が「売上総利益 52.」で切れる（図の幅 520 に対し字が外に出て、箱が切っている）</dd>
+<dt>分け方</dt><dd>必要不可欠：線・目盛り・右の3つの名前と数／ない方がいい：切れて読めない字</dd>
+<dt>案</dt><dd>図ごとに余白を決め打ちせず、字がはみ出した分だけ図の描く範囲（viewBox）を広げる。全部の図に効く（src/dashboard/zu_soroe.js の hamidasu）。図はその分だけ少し小さくなる</dd>
+<dt>戻すとき</dt><dd>「N-10-y 戻して」</dd>
+</dl>
+<div class="pair"><figure><figcaption>今（8831）</figcaption><img src="./mae_N-10-y.jpg" alt="今"></figure><figure><figcaption>案（design-1206 の画面 8828）</figcaption><img src="./an_N-10-y.jpg" alt="案"></figure></div>
+</div></body></html>
