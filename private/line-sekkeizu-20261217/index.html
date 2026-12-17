@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>LINE の設計図</title><style>
+*{box-sizing:border-box}:root{color-scheme:light}body{margin:0;background:#fff;color:#222;font-family:-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;font-size:17px;line-height:1.8}
+main{max-width:960px;margin:0 auto;padding:28px 18px 90px}h1{font-size:26px;line-height:1.5;margin:0 0 6px}h2{font-size:22px;line-height:1.5;margin:56px 0 10px;color:#004a7c}h3{font-size:18px;margin:26px 0 6px}
+p{margin:0 0 12px}.sub{color:#5b616e;font-size:15px}a{color:#004a7c;overflow-wrap:anywhere}ul,ol{padding-left:1.4em;margin:0 0 12px}li{margin:0 0 8px}
+.kotae{border-left:6px solid #004a7c;padding:4px 0 4px 18px;margin:22px 0}.kotae p{margin:0 0 8px}
+.zu{border:1px solid #cfd6dd;margin-top:14px}.gyo{display:grid;grid-template-columns:150px 1fr 1fr;border-top:1px solid #cfd6dd}.gyo>div{padding:12px 14px}.gyo>div+div{border-left:1px solid #e3e8ed}
+.gyo.at{border-top:0;background:#f3f6f9;font-weight:700;font-size:15px}.toki{font-weight:700}.ku{background:#004a7c;color:#fff;font-weight:700;padding:9px 14px}
+.ln{background:#e6f6ea}.ln b{color:#0b6b2e}.nashi{color:#7a828c}.smh{display:none}
+.wake{display:grid;grid-template-columns:repeat(4,1fr)}.wake>div{padding:12px 14px}.wake>div+div{border-left:1px solid #e3e8ed}.wake h4{margin:0 0 6px;font-size:17px;line-height:1.5}.wake p{font-size:15.5px;margin:0 0 6px;line-height:1.7}
+.talk{background:#e6f6ea;border-radius:10px;padding:18px 20px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:560px;margin:8px 0 10px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.7}th,td{border:1px solid #cfd6dd;padding:9px 12px;text-align:left;vertical-align:top}th{background:#f3f6f9;white-space:nowrap}
+@media(max-width:700px){.gyo{grid-template-columns:1fr}.gyo.at{display:none}.gyo>div+div{border-left:0;border-top:1px dashed #e3e8ed}.gyo>.toki{background:#f3f6f9;padding:7px 14px}.smh{display:block;font-size:14px;color:#5b616e;font-weight:700}.wake{grid-template-columns:1fr}.wake>div+div{border-left:0;border-top:1px solid #e3e8ed}table{font-size:15px;min-width:620px}}
+</style></head><body><main>
+<h1>LINE の設計図　経営アプリ　すごいダッシュボード</h1>
+<p class="sub">最終更新 2026-12-17 15:56。全部 AI の案です。UTAGE と LINE の設定は変えていません。1通も送っていません。</p>
+
+<div class="kotae">
+<p><b>案：LINE は、3通だけで始めます。</b></p>
+<p>1通目は LINE の登録の直後に動画、2通目は申し込みの直後に「パソコンで入れてください」、3通目は最初のお支払いの2日前。</p>
+<p>売り込みと説明はメールがします。LINE は、スマホで見落としやすい3つの時だけ知らせます。<br>必要なことは全部メールとページにもあるので、LINE を登録しない方も困りません。</p>
+</div>
+
+<h2>1. いつ、何が、誰に届くか</h2>
+<p class="sub">緑が LINE です。メール A・B・D・F・H は、お客様に見える文の案（#222・#224）の名前です。</p>
+<div class="zu">
+<div class="gyo at"><div>いつ</div><div>メール（全員に届く）</div><div>LINE（登録した方だけ）</div></div>
+<div class="ku">申し込む前　オプトイン → LINE の登録の案内 → 動画 → ご案内のページ</div>
+<div class="gyo"><div class="toki">登録の直後</div><div><span class="smh">メール</span><b>A</b>　動画のご案内。用意する物2つ</div><div class="ln"><span class="smh">LINE</span><b>1通目</b>　動画のページへ戻るリンク</div></div>
+<div class="gyo"><div class="toki">翌日</div><div><span class="smh">メール</span><b>B-1</b>　家族に「うちは大丈夫？」と聞かれたら</div><div class="nashi"><span class="smh">LINE</span>送りません</div></div>
+<div class="gyo"><div class="toki">3日後</div><div><span class="smh">メール</span><b>B-2</b>　月にいくら売ればいいか。ご案内のページへ</div><div class="nashi"><span class="smh">LINE</span>送りません</div></div>
+<div class="ku">申し込んだあと　30日お試し（0円）</div>
+<div class="gyo"><div class="toki">申し込みの直後</div><div><span class="smh">メール</span><b>D</b>　アプリの入れ方・お支払い・続けないとき</div><div class="ln"><span class="smh">LINE</span><b>2通目</b>　「パソコンで、メールを開いてください」</div></div>
+<div class="gyo"><div class="toki">翌日から7日間</div><div><span class="smh">メール</span>設定の進め方　1日に1通、7通</div><div class="nashi"><span class="smh">LINE</span>送りません</div></div>
+<div class="gyo"><div class="toki">お支払いの7日前<br>朝10時</div><div><span class="smh">メール</span><b>F</b>　あと7日で終わります。続けないときのリンク</div><div class="nashi"><span class="smh">LINE</span>送りません</div></div>
+<div class="gyo"><div class="toki">お支払いの2日前<br>朝10時</div><div class="nashi"><span class="smh">メール</span>ありません</div><div class="ln"><span class="smh">LINE</span><b>3通目</b>　あと2日で終わります。メール F を開いてください</div></div>
+<div class="ku">そのあと　選んだ道で分かれます</div>
+<div class="wake">
+<div><h4>続ける方</h4><p>31日目に9,700円。</p><p>3通目まで届きます。そのあとの LINE は、まだ作りません。</p></div>
+<div><h4>続けない方</h4><p>メール H-1 が届きます。</p><p>LINE は、その時点で全部止めます。</p></div>
+<div><h4>月1,980円に替えた方</h4><p>メール H-2 が届きます。</p><p>LINE は、その時点で全部止めます。隠しのプランなので、LINE では一度も触れません。</p></div>
+<div><h4>まとめ売りの方</h4><p>1通目と2通目は同じです。</p><p>3通目は送りません。まとめて払った方に「あと2日で9,700円」と届くと、二重の請求に見えるからです。</p></div>
+</div></div>
+<p class="sub" style="margin-top:10px">12-17 に申し込んだ方なら、メール F が 1-9、LINE の3通目が 1-14、最初のお支払いが 1-16 です。</p>
+
+<h2>2. LINE の文、3通</h2>
+<h3>1通目　LINE の登録の直後</h3>
+<div class="talk">ども西田です。LINE の登録、ありがとうございます。
+
+動画は、こちらからいつでも開けます。
+https://change.7years.life/p/qPiAdmnsoOAt
+
+「売上が止まっても、24か月は暮らせる。その余裕をつくるには、今年いくら残せばいい？」
+
+この答えの出し方を、約50分でお話ししています。
+
+大事なお知らせがあるときは、この LINE にもお送りします。
+
+西田光弘</div>
+<p><b>役目：動画のページへ戻っていただくこと。</b>LINE を登録した方は、LINE の画面に移ったままになります。ここにリンクが無いと、動画へ戻る道が切れます。</p>
+<p>メール A と同じ日ですが、用意する物と「はじめの9分」はメールだけに書き、LINE には書きません。</p>
+<h3>2通目　申し込みの直後</h3>
+<div class="talk">ども西田です。「経営アプリ　すごいダッシュボード」のお申し込み、ありがとうございます。
+
+アプリは、Mac か Windows のパソコンで入れます。
+
+パソコンで、先ほどお送りしたメール「「経営アプリ　すごいダッシュボード」の30日お試しが始まりました」を開いてください。そこから順番に進められます。
+
+メールが見つからないときは、パソコンでこのページを開いてください。
+https://change.7years.life/p/HWyYN9xQZNnG
+
+ご質問は dai@dmikz.com へどうぞ。
+
+西田光弘</div>
+<p><b>役目：スマホで申し込んだ方を、パソコンへ移すこと。</b>メールが迷惑メールに入ったときの、もう1つの道にもなります。</p>
+<h3>3通目　最初のお支払いの2日前、朝10時</h3>
+<div class="talk">ども西田です。「経営アプリ　すごいダッシュボード」の30日お試しは、あと2日で終わります。
+
+続ける方は、何もしなくて大丈夫です。31日目に、月額9,700円（税込）のお支払いが、ご登録のカードで自動で始まります。
+
+続けない方は、30日のうちにお知らせください。お支払いはありません。先週のメール「30日お試しは、あと7日で終わります」のリンクから進めます。
+
+メールが見つからないときは、dai@dmikz.com へ「続けない」とお送りください。
+
+西田光弘</div>
+<p><b>役目：メール F を見落とした方が、知らないうちに請求されるのを防ぐこと。</b>続けないときのリンクは一人ずつ違うので、LINE には貼らず、メールを開いていただきます。</p>
+
+<h2>3. 入れなかった物</h2>
+<div class="tw"><table><tr><th>物</th><th>入れない理由</th></tr>
+<tr><td>2日後の、動画の催促</td><td>メールが3日間で3通届いています。それに、LINE の案内からそのまま動画へ進んだ方は「まだ見ていない」と数えられるので、見終えた方に催促が届きます</td></tr>
+<tr><td>画面の下に出るメニュー<br>（リッチメニュー）</td><td>全員に同じメニューが出ます。申し込む前の方にダウンロードを見せない決まり（12-08）と合いません。要るリンクは3通の中にあります。作るなら、申し込んだ方にだけ出す形で、正式公開のあとです。いま UTAGE には1つもありません</td></tr>
+<tr><td>メルマガと同じ中身</td><td>同じ日に同じ話が2回届きます</td></tr>
+<tr><td>アンケートと自動の返事</td><td>動画を見て申し込んでいただくのに要りません</td></tr>
+</table></div>
+
+<h2>4. 送る相手の分け方</h2>
+<p>UTAGE の中で、お客様を3つの名簿（シナリオ）に分けます。前の名簿から次の名簿へは、申し込みのときに自動で移ります。</p>
+<div class="tw"><table><tr><th>名簿</th><th>入るとき</th><th>届く LINE</th><th>届かなくなる条件</th></tr>
+<tr><td>オプトイン<br><span class="sub">今ある FSIRk0AVGB4u を使う</span></td><td>メールアドレスを入れたとき</td><td>1通目</td><td>「申し込み」の名簿に入ったら、メール B-1・B-2 も止まる</td></tr>
+<tr><td>申し込み<br><span class="sub">道2 が作る、7日前の知らせと同じ名簿</span></td><td>手続きのページで申し込んだとき</td><td>2通目・3通目<br>メールアドレスが入っている方だけ</td><td>「続けない」か月1,980円を選んだら、残りが全部止まる</td></tr>
+<tr><td>まとめ売り<br><span class="sub">まだ無い。#226 のあと</span></td><td>まとめ売りを買ったとき</td><td>なし</td><td>この名簿に入ったら、3通目とメール F が止まる</td></tr>
+</table></div>
+<ul>
+<li><b>サンクスのページの LINE のボタンは、替えないといけません。</b>今はオプトインの名簿につながっています。このまま1通目を入れると、申し込んだ方に「動画はこちら」が届きます。「申し込み」の名簿につなぎ替えます。</li>
+<li><b>まとめ売りの方には、メール F も止める条件が要ります。</b>今の案では、止めた方と月1,980円の方だけが外れています。</li>
+<li><b>メールと LINE が結ばれなかった方には、1通目だけが届きます。</b>申し込んだかどうかが LINE の側から分からないためです。大事なことはメールで届きます。</li>
+</ul>
+
+<h2>5. LINE を登録しない方が困らないか</h2>
+<div class="tw"><table><tr><th>要ること</th><th>LINE が無くても届く道</th></tr>
+<tr><td>動画を見る</td><td>LINE の案内のページの「動画のページへ進む」／メール A</td></tr>
+<tr><td>アプリを入れる</td><td>サンクスのページのボタン／メール D</td></tr>
+<tr><td>お支払いが始まる日を知る</td><td>手続きのページ／メール D／メール F</td></tr>
+<tr><td>続けないと伝える</td><td>メール F のリンク／dai@dmikz.com</td></tr></table></div>
+<p style="margin-top:12px">LINE だけで知らせる大事なことは、1つもありません。</p>
+
+<h2>6. 7月の古い LINE を止める</h2>
+<p>「7月30日で、第一期の枠を一度閉じます」と SKOOL の案内が入った LINE が、今も送る設定のままです。8月25日にも1通出ています。</p>
+<p><b>案：下書きに戻します。</b>文は残り、いつでも元に戻せます。影響は、昔の無料登録（F0-01）から新しく入った方に、登録直後の LINE が出なくなることだけです。</p>
+
+<h2>7. まだ見ていない設定と、こうする案</h2>
+<p>UTAGE と LINE の管理画面は、ログインが切れていて見ていません。公開の前に1回、次を見ます。</p>
+<div class="tw"><table><tr><th>設定</th><th>案</th><th>理由</th></tr>
+<tr><td>UTAGE「友だち追加後に登録されるシナリオ」</td><td>オプトインの名簿</td><td>ID の検索などで直接来た方にも、古い LINE ではなく1通目が届く</td></tr>
+<tr><td>LINE「あいさつメッセージ」</td><td>オフ</td><td>オンだと、1通目と並んで2つ届く。UTAGE の公式ヘルプもオフをすすめている</td></tr>
+<tr><td>オプトインの名簿の「LINE友だち追加後フォーム経由のメール情報の統合」</td><td>利用しない</td><td>メールが先、LINE があとの順番のときの、公式ヘルプの指定</td></tr>
+<tr><td>LINE の料金プラン</td><td>今のプランを見る</td><td>無料のプランは月200通まで。1人に多くて3通なので、1か月に登録200人で1通目だけで使い切る。次のプランは月5,000円（税別）で5,000通</td></tr>
+</table></div>
+
+<h2>8. 人のスマホで試す手順</h2>
+<p>スマホは2台要ります。すでに友だちになっているスマホと、まだ友だちでないスマホです。確かめる画面は AI が見ます。</p>
+<ol>
+<li><b>スマホでオプトイン → LINE を登録する。</b>1通目が1回だけ届き、リンクで動画が開けば合格。AI は、UTAGE の名簿でメールアドレスと LINE の名前が1行に入ったかを見ます。</li>
+<li><b>パソコンでオプトイン → 出た QR をスマホで読む。</b>合格の条件は同じです。</li>
+<li><b>試験の申し込みをして、サンクスのページから LINE を登録する。</b>2通目が1回だけ届き、「動画はこちら」が届かなければ合格。</li>
+<li><b>3通目の予約を見る。</b>28日後の朝10時に入っているかを AI が見ます。「続けない」を押したあと、予約が消えれば合格。まとめ売りも同じように見ます。</li>
+<li><b>LINE を登録せずに最後まで進む。</b>メールとページだけで、アプリが入れば合格。</li>
+</ol>
+<p>3番と4番は、道2 の試験の決済と同じ回でします。</p>
+
+<h2>根拠</h2>
+<ul class="sub">
+<li>LINE を押したあとにメールと結ばれるかは、過去の名簿で分かれています。サンクスのページから LINE を登録したグルコンの名簿（20人）は、LINE のある11人が全員、メールと1行でした。昔の無料登録（64件）は、LINE のある24件のうち10件だけでした。だから手順1・2 で先に確かめます（UTAGE の名簿を 12-17 に数えた）</li>
+<li>申し込みのあとに LINE を登録すると、申し込みのメールアドレスと結ばれる<br><a href="https://help.utage-system.com/archives/23338">https://help.utage-system.com/archives/23338</a></li>
+<li>直接の友だち追加と「友だち追加後に登録されるシナリオ」<br><a href="https://help.utage-system.com/archives/10139">https://help.utage-system.com/archives/10139</a></li>
+<li>あいさつメッセージ<br><a href="https://help.utage-system.com/archives/17011">https://help.utage-system.com/archives/17011</a></li>
+<li>メールと LINE の統合の設定<br><a href="https://help.utage-system.com/archives/10160">https://help.utage-system.com/archives/10160</a></li>
+<li>LINE の料金プラン<br><a href="https://www.lycbiz.com/jp/service/line-official-account/plan/">https://www.lycbiz.com/jp/service/line-official-account/plan/</a></li>
+</ul>
+</main></body></html>
