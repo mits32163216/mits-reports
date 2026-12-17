@@ -108,7 +108,7 @@ label{display:block;padding:8px 0}
   $('stop1').onclick=$('kai1').onclick=function(){this.disabled=true;show('riyuu');$('riyuu').scrollIntoView({block:'center'});};
   document.addEventListener('change',function(e){if(e.target.name==='riyuu')$('susumu').disabled=false;});
   $('susumu').onclick=function(){
-    if(state==='trial'){location.href=NEXT;return;}
+    if(state==='trial'){show('trial',false);show('riyuu',false);say('done','（見本はここまでです。本当のページは、ここから月1,980円のご案内へ進みます）');return;}
     send(this,'stop',function(){show('paying',false);show('riyuu',false);
       say('done','解約を受け付けました。'+hiduke+'まで、今のままお使いいただけます。次のお支払いはありません。この日より前なら、アプリのアカウントの画面から取り消せます。');});
   };
