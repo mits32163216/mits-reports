@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>続けるかどうかのご連絡｜経営アプリ　すごいダッシュボード</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#333;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;font-size:18px;line-height:1.8;-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:40px 20px 72px}
+h1{font-size:30px;line-height:1.5;color:#004a7c;margin:0 0 16px;font-weight:700}
+h1 span{display:inline-block}
+h2{font-size:24px;line-height:1.5;color:#004a7c;margin:32px 0 12px;padding-bottom:8px;border-bottom:2px solid #004a7c}
+p{margin:0 0 16px}ul{margin:0 0 16px;padding-left:1.3em}
+.shiken{border:2px solid #a8171b;padding:10px 16px}
+button{display:block;width:100%;max-width:440px;margin:20px 0;padding:16px 12px;font:inherit;font-weight:700;border:1px solid #004a7c;background:#fff;color:#004a7c;border-radius:4px;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+label{display:block;padding:8px 0}
+.err{border:1px solid #a8171b;color:#a8171b;padding:12px 16px;font-weight:700}
+.done{border:2px solid #004a7c;padding:14px 16px;font-weight:700}
+[hidden]{display:none !important}
+@media(max-width:640px){h1{font-size:25px}h2{font-size:21px}button{max-width:none}}
+</style>
+</head>
+<body>
+<main>
+<p class="shiken">見本です（お試し中の人）。文は仮です。押しても、どこにも送られません。</p>
+<p id="wait">ご契約を確かめています…</p>
+<div id="done" class="done" role="status" hidden></div>
+<div id="err" class="err" role="alert" hidden></div>
+
+<div id="trial" hidden>
+<h1><span>31日目からも続けるかどうかを、</span><span>お選びください</span></h1>
+<p>続ける方は、何もしなくて大丈夫です。31日目から、月額9,700円（税込）のお支払いが、ご登録のカードで自動で始まります。</p>
+<p>続けない方は、下のボタンを押してください。30日のうちにお知らせいただければ、お支払いはありません。</p>
+<button type="button" id="stop1">続けない</button>
+</div>
+
+<div id="paying" hidden>
+<h1>解約のお手続き</h1>
+<p>解約すると、次のお支払いが止まります。<span id="kikan"></span>（<span class="hi"></span>）までは、今のままお使いいただけます。</p>
+<ul>
+<li>お手続きは、<span class="hi"></span>の前日までにお願いします。</li>
+<li id="hen-take" hidden>月額9,700円（税込）の最初のお支払いから1か月のうちの方は、dai@dmikz.com へお知らせいただければ、お支払いいただいた全額をお返しします。</li>
+<li id="hen-ume" hidden>返金の保証はありません。</li>
+<li>入れた数字は、お使いのパソコンの中に残ります。終わる前に、アプリの設定の「データの控え」で控えを書き出しておくと安心です。</li>
+</ul>
+<button type="button" id="kai1">解約する</button>
+</div>
+
+<div id="reserved" hidden>
+<h1>解約を受け付けています</h1>
+<p><span class="hi"></span>まで、今のままお使いいただけます。次のお支払いはありません。</p>
+<p>続けたくなったときは、下のボタンを押してください。これまでどおり続きます。</p>
+<button type="button" id="modosu">解約を取り消す</button>
+</div>
+
+<div id="none" hidden>
+<h1>お支払いのあるご契約はありません</h1>
+<p>このメールアドレスに、お試し中かお支払い中のご契約は見つかりませんでした。お心当たりのある方は、dai@dmikz.com へお知らせください。</p>
+</div>
+
+<div id="riyuu" hidden>
+<h2 id="riyuu-h">続けない理由を、一つ選んでください</h2>
+<p>いただいた声で、アプリもサポートも直していきます。</p>
+<label><input type="radio" name="riyuu" value="値段"> 値段</label>
+<label><input type="radio" name="riyuu" value="使いこなせない"> 使いこなせない</label>
+<label><input type="radio" name="riyuu" value="ほかの道具にする"> ほかの道具にする</label>
+<label><input type="radio" name="riyuu" value="その他"> その他</label>
+<button type="button" id="susumu" disabled>次へ進む</button>
+</div>
+</main>
+<script>window.fetch=function(u,o){return Promise.resolve(new Response(o&&o.method==="POST"?'{"ok":true}':JSON.stringify({state:"trial",plan:"take",until:"2027-01-06T03:00:00Z"}),{status:200}));};if(location.search.indexOf("t=")<0)history.replaceState(null,"","?t=mihon");</script>
+<script>
+(function(){
+  // 2026-12-17 道2。?t=<印> を中継に聞き、今の契約の状態で出す文を分ける
+  //   trial＝30日のお試し中 → 理由を選ぶ → 梅のご案内のページへ印を付けて進む（止めるのは先のページ）
+  //   paying＝お支払いが始まった人 → 理由を選ぶ → 次の更新を止める予約（stop）
+  //   reserved＝解約の予約中 → 取り消し（resume）
+  var PROXY='https://aimits-report-proxy-test.3216-fun.workers.dev', NEXT='https://change.7years.life/p/8sKPFcs0gFL8';
+  var AKENAOSHI='アプリのアカウントの画面から、開き直してください。';
+  var t=new URLSearchParams(location.search).get('t'), state='', hiduke='';
+  function $(i){return document.getElementById(i);}
+  function show(i,on){$(i).hidden=on===false;}
+  function hi(iso){var d=new Date(new Date(iso).getTime()+9*3600000);return isNaN(d)?'':d.getUTCFullYear()+'年'+(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日';}
+  function say(i,m){$(i).textContent=m;show(i);$(i).scrollIntoView({block:'center'});}
+  function riyuu(){var r=document.querySelector('input[name="riyuu"]:checked');return r?r.value:'';}
+  function dame(){show('wait',false);say('err',AKENAOSHI);}
+  function send(btn,choice,after){
+    btn.disabled=true;show('err',false);
+    fetch(PROXY+'/intent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:t,choice:choice,reason:riyuu()}),cache:'no-store'})
+      .then(function(r){return r.json().then(function(j){return{s:r.status,j:j};});}).catch(function(){return{s:0,j:{}};})
+      .then(function(x){
+        if(x.s===200&&x.j.ok){after();return;}
+        btn.disabled=false;
+        say('err',x.s===401?'このページを開いてから時間がたちました。'+AKENAOSHI:'うまくいきませんでした。もう一度押しても同じときは、dai@dmikz.com へお知らせください。');
+      });
+  }
+  function draw(x){
+    state=x.state;hiduke=x.until?hi(x.until):'';
+    [].forEach.call(document.querySelectorAll('.hi'),function(e){e.textContent=hiduke;});
+    $('kikan').textContent=x.matome_months?'まとめてお支払いいただいた期間の終わり':'お支払いいただいた期間の終わり';
+    show('hen-take',x.plan==='take'&&!x.matome_months);show('hen-ume',x.plan==='ume');
+    show('wait',false);show(['trial','paying','reserved'].indexOf(state)>=0?state:'none');
+    if(state==='paying'){$('riyuu-h').textContent='解約の理由を、一つ選んでください';$('susumu').textContent=hiduke+'で解約する';}
+  }
+  $('stop1').onclick=$('kai1').onclick=function(){this.disabled=true;show('riyuu');$('riyuu').scrollIntoView({block:'center'});};
+  document.addEventListener('change',function(e){if(e.target.name==='riyuu')$('susumu').disabled=false;});
+  $('susumu').onclick=function(){
+    if(state==='trial'){location.href=NEXT;return;}
+    send(this,'stop',function(){show('paying',false);show('riyuu',false);
+      say('done','解約を受け付けました。'+hiduke+'まで、今のままお使いいただけます。次のお支払いはありません。この日より前なら、アプリのアカウントの画面から取り消せます。');});
+  };
+  $('modosu').onclick=function(){send(this,'resume',function(){show('reserved',false);say('done','解約を取り消しました。これまでどおり、お使いいただけます。');});};
+  if(!t){dame();return;}
+  fetch(PROXY+'/intent-state?t='+encodeURIComponent(t),{cache:'no-store'}).then(function(r){return r.json().then(function(j){if(r.status===200)draw(j);else dame();});}).catch(dame);
+})();
+</script>
+</body>
+</html>

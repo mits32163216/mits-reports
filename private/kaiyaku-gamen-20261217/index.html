@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>解約の取り消しを、どこに置くか（案）</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#333;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;font-size:18px;line-height:1.8;-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:40px 20px 72px}
+h1{font-size:30px;line-height:1.5;color:#004a7c;margin:0 0 16px;font-weight:700}
+h1 span{display:inline-block}
+h2{font-size:24px;line-height:1.5;color:#004a7c;margin:32px 0 12px;padding-bottom:8px;border-bottom:2px solid #004a7c}
+p{margin:0 0 16px}ul{margin:0 0 16px;padding-left:1.3em}
+.shiken{border:2px solid #a8171b;padding:10px 16px}
+button{display:block;width:100%;max-width:440px;margin:20px 0;padding:16px 12px;font:inherit;font-weight:700;border:1px solid #004a7c;background:#fff;color:#004a7c;border-radius:4px;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+label{display:block;padding:8px 0}
+.err{border:1px solid #a8171b;color:#a8171b;padding:12px 16px;font-weight:700}
+.done{border:2px solid #004a7c;padding:14px 16px;font-weight:700}
+[hidden]{display:none !important}
+@media(max-width:640px){h1{font-size:25px}h2{font-size:21px}button{max-width:none}}
+img{max-width:100%;border:1px solid #d5dbe1}a{color:#004a7c}li{margin:0 0 8px}</style></head><body><main>
+<h1>解約の取り消しを、どこに置くか（案）</h1>
+<h2>案</h2>
+<p>アプリの「設定 › 請求」にもう出ている「取り消す」を使います。ボタンは増やしません。押した先だけを、Stripe の画面から、こちらのページに替えます。</p>
+<p><img src="app_seikyu.jpg" alt="アプリの設定の請求の画面。2027年1月6日まで使えます、の右に「取り消す」がある"></p>
+<p>押した先のページ：<a href="torikeshi.html">「解約を取り消す」のページを見る</a></p>
+<h2>そう決めた理由</h2>
+<ul>
+<li>月1,980円の方が Stripe の画面で取り消すと、3か月のあと9,700円に替わる予約が戻らず、1,980円のまま続いてしまいます。こちらのページなら、予約も元の日付で戻します</li>
+<li>解約したのと同じページで取り消せるので、お客様が探さずに済みます</li>
+<li>「2027年1月6日 まで使えます」のすぐ横にあり、期限と一緒に目に入ります</li>
+</ul>
+<h2>一緒に作ったページ（文は仮）</h2>
+<ul>
+<li><a href="otameshi.html">お試し中の人が「続けない」を押したとき</a></li>
+<li><a href="kaiyaku.html">お支払いが始まった人が「メンバーシップの解約」を押したとき</a></li>
+<li><a href="torikeshi.html">解約の予約をした人が取り消すとき</a></li>
+</ul>
+<p>どれも見本です。押しても、どこにも送られません。「お試し中」の見本の「次へ進む」だけは、月1,980円のご案内のページ（100円の疎通テスト中）へ進みます。そこの申し込みのボタンは、押すと本番のカードの決済になります。</p>
+</main></body></html>
