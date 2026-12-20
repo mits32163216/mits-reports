@@ -4,35 +4,107 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#173346;font:16px/1.8 -apple-system,"Hiragino Sans","Yu Gothic",sans-serif}main,nav,footer{width:min(1040px,92%);margin:auto}nav,footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:19px 0;font-size:13px}a{color:inherit;text-underline-offset:4px}header{background:#102f42;color:white;padding:clamp(23px,5vw,56px);border-radius:20px}header p{color:#d7e4eb}h1,h2,h3,p,blockquote{margin:0}h1{font-size:clamp(27px,4.5vw,46px);line-height:1.4;letter-spacing:.015em;margin:14px 0 18px}h2{font-size:clamp(21px,3vw,29px);line-height:1.5;margin:6px 0 15px}h3{font-size:18px;line-height:1.5;margin-bottom:7px}small,.cap{font-size:13px;line-height:1.7;color:#506778}.cap{color:#056858;letter-spacing:.1em;font-weight:bold}header .cap{color:#a9decf}header strong{color:#ffda90}section{margin:38px 0}.grid,.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:15px 0}.four{grid-template-columns:repeat(4,minmax(0,1fr))}article,.wide{padding:21px;background:white;border:1px solid #dcded9;border-radius:14px}article p,.wide p{font-size:15px}article b,.green{color:#006556}.wide{margin-top:13px}.flow{text-align:center;color:#086555;font-size:14px;font-weight:650;padding-top:10px}.tint{background:#e1f1ea;border-color:#c0ded1}.sand{background:#fff3d9;border-color:#ebd8b4}.dark{background:#163b50;color:white;border:0}.dark small{color:#c9e3ea}.meter{display:flex;border-radius:9px;overflow:hidden;margin:12px 0;background:#e3c181}.meter b{text-align:center;padding:10px 0;font-size:14px;color:#163b50}.meter b:first-child{background:#067162;color:white;width:62.5%}.meter b:last-child{flex:1}.num{font-size:32px;line-height:1.4;font-weight:bold;display:block}.line{display:grid;grid-template-columns:145px 1fr;gap:20px;padding:15px 0;border-bottom:1px solid #d4dcd9}.line:last-child{border:0}.line b{color:#086555}.map{display:grid;grid-template-columns:1fr 1fr;gap:2px;border:2px solid #163b50;border-radius:13px;overflow:hidden;background:#163b50}.map div{padding:20px;background:white}.map div:nth-child(-n+2){background:#e1f1ea}.map b{display:block;font-size:18px}.map p{font-size:14px}.jump{display:flex;flex-wrap:wrap;gap:8px 22px;padding:15px 0;font-size:14px}footer{border-top:1px solid #cdd7d6}section{scroll-margin-top:18px}details{margin:13px 0}summary{cursor:pointer;font-weight:bold}details p{margin-top:10px}
 @media(max-width:750px){.grid{grid-template-columns:1fr}.four{grid-template-columns:1fr 1fr}.line{grid-template-columns:1fr;gap:4px}.map div,article,.wide{padding:15px}.map b{font-size:16px}body{font-size:15px}section{margin:27px 0}}@media(max-width:400px){.four{grid-template-columns:1fr}}@media print{nav,.jump{display:none}article,.wide,.map{break-inside:avoid}body{font-size:12px;background:white}*{print-color-adjust:exact}}
+
+h2{letter-spacing:-.03em}header{background:linear-gradient(120deg,#112e43,#16485a)}.jump{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.jump a{padding:9px;background:white;border:1px solid #dce4e4;border-radius:8px;text-decoration:none;font-size:13px}.jump a:hover{background:#deefe8}.jump b{margin-right:6px;color:#087357}
+.rail{border-left:2px solid #a6babc;padding-left:22px;margin:16px 0 0 7px}.rail article{position:relative;margin-bottom:12px}.rail article:before{content:"";position:absolute;width:13px;height:13px;top:27px;left:-31px;border-radius:50%;background:#07765d;box-shadow:0 0 0 4px #f5f3ec}
+.rail h3{margin-top:4px}.rail small{display:block;margin-top:8px}.stamp{display:inline-block;font-size:12px;color:#075746;background:#d8efe3;font-weight:bold;padding:2px 9px;border-radius:6px}.gold{background:#fbe6b9;color:#734910}.quiet{background:#e9eef1;color:#3d5667}
+.phones{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;font-size:13px;margin:10px 0}.phones div{border-radius:8px;background:#e6edf2;color:#183849;padding:11px}.phones b{display:block;color:#143246}.phones div:first-child{background:#d6f1e7}.phones i{font-style:normal;display:block;border-top:1px solid #b6c8d0;margin-top:6px;padding-top:6px}
+.cap+blockquote,blockquote{font-size:19px;font-weight:650;border-left:4px solid #cba052;padding:7px 16px;margin:16px 0;color:#173346}article p+p,.wide p+p{margin-top:8px}
+.track{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:5px;margin:15px 0}.track div{background:#e4ebec;color:#384e60;text-align:center;padding:14px 2px;border-radius:9px}.track .focus{background:#096451;color:white}.track strong{display:block;font-size:clamp(18px,4vw,30px)}.track span{font-size:12px}
+.slab{background:white;border-radius:12px;padding:16px;margin:12px 0}.slab>div{display:grid;grid-template-columns:110px 1fr 45px;align-items:center;gap:8px;font-size:13px;margin:6px 0}.slab i{height:11px;display:block;border-radius:5px;background:#ebeae4}.slab i:before{content:"";display:block;background:var(--ink,#08745d);width:var(--w);height:100%;border-radius:5px}
+.up{display:block;text-align:right;font-size:13px;color:#426175}.dark .cap{color:#b9e5d6}.fork{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;text-align:center}.fork p{padding:12px;border:1px solid #c6dbda;border-radius:9px;background:white}.fork strong{font-size:22px;color:#07765d}
+@media(max-width:740px){.jump{grid-template-columns:1fr 1fr}.phones{grid-template-columns:1fr}.phones i{display:inline-block;margin:0 8px;padding:0;border:0}.fork{grid-template-columns:1fr;gap:4px}.fork strong{transform:rotate(90deg)}.rail{padding-left:14px}.rail article:before{left:-23px}.line{gap:5px}.track{gap:3px}blockquote{font-size:17px}}@media print{.jump,.up{display:none}.wide{break-inside:auto}.line{break-inside:avoid}}
 </style></head>
 <body><nav><a href="https://reports.7years.life/biz/">← Biz Dashboard</a><span>2026.12.20　｜　コミュニケーション参謀</span></nav>
-<main><header><div class="cap">経営アプリ　／　統合受信箱　V4 → V5　・　設計記録</div><h1>一通の相談から、<br>経営者の時間を取り戻す。</h1>
-<p>今日の相談に答える。そのうえで、次回の手間を減らし、本人だからできる提案や商品づくりに時間を使う。V5では、この判断を受信箱から試せるようにした。</p><p style="margin-top:20px"><strong>AIを使えば使うほど、人間らしい商売ができる。</strong></p></header>
-<div class="jump"><a href="#demo">一通から二枚の付箋</a><a href="#map">経営の4領域</a><a href="#logic">判断の根拠</a><a href="#path">今日の経緯</a><a href="#status">到達点</a></div>
-<section id="demo"><div class="cap">01　画面で試したこと　／　架空の例</div><h2>「印刷部数の件だけ、個別に相談できますか？」</h2>
+
+<main id="start"><header><div class="cap">2026.12.20　／　経営アプリ　・　コミュニケーション参謀</div>
+<h1>なぜ、受信箱の話が<br>経営者の時間の話になったのか。</h1>
+<p>最初の問いは「誰と、これからも直接話していきたいか」。連絡を一か所に集めると、日々どんな頼まれ方をし、何に時間を使っているかが見えてくる。そこから、商売の仕方を変えられないかと考えた。</p>
+<p style="margin-top:18px"><strong>一人型起業家が、AIの力を借りて、F軸の経営を徹底できるようにするアプリ。</strong></p></header>
+<div class="jump"><a href="#people"><b>01</b>誰と話すのか</a><a href="#turn"><b>02</b>最初の方向違い</a><a href="#versions"><b>03</b>2案とV1〜V5</a><a href="#map"><b>04</b>模式図の原点</a><a href="#logic"><b>05</b>4つの理論の関係</a><a href="#demo"><b>06</b>一通から二枚へ</a><a href="#status"><b>07</b>できたこと・未決</a><a href="#role"><b>08</b>参謀の役割</a></div>
+<div class="wide"><div class="cap">今日の到達点　／　先にここだけ読む</div>
+<div class="line"><b>残す</b><span>相手はいつもの連絡手段を使う。経営者は新着順の一画面で読み、返信する場所と相手を確かめる。</span></div>
+<div class="line"><b>変えた</b><span>返信で終えるか、仕事のしかたも見直すかを選べるようにした。V5では一通から「本人が提案する仕事」と「次回から手間を減らす仕事」を作れる。</span></div>
+<div class="line"><b>まだ分からない</b><span>本当に時間とお金が残るか。お客様との関係が深まるか。V5は架空のデータで判断の流れを確かめる段階。</span></div></div>
+<section id="people"><div class="cap">01　出発点　／　対象はビジネス</div><h2>誰と、これからも直接話していきたいか</h2>
+<p>一人で全員を覚えていられる規模から、関係を思い出す手助けが必要な規模へ。40人から400人に育つ過程を押さえ、当面は400人から4,000人までを重視した。数字は設計上の節目で、顧客の実数ではない。</p>
+<div class="track"><div><strong>40</strong><span>起点</span></div><div class="focus"><strong>400</strong><span>ここから</span></div><div class="focus"><strong>4,000</strong><span>当面の範囲</span></div><div><strong>4万</strong><span>将来の再設計</span></div></div>
+<div class="wide"><h3>候補は独立した3つの集団</h3>
+<div class="line"><b>Facebook</b><span>仕事で使うMessengerのアカウントで、今つながっている人。</span></div>
+<div class="line"><b>過去の受講生</b><span>過去5〜6年のエスコートアルケミー受講者で、半年以上の継続を目安に残ってくれた人。</span></div>
+<div class="line"><b>UTAGE</b><span>直近約2年間に購入履歴がある人。</span></div>
+<div class="flow">↓　どれか一つに該当すれば候補。重複する人を一人として数える。</div>
+<p><span class="stamp gold">実人数は未確定</span>　同姓同名を自動でまとめない。Facebookでのつながり、過去のメッセージ、購入履歴は別の事実。履歴のある会話数だけでは人数は出せない。</p></div>
+<div class="grid"><article><h3>UTAGEでこだわったこと</h3><p>専用の接続先がなければ、次回以降も使える接続を整える。ログイン後にUTAGE MCPを使える状態にした。会員サイトとコース一覧の確認、顧客の取得、購入履歴の照合は別々に確認する必要がある。</p></article><article><h3>最初に引き継いだ構想</h3><p>Codex側にあった事業全体図、連絡の流れ、顧客と話す一日、音声参謀との分担を出発点にした。約束や改善要望を会話から拾う発想は残し、まず日常の受信を解決することにした。</p></article></div><a class="up" href="#start">目次へ ↑</a></section>
+<section id="turn"><div class="cap">02　最初の方向違い　／　入口をどこに置くか</div><h2>お客様に、新しい会話の場所へ来てもらうのか。</h2>
+<div class="grid"><article><span class="stamp quiet">最初のモック</span><h3>アプリの中で一対一の会話</h3><div class="fork"><p>経営者</p><strong>⇄</strong><p>お客様</p></div><p>顧客の事情を見ながら会話できる。しかし、既存のメール、SNS、グループの確認は依然として残る。</p></article>
+<article class="tint"><span class="stamp">修正後</span><h3>複数の受信先を経営者側で束ねる</h3><div class="fork"><p>メール<br>SNS・チャット</p><strong>→</strong><p>統合受信箱</p></div><p>相手は今までの場所から連絡する。こちらは一覧から必要な経路を開き、元の宛先へ返す。</p></article></div>
+<blockquote>「いろんなメッセージツール、SNS、メールから来るのを一元管理するアプリだって言ってるんだよ。その後に経営アプリにつながっていくんだよ。」</blockquote>
+<p>この指摘で開発の順番が決まった。チャットボットや新しい窓口が先に出てくると、巡回先がもう一つ増える。まず、経営者が朝どこを開けば仕事を始められるかを解く。</p>
+<div class="wide"><h3>既存製品で足りるか、実際に使って確かめた</h3>
+<div class="line"><b>Beeper</b><span>アプリでログイン。複数の連絡先を使う体験を比較した。Windows対応や、経営アプリの利用者100人がそれぞれ接続する条件、費用やAPIの扱いは結論を出していない。</span></div>
+<div class="line"><b>OneChat</b><span>OneChatProの開発に伴い申込を一時停止しているという案内が届いた。今回は候補から外した。</span></div>
+<div class="line"><b>チャットマンション</b><span>契約してアプリを試した。自分の実務で使いながら、画面や操作を自社版の参考にする。提携・OEMは可能性として挙がった段階。交渉や採用の決定はしていない。</span></div></div>
+<div class="wide sand"><h3>見落としたくないのは、今動いている会話</h3><p>試用中、活動の少ない相手が上に並び、よく話す人が見えづらい場面があった。初期表示は最終メッセージ順。誰に時間を使うかの判断は、受信順を勝手に変えず別の画面で行う。</p></div><a class="up" href="#start">目次へ ↑</a></section>
+<section id="versions"><div class="cap">03　制作記録　／　並列試作から検収へ</div><h2>二つの案から、何を組み合わせたか</h2><div class="grid"><article><b>Claude Code案から</b><p>全ツールの未対応をすぐ見せる。同じ人が別の媒体で話した内容へ移れる。送信元と相手、グループへの公開範囲を示す。</p></article><article><b>Codex案から</b><p>独立した3列の配置。返信前にツール、送信元、宛先、内容をもう一度確認でき、編集に戻れる。</p></article></div>
+<div class="wide dark"><div class="cap">採用した画面の骨格　／　説明用の略図</div><div class="phones"><div><b>① 受信先</b><i>全受信</i><i>メール</i><i>チャット</i></div><div><b>② 新着順の一覧</b><i>部数の相談</i><i>印刷の進行</i><i>写真の選択</i></div><div><b>③ 会話と経路</b><i>同じ人の別経路</i><i>本文・下書き</i><i>宛先を確認</i></div></div><p>媒体をまたいで探せる。返信先と下書きは会話ごとに分ける。狭い画面では一覧と本文を行き来する。</p></div>
+<div class="rail">
+<article><span class="stamp quiet">V1　ハイブリッド初版</span><h3>7つの窓口を一画面に</h3><p>Gmail、Messenger、LINE、Instagram DM、Slack、Chatwork、Discordを見本化。Claude Codeが制作し、Codexが未読と未対応の区別、同姓同名、下書きの保持などを独立検収した。</p><small>初版の操作検収結果は後続版と区別する。</small></article>
+<article><span class="stamp quiet">V2　探しやすさ</span><h3>未読、メンション、保存済みから取り出す</h3><p>チャットマンションの試用を受け、会話の種類で絞り、後で読みたい投稿を保存できるようにした。読んだことと対応を終えたことを分ける。</p></article>
+<article><span class="stamp quiet">V3　過去ログ</span><h3>Messengerの履歴を端末内で読む</h3><p>明るい画面に戻し、英語表示のまま全期間を指定してダウンロード。操作の記録を残した。ZIPは全期間で取得し、見る範囲は直近約3か月と全期間を切り替える。常時同期とは別の仕組み。</p></article>
+<article><span class="stamp quiet">V4　別の媒体と照合</span><h3>Gmailを加え、同じ相手を手で結び直せるように</h3><p>MessengerのZIPとGmailのJSONを端末内で読む。見本ではLINE公式の個別相談、Chatworkの5人、Slackの8人を行き来し、誰に返るかを確かめる。</p></article>
+<article class="tint"><span class="stamp">V5　仕事を見直す</span><h3>投稿から付箋へ。付箋から元の投稿へ。</h3><p>返信だけでも終えられる。気になる投稿からCPFを仮置きし、本人がやる仕事と減らす仕事に分ける。見本上の時間配分まで確認できる。</p></article></div>
+<div class="wide"><b>本人の使い方と、提供先の使い方は違う。</b><p>本人は個人LINEを仕事に使わず、Chatwork・Slack・Instagram DMの利用も少ない。一方、クライアントはChatworkやSlackをよく使い、LINEの利用も見込まれる。本人の検証はMessengerとメールを中心に、提供先の検証では利用環境を分ける。LINE公式では、配信への返信が相談に変わる場面も考える。</p></div><a class="up" href="#start">目次へ ↑</a></section>
+<section id="map"><div class="cap">04　経営アプリの全体像</div><h2>同じ案件を、4つの入口から見る</h2>
+<p>一人型起業家が、AIの力を借りて、F軸の経営を徹底できるようにするアプリ。どこから考え始めても、別の領域に移り、元の判断を見直せることが設計の前提になる。</p>
+<div class="grid"><article><b>経営戦略</b><h3>どんな関係を続けたいか</h3><p>部数の確認は、都度の受け身の対応か。継続的に集客を支援するための大切な一手か。</p></article><article><b>マーケティング</b><h3>こちらから連絡する理由はあるか</h3><p>前回の成果を聞く。次の提案が相手の目的に合っていたか、返事や再購買から確かめる。</p></article><article><b>お金と会計</b><h3>手間を掛けた分、何が残ったか</h3><p>売上が同じ案件でも粗利や本人の時間は違う。原因を商品、価格、仕事の進め方まで戻って調べる。</p></article><article><b>業務効率化</b><h3>確認を何度繰り返したか</h3><p>仕組みにできる仕事と、本人が考えたい仕事を分ける。空いた時間の使い道も決める。</p></article></div>
+<div class="wide tint"><b>逆方向にもたどる</b><p>粗利が残らない → どの案件に時間がかかったか → 元の会話を見る → 確認の重複に気づく → 依頼票を変える → 翌月に手間と粗利を再確認する。ここまでが将来の接続案。</p></div>
+<h2 style="margin-top:30px">古い講義ほど、説明しようとした過程が残っている</h2>
+<blockquote>「新しくなれば新しくなるほど、そこら辺は整理されてしまって、それは整理されてていいんだけど、逆にその行間が抜け落ちている。」</blockquote>
+<div class="rail">
+<article><b>2022年3月　お金と会計の模式図　4分40秒〜</b><h3>同じ10年間でも、一年目の意味が変わる</h3><p>一年ずつ積み重なった10年と、10年後にこうありたいと考えて過ごす一年目、二年目。頭の中で網のようにつながっていたものを、ようやく手書きの一枚にできたという説明が続く。</p><small>6分10秒ごろには、初参加の人の動機を聞いて話を変えようとする。相手によって説明の入口も変わる。</small></article>
+<article><b>2022年8月　商品開発　11分ごろ</b><h3>商品を並べてみたら、全部に自分が出ていた</h3><p>入口の商品にも本人が関わる。売れるほど本人の時間が必要になる。後の「本人しかできない仕事を残す」という話につながる具体例。</p></article>
+<article><b>2023年8月　ビジネス模式図　73分40秒〜</b><h3>顧客維持の話が、投資できる現金の話に移る</h3><p>お客様との関係を維持したい。ニュースレターを出そう。では、その費用はどこにあるか。利益を何に使ったか。マーケティングの相談から、会計へ移る瞬間。</p></article>
+<article><b>2024年6月12日　第1回と終了後の対話</b><h3>二種類の「ぐるぐる」</h3><p>本編では、もう一度買ってもらう場面にも、離脱を防ぐ「維持」という意味があると説明。終了後の対話では、全体を見回して別の打ち手を探すことと、同じ視野の中を回って前進できないことの違いが出た。</p><small>本編71分前後。終了後の対話は1分20秒〜2分30秒。</small></article>
+<article><b>2024年7月3日　第2回　13分20秒、39分50秒〜</b><h3>同じ訪問でも、なぜ行くのかが違う</h3><p>呼ばれるたびに飛んでいく場合と、自分から役立つ提案を持っていく場合。交通費が減ったとしても、単に注文まで減っていないか。判断は再び会計に戻る。</p></article>
+<article><b>2024年7月24日　第3回　65分40秒、85分10秒〜</b><h3>お客様に会いに行く「ネタ」がない</h3><p>商売を見直すと、こちらから接触する理由が生まれる。訪問だけでなく、メールやMessengerで提案することも一つの活動。売上が生まれる前の、経営者が変えられる行動に目を向ける。</p></article>
+<article><b>2024年8月7日　第4回　115分、118分40秒〜</b><h3>本人がCだと思っていた仕事を、周囲はFと見た</h3><p>参加者同士の検討で、一つの作業と取引全体では意味が違うことが分かった。そこで出た「FのためのC」。一通の文面だけで顧客を決めつけない根拠になった。</p></article>
+<article><b>2026年元日の解説　64分20秒〜</b><h3>車のどこから手を入れるかは自由。プロとしては会計から勧める。</h3><p>後年は車の例で説明が整理された。どの領域からでも始められることと、事業が良くなったかを確かめるために会計を勧めることは両立する。</p></article></div>
+<div class="wide tint"><span class="stamp">参謀の解釈</span><h3>模式図をアプリに移すとき、残したいのは視点の移り方。</h3><p>見本の返信文を直し続ける前に、なぜ毎回この問い合わせが来るかを考える。必要なら商品や取引条件に戻る。四つのメニューがあるだけでは、この往復は生まれない。</p></div><a class="up" href="#start">目次へ ↑</a></section><section id="logic"><div class="cap">05　講義の行間から拾った判断</div><h2>今の取引と、これから築ける関係を分ける</h2>
+<div class="wide"><div class="line"><b>C　便利さ</b><span>こちらが便利な商品だけを売っていた可能性もある。相手の目的を聞き、別の提案への反応を見る。</span></div><div class="line"><b>P　専門性</b><span>単発の専門業務を納めたあと、相手がどこで困るかを聞く。継続して支援する意味があれば提案する。</span></div><div class="line"><b>F　顧客との関係</b><span>先回りして動く理由を考える。一つの作業がCに見えても、関係全体では「FのためのC」かもしれない。</span></div></div>
+<p style="margin:16px 0">CPFチューニングでは、行動・決算書・外注先などの関係者・商品・顧客・業務フローを洗い出す。ラベリング、仕訳、除外・選別、変更・停止を繰り返す。判断に足りない情報は保留できる。</p>
+
+<div class="wide"><div class="cap">CPFチューニング　／　六つの対象に同じ手順を繰り返す</div>
+<div class="phones"><div><b>行動・業務フロー</b>何を、どの順でしているか</div><div><b>商品・顧客</b>誰に何を提供しているか</div><div><b>関係者・決算書</b>誰に頼み、いくら残るか</div></div>
+<p><b>① 洗い出し → ② ラベリング → ③ 仕訳 → ④ 除外・選別 → ⑤ 変更・停止</b></p><p>例えば、受けている商品があるから外注が必要なのか。外注先を維持したくて仕事を受けているのか。どちらが先かで、最初の付箋が変わる。</p></div>
+<h2 style="margin-top:30px">「金のなる木」を、仕事の4つの箱に適用する</h2>
+<div class="map"><div><b>FA　売</b><p>顧客に向き合う攻め。本人だからできる提案や商談。</p></div><div><b>BA　創</b><p>舞台裏の攻め。相談から着想した新商品の企画。</p></div><div><b>FS　客</b><p>顧客を支える仕事。受講案内や問い合わせ対応。</p></div><div><b>BS　造</b><p>裏側で支える仕事。制作や確認手順の整備。</p></div></div>
+<div class="wide"><h3>最終的に経営者が残す仕事は、FAとBAの中でも自分にしかできないこと。</h3><p>各箱を2・6・2に分け、下位2割からやめる、任せる、方法を変えることを検討する。FAやBAにも任せられる仕事はある。手放した時間の再投資先まで考える。</p></div>
+<div class="grid"><article><b>400倍理論　／　仮定に基づく比較</b><span class="num">20 ÷ 0.05 ＝ 400</span><p>上位群は利益80％に手間4％、下位群は利益4％に手間80％と仮定。手間当たりの利益に大きな差が生まれる。実際の顧客に一律の倍率は付けない。</p></article>
+<article><b>時間を取り戻せたか　／　試算</b><span class="num">60分 → 45分 → 20分</span><p>月4回の確認が各20分から5分になれば60分空く。初月は依頼票づくりに15分、提案に25分を投じて残り20分。受注や利益は別に確認する。</p></article></div>
+<div class="slab"><h3>400倍はどこから来るのか</h3><small>利益と手間をそれぞれ全体100とした講義のモデル。中央の6割は表示を省略。</small>
+<div>上位群の利益<i style="--w:80%"></i>80%</div><div>上位群の手間<i style="--w:4%;--ink:#bd8126"></i>4%</div>
+<div>下位群の利益<i style="--w:4%"></i>4%</div><div>下位群の手間<i style="--w:80%;--ink:#bd8126"></i>80%</div>
+<p>上位群は80÷4で20。下位群は4÷80で0.05。その比が400倍。顧客を切る前に、売り方やサポートの仕方を変えられるかを見る。</p></div>
+<div class="wide"><div class="cap">付箋仕事術の開発と接続するところ</div><h3>何枚片づけたか。偏りは変わったか。</h3><p>4つの箱それぞれで、下位2割を毎回見直す。仮に仕事が増えず、毎回2割を手放せたら、100 → 80 → 64 → 約51。これは繰り返しの説明用で、機械的な削減目標ではない。</p><p>付箋仕事術側では、自分がどこに偏り、どこを改善するか測ることが論点になった。紙では追いにくい過去の配分と変化を見たい。V5が表示するのは、今ある見本の付箋の予定だけ。</p></div><a class="up" href="#start">目次へ ↑</a></section><section id="demo"><div class="cap">06　画面で試したこと　／　架空の例</div><h2>「印刷部数の件だけ、個別に相談できますか？」</h2>
 <div class="wide dark"><small>同じお客様の連絡を、新しい順に見る</small><div class="line"><strong>14:28　LINE公式</strong><span>印刷部数を個別に相談したい。ここで本人だけに返信する。</span></div><div class="line"><strong>14:25　Chatwork</strong><span>印刷に進めるか、制作チーム5人の場で確認が来た。</span></div><div class="line"><strong>13:48　Slack</strong><span>8人のチャンネルで、チラシの写真を選んでほしいと言われた。</span></div></div>
 <div class="flow">↓　個別の相談内容はグループに出さず、必要なときだけ「仕事を見直す」</div>
 <div class="grid"><article class="tint"><div class="cap">付箋 ①　FA・売　／　本人だけ</div><h3>前回の反応を聞いて、配り方を提案する</h3><p>「何部刷りますか」の一歩先へ。どこに配ったとき、どんな人が来てくれたか。次の集客を一緒に考える。</p></article>
 <article class="sand"><div class="cap">付箋 ②　BS・造　／　AI補助</div><h3>部数を何度も確認する手間を減らす</h3><p>部数・予算・決裁者を最初に確認できる依頼票を用意する。やめたい仕事があるときは、やめるための準備を付箋にする。</p></article></div>
-<div class="wide"><h3>本人の予定時間は計40分。うち「本人だけの売・創」は25分。</h3><div class="meter"><b>提案　25分</b><b>準備　15分</b></div><p>25 ÷ 40 ＝ 62.5％（画面は約63％）。この2枚だけの予定。本人の全労働時間に占める実績や、改善後の利益はまだ分からない。</p></div></section>
-<section id="map"><div class="cap">02　経営アプリの全体像</div><h2>同じ案件を、4つの入口から見る</h2>
-<p>一人型起業家が、AIの力を借りて、F軸の経営を徹底できるようにするアプリ。どこから考え始めても、別の領域に移り、元の判断を見直せることが設計の前提になる。</p>
-<div class="grid"><article><b>経営戦略</b><h3>どんな関係を続けたいか</h3><p>部数の確認は、都度の受け身の対応か。継続的に集客を支援するための大切な一手か。</p></article><article><b>マーケティング</b><h3>こちらから連絡する理由はあるか</h3><p>前回の成果を聞く。次の提案が相手の目的に合っていたか、返事や再購買から確かめる。</p></article><article><b>お金と会計</b><h3>手間を掛けた分、何が残ったか</h3><p>売上が同じ案件でも粗利や本人の時間は違う。原因を商品、価格、仕事の進め方まで戻って調べる。</p></article><article><b>業務効率化</b><h3>確認を何度繰り返したか</h3><p>仕組みにできる仕事と、本人が考えたい仕事を分ける。空いた時間の使い道も決める。</p></article></div>
-<div class="wide tint"><b>逆方向にもたどる</b><p>粗利が残らない → どの案件に時間がかかったか → 元の会話を見る → 確認の重複に気づく → 依頼票を変える → 翌月に手間と粗利を再確認する。ここまでが将来の接続案。</p></div></section>
-<section id="logic"><div class="cap">03　講義の行間から拾った判断</div><h2>今の取引と、これから築ける関係を分ける</h2>
-<div class="wide"><div class="line"><b>C　便利さ</b><span>こちらが便利な商品だけを売っていた可能性もある。相手の目的を聞き、別の提案への反応を見る。</span></div><div class="line"><b>P　専門性</b><span>単発の専門業務を納めたあと、相手がどこで困るかを聞く。継続して支援する意味があれば提案する。</span></div><div class="line"><b>F　顧客との関係</b><span>先回りして動く理由を考える。一つの作業がCに見えても、関係全体では「FのためのC」かもしれない。</span></div></div>
-<p style="margin:16px 0">CPFチューニングでは、行動・決算書・外注先などの関係者・商品・顧客・業務フローを洗い出す。ラベリング、仕訳、除外・選別、変更・停止を繰り返す。判断に足りない情報は保留できる。</p>
-<h2>「金のなる木」を、仕事の4つの箱に適用する</h2>
-<div class="map"><div><b>FA　売</b><p>顧客に向き合う攻め。本人だからできる提案や商談。</p></div><div><b>BA　創</b><p>舞台裏の攻め。相談から着想した新商品の企画。</p></div><div><b>FS　客</b><p>顧客を支える仕事。受講案内や問い合わせ対応。</p></div><div><b>BS　造</b><p>裏側で支える仕事。制作や確認手順の整備。</p></div></div>
-<div class="wide"><h3>最終的に経営者が残す仕事は、FAとBAの中でも自分にしかできないこと。</h3><p>各箱を2・6・2に分け、下位2割からやめる、任せる、方法を変えることを検討する。FAやBAにも任せられる仕事はある。手放した時間の再投資先まで考える。</p></div>
-<div class="grid"><article><b>400倍理論　／　仮定に基づく比較</b><span class="num">20 ÷ 0.05 ＝ 400</span><p>上位群は利益80％に手間4％、下位群は利益4％に手間80％と仮定。手間当たりの利益に大きな差が生まれる。実際の顧客に一律の倍率は付けない。</p></article>
-<article><b>時間を取り戻せたか　／　試算</b><span class="num">60分 → 45分 → 20分</span><p>月4回の確認が各20分から5分になれば60分空く。初月は依頼票づくりに15分、提案に25分を投じて残り20分。受注や利益は別に確認する。</p></article></div></section>
-<section id="path"><div class="cap">04　今日の経緯</div><h2>統合受信箱から、経営の判断へ</h2>
-<div class="wide"><div class="line"><b>対象を絞る</b><span>ビジネスで関係を続けたい人を考えた。SNSのつながり、長期受講者、直近約2年の購入者は独立した集合。重複を除いた人数は未確定。40人から400人、その先の4,000人までを見据える。</span></div>
-<div class="line"><b>既存製品を試す</b><span>Beeperとチャットマンションを実際に試した。活発な会話をすぐ探せることを重視し、チャットマンションを日常で使いながら自社版の参考にする方針。OneChatは申込停止の案内を受け候補から外した。</span></div>
-<div class="line"><b>V4まで</b><span>Claude Code案とCodex案を統合。MessengerとGmailの履歴を端末内で読む機能と、利用者が日常的に使うLINE公式・Chatwork・Slackなどの見本を分けた。新しい順、媒体横断、返信範囲の確認を優先。</span></div>
-<div class="line"><b>昔の講義を読む</b><span>2014年の400倍理論、2022年以降の模式図、2024年6〜8月の第1〜4回とアフター、CPFチューニング、FBAS、金のなる木を照合。言い直しや受講者とのやり取りから、視点が移るきっかけを拾った。</span></div>
-<div class="line"><b>V5で区切る</b><span>通常の返信はそのまま。必要な投稿だけ見直し、複数の仕事に分け、本人が担う時間を確認するところまで試作した。</span></div></div>
-<details class="wide" open><summary>行間に残った、二種類の「ぐるぐる」</summary><p>同じ狭い視野の中で考え続けると、打ち手が減っていく。経営全体をぐるっと見回すと、別のところに打ち手が見える。AIが返信文の改善を続けているときこそ、「そもそも、なぜ毎回この問い合わせが来るのか」に戻れるようにする。</p></details></section>
-<section id="status"><div class="cap">05　終了時点の記録</div><h2>V5で確かめた範囲</h2><div class="grid"><article class="tint"><h3>試作済み　／　架空データ</h3><p>22会話の見本。CPFの仮説と保留、複数の付箋、FBAS・担当・予定時間、編集と完了、元投稿への復帰。処理は模擬テストで確認。入力例は固定で、再読み込みで消える。</p></article><article class="sand"><h3>未接続・未検証</h3><p>付箋仕事術本体との同期、実データでのAI判定、会計・実働時間との連動、利益改善の検証。PCとスマートフォンでの表示検収も未完了。</p></article></div></section></main>
+<div class="wide"><h3>本人の予定時間は計40分。うち「本人だけの売・創」は25分。</h3><div class="meter"><b>提案　25分</b><b>準備　15分</b></div><p>25 ÷ 40 ＝ 62.5％（画面は約63％）。この2枚だけの予定。本人の全労働時間に占める実績や、改善後の利益はまだ分からない。</p></div>
+<div class="wide"><h3>同じことを、コンサルではどう考えるか</h3>
+<div class="line"><b>入口</b><span>「今すぐ部数を教えてほしい」。その一文だけを見れば、急ぎの返信が必要な依頼に見える。</span></div>
+<div class="line"><b>視点を変える</b><span>そもそも先方が実現したいのは部数の確定か、教室の集客か。以前の提案はどうなったか。こちらの聞き方が毎回の往復を生んでいないか。</span></div>
+<div class="line"><b>別の一手</b><span>同じ困り事が複数の教室から届いたら、FSの質問がBAの企画の種になる。何を作るか決める前に、別の顧客でも起きているかを確かめる。</span></div>
+<small>相談例は架空。Mitsさんが実際のコンサルで行うと説明した複数領域の往復を、使い方の例に置き換えた。</small></div><a class="up" href="#start">目次へ ↑</a></section><section id="status"><div class="cap">07　終了時点の記録</div><h2>V5で確かめた範囲</h2><div class="grid"><article class="tint"><h3>試作済み　／　架空データ</h3><p>22会話の見本。CPFの仮説と保留、複数の付箋、FBAS・担当・予定時間、編集と完了、元投稿への復帰。処理は模擬テストで確認。入力例は固定で、再読み込みで消える。</p></article><article class="sand"><h3>未接続・未検証</h3><p>付箋仕事術本体との同期、実データでのAI判定、会計・実働時間との連動、利益改善の検証。PCとスマートフォンでの表示検収も未完了。</p></article></div>
+<div class="wide"><h3>再開するときに混同しないこと</h3><div class="line"><b>方針</b><span>既存の連絡手段から受ける。先に使いやすい受信箱を作る。チャットマンションは実務で観察を続ける対象。</span></div>
+<div class="line"><b>設計上の仮説</b><span>一通から複数の仕事を生み、逆に複数の投稿を一つの仕事に束ねたい。付箋の正本を一つにし、案件から会計と会話を行き来できるようにする。多対多の連携はまだ設計段階。</span></div>
+<div class="line"><b>未決の数字</b><span>3集団の名寄せ後の人数、本人にしかできないFA・BAの実働比率、削減時間、粗利と再購買の変化。未計測をゼロ扱いしない。</span></div>
+<div class="line"><b>判断の基準</b><span>返信先を間違えず、返信だけの日の操作が増えず、本人の総労働時間と利益、顧客との関係を一緒に見られるか。付箋が増えただけなら改善とは言えない。</span></div></div><a class="up" href="#start">目次へ ↑</a></section>
+<section id="role"><div class="cap">08　もう一つのテーマ　／　参謀の役割</div><h2>「目的はなんだよ、目的は」</h2>
+<p>接続できないときに目の前の一件だけを迂回して済ませる。細かな作業を終えるたびに次の指示を待つ。あるいは構想を広げ続け、使えるものが残らない。今日、何度も修正を求められたのは、この進め方だった。</p>
+<div class="grid"><article><b>参謀が引き受けること</b><p>目的に立ち戻る。資料や決定台帳に当たり、課題を見つけ、比較し、実行可能な設計や発注書にする。結果を検収して経営判断につなぐ。本人にしかできない手前まで進める。</p></article><article><b>今日の分担と残った問い</b><p>初版はClaude Codeが制作、Codexが独立検収。音声参謀の意見を取り入れる構想も出た。全工程での分担や連携の完了までは、この記録では確定していない。</p></article></div>
+<div class="wide dark"><div class="cap">今日の仮説</div><h3>AIを使えば使うほど、人間らしい商売ができる。</h3><p>顧客や仕事の洗い出し、過去の会話探し、時間の記録。経営改善の準備そのものが忙しさを増やす。この負担を軽くして、経営者が相手のことを考え、話し、新しい価値を創る時間を取り戻す。ここが次に検証する価値になる。</p></div>
+<div class="wide"><small>記録の範囲　2026年12月20日の対話、初稿・比較案、ハイブリッド版の発注書と検収記録、各版の試作、講義の書き起こし、付箋仕事術の開発記録を基に再構成。講義の時刻は目安。顧客情報、画面の原本、限定公開教材へのリンクを含めていない。</small></div><a class="up" href="#start">目次へ ↑</a></section>
+</main>
 <footer><span>Biz Dashboard　／　経営アプリ設計記録　・　2026年12月20日</span><a href="https://reports.7years.life/biz/">一覧に戻る ↑</a></footer></body></html>
