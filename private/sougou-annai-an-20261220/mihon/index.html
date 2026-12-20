@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Innovation — 総合案内</title>
+<style>
+:root {
+  --navy:#11159f; --navy-deep:#0a0d6b; --gold:#c9a84c; --gold-light:#e0c473;
+  --paper:#faf8f3; --ivory:#f3ead8; --ink:#1a1a2e; --muted:#6c6c7e;
+  --border:rgba(201,168,76,0.25);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden}
+body{font-family:'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif;background:var(--paper);color:var(--ink);line-height:1.8}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+
+.nav{position:sticky;top:0;background:rgba(255,255,255,0.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);z-index:100}
+.nav-inner{max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nav-brand{font-family:'Cormorant Garamond','Times New Roman',serif;font-style:italic;font-weight:700;font-size:22px;color:var(--gold);letter-spacing:0.18em;text-transform:uppercase;white-space:nowrap;flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.nav-brand .gold{color:var(--gold-light)}
+.nav-cta{display:flex;gap:10px;align-items:center;flex-shrink:0}
+.btn-login,.btn-signup{padding:10px 22px;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;font-size:13px;letter-spacing:0.1em;font-weight:700;cursor:pointer;transition:background 0.2s;white-space:nowrap}
+.btn-login{background:#fff;color:var(--navy-deep);border:1px solid var(--navy-deep)}
+.btn-login:hover{background:var(--navy-deep);color:#fff}
+.btn-signup{background:var(--gold);color:var(--navy-deep);border:1px solid var(--gold)}
+.btn-signup:hover{background:var(--gold-light);border-color:var(--gold-light)}
+
+.target-call{background:var(--navy-deep);color:var(--gold);text-align:center;padding:10px 24px;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;font-weight:700;font-size:clamp(13px,2.4vw,15px);letter-spacing:0.08em;line-height:1.5}
+
+.hero{background:var(--ivory);color:var(--navy-deep);padding:10px 24px;text-align:center;border-bottom:1px solid var(--border)}
+.hero-inner{max-width:760px;margin:0 auto}
+.hero-title{font-family:'Hiragino Mincho ProN','Yu Mincho',serif;font-weight:600;font-style:italic;font-size:clamp(1.76rem,4.5vw,3rem);line-height:1.4;margin-bottom:10px;letter-spacing:0.04em;color:var(--navy-deep)}
+.hero-rule{width:56px;height:1px;background:linear-gradient(to right,var(--gold),transparent);margin:0 auto 10px}
+.hero-sub{font-size:15px;line-height:1.95;max-width:560px;margin:0 auto;color:var(--ink)}
+
+section.cat{max-width:1100px;margin:0 auto;padding:10px 24px}
+.cat-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px;border-bottom:1px solid var(--border);padding-bottom:10px;flex-wrap:wrap}
+.cat-num{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold);font-size:14px;letter-spacing:0.3em;text-transform:uppercase;white-space:nowrap}
+.cat-title{font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;font-size:clamp(17px,3.5vw,20px);font-weight:700;color:var(--navy-deep);letter-spacing:0.05em;line-height:1.5}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.cards.two-col{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));max-width:1100px}
+@media (min-width:720px){.cards.two-col{grid-template-columns:1fr 1fr}}
+
+.card{background:#fff;border:1px solid var(--border);border-left:4px solid var(--gold);padding:5px 24px;display:flex;flex-direction:column;transition:border-color 0.2s,box-shadow 0.2s}
+.card:hover{border-color:var(--gold);box-shadow:0 8px 24px rgba(17,21,159,0.06)}
+.card-tag{display:inline-block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:11px;letter-spacing:0.2em;color:var(--gold);margin-bottom:10px;text-transform:uppercase}
+.card-title{font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;font-size:clamp(15px,3.3vw,17px);font-weight:700;color:var(--navy-deep);margin-bottom:10px;letter-spacing:0.03em;line-height:1.55;word-break:keep-all;overflow-wrap:break-word}
+.card-body{font-size:clamp(13px,3vw,14px);color:var(--ink);line-height:1.85;margin-bottom:10px;flex:1}
+.card-link{display:inline-block;padding:5px 0;border-top:1px solid var(--border);font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;font-size:13px;font-weight:700;color:var(--navy-deep);letter-spacing:0.05em}
+.card-link::after{content:" →";color:var(--gold)}
+.card.dark{background:var(--navy-deep);color:#fff;border-color:var(--navy-deep);border-left-color:var(--gold)}
+.card.dark .card-title{color:#fff}
+.card.dark .card-body{color:rgba(255,255,255,0.8)}
+.card.dark .card-link{color:var(--gold);border-top-color:rgba(255,255,255,0.15)}
+.card.dark .card-link::after{color:var(--gold-light)}
+
+.card-stack{display:flex;flex-direction:column;gap:10px}
+.card-stack .card{flex:1}
+.sub-action{display:block;text-align:center;padding:10px 14px;background:#fff;border:1px solid var(--border);font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;font-size:12px;color:var(--navy-deep);font-weight:700;letter-spacing:0.05em}
+.sub-action::after{content:" →";color:var(--gold);margin-left:4px}
+.sub-action:hover{border-color:var(--gold);color:var(--navy-deep)}
+
+/* AI-MITS ダークセクション囲み型 */
+.ai-mits-section{background:var(--navy-deep);border-radius:16px;padding:36px 32px;display:flex;flex-direction:column;gap:0}
+.ai-mits-header{text-align:center;margin-bottom:24px}
+.ai-mits-tag{display:inline-block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:11px;letter-spacing:0.25em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+.ai-mits-title{font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;font-size:clamp(17px,3.5vw,22px);font-weight:700;color:#fff;letter-spacing:0.04em;line-height:1.5;margin-bottom:8px}
+.ai-mits-sub{font-size:13px;color:rgba(255,255,255,0.6);line-height:1.8;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif}
+.ai-mits-try{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.18);border-radius:12px;padding:26px 24px}
+.try-lead{font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;font-size:14px;line-height:1.9;color:#fff;margin-bottom:16px}
+.try-spec{list-style:none;margin:0 0 22px;padding:0}
+.try-spec li{font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;font-size:13px;line-height:1.9;color:rgba(255,255,255,0.72);padding-left:1.1em;position:relative}
+.try-spec li::before{content:"・";position:absolute;left:0}
+.try-btns{display:flex;gap:10px;flex-wrap:wrap}
+.try-btns>a{flex:1 1 210px}
+.try-btn{display:block;text-align:center;background:var(--gold);color:var(--navy-deep);font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;font-size:16px;font-weight:700;letter-spacing:0.06em;padding:16px 20px;border-radius:8px;transition:opacity 0.2s}
+.try-btn::after{content:" →";margin-left:4px}
+.try-btn:hover{opacity:0.85}
+.try-btn2{display:block;text-align:center;background:transparent;color:var(--gold);border:1px solid var(--gold);font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;font-size:15px;font-weight:700;letter-spacing:0.06em;padding:15px 20px;border-radius:8px;transition:background 0.2s,color 0.2s}
+.try-btn2 small{display:block;font-size:11.5px;font-weight:400;letter-spacing:0.04em;opacity:0.75;margin-top:3px}
+.try-btn2::after{content:""}
+.try-btn2:hover{background:var(--gold);color:var(--navy-deep)}
+.ai-mits-note{margin-top:12px;font-size:11px;color:rgba(255,255,255,0.35);text-align:center;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;letter-spacing:0.05em}
+
+footer{margin-top:10px;padding:10px 24px;background:var(--navy-deep);color:rgba(255,255,255,0.45);text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12px;letter-spacing:0.14em;border-top:1px solid var(--border)}
+
+@media (max-width:640px){
+  .nav-inner,.target-call,.hero,section.cat,footer{padding-left:16px;padding-right:16px}
+  .nav-inner{padding-top:10px;padding-bottom:10px;gap:8px}
+  .nav-brand{font-size:15px;letter-spacing:0.08em}
+  .nav-cta{gap:6px}
+  .btn-login,.btn-signup{padding:8px 12px;font-size:11px;letter-spacing:0.04em}
+  .target-call{font-size:13px;letter-spacing:0.05em}
+  .hero,.hero *{text-align:center}
+  .hero-sub{font-size:14px}
+  .cards,.cards.two-col{grid-template-columns:1fr}
+  .card{padding:5px 16px}
+  .cat-head{gap:10px}
+  .ai-mits-section{padding:24px 16px;border-radius:12px}
+}
+
+@media (max-width:420px){
+  .nav-inner{justify-content:center}
+  .nav-brand{display:none}
+  .nav-cta{width:100%;justify-content:space-between;gap:8px}
+  .btn-login,.btn-signup{flex:1;text-align:center;padding:10px 8px;font-size:12px}
+}
+.try-btn2[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">THE <span class="gold">INNOVATION</span></div>
+    <div class="nav-cta">
+      <a href="https://change.7years.life/members/mxjeSnXmJDbO/login" target="_blank" class="btn-login">ログイン</a>
+      <a href="https://change.7years.life/page/jmsVxBi9ZL3g" class="btn-signup">サインアップ</a>
+    </div>
+  </div>
+</nav>
+
+<div class="target-call">AIで改善はするな、改革せよ</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1 class="hero-title">The Innovation<br>総合案内</h1>
+    <div class="hero-rule"></div>
+    <p class="hero-sub">1人型起業家のための経営イノベーション。<br>探したい場所が、ここにすべてあります。</p>
+  </div>
+</header>
+
+<section class="cat">
+  <div class="cat-head">
+    <span class="cat-num">I ・ APP</span>
+    <h2 class="cat-title">経営アプリを使う</h2>
+  </div>
+  <div class="ai-mits-section">
+    <div class="ai-mits-header">
+      <div class="ai-mits-tag">APP ／ AI-Mits</div>
+      <h3 class="ai-mits-title">経営アプリ　すごいダッシュボード</h3>
+      <p class="ai-mits-sub">会社の数字を見ながら、AI-Mits に経営の相談ができます。</p>
+    </div>
+    <div class="ai-mits-try">
+      <p class="try-lead">ぼやかしたまま考えても、ずっとぼやけたままです。</p>
+      <ul class="try-spec">
+        <li>web体験版は、登録もメアドも要りません</li>
+        <li>見本の会社の数字で、画面と相談を試せます</li>
+        <li>西田メソッドで答えます</li>
+      </ul>
+      <div class="try-btns">
+        <a href="https://app.7years.life/" target="_blank" class="try-btn">web体験版を使ってみる（登録不要）</a>
+        <a href="https://change.7years.life/p/DOAKHJEUoBR4" target="_blank" class="try-btn2" id="otameshi" hidden>30日お試しを見る →<small>Mac / Windows</small></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cat">
+  <div class="cat-head">
+    <span class="cat-num">II ・ LEARN</span>
+    <h2 class="cat-title">学ぶ</h2>
+  </div>
+  <div class="cards two-col">
+    <a href="https://change.7years.life/members/mxjeSnXmJDbO/home" target="_blank" class="card">
+      <span class="card-tag">THE LIBRARY</span>
+      <h3 class="card-title">The Library（会員サイト）</h3>
+      <p class="card-body">経営アプリの講座、1つずつ買う講座、経営メソッド 入門が、1つのログインで見られます。コンサルティングの方も、こちらからお入りください。</p>
+      <span class="card-link">The Library を開く</span>
+    </a>
+    <a href="https://change.7years.life/page/jmsVxBi9ZL3g" target="_blank" class="card">
+      <span class="card-tag">無料 ／ メルマガ</span>
+      <h3 class="card-title">経営メソッド 入門（30本）</h3>
+      <p class="card-body">メルマガに登録すると、入門の30本をずっと見られます。西田光弘から、コラムと最新情報も届きます。</p>
+      <span class="card-link">無料で登録する</span>
+    </a>
+  </div>
+</section>
+
+<section class="cat">
+  <div class="cat-head">
+    <span class="cat-num">III ・ CONTACT</span>
+    <h2 class="cat-title">西田光弘とつながる</h2>
+  </div>
+  <div class="cards">
+    <a href="https://line.me/R/ti/p/@992kwmhs" target="_blank" class="card">
+      <span class="card-tag">LINE</span>
+      <h3 class="card-title">LINE友だち追加</h3>
+      <p class="card-body">スマホで気軽に受け取りたい方向け。ワンタップで登録。</p>
+      <span class="card-link">LINEで受け取る</span>
+    </a>
+    <a href="mailto:dai@dmikz.com" target="_blank" class="card">
+      <span class="card-tag">お問い合わせ</span>
+      <h3 class="card-title">お問い合わせ</h3>
+      <p class="card-body">メディア出演依頼・個別相談・その他のお問い合わせ。</p>
+      <span class="card-link">メールで問い合わせる</span>
+    </a>
+    <div class="card">
+      <span class="card-tag">主宰</span>
+      <h3 class="card-title">西田光弘 — Mitsuhiro Nishida</h3>
+      <p class="card-body">4事業部（経営戦略・マーケティング・生産性向上・お金/会計）に通底する経営メソッドを構築。AI時代に入り、自らの経営もAIで全面再構築中。</p>
+    </div>
+  </div>
+</section>
+
+<footer>© The Innovation ・ Mitsuhiro Nishida ・ 7years.life</footer>
+
+
+<script>
+// 正式公開（2026-12-24 0:00 日本時間）から「30日お試しを見る」を出す。見本で見るときは ?koukai=1
+if (Date.now() >= Date.parse('2026-12-24T00:00:00+09:00') || location.search.indexOf('koukai=1') >= 0) document.getElementById('otameshi').hidden = false;
+</script>
+</body>
+</html>
