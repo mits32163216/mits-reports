@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>UTAGE にあって、我が社がまだ使っていない機能（2026-12-24）</title>
+<style>
+:root{--navy:#11284b;--ivory:#faf7f0;--gold:#b9933f;--line:#e4ded1;--ink:#23292f;--sub:#6b7280;--red:#b4432f;--green:#2f7d4f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.75;-webkit-text-size-adjust:100%}
+header{background:var(--navy);color:#fff;padding:28px 20px}
+header h1{margin:0;font-size:21px;letter-spacing:.04em}
+header p{margin:8px 0 0;font-size:13px;color:#c9d3e4}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 80px}
+h2{font-size:16px;margin:38px 0 12px;padding-bottom:7px;border-bottom:2px solid var(--navy);letter-spacing:.04em}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+.box.key{border-left:5px solid var(--gold)}
+.box p{margin:6px 0}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left}
+th{background:#f1ece0;font-weight:600;white-space:nowrap}
+td.n{text-align:center;font-weight:700;color:var(--gold);font-size:16px;white-space:nowrap}
+.fact{color:var(--sub);font-size:12.5px}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--sub);margin-right:4px;white-space:nowrap}
+.yk{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:12px;padding:2px 8px;border-radius:4px;margin-right:6px}
+a{color:var(--navy)}
+ul{margin:6px 0;padding-left:20px}
+.small{font-size:12px;color:var(--sub)}
+</style></head>
+<body>
+<header>
+<h1>UTAGE にあって、我が社がまだ使っていない機能</h1>
+<p>2026-12-24 ／ 勉強会アーカイブ 107本の目次 2,330件を公式ヘルプ 367ページの機能名に当て、我が社の UTAGE の実機（MCP で読むだけ）と突き合わせた。UTAGE の設定は1つも変えていない。</p>
+</header>
+<div class="wrap">
+
+<h2>先に結論</h2>
+<div class="box key">
+<p><b>1. 我が社は UTAGE を「ファネル・メールの一斉配信とステップ配信・イベント・会員サイト・継続課金」の基本の形で使っている。</b>ファネル 45本／配信 962本／イベント 27件／会員サイト 5つ／商品詳細 69件を全部読んで確かめた。</p>
+<p><b>2. 使っていない機能のうち、いちばん効くのは「行動で届け分ける」仕組み。</b>配信 962本を1本ずつ読んで、配信条件が付いているのは1本だけ、リンクを押したときのアクションは0本だった。ラベルは33個あって、竹ファネルのラベル（すごいダッシュボード_LINE登録済み など4つ）も 12-17〜12-19 に作ってある。ラベルは作ってあるのに、そのラベルで届ける人を分ける設定が無い。勉強会は 2026-12-14 にこの話だけで1回を使っている。</p>
+<p><b>3. 調べた中に、すでに決まっている・進んでいるものが3つあったので、候補から外した。</b>課金失敗のメール（11-21 に「UTAGE からは送らない」と決定）、登録経路（今日 14:00 に別の持ち場へ渡った）、件名の A/B テスト（今日 #592 で進めている）。</p>
+</div>
+
+<h2>使っていない機能 ── 価値の大きい順</h2>
+<p class="small">機能名は公式ヘルプの見出しのまま。「確かめた事実」は MCP の道具で全件を読んだ結果。「勉強会」は 107本のうち、その機能に当たる見出しの数と回の数。</p>
+<table>
+<tr><th>順</th><th>機能（UTAGE の言葉）</th><th>我が社で確かめた事実</th><th>効く所</th><th>入れるとどうなるか／入れないと損していること</th><th>順番の根拠</th></tr>
+
+<tr><td class="n">1</td>
+<td><b>配信条件の設定</b>（ラベルで届く人を絞る）＋<b>リンククリック時のアクション実行</b><br><span class="small"><a href="https://help.utage-system.com/archives/9656">ヘルプ 9656</a>・<a href="https://help.utage-system.com/archives/8745">8745</a></span><br><span class="tag">勉強会 配信条件 18見出し／12回・リンククリック 4見出し／4回</span></td>
+<td class="fact">配信 962本（60シナリオ）を message_get で1本ずつ読んだ：配信条件あり 1本（中継のメール）・リンクを押したときのアクション 0本。ラベル 33個。今の竹ファネルは届け分けをシナリオを分けて作っている（申し込みの途中の方／もう一度はじめた方／まとめ売り）</td>
+<td>竹ファネル Kj4d9NLXT8pn のお試し30日のメール／AI-Mits の登録のあと</td>
+<td>入れると：メールの中のリンクを押した人にラベルが付き、押した人には次の案内、押していない人には別の案内が届く。LINE 登録済みの人に「LINE に登録してください」を出さない、が1つのシナリオの中でできる。<br>入れないと：押した人も押していない人も同じメールを受け取る。興味が高い人への次の提案が、全員と同じ日程まで来ない</td>
+<td>今ある配信に足すだけで効き、お客様の数に比例して効く。ラベルは作ってあるので足りないのは届け分けの設定だけ</td></tr>
+
+<tr><td class="n">2</td>
+<td><b>オーダーバンプ（追加注文）</b><br><span class="small"><a href="https://help.utage-system.com/archives/6114">ヘルプ 6114</a></span><br><span class="tag">勉強会 6見出し／3回</span></td>
+<td class="fact">商品詳細 69件のうちオーダーバンプは2件（1人フェスの13アーカイブ・AI社員育て方の個別アドヴァイス）。すごいダッシュボードの商品には0件</td>
+<td>竹ファネルの申し込みのページ（決済）</td>
+<td>入れると：申し込みの欄に「一緒に申し込む」の1行が出て、申し込みの1回で単価が上がる（例：すでにある「Zoomで設定・機能改善のお手伝い」の枠）。<br>入れないと：申し込みの場で足せる売上を、あとからの案内で取りに行くことになる</td>
+<td>申し込みの瞬間に効く。何を付けるか・値段は商品の決め事なので、Mits様のお言葉が要る</td></tr>
+
+<tr><td class="n">3</td>
+<td><b>自動ウェビナー設定</b>／新しい「Zoom自動ウェビナー（β版・有償オプション）」<br><span class="small"><a href="https://help.utage-system.com/archives/20159">ヘルプ 20159</a></span><br><span class="tag">勉強会 51見出し／13回（最多）</span></td>
+<td class="fact">自動ウェビナーの申込欄（webinar-form）が入っているのは 303〈教養〉（ファネル名に「10/12 修正して非公開」）と旧教養の2ファネルだけ。今のイベント 27件はセミナー 19・個別相談 8 で、全部、日程を決めて開く形</td>
+<td>イベント（AIと経営勉強会など）／AI-Mits の登録の入口</td>
+<td>入れると：録画した講座を、決めた時刻に毎日・毎時に流せる。Mits様が出ない日も入口が開く。<br>入れないと：イベントの回数が Mits様の時間で決まる</td>
+<td>勉強会で一番手厚い。ただし録画・台本を作る手間があり、2より重い</td></tr>
+
+<tr><td class="n">4</td>
+<td><b>コースの公開設定</b>（入会から何日後に公開する、の段階公開）<br><span class="small"><a href="https://help.utage-system.com/archives/1889">ヘルプ 1889</a></span></td>
+<td class="fact">5つの会員サイトの 57コースを member_course_get で読んだ：公開の仕方は 57コースとも「すぐに公開」。対象者の設定（has_target_persons）は2コースで使っている</td>
+<td>The Library／レイヤー1（月額の会員）</td>
+<td>入れると：入会後、週ごとに新しいレッスンが開き、続けて見る理由ができる。<br>入れないと：入った日に全部見えるので、見終わった人がやめる理由になりうる</td>
+<td>月額の続く率に効くが、どの順で開くかはコースの形の決め事</td></tr>
+
+<tr><td class="n">5</td>
+<td><b>LINE自動応答の設定</b>・<b>LINEリッチメニュー表示の自動切替</b><br><span class="small"><a href="https://help.utage-system.com/archives/2072">ヘルプ 2072</a>・<a href="https://help.utage-system.com/archives/9457">9457</a></span></td>
+<td class="fact">LINE の友だち 60人。自動応答 0件。リッチメニュー 2つ・リッチメニューのグループ（切り替えの単位）0件。LINE テンプレート 8件</td>
+<td>竹ファネルの LINE（12-17 に LINE 登録済みのラベルを作った流れ）</td>
+<td>入れると：決まった言葉に自動で返事が出る。お試し中・月額中でメニューが替わる。<br>入れないと：LINE で聞かれたことに手で返すことになる</td>
+<td>友だちが 60人なので今の効きは小さい。LINE を配信中にしてから効く</td></tr>
+
+<tr><td class="n">6</td>
+<td><b>販売数の上限</b>（商品詳細の「販売数の制限」）</td>
+<td class="fact">商品詳細 69件とも上限なし。販売期間は 13件で使っている</td>
+<td>決済（まとめ売りなど）</td>
+<td>入れると：「先着○名」を UTAGE が数えて自動で締める。<br>入れないと：締めを手で見張ることになる</td>
+<td>使う場面が限られる。売り方の決め事</td></tr>
+
+<tr><td class="n">7</td>
+<td><b>ページスワイプ機能（スワイプLP）</b><br><span class="small"><a href="https://help.utage-system.com/archives/21246">ヘルプ 21246</a></span><br><span class="tag">勉強会 15見出し／4回</span></td>
+<td class="fact">ページ 127件とも swipe_type が none</td>
+<td>広告から来る人の入口</td>
+<td>スマホで横に送って読む形のページが作れる。今は広告を回していないので効く場面が少ない</td>
+<td>広告を回すときに見直す</td></tr>
+
+<tr><td class="n">8</td>
+<td><b>SMS送信</b>／<b>レッスンのブックマーク</b></td>
+<td class="fact">SMS の配信 0本（962本中）。ブックマーク 5サイトとも off</td>
+<td>—</td>
+<td>今の流れに足しても売上に届く道が見えない</td>
+<td>低い</td></tr>
+</table>
+
+<h2>前は使っていたが、今の流れ（竹ファネル・AI-Mits）では使っていないもの</h2>
+<table>
+<tr><th>機能</th><th>確かめた事実</th></tr>
+<tr><td>動画の視聴でラベルを付ける</td><td class="fact">アクション「動画閲覧」（ラベル 視聴まず2分・動画閲覧15分）が残っている（付けるラベルは 2025-09〜10 に作られている）。今の竹ファネルには無い</td></tr>
+<tr><td>ポップアップ・カウントダウン</td><td class="fact">ポップアップは 26ページ、カウントダウンは 12ページで使っている。どちらも旧ファネルが中心</td></tr>
+<tr><td>Googleスプレッドシート連携</td><td class="fact">アクション「ウェビナー参加日取得」1件</td></tr>
+</table>
+
+<h2>調べたが、候補から外したもの</h2>
+<table>
+<tr><th>機能</th><th>外した理由（出どころ）</th></tr>
+<tr><td>継続課金失敗時のカード情報変更リンクの自動案内</td><td>継続課金・分割の商品詳細 32件とも「課金失敗メール 送らない」。2026-11-21 17:22 の決定台帳で、本番の3つの商品をこの設定にしたと書かれ、失敗のときのメールは中継から出す形が 12-17 18:20 に作られている</td></tr>
+<tr><td>登録経路機能（ファネル・メール・LINE）</td><td>竹ファネルの登録経路は0本（確かめた）。2026-12-24 14:00 の決定台帳で、登録経路の測定は メール配信・計測・自動化 の持ち場に渡っている</td></tr>
+<tr><td>メール配信のA/Bテスト</td><td>一斉配信で 20本使っている。件名の A/B の回し方は 2026-12-24 13:38 に決まった（#592）</td></tr>
+<tr><td>クーポン機能</td><td>UTAGE のクーポンは Stripe では使えない（<a href="https://help.utage-system.com/archives/26138">ヘルプ 26138</a>「利用不可・Stripe」）。我が社の決済は商品詳細 69件中 66件が Stripe</td></tr>
+<tr><td>チャット通知（Chatwork・Slack・Discord）</td><td>商品詳細 69件とも none。Mits様は通知が嫌い（memory feedback_tsuuchi_wa_kirai_hitsuyou_saishou）なので候補にしない</td></tr>
+</table>
+
+<h2>画面でしか見えず、確かめられなかったもの</h2>
+<div class="box">
+<p>次の機能は MCP の道具に項目が無い。Chrome の UTAGE の管理画面（change.7years.life）が、AI が使う窓ではログイン画面になっていたため、今回は確かめていない。「使っていない」とは書かない。</p>
+<ul>
+<li>アカウントBAN時切替設定（β版・LINE）── 勉強会 26見出し／10回</li>
+<li>事業者設定（領収書・請求書発行機能）</li>
+<li>二段階認証・オペレーター管理</li>
+<li>シナリオ内アンケート機能・ファネルマップ（β版）</li>
+<li>指定メールアドレス等の登録禁止（ブラックリスト）・外部SMTP配信サーバー</li>
+</ul>
+<p class="small">パートナー機能は使っている（memory reference_utage_partner_link_format：2026-09-08 実機・パートナーグループ3つ）。</p>
+</div>
+
+<h2>確かめた範囲と道具</h2>
+<ul class="small">
+<li>勉強会の目次：107本・2,330見出し（進行の見出し 450を除いて当てた）。当て先は公式ヘルプ 367ページ</li>
+<li>ファネル：funnel_list 45本・ページ 127件（funnel_page_get で要素とページ設定）・アクション 7件・登録経路</li>
+<li>配信：シナリオ 60・配信 962本（message_get で全部）・ラベル 33・読者項目・LINE（友だち・リッチメニュー・テンプレート・自動応答・送信者）</li>
+<li>決済：商品 38・商品詳細 69件（payment_product_detail_get で全項目）・月ごとの売上</li>
+<li>会員サイト 5・コース 57・イベント 27（event_get・event_schedule_list）</li>
+<li>読むだけの道具だけを使った。書き込みの道具は呼んでいない</li>
+</ul>
+
+<h2>お言葉をいただきたいこと</h2>
+<div class="box key">
+<p><span class="yk">【要確認】#597</span><b>どれを取り入れるか</b>。私の判断は「1（配信条件＋リンククリック時のアクション）から入れる」。今ある竹ファネルの配信に足すだけで効き、ラベルはもう作ってあるため。2〜6 は商品・コースの形の決め事なので、Mits様のお言葉が出てから案を作る。</p>
+<p>言っていただく言葉：「#597 1から」／「#597 2から」／「#597 見送り」</p>
+</div>
+<div class="box">
+<p><span class="yk">【要確認】#598</span><b>確かめられなかった画面のため、UTAGE の管理画面へのログイン</b>。AI が使う Chrome の窓で、次の住所がログイン画面になっている。ログインしていただければ、上の「画面でしか見えないもの」を確かめてこの表に足す。</p>
+<p>https://change.7years.life/login</p>
+<p>言っていただく言葉：「#598 ログインした」／「#598 見なくてよい」</p>
+</div>
+
+</div>
+</body></html>
