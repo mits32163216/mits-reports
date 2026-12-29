@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>AGIビフォアアフター スライドのたたき台</title><style>/* 資料ページの文字と色の正本（2026-12-29 Mits様「こうした資料ページを作る時のトンマナについて　フォントCSS、カラーの指定は今のトンマナを使って」）
+   直すのはこのファイルだけ。各ページへ写した物を個別に直さない */
+
+/* 1. 色 */
+:root{
+--sumi:#1d2733;   /* 文字 */
+--usui:#5b6876;   /* 添え書き */
+--ato:#1f5fa8;    /* 青。リンク、ボタン、一番言いたい一文の線。強調の色はこれ1つ */
+--ji:#fff;        /* 地。いつも白 */
+--awai:#f6f8fa;   /* 表の見出し、囲み */
+--sen:#dde3ea;    /* 区切り線 */
+--waku:#b9c6d6;   /* ボタンとカードの枠 */
+--kiso1:#eb6834;--kiso2:#1baf7a;--kiso3:#2a78d6 /* 図で3つを比べる時だけ。橙の丸、緑の四角、青のひし形 */
+}
+
+/* 2. 文字 */
+*{box-sizing:border-box}
+body{margin:0;background:var(--ji);color:var(--sumi);font:17px/1.85 "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;overflow-wrap:anywhere}
+main{max-width:780px;margin:0 auto;padding:20px 20px 80px}
+h1{font-size:28px;line-height:1.45;margin:8px 0 10px}
+h2{font-size:21px;line-height:1.5;margin:46px 0 12px}
+h2:first-of-type{margin-top:28px}
+h2[id]{scroll-margin-top:110px}
+h3{font-size:17px;line-height:1.6;margin:32px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:1.35em}
+li{margin:0 0 7px}
+a{color:var(--ato)}
+.usui{color:var(--usui);font-size:15px}
+a.url{word-break:break-all;font-size:14.5px}
+/* 一番言いたい一文。題のすぐ下に1つ */
+.shin{font-size:21px;line-height:1.75;font-weight:700;margin:22px 0;padding:4px 0 4px 18px;border-left:5px solid var(--ato)}
+/* 出どころの色の字：Mits様／事実／本／推論 */
+.s{font-size:13px;font-weight:700;white-space:nowrap;margin-left:5px}
+.s1{color:#9a3412}.s2{color:#166534}.s3{color:#1f5fa8}.s4{color:#6b7280}
+a.s{text-decoration:underline}
+
+/* 3. 囲みと表 */
+.an{background:var(--awai);padding:16px 18px;margin:16px 0 20px}
+.an p:last-child,.an ul:last-child,.an ol:last-child{margin-bottom:0}
+.hyou{overflow-x:auto;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--sen)}
+th{background:var(--awai)}
+td:first-child{min-width:6em}
+.hyou td b{white-space:nowrap}
+.hyou.tt td b{white-space:normal}
+
+/* 4. 上のボタンと、ページの切り替え */
+header{position:sticky;top:0;z-index:5;background:var(--ji);border-bottom:1px solid var(--sen)}
+header .n1,header .n2{display:flex;max-width:780px;margin:0 auto;padding:0 12px}
+header a{text-decoration:none;color:var(--usui);text-align:center;white-space:nowrap}
+header .n1 a{flex:1;font-size:15.5px;font-weight:700;padding:11px 2px 9px;border-bottom:3px solid transparent}
+header .n1 a.on{color:var(--ato);border-color:var(--ato)}
+header .n2{gap:6px;padding-top:7px;padding-bottom:8px}
+header .n2 a{flex:1;font-size:14.5px;padding:6px 2px;border-radius:6px;background:var(--awai)}
+header .n2 a.on{background:var(--ato);color:#fff;font-weight:700}
+.js .pg,.js .n2,.js .kp{display:none}
+.js .pg.on,.js .kp.on{display:block}
+.js .n2.on{display:flex}
+.pg{scroll-margin-top:100px}
+
+/* 5. ボタン */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cards a{display:block;border:1px solid var(--waku);border-radius:8px;padding:14px 16px;text-decoration:none;color:var(--sumi);background:var(--ji)}
+.cards a b{display:block;font-size:17.5px;color:var(--ato);margin-bottom:3px}
+.cards a span{font-size:15px;line-height:1.65;display:block}
+.cards .tsuyo{grid-column:1/-1;background:var(--ato);border-color:var(--ato);color:#fff}
+.cards .tsuyo b{color:#fff}
+.cards a:last-child:nth-child(odd){grid-column:1/-1}
+.ko{display:flex;gap:6px;margin:18px 0 6px}
+.ko a{flex:1;text-align:center;text-decoration:none;font-size:15px;font-weight:700;padding:10px 2px;border:1px solid var(--waku);border-radius:8px;white-space:nowrap}
+.ko a.on{background:var(--ato);border-color:var(--ato);color:#fff}
+.btn{display:inline-block;text-decoration:none;font-size:15px;font-weight:700;padding:7px 14px;border:1px solid var(--ato);border-radius:8px;margin:0 8px 6px 0}
+.tsugi{display:flex;justify-content:space-between;gap:12px;margin-top:56px;border-top:1px solid var(--sen);padding-top:18px}
+.tsugi a{text-decoration:none;font-weight:700;padding:10px 16px;border:1px solid var(--waku);border-radius:8px}
+.cards a:hover,.btn:hover,.tsugi a:hover,.ko a:hover{box-shadow:0 0 0 2px var(--ato)}
+a:focus-visible,summary:focus-visible{outline:3px solid #f0a020;outline-offset:2px}
+
+/* 6. 折りたたみ、手順、時刻つきの一覧 */
+summary{cursor:pointer;color:var(--ato);font-weight:700}
+.ku{margin:36px 0;border-top:1px solid var(--sen);border-bottom:1px solid var(--sen);padding:14px 0}
+.kk{margin:6px 0 4px}
+.kk summary{font-size:15px}
+.nagare{padding-left:1.5em}
+.nagare li{margin:0 0 16px;padding-left:4px}
+.nagare li>b{font-size:18px}
+.nagare p{margin:2px 0 6px}
+.dou{border-top:1px solid #d9dee5;padding:8px 0}
+.dou p{margin:4px 0}
+.dou ul{margin:4px 0 6px}
+.hi{border-left:5px solid var(--ato);padding:4px 0 4px 12px;font-weight:700;margin:12px 0}
+.dou .hi{margin:4px 0}
+.g{display:grid;grid-template-columns:5.4em 1fr;gap:4px 10px;margin:0 0 9px;font-size:16px}
+.g a{font-size:14px;white-space:nowrap}
+
+/* 7. 図：期間の横棒（.tl）と、3つを比べる年表（.nen） */
+.tl{margin:14px 0 18px}
+.tl p{margin:9px 0 3px;font-size:15px;line-height:1.5;font-weight:700}
+.tl small{font-weight:400;color:#5b6775;font-size:13.5px;margin-left:8px}
+.me{position:relative;height:20px;font-size:13px;color:#5b6775}
+.me span{position:absolute}
+.bo{position:relative;height:14px;background:#edf0f4}
+.bo i,.bo b{position:absolute;top:0;height:14px}
+.bo i{background:#9dbde0}
+.bo b{background:var(--ato)}
+.nen{margin:14px 0 8px}
+.nen .rei{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;margin:0 0 8px}
+.nen .rei span{display:flex;align-items:center;gap:7px}
+.ten{display:inline-block;width:13px;height:13px;flex:none}
+.t1{background:var(--kiso1);border-radius:50%}
+.t2{background:var(--kiso2)}
+.t3{background:var(--kiso3);transform:rotate(45deg) scale(.88)}
+.nen .me2,.nen .ue{position:relative;margin:0 16px 0 12px}
+.nen .me2{height:22px;font-size:12.5px;color:#5b6775}
+.nen .me2 span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.nen .gy{border-top:1px solid #e6eaef;padding:7px 0 3px}
+.nen .gy p{margin:0;font-size:15px;line-height:1.5;font-weight:700}
+.nen .ue{height:38px}
+.nen .ue i{position:absolute;top:0;bottom:0;width:1px;background:#e6eaef}
+.nen .ue u{position:absolute;top:12px;height:2px;background:#c3cad3}
+.nen .ue .ten{position:absolute;top:7px;margin-left:-6.5px;box-shadow:0 0 0 2px #fff}
+.nen .ue small{position:absolute;top:21px;transform:translateX(-50%);font-size:12.5px;line-height:1.3;color:var(--sumi)}
+.nen .omo{background:var(--awai)}
+
+/* 8. スマートフォン（幅600px以下）。横長の表は .tt を付け、style="--n:列の数-1" で縦に組み替える */
+@media(max-width:600px){
+main{padding:20px 16px 60px}
+h1{font-size:24px}
+h2{font-size:20px}
+.shin{font-size:19px}
+th,td{padding:8px 7px}
+.cards{grid-template-columns:1fr}
+header .n1 a{font-size:14.5px}
+header .n2{padding-left:8px;padding-right:8px;gap:5px}
+header .n2 a{font-size:13.5px}
+.ko a{font-size:13.5px}
+.tt table,.tt tbody{display:block}
+.tt tr{display:grid;grid-template-columns:repeat(var(--n),1fr);border-bottom:1px solid #d9dee5}
+.tt th:first-child{display:none}
+.tt td{border:0;padding:2px 7px 9px;min-width:0!important}
+.tt td:first-child{grid-column:1/-1;padding:9px 7px 2px}
+.tt th{border:0}
+}
+@media print{header,.tsugi,.ko{display:none}.js .pg,.js .kp{display:block}}
+
+main.sd{max-width:940px}
+.sd h2{font-size:21px;margin:52px 0 14px;scroll-margin-top:16px}.sd h2 small{font-size:15px;font-weight:400;color:var(--usui);margin-left:12px}
+.sl{container-type:inline-size;position:relative;aspect-ratio:16/9;background:var(--ji);border:1px solid var(--waku);overflow:hidden;line-height:1.55}
+.sl .in{height:100%;font-size:3cqw;padding:4cqw 8cqw 5.6cqw;display:flex;flex-direction:column;justify-content:center}
+.sl h3{font-size:4.7cqw;line-height:1.45;margin:0 0 3cqw}
+.sl.hito h3,.sl.hyoshi h3{font-size:5.4cqw;margin:0}
+.sl.hyoshi .in>p{margin:1.6cqw 0 0;font-size:3.4cqw}.sl.hyoshi .in>p.na{margin-top:5cqw;font-size:2.6cqw}
+.sl p,.sl ul,.sl ol,.sl blockquote,.sl dl{margin:0}
+.sl p,.sl li,.sl dd{line-height:1.6}
+.sl ul,.sl ol{padding-left:1.4em}.sl li{margin:0 0 .9cqw}
+.sl .ka{margin-top:2.6cqw;font-size:2.7cqw;color:var(--ato);font-weight:700}
+.sl blockquote{border-left:.5cqw solid var(--ato);padding-left:2.4cqw;font-size:3.5cqw;font-weight:700;line-height:1.65}
+.sl .in>p+blockquote{margin-top:3cqw}
+.sl .de,.sl .no{position:absolute;bottom:1.7cqw;font-size:1.6cqw;color:var(--usui)}.sl .de{left:8cqw;right:12cqw}.sl .no{right:3cqw;font-size:2.2cqw}
+.nn{display:grid;grid-template-columns:auto 1fr;gap:1cqw 3cqw}.nn dt{color:var(--ato);font-weight:700;white-space:nowrap}
+.sl table{font-size:2.6cqw;line-height:1.45}.sl th,.sl td{padding:1cqw 1.4cqw}.sl th{font-size:2.2cqw}.sl td:first-child{font-weight:700;white-space:nowrap;min-width:0}
+.sl td u{display:inline-block;width:6cqw;height:3.6cqw;border-bottom:.2cqw solid var(--sumi);text-decoration:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}.two>div{background:var(--awai);padding:2.6cqw}.two b{font-size:2.4cqw;color:var(--usui)}.two p{font-weight:700;margin-top:.8cqw}.two .tu{outline:.3cqw solid var(--ato);outline-offset:-.3cqw}.two .tu b{color:var(--ato)}
+.bb p{font-size:2.5cqw}.bo2{display:flex;align-items:center;gap:1.6cqw;margin:.4cqw 0 1.8cqw;padding-right:23cqw}.bo2 i{height:4cqw;background:var(--ato);flex:none}.bo2 b{white-space:nowrap}
+.ya{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(4,1fr);gap:4cqw}.ya li{position:relative;background:var(--awai);padding:2cqw 1.6cqw;font-size:2.6cqw;font-weight:700}.ya li+li::before{content:"→";position:absolute;left:-3.4cqw;top:35%;color:var(--ato)}
+.to{display:grid;grid-template-columns:1fr 1.5fr 1.5fr;align-items:start;gap:2.4cqw}.to b{display:block;font-size:3.8cqw;color:var(--ato)}.to span{font-size:2.4cqw;line-height:1.5;display:block}.to>i{font-style:normal;text-align:center;border-bottom:.4cqw solid var(--ato);padding-bottom:.4cqw;font-weight:700}
+.memo{padding:12px 2px 0;margin:0 0 40px;font-size:16px}.memo p{margin:0 0 6px}.memo li{margin:0 0 4px}.aki{color:#9a3412}
+article{scroll-margin-top:16px}
+.mo{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:18px 0}.mo a{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--sen);padding:9px 2px;text-decoration:none}.mo span{color:var(--usui);font-size:15px;white-space:nowrap}
+button.btn{font-family:inherit;background:var(--ato);color:#fff;cursor:pointer;font-size:16px;padding:9px 20px}
+body.utsu{background:#fff;overflow:hidden}body.utsu main>*:not(article),body.utsu .memo,body.utsu article:not(.on){display:none}
+body.utsu main{max-width:none;padding:0;height:100vh;display:grid;place-items:center}body.utsu article{width:min(100vw,177.78vh)}body.utsu .sl{border:0}
+@media(max-width:600px){.mo{grid-template-columns:1fr}main.sd{padding:16px 10px 60px}}
+@media print{@page{size:297mm 167mm;margin:0}main.sd{max-width:none;padding:0}main>*:not(article),.memo{display:none!important}article{break-after:page}.sl{border:0;width:297mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><main class="sd"><h1>スライドのたたき台</h1><p>30枚、90分で組んだ案です。「12枚目が違う」のように、番号で言ってください。スライドの下は、話す人だけが見るメモです。</p><p><button id="utsusu" class="btn" type="button">大きく映す</button> <span class="usui">矢印キーか、画面を押すと進みます。Esc で戻ります。</span></p><nav class="mo"><a href="#b0"><b>始まり</b><span>1〜3枚目・5分</span></a><a href="#b1"><b>この1年で、何が変わったか</b><span>4〜7枚目・12分</span></a><a href="#b2"><b>よく言われる未来</b><span>8〜11枚目・15分</span></a><a href="#b3"><b>AGIピルを飲む</b><span>12〜15枚目・10分</span></a><a href="#b4"><b>飲んだ未来の社会</b><span>16〜19枚目・15分</span></a><a href="#b5"><b>その朝の自分</b><span>20〜25枚目・18分</span></a><a href="#b6"><b>戻ってきて、前夜のいま</b><span>26〜28枚目・10分</span></a><a href="#b7"><b>終わり</b><span>29〜30枚目・5分</span></a></nav><h2 id="b0">始まり<small>5分</small></h2>
+<article id="m1"><section class="sl hyoshi"><div class="in"><h3>AGIビフォアアフター</h3><p>我々1人型事業者は、どう生きるか</p><p class="na">西田光弘</p></div><p class="no">1</p></section>
+<div class="memo"><p><b>1枚目の狙い</b>　予想を当てる会ではなく、自分の事を考える会だと分かる</p><ul><li>題は案です。資料の題をそのまま置きました</li></ul></div></article>
+<article id="m2"><section class="sl hito"><div class="in"><h3>誰にも選ばれなくなった日に、<br>まだやっている事は何ですか？</h3><p class="ka">レジュメの最初の欄に、いまの答えを書いてください。</p></div><p class="no">2</p></section>
+<div class="memo"><p><b>2枚目の狙い</b>　いまの答えを先に書いて、終わりに自分で見比べる</p><ul><li>「分からない」と書いてもいい、と伝える</li><li>今日の問いは、これ1つだけ。答えは配らない<span class="s s4">推論</span></li></ul></div></article>
+<article id="m3"><section class="sl"><div class="in"><h3>今日は、この順番で話します</h3><ol><li>この1年で、何が変わったか</li><li>よく言われる未来</li><li>AGIピルを飲んだ未来</li><li>その朝、自分は何をしているか</li><li>戻ってきて、いま何を始めるか</li></ol></div><p class="no">3</p></section>
+<div class="memo"><p><b>3枚目の狙い</b>　行って、戻ってくる話だと分かる</p><ul><li>「どうすれば生き残れるか」は最後の少しだけ。先に、その時の自分を見に行く<span class="s s4">推論</span></li></ul></div></article>
+<h2 id="b1">この1年で、何が変わったか<small>12分</small></h2>
+<article id="m4"><section class="sl"><div class="in"><h3>1年前、僕はこう言いました</h3><blockquote>「AIでは決して出せない回答/解答を<br>出せる自分になるには<br>どうしたらいいのか？<br>この問い一択です。」</blockquote></div><p class="de">西田のブログ 2025年12月30日</p><p class="no">4</p></section>
+<div class="memo"><p><b>4枚目の狙い</b>　未来の予想ではなく、もう起きた変化から入る</p><ul><li>会場にも聞く。1年前、AIに何を頼んでいましたか</li><li><b class="aki">空欄：西田さんのお話</b> この言葉を書いた時に、考えていた事</li></ul></div></article>
+<article id="m5"><section class="sl"><div class="in"><h3>それから1年で、AIはここまで来ました</h3><dl class="nn"><dt>2025年12月</dt><dd>答えをくれる相手</dd><dt>2026年1月</dt><dd>手のかかる「新入社員」</dd><dt>5月</dt><dd>仕事をする相手</dd><dt>8月</dt><dd>一緒にアプリを作る相手</dd><dt>12月</dt><dd>自分の代わり</dd></dl></div><p class="no">5</p></section>
+<div class="memo"><p><b>5枚目の狙い</b>　AIの話ではなく、1人の人のAIの見方が変わった話として聞く</p><ul><li>1月4日「専門領域においては、やつは僕よりも馬鹿過ぎ」<span class="s s1">Mits様</span></li><li>12月13日「西田光弘をいかにクビにするか」<span class="s s1">Mits様</span></li><li>「新入社員」のほかの呼び方は、こちらで付けた言葉です<span class="s s4">推論</span></li></ul></div></article>
+<article id="m6"><section class="sl"><div class="in"><h3>AIがやり切れる仕事は、<br>どれだけ長くなったか？</h3><div class="bb"><p>2025年11月に出たAI</p><div class="bo2"><i style="width:28.8%"></i><b>約4.9時間分</b></div><p>2026年4月のAI</p><div class="bo2"><i style="width:100%"></i><b>約17時間分</b></div></div><p class="ka">半年足らずで、人の半日分から、丸2日分になりました。</p></div><p class="de">METR。ソフト作りなどを、半分の確率でやり切れる長さ。17時間は、測れる上限を超えた値</p><p class="no">6</p></section>
+<div class="memo"><p><b>6枚目の狙い</b>　感想ではなく、数字でも確かめる</p><ul><li>「丸2日分」は、1日8時間で数えた時<span class="s s4">推論</span></li><li>正しく測れるのは16時間まで<span class="s s2">事実</span></li><li>整体やコンサルが何倍もできる、という数字ではない<span class="s s2">事実</span></li></ul></div></article>
+<article id="m7"><section class="sl"><div class="in"><h3>古くなったのは、<br>答えではなく「問い」でした</h3><div class="two"><div><b>2026年1月の問い</b><p>AIに出せない答えを、<br>どう出すか</p></div><div class="tu"><b>2027年1月の問い</b><p>AIに出せない答えが<br>無くなったら、<br>どう生きるか</p></div></div></div><p class="no">7</p></section>
+<div class="memo"><p><b>7枚目の狙い</b>　今日の問いが、ご自分の言葉の言い直しだと伝わる</p><ul><li>1年前の問いは「AIに出せない答えがある」事が前提だった。その前提が外れかけている<span class="s s4">推論</span></li></ul></div></article>
+<h2 id="b2">よく言われる未来<small>15分</small></h2>
+<article id="m8"><section class="sl"><div class="in"><h3>まず、よく言われる未来から</h3><dl class="nn"><dt>2030年</dt><dd>AGIが来る。事務の採用が半分になる</dd><dt>2032年</dt><dd>給料が止まる家が、まとまって出る</dd><dt>2033年</dt><dd>年金と医療の払い方で、国がもめる</dd><dt>2036年</dt><dd>田舎に、ロボットが届き始める</dd><dt>2037年</dt><dd>働けない人にも、分け前が行き渡る</dd></dl></div><p class="de">年は全部、仮に置いた数字です</p><p class="no">8</p></section>
+<div class="memo"><p><b>8枚目の狙い</b>　「ありそうだ」と納得する。ここでは、まだピルの話をしない</p><ul><li>あとで「これは飲んでいない未来でした」とひっくり返すための場面です<span class="s s4">推論</span></li></ul></div></article>
+<article id="m9"><section class="sl"><div class="in"><h3>困るのは、街だけでしょうか？</h3><ol class="ya"><li>街で、給料が止まる</li><li>集まる保険料が減る</li><li>年金と病院のお金が足りなくなる</li><li>田舎の暮らしも揺れる</li></ol><p class="ka">年金や医療などの144.1兆円は、59.9％が保険料です。</p></div><p class="de">厚生労働省 2026年度の予算</p><p class="no">9</p></section>
+<div class="memo"><p><b>9枚目の狙い</b>　「自分は勤め人ではないから」と思っている人にも、届く</p><ul><li>お客様の財布も、元をたどれば給料と年金が多い<span class="s s4">推論</span></li><li>足りなくなるのは物ではなく、人の手元までお金を届ける方法<span class="s s4">推論</span></li></ul></div></article>
+<article id="m10"><section class="sl"><div class="in"><h3>その年、あなたは何歳ですか？</h3><table><tr><th>給料が止まる家が<br>まとまって出る年</th><th>急進的<br>2030年</th><th>想定の範囲内<br>2032年</th><th>漸進的<br>2038年</th></tr><tr><td>2026年に45歳</td><td>49歳</td><td>51歳</td><td>57歳</td></tr><tr><td>2026年に60歳</td><td>64歳</td><td>66歳</td><td>72歳</td></tr><tr><td>あなた</td><td><u></u></td><td><u></u></td><td><u></u></td></tr></table></div><p class="de">年は全部、仮に置いた数字です</p><p class="no">10</p></section>
+<div class="memo"><p><b>10枚目の狙い</b>　よその話が、自分の話に変わる</p><ul><li>レジュメに、自分と家族の歳を書く時間を取る</li><li>起きる事は同じ。違うのは、その時の自分の歳</li></ul></div></article>
+<article id="m11"><section class="sl hito"><div class="in"><h3>仕事が無くなったら、<br>どう食べるか？</h3><p class="ka">ここまでの未来を見ると、こういう問いになります。</p></div><p class="no">11</p></section>
+<div class="memo"><p><b>11枚目の狙い</b>　会場が、この問いで一度うなずく</p><ul><li>次の1枚の前に、少し黙る</li></ul></div></article>
+<h2 id="b3">AGIピルを飲む<small>10分</small></h2>
+<article id="m12"><section class="sl hito"><div class="in"><h3>ここまでは全部、AGIピルを<br>飲んでいない未来でした</h3></div><p class="no">12</p></section>
+<div class="memo"><p><b>12枚目の狙い</b>　納得した所を、ひっくり返す</p><ul><li>ここが、この講演でいちばん大きく景色が変わる所です<span class="s s4">推論</span></li></ul></div></article>
+<article id="m13"><section class="sl"><div class="in"><h3>飲むと、何が変わるのか？</h3><div class="two"><div><b>飲んでいない</b><p>いまの制度に、<br>AIをどう組み込むか</p></div><div class="tu"><b>飲んだ</b><p>いまの制度そのものが、<br>成り立たなくなる<br>かもしれない</p></div></div><p class="ka">違うのは、来る年の予想ではなく、来た後の見え方です。</p></div><p class="de">『知能爆発』131〜132ページの内容から</p><p class="no">13</p></section>
+<div class="memo"><p><b>13枚目の狙い</b>　ピルの意味を1回で分かる</p><ul><li>変化を、どれほど速く、広く、後戻りしにくいと見積もるか<span class="s s3">本</span></li><li>楽観か悲観か、の違いでもない<span class="s s3">本</span></li></ul></div></article>
+<article id="m14"><section class="sl"><div class="in"><h3>今日だけ、飲んでみませんか？</h3><p>信じなくていいです。<br>終わったら、ちゃんと戻ってきます。</p></div><p class="no">14</p></section>
+<div class="memo"><p><b>14枚目の狙い</b>　身構えずに、一緒に見に行く気持ちになる</p><ul><li>飲んでいない未来が間違いだとは言わない。AIで自動にできる仕事は5％ほど、と見る経済学者もいる<span class="s s3">本</span></li></ul></div></article>
+<article id="m15"><section class="sl"><div class="in"><h3>同じ年が、こう変わります</h3><table><tr><th></th><th>飲んでいない未来</th><th>飲んだ未来</th></tr><tr><td>2031年</td><td>学び直して次の仕事へ</td><td>修業が間に合わない</td></tr><tr><td>2033年</td><td>年金の払い方でもめる</td><td>年金の土台が消える</td></tr><tr><td>2035年ごろ</td><td>ロボットが田舎に届く</td><td>会社という土台が消える</td></tr><tr><td>2040年</td><td>いまの日本にロボット</td><td>中世から東京を見る差</td></tr></table></div><p class="de">年は全部、仮に置いた数字です</p><p class="no">15</p></section>
+<div class="memo"><p><b>15枚目の狙い</b>　手直しと作り直しの差が、目で見て分かる</p><ul><li>年金の土台とは、給料から集める事。くわしい言葉はレジュメの2枚目に</li><li>問いが「どう食べるか」から「何をして生きるか」に変わる<span class="s s4">推論</span></li></ul></div></article>
+<h2 id="b4">飲んだ未来の社会<small>15分</small></h2>
+<article id="m16"><section class="sl hito"><div class="in"><h3>商売は、誰かの「足りない」を<br>埋める事でした</h3><p class="ka">足りない物が無くなったら、商売はどこへ行くのでしょうか？</p></div><p class="no">16</p></section>
+<div class="memo"><p><b>16枚目の狙い</b>　自分の商売が、何の「足りない」を埋めているかを考える</p><ul><li>整体は痛み、コンサルは答え、食堂は空腹。あなたのお仕事で置き換えてみてください<span class="s s4">推論</span></li></ul></div></article>
+<article id="m17"><section class="sl"><div class="in"><h3>働き方を支えていた4つが、<br>外れていきます</h3><table><tr><th></th><th>支えていた物</th><th>いままで</th></tr><tr><td>2031年</td><td>積み上げ</td><td>10年やれば、一人前</td></tr><tr><td>2033年</td><td>選ばれる事</td><td>お客様が、来てくれる</td></tr><tr><td>2035年ごろ</td><td>戻れる場所</td><td>飽きたら、また商売をする</td></tr><tr><td>2037年</td><td>残り時間</td><td>元気なうちに、やる</td></tr></table></div><p class="de">年は全部、仮に置いた数字です</p><p class="no">17</p></section>
+<div class="memo"><p><b>17枚目の狙い</b>　仕事が減る話ではなく、急ぐ理由まで無くなる話だと分かる</p><ul><li>飲んでいない未来は、選ばれなくなる話。飲んだ未来は、急ぐ理由まで無くなる話<span class="s s4">推論</span></li><li>4つに分けたのは、こちらの考えです<span class="s s4">推論</span></li></ul></div></article>
+<article id="m18"><section class="sl"><div class="in"><h3>時間がたっぷりあれば、<br>やりたい事をやるのか？</h3><div class="bb"><p>ケーキの券・期限は3週間</p><div class="bo2"><i style="width:31%"></i><b>31％が使った</b></div><p>ケーキの券・期限は2か月</p><div class="bo2"><i style="width:6%"></i><b>6％が使った</b></div></div><p class="ka">「いつでも行ける」と、行かなくなりました。</p></div><p class="de">シューとグニージー 2010年。学生32人ずつの実験</p><p class="no">18</p></section>
+<div class="memo"><p><b>18枚目の狙い</b>　笑いながら、自分にも覚えがあると気づく</p><ul><li>別の人たちに予想を聞くと、2か月のほうが使えると答えた<span class="s s2">事実</span></li><li>数週間の実験なので、何十年にも当てはまるかは分からない</li></ul></div></article>
+<article id="m19"><section class="sl"><div class="in"><h3>退屈も、させてもらえません</h3><p>退屈した瞬間に、AIが次の楽しみを出してくれます。</p><blockquote>「安全なところはとても快適なので出たくない」</blockquote></div><p class="de">西田のブログ 2024年5月30日（旅のカプセルのお話）</p><p class="no">19</p></section>
+<div class="memo"><p><b>19枚目の狙い</b>　「楽で良さそう」と「それは嫌だ」が、半分ずつになる</p><ul><li>旅のカプセルの話を、暮らし全体に広げたのは、こちらの考えです<span class="s s4">推論</span></li></ul></div></article>
+<h2 id="b5">その朝の自分<small>18分</small></h2>
+<article id="m20"><section class="sl"><div class="in"><h3>ある朝、目が覚めます</h3><p>予約は、入っていません。<br>「先生」と呼ぶ人も、いません。<br>請求書も、来ません。</p><p class="ka">あなたは、何をしますか？<br>あなたのお仕事で置き換えてみてください。</p></div><p class="no">20</p></section>
+<div class="memo"><p><b>20枚目の狙い</b>　1分黙って、その朝を想像する。レジュメに書く</p><ul><li>人は毎朝、環境や役割を見て「自分は〇〇に違いない」を再生している<span class="s s1">Mits様</span></li><li>予約表も「先生」も請求書も、毎朝それを教えていた物<span class="s s4">推論</span></li></ul></div></article>
+<article id="m21"><section class="sl"><div class="in"><h3>僕の「毎日が日曜日」は、こうでした</h3><dl class="nn"><dt>はじめの5年</dt><dd>「目標混じりの仮性」でした</dd><dt>2024年1月</dt><dd>「廃人同様、空っぽでした」</dd><dt>2025年4月</dt><dd>「なぜ、自由なはずの人生が、どこか退屈に感じるのか？」</dd><dt>2026年1月</dt><dd>「僕の好物の仕事」で、一杯まで働く</dd></dl></div><p class="de">西田のブログ 2024年1月20日、2025年4月2日、2026年1月4日</p><p class="no">21</p></section>
+<div class="memo"><p><b>21枚目の狙い</b>　先に通った人の話として聞く。この講演の真ん中</p><ul><li>はじめの5年は、学生になる、英語の上達、という目標があった<span class="s s1">Mits様</span></li><li>商売はゲームの1つだと思えるまでに「7年実質かかって」いる<span class="s s1">Mits様</span></li><li><b class="aki">空欄：西田さんのお話</b> 空っぽだった38日間の事。何分話しても良い所です</li><li>お金があり、暇を自分で選んだ場合の話だと、先に断る</li></ul></div></article>
+<article id="m22"><section class="sl"><div class="in"><h3>空っぽの後に、残った物は？</h3><blockquote>「なんだ、結局、本を読み、書く、単純にそれだけかよ（笑）」</blockquote><p class="ka">気づいたのは、指をけがして、書けなくなった時でした。</p></div><p class="de">西田のブログ 2024年1月20日</p><p class="no">22</p></section>
+<div class="memo"><p><b>22枚目の狙い</b>　残る物は、意外なほど小さくていいと分かる</p><ul><li><b class="aki">空欄：西田さんのお話</b> 書けるようになった日の事</li><li>会場に聞く。取り上げられたら困る事は何ですか<span class="s s4">推論</span></li></ul></div></article>
+<article id="m23"><section class="sl"><div class="in"><h3>残る物に出会うまでには、<br>順番があります</h3><ol><li>いろいろ手を出して、飽きたらやめる</li><li>「〜のために」を、いったん降ろす</li><li>残った事に、日にちを付ける</li></ol><p class="ka">先に決めると、空っぽになる前に埋まってしまいます。</p></div><p class="no">23</p></section>
+<div class="memo"><p><b>23枚目の狙い</b>　帰ってからやる事の順番が分かる</p><ul><li>1は2025年7月13日、2は2024年1月20日のブログから<span class="s s1">Mits様</span></li><li>この順番に並べたのは、こちらの考えです<span class="s s4">推論</span></li></ul></div></article>
+<article id="m24"><section class="sl"><div class="in"><h3>AIに預けない事を、<br>先に決めておく</h3><ul><li>何を、良い出来とするか</li><li>誰と、付き合うか</li><li>いつ、やるか</li></ul><p class="ka">奪われるのではなく、楽だから渡してしまいます。</p></div><p class="no">24</p></section>
+<div class="memo"><p><b>24枚目の狙い</b>　自分なら何を預けないかを、レジュメに書く</p><ul><li>AIに聞く前に、自分の答えを先に書く<span class="s s4">推論</span></li><li>預けて幸せな人に、間違いだとは言えない</li></ul></div></article>
+<article id="m25"><section class="sl hito"><div class="in"><h3>「選ばれる」は終わる。<br>「選ぶ」は、<br>預けてしまわなければ残る。</h3></div><p class="no">25</p></section>
+<div class="memo"><p><b>25枚目の狙い</b>　今日の話を、この2行で持ち帰る</p><ul><li>1人型事業者は、上司も時間割も無い所で決めてきた。先に慣れている<span class="s s4">推論</span></li></ul></div></article>
+<h2 id="b6">戻ってきて、前夜のいま<small>10分</small></h2>
+<article id="m26"><section class="sl"><div class="in"><h3>戻ってきました。<br>いまは、まだ前夜です</h3><ul><li>新しい問い合わせが減る</li><li>見積もりで言われる値段が下がる</li><li>「自分でAIで試した」と言われる</li><li>リピートが減る</li></ul><p class="ka">自分の値段が下がり始める日は、この4つで分かります。</p></div><p class="no">26</p></section>
+<div class="memo"><p><b>26枚目の狙い</b>　いまの商売の話に、足を戻す</p><ul><li>まだ、売る人と買う人がいる時代。期限は社会の平均ではなく、自分の値段が下がり始める日<span class="s s4">推論</span></li></ul></div></article>
+<article id="m27"><section class="sl"><div class="in"><h3>いまの仕事で稼ぎながら、<br>次も始めておく</h3><table><tr><td>稼ぐ</td><td>脳はAIに出し、腹と手で選ばれる（二刀流）</td></tr><tr><td>始める</td><td>空いた時間の一部で、いろいろ手を出してみる</td></tr><tr><td>持つ</td><td>ため切った湖も、流れ出れば枯れる。小川を何本か</td></tr></table></div><p class="no">27</p></section>
+<div class="memo"><p><b>27枚目の狙い</b>　「仕事を捨てろ」という話ではないと、安心する</p><ul><li>二刀流の中身は、5月のセミナーで話したので1行だけにした<span class="s s4">推論</span></li><li>湖と小川<span class="s s1">Mits様</span></li><li>まだ儲かっていない人は「稼ぐ」が先<span class="s s1">Mits様</span></li></ul></div></article>
+<article id="m28"><section class="sl"><div class="in"><h3>7年かかるなら、<br>いつ始めますか？</h3><div class="to"><div><b>いま</b><span>手を出し始める</span></div><i>7年</i><div><b>2033年</b><span>「給料から集める」という土台が消える（仮の年）</span></div></div><p class="ka">急ぐ理由が無くなる未来のために、急ぐ理由は、いまあります。</p></div><p class="no">28</p></section>
+<div class="memo"><p><b>28枚目の狙い</b>　始めるのは今日だと、自分で決める</p><ul><li>7年は、お1人の経験。全員が7年かかるという意味ではない</li></ul></div></article>
+<h2 id="b7">終わり<small>5分</small></h2>
+<article id="m29"><section class="sl"><div class="in"><h3>もう一度、書いてください</h3><p>誰にも選ばれなくなった日に、<br>まだやっている事は何ですか？</p><p class="ka">最初の答えと、同じでしたか？</p></div><p class="no">29</p></section>
+<div class="memo"><p><b>29枚目の狙い</b>　自分の中で何が動いたかに、自分で気づく</p><ul><li>変わらなかった人も、それが答え</li><li>隣の人と見せ合うかどうかは、会場を見て決める</li></ul></div></article>
+<article id="m30"><section class="sl hito"><div class="in"><h3>1年後の自分は、今日の言葉を、<br>どう言い直しているでしょうか？</h3></div><p class="no">30</p></section>
+<div class="memo"><p><b>30枚目の狙い</b>　1年前の言葉から始まり、1年後の自分で終わる</p><ul><li>商品の案内はしない<span class="s s1">Mits様</span></li></ul></div></article>
+</main><script>(function(){var a=[].slice.call(document.querySelectorAll('article')),i=0,b=document.body;
+function mise(n){i=Math.max(0,Math.min(a.length-1,n));a.forEach(function(x,k){x.classList.toggle('on',k===i)})}
+function owari(){if(!b.classList.contains('utsu'))return;b.classList.remove('utsu');if(document.fullscreenElement)document.exitFullscreen();a[i].scrollIntoView()}
+document.getElementById('utsusu').onclick=function(e){e.stopPropagation();b.classList.add('utsu');mise(0);var r=document.documentElement;if(r.requestFullscreen)r.requestFullscreen().catch(function(){})};
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)owari()});
+document.addEventListener('keydown',function(e){if(!b.classList.contains('utsu'))return;if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].indexOf(e.key)>=0){e.preventDefault();mise(i+1)}else if(['ArrowLeft','ArrowUp','PageUp'].indexOf(e.key)>=0){e.preventDefault();mise(i-1)}else if(e.key==='Escape')owari()});
+document.addEventListener('click',function(e){if(b.classList.contains('utsu'))mise(i+(e.clientX<innerWidth/3?-1:1))});})();</script></body></html>

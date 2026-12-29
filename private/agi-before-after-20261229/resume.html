@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>AGIビフォアアフター レジュメのたたき台</title><style>/* 資料ページの文字と色の正本（2026-12-29 Mits様「こうした資料ページを作る時のトンマナについて　フォントCSS、カラーの指定は今のトンマナを使って」）
+   直すのはこのファイルだけ。各ページへ写した物を個別に直さない */
+
+/* 1. 色 */
+:root{
+--sumi:#1d2733;   /* 文字 */
+--usui:#5b6876;   /* 添え書き */
+--ato:#1f5fa8;    /* 青。リンク、ボタン、一番言いたい一文の線。強調の色はこれ1つ */
+--ji:#fff;        /* 地。いつも白 */
+--awai:#f6f8fa;   /* 表の見出し、囲み */
+--sen:#dde3ea;    /* 区切り線 */
+--waku:#b9c6d6;   /* ボタンとカードの枠 */
+--kiso1:#eb6834;--kiso2:#1baf7a;--kiso3:#2a78d6 /* 図で3つを比べる時だけ。橙の丸、緑の四角、青のひし形 */
+}
+
+/* 2. 文字 */
+*{box-sizing:border-box}
+body{margin:0;background:var(--ji);color:var(--sumi);font:17px/1.85 "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;overflow-wrap:anywhere}
+main{max-width:780px;margin:0 auto;padding:20px 20px 80px}
+h1{font-size:28px;line-height:1.45;margin:8px 0 10px}
+h2{font-size:21px;line-height:1.5;margin:46px 0 12px}
+h2:first-of-type{margin-top:28px}
+h2[id]{scroll-margin-top:110px}
+h3{font-size:17px;line-height:1.6;margin:32px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:1.35em}
+li{margin:0 0 7px}
+a{color:var(--ato)}
+.usui{color:var(--usui);font-size:15px}
+a.url{word-break:break-all;font-size:14.5px}
+/* 一番言いたい一文。題のすぐ下に1つ */
+.shin{font-size:21px;line-height:1.75;font-weight:700;margin:22px 0;padding:4px 0 4px 18px;border-left:5px solid var(--ato)}
+/* 出どころの色の字：Mits様／事実／本／推論 */
+.s{font-size:13px;font-weight:700;white-space:nowrap;margin-left:5px}
+.s1{color:#9a3412}.s2{color:#166534}.s3{color:#1f5fa8}.s4{color:#6b7280}
+a.s{text-decoration:underline}
+
+/* 3. 囲みと表 */
+.an{background:var(--awai);padding:16px 18px;margin:16px 0 20px}
+.an p:last-child,.an ul:last-child,.an ol:last-child{margin-bottom:0}
+.hyou{overflow-x:auto;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--sen)}
+th{background:var(--awai)}
+td:first-child{min-width:6em}
+.hyou td b{white-space:nowrap}
+.hyou.tt td b{white-space:normal}
+
+/* 4. 上のボタンと、ページの切り替え */
+header{position:sticky;top:0;z-index:5;background:var(--ji);border-bottom:1px solid var(--sen)}
+header .n1,header .n2{display:flex;max-width:780px;margin:0 auto;padding:0 12px}
+header a{text-decoration:none;color:var(--usui);text-align:center;white-space:nowrap}
+header .n1 a{flex:1;font-size:15.5px;font-weight:700;padding:11px 2px 9px;border-bottom:3px solid transparent}
+header .n1 a.on{color:var(--ato);border-color:var(--ato)}
+header .n2{gap:6px;padding-top:7px;padding-bottom:8px}
+header .n2 a{flex:1;font-size:14.5px;padding:6px 2px;border-radius:6px;background:var(--awai)}
+header .n2 a.on{background:var(--ato);color:#fff;font-weight:700}
+.js .pg,.js .n2,.js .kp{display:none}
+.js .pg.on,.js .kp.on{display:block}
+.js .n2.on{display:flex}
+.pg{scroll-margin-top:100px}
+
+/* 5. ボタン */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cards a{display:block;border:1px solid var(--waku);border-radius:8px;padding:14px 16px;text-decoration:none;color:var(--sumi);background:var(--ji)}
+.cards a b{display:block;font-size:17.5px;color:var(--ato);margin-bottom:3px}
+.cards a span{font-size:15px;line-height:1.65;display:block}
+.cards .tsuyo{grid-column:1/-1;background:var(--ato);border-color:var(--ato);color:#fff}
+.cards .tsuyo b{color:#fff}
+.cards a:last-child:nth-child(odd){grid-column:1/-1}
+.ko{display:flex;gap:6px;margin:18px 0 6px}
+.ko a{flex:1;text-align:center;text-decoration:none;font-size:15px;font-weight:700;padding:10px 2px;border:1px solid var(--waku);border-radius:8px;white-space:nowrap}
+.ko a.on{background:var(--ato);border-color:var(--ato);color:#fff}
+.btn{display:inline-block;text-decoration:none;font-size:15px;font-weight:700;padding:7px 14px;border:1px solid var(--ato);border-radius:8px;margin:0 8px 6px 0}
+.tsugi{display:flex;justify-content:space-between;gap:12px;margin-top:56px;border-top:1px solid var(--sen);padding-top:18px}
+.tsugi a{text-decoration:none;font-weight:700;padding:10px 16px;border:1px solid var(--waku);border-radius:8px}
+.cards a:hover,.btn:hover,.tsugi a:hover,.ko a:hover{box-shadow:0 0 0 2px var(--ato)}
+a:focus-visible,summary:focus-visible{outline:3px solid #f0a020;outline-offset:2px}
+
+/* 6. 折りたたみ、手順、時刻つきの一覧 */
+summary{cursor:pointer;color:var(--ato);font-weight:700}
+.ku{margin:36px 0;border-top:1px solid var(--sen);border-bottom:1px solid var(--sen);padding:14px 0}
+.kk{margin:6px 0 4px}
+.kk summary{font-size:15px}
+.nagare{padding-left:1.5em}
+.nagare li{margin:0 0 16px;padding-left:4px}
+.nagare li>b{font-size:18px}
+.nagare p{margin:2px 0 6px}
+.dou{border-top:1px solid #d9dee5;padding:8px 0}
+.dou p{margin:4px 0}
+.dou ul{margin:4px 0 6px}
+.hi{border-left:5px solid var(--ato);padding:4px 0 4px 12px;font-weight:700;margin:12px 0}
+.dou .hi{margin:4px 0}
+.g{display:grid;grid-template-columns:5.4em 1fr;gap:4px 10px;margin:0 0 9px;font-size:16px}
+.g a{font-size:14px;white-space:nowrap}
+
+/* 7. 図：期間の横棒（.tl）と、3つを比べる年表（.nen） */
+.tl{margin:14px 0 18px}
+.tl p{margin:9px 0 3px;font-size:15px;line-height:1.5;font-weight:700}
+.tl small{font-weight:400;color:#5b6775;font-size:13.5px;margin-left:8px}
+.me{position:relative;height:20px;font-size:13px;color:#5b6775}
+.me span{position:absolute}
+.bo{position:relative;height:14px;background:#edf0f4}
+.bo i,.bo b{position:absolute;top:0;height:14px}
+.bo i{background:#9dbde0}
+.bo b{background:var(--ato)}
+.nen{margin:14px 0 8px}
+.nen .rei{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;margin:0 0 8px}
+.nen .rei span{display:flex;align-items:center;gap:7px}
+.ten{display:inline-block;width:13px;height:13px;flex:none}
+.t1{background:var(--kiso1);border-radius:50%}
+.t2{background:var(--kiso2)}
+.t3{background:var(--kiso3);transform:rotate(45deg) scale(.88)}
+.nen .me2,.nen .ue{position:relative;margin:0 16px 0 12px}
+.nen .me2{height:22px;font-size:12.5px;color:#5b6775}
+.nen .me2 span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.nen .gy{border-top:1px solid #e6eaef;padding:7px 0 3px}
+.nen .gy p{margin:0;font-size:15px;line-height:1.5;font-weight:700}
+.nen .ue{height:38px}
+.nen .ue i{position:absolute;top:0;bottom:0;width:1px;background:#e6eaef}
+.nen .ue u{position:absolute;top:12px;height:2px;background:#c3cad3}
+.nen .ue .ten{position:absolute;top:7px;margin-left:-6.5px;box-shadow:0 0 0 2px #fff}
+.nen .ue small{position:absolute;top:21px;transform:translateX(-50%);font-size:12.5px;line-height:1.3;color:var(--sumi)}
+.nen .omo{background:var(--awai)}
+
+/* 8. スマートフォン（幅600px以下）。横長の表は .tt を付け、style="--n:列の数-1" で縦に組み替える */
+@media(max-width:600px){
+main{padding:20px 16px 60px}
+h1{font-size:24px}
+h2{font-size:20px}
+.shin{font-size:19px}
+th,td{padding:8px 7px}
+.cards{grid-template-columns:1fr}
+header .n1 a{font-size:14.5px}
+header .n2{padding-left:8px;padding-right:8px;gap:5px}
+header .n2 a{font-size:13.5px}
+.ko a{font-size:13.5px}
+.tt table,.tt tbody{display:block}
+.tt tr{display:grid;grid-template-columns:repeat(var(--n),1fr);border-bottom:1px solid #d9dee5}
+.tt th:first-child{display:none}
+.tt td{border:0;padding:2px 7px 9px;min-width:0!important}
+.tt td:first-child{grid-column:1/-1;padding:9px 7px 2px}
+.tt th{border:0}
+}
+@media print{header,.tsugi,.ko{display:none}.js .pg,.js .kp{display:block}}
+
+main.re{max-width:820px}
+.re section{border:1px solid var(--waku);padding:34px 40px;margin:0 0 22px;font-size:16px;line-height:1.7;position:relative}
+.re h1{font-size:25px;margin:0 0 2px}.re h2{font-size:18.5px;margin:26px 0 8px}.re h2:first-child{margin-top:0}
+.re p{margin:0 0 8px}
+.mai{font-size:12.5px;font-weight:400;color:var(--usui);margin-left:10px;white-space:nowrap}
+.sen{border-bottom:1px solid #8a96a5;height:36px;margin:0}
+.ana{display:inline-block;min-width:7em;border-bottom:1px solid #8a96a5}
+.nam{display:flex;gap:26px;margin:10px 0 4px}.nam span{flex:1;border-bottom:1px solid #8a96a5;padding-bottom:2px}
+.re table{font-size:15px}.re th,.re td{border:1px solid var(--waku);padding:8px 10px}.re .kaku td{height:46px}.re td:first-child{white-space:nowrap}
+.toi{font-size:19px;font-weight:700;line-height:1.6;margin:0 0 4px}
+.re ul{list-style:none;padding:0;margin:0}.re ul li{margin:0 0 6px}.re ul li::before{content:"□";margin-right:.6em}
+.pn{position:absolute;right:16px;bottom:8px;font-size:13px;color:var(--usui);margin:0}
+.dd{font-size:12.5px;line-height:1.6;color:var(--usui);margin-top:18px}
+@media(max-width:600px){main.re{padding:10px}.re section{padding:22px 16px 34px}.nam{display:block}.nam span{display:block;margin-bottom:10px}.re .kaku{font-size:13.5px}.re .kaku th,.re .kaku td{padding:6px 5px}.re .kaku td:first-child{min-width:4.6em}}
+@media print{@page{size:A4;margin:0}main.re{max-width:none;padding:0}.re section{border:0;margin:0;width:210mm;height:296mm;padding:15mm 17mm;break-after:page;overflow:hidden}.re section:last-child{break-after:auto}.sen{height:11.5mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><main class="re">
+<section>
+<h1>AGIビフォアアフター</h1><p>我々1人型事業者は、どう生きるか　　西田光弘</p>
+<div class="nam"><span>お名前</span><span>お仕事</span></div>
+<h2>始まりの問い<span class="mai">スライド2</span></h2>
+<p class="toi">誰にも選ばれなくなった日に、まだやっている事は何ですか？</p>
+<p>いまの答えを、そのまま書いてください。「分からない」でもかまいません。</p>
+<p class="sen"></p><p class="sen"></p>
+<h2>1年前の自分<span class="mai">スライド4</span></h2>
+<p>1年前、AIに何を頼んでいましたか？</p><p class="sen"></p>
+<p style="margin-top:12px">いま、AIに何を頼んでいますか？</p><p class="sen"></p>
+<h2>古くなったのは、何でしたか？<span class="mai">スライド7</span></h2>
+<p>古くなったのは、答えではなく「<span class="ana"></span>」でした。</p>
+<p>1年前の問い：AIに出せない答えを、どう出すか</p>
+<p>いまの問い：AIに出せない答えが無くなったら、<span class="ana" style="min-width:11em"></span></p>
+<p>自分の商売で、この1年に古くなった問いは？</p><p class="sen"></p>
+<p class="pn">1</p>
+</section>
+<section>
+<h2>その年、何歳ですか？<span class="mai">スライド10</span></h2>
+<p>「給料が止まる家が、まとまって出る」年を、3つの速さで置きました。年は仮の数字です。</p>
+<table class="kaku"><tr><th></th><th>急進的<br>2030年</th><th>想定の範囲内<br>2032年</th><th>漸進的<br>2038年</th></tr>
+<tr><td>自分の歳</td><td></td><td></td><td></td></tr><tr><td>家族の歳</td><td></td><td></td><td></td></tr><tr><td>その時、<br>お客様は<br>何に困って<br>いますか？</td><td></td><td></td><td></td></tr></table>
+<h2>AGIピルを飲むと、何が変わりますか？<span class="mai">スライド13</span></h2>
+<p>飲んでいない：いまの制度に、AIをどう<span class="ana"></span>か</p>
+<p>飲んだ：いまの制度そのものが、<span class="ana" style="min-width:12em"></span>かもしれない</p>
+<h2>同じ年を、2つの目で見る<span class="mai">スライド15</span></h2>
+<table><tr><th></th><th>飲んでいない未来</th><th>飲んだ未来</th></tr>
+<tr><td>2031年</td><td>学び直して、次の仕事へ移る</td><td>10年かけて育てる資格が、追いつかない</td></tr>
+<tr><td>2033年</td><td>年金の払い方で、国がもめる</td><td>給料から集める、という土台が消える</td></tr>
+<tr><td>2035年ごろ</td><td>田舎に、ロボットが届き始める</td><td>人が働く場所としての会社が、土台を失う</td></tr>
+<tr><td>2040年</td><td>いまの日本に、ロボットが増えた姿</td><td>中世の人が、いまの東京を見るほどの差</td></tr></table>
+<p style="margin-top:12px">自分は、いまどちらで未来を見ていましたか？</p><p class="sen"></p>
+<p class="pn">2</p>
+</section>
+<section>
+<h2>自分の働き方は、何に支えられていますか？<span class="mai">スライド17</span></h2>
+<table class="kaku"><tr><th>支えていた物</th><th>自分の場合は？</th></tr>
+<tr><td>積み上げ<br>10年やれば、一人前</td><td style="width:62%"></td></tr><tr><td>選ばれる事<br>お客様が、来てくれる</td><td></td></tr><tr><td>戻れる場所<br>飽きたら、また商売をする</td><td></td></tr><tr><td>残り時間<br>元気なうちに、やる</td><td></td></tr></table>
+<h2>ある朝、目が覚めます<span class="mai">スライド20</span></h2>
+<p>予約も、「先生」と呼ぶ人も、請求書もありません。その朝、最初にする事は？</p><p class="sen"></p>
+<p style="margin-top:12px">その日の夕方、「今日は良い日だった」と思うのは、何をした日ですか？</p><p class="sen"></p>
+<h2>残る物に出会うまでの、順番<span class="mai">スライド23</span></h2>
+<p>1　いろいろ手を出して、<span class="ana"></span>たらやめる</p>
+<p>次に手を出してみたい事：<span class="ana" style="min-width:16em"></span></p>
+<p>2　「<span class="ana"></span>」を、いったん降ろす</p>
+<p>降ろしてみたい「〜のために」：<span class="ana" style="min-width:14em"></span></p>
+<p>3　残った事に、<span class="ana"></span>を付ける</p>
+<p class="pn">3</p>
+</section>
+<section>
+<h2>AIに預けない事を、先に決めておく<span class="mai">スライド24</span></h2>
+<table class="kaku"><tr><th>自分で決める事</th><th>自分の決め方</th></tr>
+<tr><td>何を、良い出来とするか</td><td style="width:66%"></td></tr><tr><td>誰と、付き合うか</td><td></td></tr><tr><td>いつ、やるか</td><td></td></tr></table>
+<p style="margin-top:12px">「選ばれる」は終わる。「<span class="ana" style="min-width:5em"></span>」は、預けてしまわなければ残る。<span class="mai">スライド25</span></p>
+<h2>自分の値段が下がり始める日の、4つの目印<span class="mai">スライド26</span></h2>
+<p>もう起きている事に、印を付けてください。</p>
+<ul><li>新しい問い合わせが減った</li><li>見積もりで言われる値段が下がった</li><li>お客様に「自分でAIで試した」と言われた</li><li>リピートが減った</li></ul>
+<h2>もう一度、同じ問い<span class="mai">スライド29</span></h2>
+<p class="toi">誰にも選ばれなくなった日に、まだやっている事は何ですか？</p>
+<p class="sen"></p><p class="sen"></p>
+<p style="margin-top:12px">1枚目の答えと比べて、気づいた事は？</p><p class="sen"></p>
+<h2>1年後の自分へ<span class="mai">スライド30</span></h2>
+<p class="sen"></p>
+<p class="dd">年は全部、講演のために仮に置いた数字です。飲んだ・飲んでいないの分け方は、有路翔太『知能爆発』（講談社）131〜132ページの内容をもとにしました。</p>
+<p class="pn">4</p>
+</section>
+</main>
+</body></html>
