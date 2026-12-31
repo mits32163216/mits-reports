@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light"><title>版を上げた時のお知らせと導線（モック）</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e8;color:#3b4456;font:14px/1.6 -apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;overflow-wrap:anywhere}
+button{font:inherit;cursor:pointer}[hidden]{display:none!important}
+.ue{background:linear-gradient(100deg,#0d1c4d,#14296b);border-bottom:2px solid #b8923f;color:#f0dda6}.ue div{max-width:1080px;margin:0 auto;padding:11px 20px;font-weight:600}
+main{max-width:1080px;margin:0 auto;padding:14px 20px 60px}
+#michi{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+#michi button{background:#fff;border:1px solid #e3d2a2;color:#14296b;padding:7px 12px}#michi button.on{background:#14296b;color:#f0dda6;border-color:#14296b;font-weight:600}
+.kiri{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;min-height:36px}.kiri button{background:#fff;border:1px solid #b9c6d6;color:#14296b;padding:5px 12px}.kiri button.on{border:2px solid #14296b;font-weight:600;padding:4px 11px}
+#setsu{background:#fff;border:1px solid #e3d2a2;border-top:2px solid #b8923f;padding:10px 16px;margin:0 0 12px}
+/* アプリの画面 */
+.app{position:relative;height:680px;background:#f7f9fc;border:1px solid #b9c6d6;overflow:hidden}
+.app .hidari{position:absolute;left:0;top:0;bottom:0;width:190px;background:#fff;border-right:1px solid #e6e6e3;padding:14px 12px;display:flex;flex-direction:column;color:#021840}
+.app .hidari span{padding:5px 0}.app .haikei{position:absolute;left:190px;top:0;width:calc(100% - 190px);min-width:760px}
+.upd{margin-top:auto;border:1px solid #e8b33e;border-radius:6px;padding:9px 10px 10px;box-shadow:0 6px 18px rgba(0,0,0,.22);background:#fff}
+.upd b{display:block;margin-bottom:8px;color:#1f1f1d}.upd button{width:100%;background:#e8b33e;border:0;border-radius:6px;padding:8px 6px;font-weight:700;color:#1c1500}
+/* お知らせの画面：本物（#shinban-ov）の色と寸法 */
+.ov{position:absolute;inset:0;background:rgba(17,29,51,.32);display:flex;align-items:center;justify-content:center;padding:16px;font-size:14px;line-height:1.45;color:#1f1f1d}
+.pop{width:min(600px,100%);max-height:100%;display:flex;flex-direction:column;background:#fff;border:1px solid #e6e6e3;border-radius:6px;box-shadow:0 12px 40px rgba(17,29,51,.18);overflow:hidden}
+.head{position:relative;padding:20px 22px 16px;border-bottom:1px solid #e6e6e3;display:flex;gap:14px;align-items:center}.mark{flex:none;width:40px;height:40px;border-radius:6px;background:linear-gradient(135deg,#021840,#0b519f 60%,#3ea4fd)}
+.title{font-weight:700;color:#111d33}.ver{color:#0b519f;border:1px solid #0b519f;border-radius:999px;padding:0 8px;margin-left:6px}.sub{color:#5b6170;margin-top:2px}
+.x{position:absolute;right:14px;top:14px;width:28px;height:28px;border:0;background:none;color:#5b6170}
+.body{padding:16px 22px 8px;overflow:auto}
+.kigen{background:#eef3fb;border:1px solid #0b519f;border-radius:6px;padding:16px 18px;margin-bottom:14px}.kigen h2{font-size:20px;line-height:1.45;color:#021840;margin:0 0 6px}.kigen p{margin:0 0 12px;font-size:15px;line-height:1.7}
+.susumu{display:block;width:100%;background:#0b519f;color:#fff;border:0;border-radius:6px;padding:13px;font-size:16px;font-weight:700}.susumu:hover{background:#063c83}.kigen small{display:block;margin-top:8px;font-size:13px;color:#5b6170;text-align:center}
+.grp{color:#5b6170;margin:0 0 8px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.c{border:1px solid #e6e6e3;border-radius:6px;padding:12px;color:#5b6170}.c b{display:block;color:#111d33;margin-bottom:4px}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:12px 22px;border-top:1px solid #e6e6e3}.foot .m{border:0;background:none;color:#0b519f;padding:0}.foot .ok{background:#0b519f;color:#fff;border:0;border-radius:6px;padding:8px 22px;font-weight:700}.foot .ato{background:#fff;color:#0b519f;border:1px solid #0b519f;border-radius:6px;padding:8px 18px}
+/* ブラウザの画面 */
+.br{border:1px solid #b9c6d6;background:#fff;min-height:680px}.bar{background:#eceff3;border-bottom:1px solid #d5dbe3;padding:9px 14px;color:#5b6170;font-size:13px}.pg{max-width:600px;margin:0 auto;padding:26px 18px;text-align:center}.pg h2{font-size:20px;color:#14296b;margin:0 0 14px}.pg img{width:100%;display:block;margin:0 0 16px}
+.pg button.susumu{background:#1a7f37}.nagare{list-style:none;margin:0 0 18px;padding:0;text-align:left}.nagare li{border:1px solid #e3d2a2;border-left:4px solid #14296b;padding:11px 14px;margin:0 0 8px}.nagare b{color:#14296b;display:block}
+.sumi{position:absolute;left:210px;right:20px;top:20px;background:#fff;border:1px solid #1a7f37;border-left:5px solid #1a7f37;padding:14px 18px;box-shadow:0 6px 18px rgba(17,29,51,.14)}
+@media(max-width:700px){body{font-size:16px}.app .hidari{width:150px}.app .haikei{left:150px}.cards{grid-template-columns:1fr}.sumi{left:160px}main{padding:12px 10px 40px}}
+</style></head><body>
+<div class="ue"><div>版を上げた時のお知らせと導線（モック・案）</div></div>
+<main>
+<ul id="michi"></ul>
+<div class="kiri" id="kiri"><span>見る人：</span><button data-h="nashi">契約がない人</button><button data-h="ari">お試し中・契約中の人</button></div>
+<div id="setsu"></div>
+<div id="dai"></div>
+</main>
+<script>
+var OPT='https://change.7years.life/p/OlnGi1d0NjBg',i=0,h='nashi';
+var side='<div class="hidari"><b>すごいダッシュボード</b><span>ホーム</span><span>お知らせ</span><span>設定</span>',bg='<img class="haikei" src="home.jpg" alt="アプリのホーム（見本のデータ）">';
+var row='<div class="grp">今回変わったこと</div><div class="cards"><div class="c"><b>（その版で変わったこと 1）</b>いつものお知らせが、ここに並びます。</div><div class="c"><b>（その版で変わったこと 2）</b>いつものお知らせが、ここに並びます。</div></div>';
+var kigen='<div class="kigen"><h2>この使い方は、1月31日で切れます</h2><p>先に触っていただき、ありがとうございます。<br>2月1日からも続けて使う時は、30日0円のお試しを始めてください。入れた数字は、そのまま残ります。</p><button class="susumu" data-go="2">30日0円のお試しへ進む</button><small>ブラウザが開きます。アプリと同じメールアドレスで登録してください。</small></div>';
+function pop(){var n=h==='nashi';return '<div class="ov"><div class="pop"><div class="head"><div class="mark"></div><div><div class="title">新しい版になりました<span class="ver">v2.1.xx</span></div><div class="sub">前にお使いの版から、次のことが変わりました。</div></div><button class="x" data-go="0" aria-label="閉じる">✕</button></div><div class="body">'+(n?kigen:'')+row+'</div><div class="foot"><button class="m">変わったことを全部見る ›</button><button class="'+(n?'ato':'ok')+'" data-go="0">'+(n?'あとで':'了解')+'</button></div></div></div>';}
+var S=[
+['1 新しい版の知らせ','左下に、いつもの「新しい版があります」が出ます。押すと入れ替わります。<b>今のアプリにもう入っている作り</b>で、変えません。',function(){return '<div class="app">'+bg+side+'<div class="upd"><b>● 新しい版があります</b><button data-go="1">v2.1.xx に入れ替える</button></div></div></div>';}],
+['2 ポップアップ','入れ替えて最初に開いた時に、1回出ます。青い囲みが<b>新しく足す所</b>で、契約がない人だけに出ます。「あとで」を押しても、次に版を上げた時にまた出ます。',function(){return '<div class="app">'+bg+side+'</div>'+pop()+'</div>';}],
+['3 オプトイン','ボタンを押すと、ブラウザで本物のオプトインが開きます。絵は略した形です。本物はこちら：<br><a href="'+OPT+'" target="_blank" rel="noopener">'+OPT+'</a>',function(){return '<div class="br"><div class="bar">change.7years.life</div><div class="pg"><h2>すごいダッシュボード</h2><img src="douga.jpg" alt="動画の表紙"><button class="susumu" data-go="3">登録して、動画を見る</button></div></div>';}],
+['4 お試しの申し込みまで','オプトインから先は、公開中のページをそのまま通ります。新しく作るページはありません。',function(){return '<div class="br"><div class="bar">change.7years.life</div><div class="pg"><ul class="nagare"><li><b>LINE登録の案内</b></li><li><b>動画</b></li><li><b>レター</b></li><li><b>申し込み</b>アプリと同じメールアドレスを入れる。前にパスワードを決めた人は、そのまま使える</li><li><b>手続き</b>30日0円のお試しを始める</li></ul><button class="susumu" data-go="4">お試しを始めた</button></div></div>';}],
+['5 アプリに戻る','お試しを始めた人は、2月1日からもそのまま使えます。次に版を上げた時、青い囲みは出ません。',function(){return '<div class="app">'+bg+side+'</div><div class="sumi"><b>そのまま続けて使える</b><br>入れた数字も、前のまま残っています。（この枠はモックの説明で、アプリには出ません）</div></div>';}]
+];
+function draw(){document.getElementById('michi').innerHTML=S.map(function(s,k){return '<li><button data-go="'+k+'" class="'+(k===i?'on':'')+'">'+s[0]+'</button></li>';}).join('');document.getElementById('kiri').hidden=i!==1;document.querySelectorAll('[data-h]').forEach(function(b){b.className=b.dataset.h===h?'on':'';});document.getElementById('setsu').innerHTML=(i===1&&h==='ari')?'お試し中・契約中の人には、青い囲みは出ません。<b>今までと同じお知らせ</b>だけです。':S[i][1];document.getElementById('dai').innerHTML=S[i][2]();}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-go],[data-h]');if(!b)return;if(b.dataset.h)h=b.dataset.h;else i=+b.dataset.go;draw();});
+draw();
+</script></body></html>
