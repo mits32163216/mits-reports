@@ -1,0 +1,1111 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="light"><title>手順書</title>
+<style>
+:root{--ji:#1a1a2e;--usui:#9a9aa5;--ao:#11159f;--sen:#e3e3ea;--aka:#c0392b;--ki:#c9a84c;--mizu:#5b7db1;--hai:#b8b8c2}
+body{margin:0;background:#fafaf7;color:var(--ji);font-family:-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;font-size:17px;line-height:1.75}
+.w{max-width:960px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:24px;color:var(--ao);margin:0 0 4px}
+h2{font-size:19px;color:var(--ao);margin:36px 0 10px;border-left:4px solid var(--ki);padding-left:10px}
+.sub{color:#555;font-size:14.5px}
+.nav{font-size:14.5px;margin:0 0 14px}.nav a{margin-right:14px}
+a{color:var(--ao)}
+.box{background:#fff;border:1px solid var(--sen);padding:14px 18px;margin:12px 0}
+.kazu{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 6px;font-size:14.5px}.kazu b{font-size:20px;color:var(--ao)}
+.hanrei{font-size:14.5px;color:#555;display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 6px}
+.iro{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px}
+.r{background:var(--aka)}.y{background:var(--ki)}.b{background:var(--mizu)}.g{background:var(--hai)}
+.tsugi{border:2px solid var(--ki);background:#fffdf5}
+.tsugi .gyo{margin:6px 0}.lb{font-size:14.5px;font-weight:700;margin-right:8px}
+.honnin{color:var(--aka);font-weight:700}
+.kt{display:inline-block;background:#fff8e1;border:1px solid #ecd9a0;border-radius:4px;padding:0 8px;font-weight:700;margin:2px 6px 2px 0}
+.it{background:#fff;border:1px solid var(--sen);border-left:8px solid var(--hai);padding:12px 16px;margin:10px 0}
+.it.r{border-left-color:var(--aka)}.it.y{border-left-color:var(--ki)}.it.b{border-left-color:var(--mizu)}.it.g{border-left-color:var(--hai)}
+.it .atama{font-weight:700}.it .no{color:var(--ao);margin-right:8px;white-space:nowrap}.it .yobina{margin-right:8px}
+.meta{font-size:14.5px;color:#555;display:flex;flex-wrap:wrap;gap:2px 18px;margin:4px 0}
+.an{font-size:13px;border:1px solid var(--usui);border-radius:3px;padding:0 5px;margin-left:5px;color:#555}
+.ko{margin:8px 0 2px;padding:0;list-style:none;border-top:1px solid #eee}
+.ko li{display:flex;gap:10px;padding:5px 0;border-bottom:1px solid #f1f1f1;font-size:15.5px}
+.ko .kn{color:var(--ao);white-space:nowrap;min-width:3.2em}.ko .kt2{flex:1}.ko .kw{white-space:nowrap;font-size:14.5px;color:#555}
+.sumi,.sumi .no,.sumi .honnin,.sumi .kn,.sumi .kw{text-decoration:line-through;color:var(--usui)}
+.sumibi{font-size:13px;color:var(--usui);margin-left:6px;text-decoration:none;display:inline-block}
+.matsu{background:#fff8e1;padding:6px 10px;margin:8px 0;font-size:15.5px}
+.shashin{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.shashin figure{margin:0;max-width:300px}.shashin img{max-width:100%;border:1px solid var(--sen)}.shashin figcaption{font-size:13px;color:#555}
+.mada{font-size:14.5px;color:#555}
+.shi{display:inline-block;font-size:13px;font-weight:700;border:1px solid var(--hai);border-radius:3px;padding:0 6px;margin-left:6px;background:#fff;color:#555;text-decoration:none}
+.shi-i{border-color:var(--ki)}.shi-h{border-color:var(--mizu)}.shi-y{border-color:var(--hai)}
+.soe{display:inline-block;width:100%;font-size:13.5px;color:#555;text-decoration:none;font-weight:400}
+.mae{font-size:13px;color:#555;font-weight:400}
+details{margin:6px 0 0;font-size:15.5px}summary{cursor:pointer;color:var(--ao);font-size:14.5px}
+dl{margin:6px 0}dt{font-weight:700;font-size:14.5px;margin-top:6px}dd{margin:0}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--sen)}th{background:var(--ao);color:#fff;font-size:14.5px;text-align:left;padding:8px}td{border-top:1px solid #eee;padding:8px;vertical-align:top;font-size:15.5px}
+.err{background:#fff;border:2px solid var(--aka);padding:16px;margin:20px}
+</style></head><body><div class="w" id="app"></div>
+
+<!-- ここから下の data だけを書き換える。描く部分（その下の script）は書き換えない -->
+<script type="application/json" id="data">
+{
+ "dai": "会計ペルソナのファネルの手順書",
+ "koushin": "2026-12-31 15:08",
+ "joutai": "複製は済んだ。次は、動画の出だしの一言",
+ "oya": {
+  "na": "正式公開までの工程表（全部のページの変更済み・要変更）",
+  "michi": "../itsuka/"
+ },
+ "ko": [],
+ "mokuteki": "会計ソフトをお使いの、集客や販促を頑張っている社長に、すごいダッシュボードを使っていただく",
+ "goal": "会計ペルソナの広告が出ていて、登録した方に会計ペルソナのページ・メール・LINE だけが届き、申し込みまで進める",
+ "goalKime": "案",
+ "kijitsu": [],
+ "kotoba": [
+  {
+   "miru": "手順2：動画の出だしの一言。案は「集客も、販促も、こんなに頑張って、売上も増えた。なのに、なんでお金が残らないんだろう」",
+   "iu": [
+    "案のままで",
+    "出だしは「〇〇」で"
+   ]
+  }
+ ],
+ "tejun": [
+  {
+   "maeNo": "",
+   "tashita": "",
+   "yobina": "複製して分ける",
+   "suru": "元の竹ファネルを写し、オプトインから最後のページまで、行き先・名簿・LINE・商品を会計ペルソナ用に替える",
+   "hantei": "必要不可欠",
+   "hanteiAn": true,
+   "tantou": "AI",
+   "jouken": "元の竹の方と会計の方の名簿・LINE・ページが混ざらない",
+   "tashikame": "",
+   "kotobaIru": false,
+   "iu": [],
+   "shashinIru": false,
+   "shashin": [],
+   "riyuu": "",
+   "ima": "",
+   "konkyo": "Mits様（2026-12-31）「それでいい、それでいいので、ファネルもファネルの全部と、メールもメールの全部を別のLINEを完全に複製して、そしてそれを会計ペルソナで広告を回すので、それで準備進めて。」",
+   "susumi": "",
+   "susumiMemo": "",
+   "komakai": [
+    {
+     "no": "1-1",
+     "suru": "ページ・名簿・メールとLINE 40通を写す",
+     "tantou": "AI",
+     "sumi": "2026-12-31 12:32",
+     "sumiDare": "AI",
+     "sumiNani": "元と1通ずつ読み比べた",
+     "sumiKekka": "メールとLINEは全部、下書き",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "1-2",
+     "suru": "オプトイン・LINE登録・動画のページ・竹レターの文を、会計ペルソナの文に替える",
+     "tantou": "AI",
+     "sumi": "2026-12-31 13:55",
+     "sumiDare": "AI",
+     "sumiNani": "送った文と、ページから読み直した文の違いが0",
+     "sumiKekka": "文のOKは Mits様（#907・#912）",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "1-3",
+     "suru": "新しいLINE・メニュー2枚・返事8本を作る",
+     "tantou": "AI",
+     "sumi": "2026-12-31 13:55",
+     "sumiDare": "AI",
+     "sumiNani": "管理画面を開き直して見た",
+     "sumiKekka": "@376sjhbh。公開まで済み（#909・#913）",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "1-4",
+     "suru": "松レターをブロックだけの新しい版に替える・13ページのタイトルをそろえる",
+     "tantou": "AI",
+     "sumi": "2026-12-31 14:18",
+     "sumiDare": "AI",
+     "sumiNani": "額の3つの箱を押し、申し込みのページが開くのを見た",
+     "sumiKekka": "カスタムHTML 0個",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "1-5",
+     "suru": "商品5つを写し、買った後に入る名簿だけ会計用にする",
+     "tantou": "AI",
+     "sumi": "2026-12-31 14:20",
+     "sumiDare": "AI",
+     "sumiNani": "元の商品と欄を全部比べた",
+     "sumiKekka": "値段・日数は元と同じ",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "1-6",
+     "suru": "申し込みのページと送信に、会計の印を付ける",
+     "tantou": "AI",
+     "sumi": "2026-12-31 14:23",
+     "sumiDare": "AI",
+     "sumiNani": "試験の中継で3人とも、正しいパスワードのページに着いた",
+     "sumiKekka": "途中の名簿も混ざらなかった",
+     "susumi": "",
+     "susumiMemo": ""
+    }
+   ],
+   "sumi": "2026-12-31 15:12",
+   "sumiDare": "AI",
+   "sumiNani": "元と写しを1ページずつ読み比べた",
+   "sumiKekka": "ページは20枚とも写しにつながった。申し込みの受け付け（手順5）だけは、まだ元に進む",
+   "no": 1
+  },
+  {
+   "maeNo": "",
+   "tashita": "",
+   "yobina": "動画の出だし",
+   "suru": "攻めている社長に最初にかける一言を決める。1分と47分の両方の書き出しになる",
+   "hantei": "必要不可欠",
+   "hanteiAn": true,
+   "tantou": "本人",
+   "jouken": "一言が1つに決まっている",
+   "tashikame": "",
+   "kotobaIru": true,
+   "iu": [
+    "出だしは「〇〇」で",
+    "案のままで"
+   ],
+   "shashinIru": false,
+   "shashin": [],
+   "riyuu": "2本の台本の書き出しがここで決まるので、台本より前に要る",
+   "ima": "案：「集客も、販促も、こんなに頑張って、売上も増えた。なのに、なんでお金が残らないんだろう」",
+   "konkyo": "Mits様（2026-12-31）「このペルソナを広告だけに限定しない、集客や販促、マーケティングを頑張っている、起業か、社長」",
+   "susumi": "",
+   "susumiMemo": "",
+   "komakai": [],
+   "sumi": "",
+   "sumiDare": "",
+   "sumiNani": "",
+   "sumiKekka": "",
+   "no": 2
+  },
+  {
+   "maeNo": "",
+   "tashita": "",
+   "yobina": "1分の動画",
+   "suru": "オプトインに置く1分の動画を、会計ペルソナ用に作り直す",
+   "hantei": "必要不可欠",
+   "hanteiAn": true,
+   "tantou": "共同",
+   "jouken": "オプトイン A・B の両方で新しい動画が流れ、「1人型」「苦手」「まずは売上」の言葉が0",
+   "tashikame": "再生して、最後まで声と絵が合っているか",
+   "kotobaIru": true,
+   "iu": [
+    "1分の台本 OK",
+    "〇〇を直して"
+   ],
+   "shashinIru": true,
+   "shashin": [
+    {
+     "michi": "1pun.jpg",
+     "setsumei": "いまの1分の動画の表紙"
+    }
+   ],
+   "riyuu": "広告から来た方が最初に見る動画",
+   "ima": "元の竹と同じ動画のまま。合わない所：「経営って、苦手なんだよな」「まずは売上だよな」「一人型の起業家には多いんですね」／「レッスンの生徒さんでも」／「ひとりで経営する方の相談を、20年以上」／「苦手だと思っていても、大丈夫です」",
+   "konkyo": "",
+   "susumi": "",
+   "susumiMemo": "",
+   "komakai": [
+    {
+     "no": "3-1",
+     "suru": "いまの台本と並べて、新しい台本の案を書く。落ちる話の一覧も付ける",
+     "tantou": "AI",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "3-2",
+     "suru": "台本を読んで、言葉を出す",
+     "tantou": "本人",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "3-3",
+     "suru": "声と絵を作り、通しで見る",
+     "tantou": "AI",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "3-4",
+     "suru": "出来た動画を見て、言葉を出す",
+     "tantou": "本人",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "3-5",
+     "suru": "UTAGE に入れ、オプトイン A・B の動画を差し替える",
+     "tantou": "AI",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    }
+   ],
+   "sumi": "",
+   "sumiDare": "",
+   "sumiNani": "",
+   "sumiKekka": "",
+   "no": 3
+  },
+  {
+   "maeNo": "",
+   "tashita": "",
+   "yobina": "47分の動画",
+   "suru": "動画のページの47分の動画を、会計ペルソナに合わせて直す",
+   "hantei": "必要不可欠",
+   "hanteiAn": true,
+   "tantou": "共同",
+   "jouken": "動画のページで新しい動画が流れ、ご案内のボタンが決めた時刻に出る。断り書きが3か所とも無い",
+   "tashikame": "ご案内の時刻に、ボタンが出るか",
+   "kotobaIru": true,
+   "iu": [
+    "冒頭だけでいい",
+    "途中も替えて",
+    "47分の台本 OK"
+   ],
+   "shashinIru": true,
+   "shashin": [
+    {
+     "michi": "47fun.jpg",
+     "setsumei": "いまの47分の動画の表紙"
+    }
+   ],
+   "riyuu": "",
+   "ima": "元の竹と同じ動画のまま。いま分かっている合わない所は冒頭の2つ：「1人型起業家の方に向けて」／「経営って苦手なんだよな」「経営なんて、まだ早いよな。まずは売上だよな」。案は、冒頭だけ差し替え",
+   "konkyo": "",
+   "susumi": "",
+   "susumiMemo": "",
+   "komakai": [
+    {
+     "no": "4-1",
+     "suru": "全部の台本を会計ペルソナの目で読み、合わない所と合う所を並べる",
+     "tantou": "AI",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "4-2",
+     "suru": "冒頭だけ替えるか、途中の話も替えるかを決める",
+     "tantou": "本人",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "4-3",
+     "suru": "替える所の台本を書く。落ちる話の一覧も付ける",
+     "tantou": "AI",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "4-4",
+     "suru": "台本を読んで、言葉を出す",
+     "tantou": "本人",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "4-5",
+     "suru": "替える所の声と絵を作り、つなぐ",
+     "tantou": "AI",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "4-6",
+     "suru": "UTAGE に入れ、動画・ご案内の時刻・見た所の印4つの時刻を替える",
+     "tantou": "AI",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "4-7",
+     "suru": "断り書き「動画の中に『1人型起業家』という言葉が出てきます」を、動画のページ・メール1・LINE1 から外す",
+     "tantou": "AI",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    }
+   ],
+   "sumi": "",
+   "sumiDare": "",
+   "sumiNani": "",
+   "sumiKekka": "",
+   "no": 4
+  },
+  {
+   "maeNo": "",
+   "tashita": "",
+   "yobina": "本番の中継",
+   "suru": "会計用の版を本番の中継に入れる。入れると、竹レターの申し込みボタンが会計のページに進む",
+   "hantei": "必要不可欠",
+   "hanteiAn": true,
+   "tantou": "AI",
+   "jouken": "会計の申し込みボタンから会計の 4-2 が開き、元の竹のボタンからは元の 4-2 が開く",
+   "tashikame": "",
+   "kotobaIru": true,
+   "iu": [
+    "本番の中継 G"
+   ],
+   "shashinIru": false,
+   "shashin": [],
+   "riyuu": "これが無いと、会計ペルソナの方が元の竹の申し込みに進む",
+   "ima": "本番の中継はまだ変えていない。同じ土台から、FHL が「先に触ってくれた人の期限」の版も作っている。片方だけ入れると、もう片方が消える",
+   "konkyo": "",
+   "susumi": "",
+   "susumiMemo": "",
+   "komakai": [
+    {
+     "no": "5-1",
+     "suru": "会計用の版を作り、試験する",
+     "tantou": "AI",
+     "sumi": "2026-12-31 14:24",
+     "sumiDare": "AI",
+     "sumiNani": "会計用の試験211件が合格。前からの試験28本は、直す前と同じ結果",
+     "sumiKekka": "前からの不合格2本は、直す前の版でも同じ",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "5-2",
+     "suru": "試験の中継で通す",
+     "tantou": "AI",
+     "sumi": "2026-12-31 14:43",
+     "sumiDare": "AI",
+     "sumiNani": "パスワードのページまで3人とも着いた。期限切れのリンクも会計のページに戻った",
+     "sumiKekka": "試験の中継は元に戻した",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "5-3",
+     "suru": "パスワードとカードを通す",
+     "tantou": "本人",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "やらない",
+     "susumiMemo": "Mits様（2026-12-31）「不要　複製なのでいい」"
+    },
+    {
+     "no": "5-4",
+     "suru": "「先に触ってくれた人の期限」の版と、1つに合わせて試験する",
+     "tantou": "AI",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "5-5",
+     "suru": "本番に入れてよいかの言葉を出す",
+     "tantou": "本人",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "5-6",
+     "suru": "本番に入れ、両方のボタンの行き先を見る",
+     "tantou": "AI",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    }
+   ],
+   "sumi": "",
+   "sumiDare": "",
+   "sumiNani": "",
+   "sumiKekka": "",
+   "no": 5
+  },
+  {
+   "maeNo": "",
+   "tashita": "",
+   "yobina": "名前を外す手順と規約",
+   "suru": "竹レターの「使う人が増えるほど、賢くなる」の約束を守れる状態にする",
+   "hantei": "必要不可欠",
+   "hanteiAn": true,
+   "tantou": "AI",
+   "jouken": "相談から名前と会社名を外す手順が動き、利用規約がその約束と合っている",
+   "tashikame": "",
+   "kotobaIru": true,
+   "iu": [
+    "規約の直し OK"
+   ],
+   "shashinIru": false,
+   "shashin": [],
+   "riyuu": "レターに書いた約束なので、お客様に見せる前に要る",
+   "ima": "レターには「お名前や会社名がわかる形で、ナレッジに入れることはありません」とある。守る手順の出来具合は未確認",
+   "konkyo": "",
+   "susumi": "",
+   "susumiMemo": "",
+   "komakai": [
+    {
+     "no": "6-1",
+     "suru": "名前と会社名を外す手順が、いまどこまで出来ているかを確かめる",
+     "tantou": "AI",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "6-2",
+     "suru": "利用規約の直しの案を書く",
+     "tantou": "AI",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "6-3",
+     "suru": "規約の直しに言葉を出す",
+     "tantou": "本人",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    }
+   ],
+   "sumi": "",
+   "sumiDare": "",
+   "sumiNani": "",
+   "sumiKekka": "",
+   "no": 6
+  },
+  {
+   "maeNo": "",
+   "tashita": "",
+   "yobina": "LINE をスマートフォンで",
+   "suru": "新しいLINE に登録し、メニュー A・B のボタンを全部押す",
+   "hantei": "必要",
+   "hanteiAn": true,
+   "tantou": "共同",
+   "jouken": "登録でき、ボタンが全部、会計のページか返事に進む",
+   "tashikame": "",
+   "kotobaIru": false,
+   "iu": [],
+   "shashinIru": false,
+   "shashin": [],
+   "riyuu": "",
+   "ima": "管理画面では見た。スマートフォンではまだ見ていない",
+   "konkyo": "",
+   "susumi": "",
+   "susumiMemo": "",
+   "komakai": [
+    {
+     "no": "7-1",
+     "suru": "スマートフォンで登録し、メニュー A を押す",
+     "tantou": "本人",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "7-2",
+     "suru": "ボタンごとの行き先を、UTAGE の記録で確かめる",
+     "tantou": "AI",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    }
+   ],
+   "sumi": "",
+   "sumiDare": "",
+   "sumiNani": "",
+   "sumiKekka": "",
+   "no": 7
+  },
+  {
+   "maeNo": "",
+   "tashita": "",
+   "yobina": "案内を送り始める",
+   "suru": "下書きの40通のうち、使う物を「送る」に替える",
+   "hantei": "必要不可欠",
+   "hanteiAn": true,
+   "tantou": "AI",
+   "jouken": "替えた通数と、下書きに残した通数の合計が40。試験用の1人にだけ届くのを見た",
+   "tashikame": "",
+   "kotobaIru": true,
+   "iu": [
+    "案内を送り始めて"
+   ],
+   "shashinIru": false,
+   "shashin": [],
+   "riyuu": "",
+   "ima": "40通とも下書き。いま登録があっても、何も届かない",
+   "konkyo": "",
+   "susumi": "",
+   "susumiMemo": "",
+   "komakai": [
+    {
+     "no": "8-1",
+     "suru": "送る物と、下書きに残す物（8-3の続き・経営パワー）を分けて一覧にする",
+     "tantou": "AI",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "8-2",
+     "suru": "送り始めてよいかの言葉を出す",
+     "tantou": "本人",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "8-3",
+     "suru": "「送る」に替え、試験用の1人でメールとLINE を受け取る",
+     "tantou": "AI",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    }
+   ],
+   "sumi": "",
+   "sumiDare": "",
+   "sumiNani": "",
+   "sumiKekka": "",
+   "no": 8
+  },
+  {
+   "maeNo": "",
+   "tashita": "",
+   "yobina": "広告の用意",
+   "suru": "会計ペルソナの広告の、画像・文・計測・予算をそろえる",
+   "hantei": "必要不可欠",
+   "hanteiAn": true,
+   "tantou": "共同",
+   "jouken": "画像と文が決まり、登録が1件、会計の広告の数字として数えられる",
+   "tashikame": "",
+   "kotobaIru": true,
+   "iu": [
+    "広告は〇〇で、予算は〇〇円"
+   ],
+   "shashinIru": false,
+   "shashin": [],
+   "riyuu": "",
+   "ima": "計測は写しから外してある。案はまだ無い",
+   "konkyo": "",
+   "susumi": "",
+   "susumiMemo": "",
+   "komakai": [
+    {
+     "no": "9-1",
+     "suru": "広告の文と画像の案を作る",
+     "tantou": "AI",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "9-2",
+     "suru": "計測を、元の広告の数字と混ざらない形で入れ直す案を出す",
+     "tantou": "AI",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "9-3",
+     "suru": "文・画像・予算を決める",
+     "tantou": "本人",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "9-4",
+     "suru": "計測を入れ、試しの登録が1件数えられるのを見る",
+     "tantou": "AI",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    }
+   ],
+   "sumi": "",
+   "sumiDare": "",
+   "sumiNani": "",
+   "sumiKekka": "",
+   "no": 9
+  },
+  {
+   "maeNo": "",
+   "tashita": "",
+   "yobina": "広告を出す",
+   "suru": "会計ペルソナの広告を始める",
+   "hantei": "必要不可欠",
+   "hanteiAn": true,
+   "tantou": "共同",
+   "jouken": "広告が配信中になり、登録した方にメールとLINE が届いている",
+   "tashikame": "",
+   "kotobaIru": true,
+   "iu": [
+    "広告 出して"
+   ],
+   "shashinIru": false,
+   "shashin": [],
+   "riyuu": "",
+   "ima": "",
+   "konkyo": "",
+   "susumi": "",
+   "susumiMemo": "",
+   "komakai": [
+    {
+     "no": "10-1",
+     "suru": "広告を始めてよいかの言葉を出す",
+     "tantou": "本人",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "10-2",
+     "suru": "広告を始める",
+     "tantou": "AI",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    },
+    {
+     "no": "10-3",
+     "suru": "翌日の登録・動画・申し込みの数を出す",
+     "tantou": "AI",
+     "sumi": "",
+     "sumiDare": "",
+     "sumiNani": "",
+     "sumiKekka": "",
+     "susumi": "",
+     "susumiMemo": ""
+    }
+   ],
+   "sumi": "",
+   "sumiDare": "",
+   "sumiNani": "",
+   "sumiKekka": "",
+   "no": 10
+  }
+ ],
+ "peeji": [
+  {
+   "na": "1 オプトイン",
+   "url": "https://change.7years.life/p/BG3zJoZusEHS",
+   "joutai": "要変更",
+   "memo": "1分の動画（手順3）"
+  },
+  {
+   "na": "2 LINE登録の案内",
+   "url": "https://change.7years.life/p/I8lU7SOlVeKt",
+   "joutai": "変更済み",
+   "memo": "文・LINE・名簿"
+  },
+  {
+   "na": "3 長い動画",
+   "url": "https://change.7years.life/p/WtSIyzcSjw8K",
+   "joutai": "要変更",
+   "memo": "47分の動画と断り書き（手順4）"
+  },
+  {
+   "na": "4 竹レター",
+   "url": "https://change.7years.life/p/9Fi0kTnbPc8Q",
+   "joutai": "変更済み",
+   "memo": "文・ボタン・題"
+  },
+  {
+   "na": "4-2 申し込みの入口",
+   "url": "https://change.7years.life/p/l5dxv0ETmKRw",
+   "joutai": "変更済み",
+   "memo": "行き先・題"
+  },
+  {
+   "na": "4-3 メールを送りました",
+   "url": "https://change.7years.life/p/j1jF3RcSpkCc",
+   "joutai": "変更済み",
+   "memo": "行き先・題"
+  },
+  {
+   "na": "4-4 パスワードを決める",
+   "url": "https://change.7years.life/p/flGECToUwJYN",
+   "joutai": "変更済み",
+   "memo": "行き先・題"
+  },
+  {
+   "na": "4-5 リンクが切れたとき",
+   "url": "https://change.7years.life/p/WwnVGap9McOn",
+   "joutai": "変更済み",
+   "memo": "行き先・題"
+  },
+  {
+   "na": "5 手続き",
+   "url": "https://change.7years.life/page/F43TlBYBjNqJ?mihon=1",
+   "joutai": "変更済み",
+   "memo": "商品・行き先・題"
+  },
+  {
+   "na": "5-2 まとめ売り",
+   "url": "https://change.7years.life/page/bGuocXoeOkkf?mihon=1",
+   "joutai": "変更済み",
+   "memo": "商品・行き先・題"
+  },
+  {
+   "na": "5-2-2 まとめ売り（ご案内は終わりました）",
+   "url": "https://change.7years.life/page/bGuocXoeOkkf",
+   "joutai": "変更済み",
+   "memo": "商品・行き先・題"
+  },
+  {
+   "na": "5-3 まとめ売りのサンクス",
+   "url": "https://change.7years.life/page/oNcvoiT7yB46",
+   "joutai": "変更済み",
+   "memo": "LINE・行き先・題"
+  },
+  {
+   "na": "6 サンクス",
+   "url": "https://change.7years.life/page/E3IQaB5hzRNf",
+   "joutai": "変更済み",
+   "memo": "LINE・行き先・題"
+  },
+  {
+   "na": "7 ダウンロード",
+   "url": "https://change.7years.life/page/fcJr1AIvuuzp",
+   "joutai": "変更済み",
+   "memo": "題"
+  },
+  {
+   "na": "8-2 続けない方へのスターターのご案内",
+   "url": "https://change.7years.life/page/584hV1xs1Gma?mihon=1",
+   "joutai": "変更済み",
+   "memo": "商品・行き先・題"
+  },
+  {
+   "na": "8-3 スターターのサンクス",
+   "url": "https://change.7years.life/page/etSmpIncKmW6?mihon=1",
+   "joutai": "変更済み",
+   "memo": "題"
+  },
+  {
+   "na": "9 もう一度はじめる方の手続き",
+   "url": "https://change.7years.life/page/6MSuilWZ2pmQ?mihon=1",
+   "joutai": "変更済み",
+   "memo": "商品・行き先・題"
+  },
+  {
+   "na": "9-2 もう一度はじめる方のサンクス",
+   "url": "https://change.7years.life/page/2lKEIqo9kSj9",
+   "joutai": "変更済み",
+   "memo": "行き先・題"
+  },
+  {
+   "na": "松 松レター",
+   "url": "https://change.7years.life/p/CuaGsSFveLk9",
+   "joutai": "変更済み",
+   "memo": "新しい版・行き先"
+  },
+  {
+   "na": "松-2 プランとお支払い",
+   "url": "https://change.7years.life/p/yiU8OXztQtqz",
+   "joutai": "変更済み",
+   "memo": "題"
+  },
+  {
+   "na": "8・8-4 解約のページ",
+   "url": "",
+   "joutai": "使わない",
+   "memo": "元の竹でも使っていない"
+  },
+  {
+   "na": "10 利用規約",
+   "url": "https://change.7years.life/p/KrN7O3WTqfHm",
+   "joutai": "元と共通",
+   "memo": "規約を2枚にしないため、元の1枚につないだまま"
+  }
+ ],
+ "sotogawa": [
+  {
+   "nani": "元の竹ファネル",
+   "riyuu": "公開中。会計用の直しでは触らない"
+  },
+  {
+   "nani": "値段と商品の中身",
+   "riyuu": "元の竹と同じ"
+  },
+  {
+   "nani": "アプリのログインの名簿・確認のメール・アプリから開く「続けない」のページ・経営パワーの申し込みの先",
+   "riyuu": "1人に1つの物か、アプリに1つの物なので、元と共通で使う（#917）"
+  }
+ ],
+ "kimari": [
+  {
+   "hi": "2026-12-31 12:05",
+   "dare": "本人",
+   "genbun": "それでいい、それでいいので、ファネルもファネルの全部と、メールもメールの全部を別のLINEを完全に複製して、そしてそれを会計ペルソナで広告を回すので、それで準備進めて。",
+   "memo": "",
+   "torikeshi": false
+  },
+  {
+   "hi": "2026-12-31 13:20",
+   "dare": "本人",
+   "genbun": "このペルソナを広告だけに限定しない、集客や販促、マーケティングを頑張っている、起業か、社長",
+   "memo": "「広告を増やして」と書いた入口の言葉を直した",
+   "torikeshi": false
+  },
+  {
+   "hi": "2026-12-31",
+   "dare": "本人",
+   "genbun": "不要　複製なのでいい",
+   "memo": "パスワードとカードを通す試しについて",
+   "torikeshi": false
+  },
+  {
+   "hi": "2026-12-31",
+   "dare": "本人",
+   "genbun": "複製、準備が終わったら、全部の流れのページで変更済みを分かるようにして、また、要変更、たとえば動画シナリオ、などあらたな手順書を準備して",
+   "memo": "この手順書の出どころ",
+   "torikeshi": false
+  }
+ ],
+ "shiryou": [
+  {
+   "hi": "2026-12-31",
+   "na": "メールとLINEとページの文（元と並べた物）",
+   "michi": "https://reports.7years.life/private/kaikei-funnel-bun-20261231/",
+   "nan": "手順1",
+   "shurui": "作った"
+  },
+  {
+   "hi": "2026-12-31",
+   "na": "会計ソフトのニッチ市場とペルソナ",
+   "michi": "https://mits-private.3216-fun.workers.dev/niche-shijou-20261231/",
+   "nan": "手順2〜4・9",
+   "shurui": "作った"
+  },
+  {
+   "hi": "2026-12-27",
+   "na": "いまの1分の動画の台本：level1_local_20261029/optin_1pun_20261227/daihon.py",
+   "michi": "",
+   "nan": "手順3の元",
+   "shurui": "見つけた"
+  },
+  {
+   "hi": "2026-12-26",
+   "na": "いまの47分の動画の台本：level1_local_20261029/tsukurinaoshi_20261220/daihon_v4_20261226.py",
+   "michi": "",
+   "nan": "手順4の元",
+   "shurui": "見つけた"
+  },
+  {
+   "hi": "2026-12-25",
+   "na": "動画の差し替え方：司令塔/指示書_竹説明動画シナリオ.md",
+   "michi": "",
+   "nan": "手順3・4",
+   "shurui": "見つけた"
+  },
+  {
+   "hi": "2026-12-31",
+   "na": "替えた事の記録と戻し方：司令塔/FHL/UTAGE作業ログ_別ペルソナのファネル.md",
+   "michi": "",
+   "nan": "全部の手順",
+   "shurui": "作った"
+  }
+ ]
+}
+</script>
+
+<script>
+(function(){
+  var app=document.getElementById('app'),D;
+  function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  try{D=JSON.parse(document.getElementById('data').textContent)}
+  catch(x){app.innerHTML='<div class="err"><b>data の書き方が壊れていて、描けません。</b><br>'+e(x.message)+'</div>';return}
+  var HANTEI=[['必要不可欠','r'],['必要','y'],['あればいい','b'],['なくてもいい','g']];
+  function iro(h){for(var i=0;i<HANTEI.length;i++)if(HANTEI[i][0]===h)return HANTEI[i][1];return 'g'}
+  function arr(a){return Array.isArray(a)?a:[]}
+  function honnin(t){return t==='本人'}
+  function who(t){return '<span class="'+(honnin(t)?'honnin':'')+'">'+e(honnin(t)?'本人の番':t)+'</span>'}
+  function link(m,na){return m?'<a href="'+e(m)+'">'+e(na||m)+'</a>':e(na||'')}
+  /* 済み・まだ のほかの状態：一部済み／保留／やらない */
+  var SUSUMI={'一部済み':'i','保留':'h','やらない':'y'};
+  function yame(x){return x.susumi==='やらない'}
+  function horyu(x){return x.susumi==='保留'}
+  function shirushi(x){return SUSUMI[x.susumi]?'<span class="shi shi-'+SUSUMI[x.susumi]+'">'+e(x.susumi)+'</span>':''}
+  function smemo(x){return (SUSUMI[x.susumi]&&x.susumiMemo)?'<span class="soe">'+e(x.susumi)+'：'+e(x.susumiMemo)+'</span>':''}
+  /* 済みに添える物：いつ・誰が・何で確かめたか・結果 */
+  function sumiSoe(x){ if(!x.sumi)return ''; var a=[];
+    if(x.sumiNani)a.push('確かめ：'+e(x.sumiNani)); if(x.sumiKekka)a.push('結果：'+e(x.sumiKekka));
+    return '<span class="sumibi">済 '+e(x.sumi)+(x.sumiDare?'・'+e(x.sumiDare):'')+'</span>'+(a.length?'<span class="soe">'+a.join('　')+'</span>':''); }
+  var T=arr(D.tejun);
+  /* 同じ番号が2つ無いか */
+  var mita={},kasanari=[];
+  function miru(n){n=String(n);if(mita[n]&&kasanari.indexOf(n)<0)kasanari.push(n);mita[n]=1}
+  T.forEach(function(t){miru('手順'+t.no);arr(t.komakai).forEach(function(k){miru(k.no)})});
+  function aru(s){return T.some(function(t){return t.susumi===s||arr(t.komakai).some(function(k){return k.susumi===s})})}
+  function maeAru(t){return t.maeNo!==undefined&&t.maeNo!==null&&t.maeNo!==''}
+  /* 数は data から数える。手で書かない */
+  /* やらない は数に入れない。保留 は「のこり」と別に数える */
+  var Tyaru=T.filter(function(t){return !yame(t)});
+  var tSumi=Tyaru.filter(function(t){return t.sumi}).length, kAll=0,kSumi=0,nHoryu=0,nYame=0;
+  T.forEach(function(t){ if(yame(t)){nYame++;return} if(horyu(t)&&!t.sumi)nHoryu++;
+    arr(t.komakai).forEach(function(k){ if(yame(k)){nYame++;return} kAll++; if(k.sumi||t.sumi)kSumi++; else if(horyu(k)&&!horyu(t))nHoryu++; }); });
+  var nokori=HANTEI.map(function(h){return [h[0],h[1],Tyaru.filter(function(t){return !t.sumi&&!horyu(t)&&t.hantei===h[0]}).length]});
+  /* 次はこれ：上から順で、まだ済んでいない最初の小さな手順。小さな手順が無い手順は、手順そのもの */
+  var machi=[];
+  T.forEach(function(t){ if(t.sumi||yame(t)||horyu(t))return; var ks=arr(t.komakai);
+    if(!ks.length)machi.push({t:t,no:'',suru:t.suru,tantou:t.tantou});
+    ks.forEach(function(k){if(!k.sumi&&!yame(k)&&!horyu(k))machi.push({t:t,no:k.no,suru:k.suru,tantou:k.tantou})}); });
+  function tsugiGyo(lb,list){ if(!list.length)return '';
+    function one(m){var mae=machi.indexOf(m), hoka=machi.slice(0,mae).filter(function(x){return honnin(x.tantou)!==honnin(m.tantou)}).length;
+      return '<b class="no">手順'+e(m.t.no)+'</b>（'+e(m.t.yobina)+'）'+(m.no?e(m.no)+' ':'')+e(m.suru)+(honnin(m.tantou)?'':'　〔'+e(m.tantou)+'〕')+(hoka?'<span class="sub">　この前に、'+(honnin(m.tantou)?'ほかの担当':'本人の番')+'の済んでいない小さな手順が '+hoka+'件</span>':'')}
+    return '<div class="gyo"><span class="lb '+(lb==='本人の番'?'honnin':'')+'">'+lb+'</span>'+one(list[0])+(list[1]?'<div class="sub">その次：'+one(list[1])+'</div>':'')+'</div>'; }
+  var h='';
+  document.title=(D.dai||'手順書')+'（最終更新 '+(D.koushin||'')+'）';
+  if(D.oya||arr(D.ko).length){h+='<div class="nav">'+(D.oya?'親：'+link(D.oya.michi,D.oya.na):'')+arr(D.ko).map(function(c){return '子：'+link(c.michi,c.na)}).join('')+'</div>'}
+  if(kasanari.length)h+='<div class="err"><b>同じ番号が2つあります。</b>'+e(kasanari.join('・'))+'　番号を付け直してください。</div>';
+  h+='<h1>'+e(D.dai)+'</h1><div class="sub">最終更新 '+e(D.koushin)+(D.joutai?' ／ '+e(D.joutai):'')+'</div>';
+  h+='<div class="kazu"><span>手順が済んだ <b>'+tSumi+'／'+Tyaru.length+'</b></span>'+(kAll?'<span>小さな手順が済んだ <b>'+kSumi+'／'+kAll+'</b></span>':'')
+    +'<span>のこり：'+nokori.map(function(n){return '<span class="iro '+n[1]+'"></span>'+n[0]+' <b>'+n[2]+'</b>'}).join('　')+'</span>'
+    +arr(D.kijitsu).map(function(k){var d=Math.ceil((new Date(k.hi+'T23:59:59')-new Date())/86400000);return '<span>'+e(k.na)+' '+e(k.hi)+' まで <b>'+(isFinite(d)?d:'—')+'</b>日</span>'}).join('')
+    +(nHoryu?'<span>保留 <b>'+nHoryu+'</b></span>':'')+(nYame?'<span>やらない <b>'+nYame+'</b></span>':'')+'</div>';
+  h+='<div class="hanrei">'+HANTEI.map(function(x){return '<span><span class="iro '+x[1]+'"></span>'+x[0]+'</span>'}).join('')+'<span>上から順にやる</span><span>済み＝取消線と薄い字（消さない・動かさない）</span><span><span class="honnin">赤字の担当</span>＝本人の番</span><span><span class="an">案</span>＝AI が置いた判定。決めるのは本人</span>'
+    +(aru('一部済み')?'<span><span class="shi shi-i">一部済み</span>＝済んだ分と残りがある。取消線にしない</span>':'')
+    +(aru('保留')?'<span><span class="shi shi-h">保留</span>＝今は進めない。消さずに元の位置に残す</span>':'')
+    +(aru('やらない')?'<span><span class="shi shi-y">やらない</span>＝やらないと決まった。消さずに残す。数に入れない</span>':'')
+    +(T.some(maeAru)?'<span><span class="mae">前は手順N</span>＝手順を足して番号を振り直す前の番号</span>':'')+'</div>';
+  h+='<h2>次はこれ</h2><div class="box tsugi">'
+    +arr(D.kotoba).map(function(k){return '<div class="gyo"><span class="lb honnin">本人の番（いま言葉を待っている）</span>見る所：'+e(k.miru)+'　'+arr(k.iu).map(function(s){return '<span class="kt">'+e(s)+'</span>'}).join('')+'</div>'}).join('')
+    +(machi.length?tsugiGyo('本人の番',machi.filter(function(m){return honnin(m.tantou)}))+tsugiGyo('AI・ほかの担当',machi.filter(function(m){return !honnin(m.tantou)})):'全部済んだ')+'</div>';
+  h+='<h2>目的とゴール</h2><div class="box"><dl><dt>目的</dt><dd>'+e(D.mokuteki)+'</dd><dt>ゴール'+(D.goalKime==='案'?'<span class="an">案</span>':'')+'</dt><dd>'+e(D.goal)+'</dd></dl></div>';
+  h+='<h2>手順</h2>';
+  T.forEach(function(t){
+    var s=!!t.sumi, y=yame(t), ks=arr(t.komakai), kk=ks.filter(function(k){return !yame(k)}), ksumi=kk.filter(function(k){return k.sumi||s}).length;
+    h+='<div class="it '+iro(t.hantei)+'" id="t'+e(t.no)+'"><div class="atama'+(s?' sumi':'')+'"><span class="no">手順'+e(t.no)+'</span><span class="yobina">'+e(t.yobina)+'</span>'+e(t.suru)+(s?'':shirushi(t))+sumiSoe(t)+'</div>';
+    var rai=[]; if(maeAru(t))rai.push('前は手順'+e(t.maeNo)); if(t.tashita)rai.push(e(t.tashita)+' に足した');
+    if(rai.length)h+='<div class="mae">'+rai.join('　')+'</div>';
+    if(!s&&smemo(t))h+='<div class="meta">'+smemo(t)+'</div>';
+    h+='<div class="meta"><span>判定 '+e(t.hantei||'まだ')+(t.hanteiAn?'<span class="an">案</span>':'')+'</span><span>担当 '+who(t.tantou)+'</span>'+(kk.length?'<span>小さな手順 '+ksumi+'／'+kk.length+'</span>':'')+'</div>';
+    if(t.jouken)h+='<div class="meta"><span>済んだと言える条件：'+e(t.jouken)+'</span></div>';
+    if(t.kotobaIru&&!s&&!y)h+='<div class="matsu">ここは本人の言葉をもらってから進む　'+arr(t.iu).map(function(x){return '<span class="kt">'+e(x)+'</span>'}).join('')+'</div>';
+    if(arr(t.shashin).length)h+='<div class="shashin">'+arr(t.shashin).map(function(p){return '<figure><img src="'+e(p.michi)+'" alt="'+e(p.setsumei)+'"><figcaption>'+e(p.setsumei)+'</figcaption></figure>'}).join('')+'</div>';
+    else if(t.shashinIru)h+='<div class="mada">写真：まだ無い（ページ・画面の話なので、撮って付ける）</div>';
+    if(ks.length)h+='<ul class="ko">'+ks.map(function(k){var d=k.sumi||s;return '<li class="'+(d?'sumi':'')+'"><span class="kn">'+e(k.no)+'</span><span class="kt2">'+e(k.suru)+(d?'':shirushi(k))+sumiSoe(k)+(d?'':smemo(k))+'</span><span class="kw">'+who(k.tantou)+'</span></li>'}).join('')+'</ul>';
+    var ds=[['判定の理由',t.riyuu],['今の状態',t.ima],['根拠（言葉の原文・決まった日時・測った数）',t.konkyo],['次の手順へ進む前に確かめること',t.tashikame]].filter(function(x){return x[1]});
+    if(ds.length)h+='<details><summary>詳しく</summary><dl>'+ds.map(function(x){return '<dt>'+x[0]+'</dt><dd>'+e(x[1])+'</dd>'}).join('')+'</dl></details>';
+    h+='</div>';
+  });
+  var P=arr(D.peeji);
+  if(P.length)h+='<h2>ページの一覧（'+P.length+'件）</h2><table><thead><tr><th>ページ</th><th>状態</th><th>覚え</th></tr></thead><tbody>'+P.map(function(x){return '<tr><td>'+link(x.url,x.na)+'</td><td>'+e(x.joutai)+'</td><td>'+e(x.memo)+'</td></tr>'}).join('')+'</tbody></table>';
+  var S=arr(D.shiryou);
+  if(S.length)h+='<h2>資料（'+S.length+'件）</h2><table><thead><tr><th>日</th><th>資料</th><th>何のため</th><th>作った／見つけた</th></tr></thead><tbody>'+S.map(function(x){return '<tr><td>'+e(x.hi)+'</td><td>'+link(x.michi,x.na)+'</td><td>'+e(x.nan)+'</td><td>'+e(x.shurui||'作った')+'</td></tr>'}).join('')+'</tbody></table>';
+  if(arr(D.kimari).length)h+='<h2>決まりと背景</h2><table><thead><tr><th>日時</th><th>誰が</th><th>言葉の原文</th><th>覚え</th></tr></thead><tbody>'+arr(D.kimari).map(function(x){return '<tr class="'+(x.torikeshi?'sumi':'')+'"><td>'+e(x.hi)+'</td><td>'+e(x.dare)+'</td><td>'+e(x.genbun)+'</td><td>'+e(x.memo)+(x.torikeshi?'（取り消し）':'')+'</td></tr>'}).join('')+'</tbody></table>';
+  if(arr(D.sotogawa).length)h+='<h2>やらない物・触らない物</h2><table><thead><tr><th>物</th><th>理由</th></tr></thead><tbody>'+arr(D.sotogawa).map(function(x){return '<tr><td>'+e(x.nani)+'</td><td>'+e(x.riyuu)+'</td></tr>'}).join('')+'</tbody></table>';
+  app.innerHTML=h;
+})();
+</script>
+</body></html>
