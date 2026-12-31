@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow"><title>会計ペルソナの動画の台本の案（1分・47分）</title><style>/* 資料ページの文字と色の正本（2026-12-29 Mits様「こうした資料ページを作る時のトンマナについて　フォントCSS、カラーの指定は今のトンマナを使って」）
+   直すのはこのファイルだけ。各ページへ写した物を個別に直さない */
+
+/* 1. 色 */
+:root{
+--sumi:#1d2733;   /* 文字 */
+--usui:#5b6876;   /* 添え書き */
+--ato:#1f5fa8;    /* 青。リンク、ボタン、一番言いたい一文の線。強調の色はこれ1つ */
+--ji:#fff;        /* 地。いつも白 */
+--awai:#f6f8fa;   /* 表の見出し、囲み */
+--sen:#dde3ea;    /* 区切り線 */
+--waku:#b9c6d6;   /* ボタンとカードの枠 */
+--kiso1:#eb6834;--kiso2:#1baf7a;--kiso3:#2a78d6 /* 図で3つを比べる時だけ。橙の丸、緑の四角、青のひし形 */
+}
+
+/* 2. 文字 */
+*{box-sizing:border-box}
+body{margin:0;background:var(--ji);color:var(--sumi);font:17px/1.85 "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;overflow-wrap:anywhere}
+main{max-width:780px;margin:0 auto;padding:20px 20px 80px}
+h1{font-size:28px;line-height:1.45;margin:8px 0 10px}
+h2{font-size:21px;line-height:1.5;margin:46px 0 12px}
+h2:first-of-type{margin-top:28px}
+h2[id]{scroll-margin-top:110px}
+h3{font-size:17px;line-height:1.6;margin:32px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:1.35em}
+li{margin:0 0 7px}
+a{color:var(--ato)}
+.usui{color:var(--usui);font-size:15px}
+a.url{word-break:break-all;font-size:14.5px}
+/* 一番言いたい一文。題のすぐ下に1つ */
+.shin{font-size:21px;line-height:1.75;font-weight:700;margin:22px 0;padding:4px 0 4px 18px;border-left:5px solid var(--ato)}
+/* 出どころの色の字：Mits様／事実／本／推論 */
+.s{font-size:13px;font-weight:700;white-space:nowrap;margin-left:5px}
+.s1{color:#9a3412}.s2{color:#166534}.s3{color:#1f5fa8}.s4{color:#6b7280}
+a.s{text-decoration:underline}
+
+/* 3. 囲みと表 */
+.an{background:var(--awai);padding:16px 18px;margin:16px 0 20px}
+.an p:last-child,.an ul:last-child,.an ol:last-child{margin-bottom:0}
+.hyou{overflow-x:auto;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--sen)}
+th{background:var(--awai)}
+td:first-child{min-width:6em}
+.hyou td b{white-space:nowrap}
+.hyou.tt td b{white-space:normal}
+
+/* 4. 上のボタンと、ページの切り替え */
+header{position:sticky;top:0;z-index:5;background:var(--ji);border-bottom:1px solid var(--sen)}
+header .n1,header .n2{display:flex;max-width:780px;margin:0 auto;padding:0 12px}
+header a{text-decoration:none;color:var(--usui);text-align:center;white-space:nowrap}
+header .n1 a{flex:1;font-size:15.5px;font-weight:700;padding:11px 2px 9px;border-bottom:3px solid transparent}
+header .n1 a.on{color:var(--ato);border-color:var(--ato)}
+header .n2{gap:6px;padding-top:7px;padding-bottom:8px}
+header .n2 a{flex:1;font-size:14.5px;padding:6px 2px;border-radius:6px;background:var(--awai)}
+header .n2 a.on{background:var(--ato);color:#fff;font-weight:700}
+.js .pg,.js .n2,.js .kp{display:none}
+.js .pg.on,.js .kp.on{display:block}
+.js .n2.on{display:flex}
+.pg{scroll-margin-top:100px}
+
+/* 5. ボタン */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cards a{display:block;border:1px solid var(--waku);border-radius:8px;padding:14px 16px;text-decoration:none;color:var(--sumi);background:var(--ji)}
+.cards a b{display:block;font-size:17.5px;color:var(--ato);margin-bottom:3px}
+.cards a span{font-size:15px;line-height:1.65;display:block}
+.cards .tsuyo{grid-column:1/-1;background:var(--ato);border-color:var(--ato);color:#fff}
+.cards .tsuyo b{color:#fff}
+.cards a:last-child:nth-child(odd){grid-column:1/-1}
+.ko{display:flex;gap:6px;margin:18px 0 6px}
+.ko a{flex:1;text-align:center;text-decoration:none;font-size:15px;font-weight:700;padding:10px 2px;border:1px solid var(--waku);border-radius:8px;white-space:nowrap}
+.ko a.on{background:var(--ato);border-color:var(--ato);color:#fff}
+.btn{display:inline-block;text-decoration:none;font-size:15px;font-weight:700;padding:7px 14px;border:1px solid var(--ato);border-radius:8px;margin:0 8px 6px 0}
+.tsugi{display:flex;justify-content:space-between;gap:12px;margin-top:56px;border-top:1px solid var(--sen);padding-top:18px}
+.tsugi a{text-decoration:none;font-weight:700;padding:10px 16px;border:1px solid var(--waku);border-radius:8px}
+.cards a:hover,.btn:hover,.tsugi a:hover,.ko a:hover{box-shadow:0 0 0 2px var(--ato)}
+a:focus-visible,summary:focus-visible{outline:3px solid #f0a020;outline-offset:2px}
+
+/* 6. 折りたたみ、手順、時刻つきの一覧 */
+summary{cursor:pointer;color:var(--ato);font-weight:700}
+.ku{margin:36px 0;border-top:1px solid var(--sen);border-bottom:1px solid var(--sen);padding:14px 0}
+.kk{margin:6px 0 4px}
+.kk summary{font-size:15px}
+.nagare{padding-left:1.5em}
+.nagare li{margin:0 0 16px;padding-left:4px}
+.nagare li>b{font-size:18px}
+.nagare p{margin:2px 0 6px}
+.dou{border-top:1px solid #d9dee5;padding:8px 0}
+.dou p{margin:4px 0}
+.dou ul{margin:4px 0 6px}
+.hi{border-left:5px solid var(--ato);padding:4px 0 4px 12px;font-weight:700;margin:12px 0}
+.dou .hi{margin:4px 0}
+.g{display:grid;grid-template-columns:5.4em 1fr;gap:4px 10px;margin:0 0 9px;font-size:16px}
+.g a{font-size:14px;white-space:nowrap}
+
+/* 7. 図：期間の横棒（.tl）と、3つを比べる年表（.nen） */
+.tl{margin:14px 0 18px}
+.tl p{margin:9px 0 3px;font-size:15px;line-height:1.5;font-weight:700}
+.tl small{font-weight:400;color:#5b6775;font-size:13.5px;margin-left:8px}
+.me{position:relative;height:20px;font-size:13px;color:#5b6775}
+.me span{position:absolute}
+.bo{position:relative;height:14px;background:#edf0f4}
+.bo i,.bo b{position:absolute;top:0;height:14px}
+.bo i{background:#9dbde0}
+.bo b{background:var(--ato)}
+.nen{margin:14px 0 8px}
+.nen .rei{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;margin:0 0 8px}
+.nen .rei span{display:flex;align-items:center;gap:7px}
+.ten{display:inline-block;width:13px;height:13px;flex:none}
+.t1{background:var(--kiso1);border-radius:50%}
+.t2{background:var(--kiso2)}
+.t3{background:var(--kiso3);transform:rotate(45deg) scale(.88)}
+.nen .me2,.nen .ue{position:relative;margin:0 16px 0 12px}
+.nen .me2{height:22px;font-size:12.5px;color:#5b6775}
+.nen .me2 span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.nen .gy{border-top:1px solid #e6eaef;padding:7px 0 3px}
+.nen .gy p{margin:0;font-size:15px;line-height:1.5;font-weight:700}
+.nen .ue{height:38px}
+.nen .ue i{position:absolute;top:0;bottom:0;width:1px;background:#e6eaef}
+.nen .ue u{position:absolute;top:12px;height:2px;background:#c3cad3}
+.nen .ue .ten{position:absolute;top:7px;margin-left:-6.5px;box-shadow:0 0 0 2px #fff}
+.nen .ue small{position:absolute;top:21px;transform:translateX(-50%);font-size:12.5px;line-height:1.3;color:var(--sumi)}
+.nen .omo{background:var(--awai)}
+
+/* 8. スマートフォン（幅600px以下）。横長の表は .tt を付け、style="--n:列の数-1" で縦に組み替える */
+@media(max-width:600px){
+main{padding:20px 16px 60px}
+h1{font-size:24px}
+h2{font-size:20px}
+.shin{font-size:19px}
+th,td{padding:8px 7px}
+.cards{grid-template-columns:1fr}
+header .n1 a{font-size:14.5px}
+header .n2{padding-left:8px;padding-right:8px;gap:5px}
+header .n2 a{font-size:13.5px}
+.ko a{font-size:13.5px}
+.tt table,.tt tbody{display:block}
+.tt tr{display:grid;grid-template-columns:repeat(var(--n),1fr);border-bottom:1px solid #d9dee5}
+.tt th:first-child{display:none}
+.tt td{border:0;padding:2px 7px 9px;min-width:0!important}
+.tt td:first-child{grid-column:1/-1;padding:9px 7px 2px}
+.tt th{border:0}
+}
+@media print{header,.tsugi,.ko{display:none}.js .pg,.js .kp{display:block}}
+</style></head><body><main>
+<p class="usui"><a href="../">← 会計ペルソナのファネルの手順書</a>（手順3-1・4-3）</p>
+<h1>会計ペルソナの動画の台本の案（1分・47分）</h1>
+<p class="shin">2本とも、社長のひとり言「なんか、お金が残らないんだよな」から始めます。出だしは仮です。広告で別の言葉が勝ったら、1分の1番と、47分の1番・11番を替えます。</p>
+<p>声と絵はまだ作っていません。</p>
+<h2>1分の動画（約71秒・今は約64秒）</h2><h3>1. 社長のひとり言</h3><div class="hyou tt"><table><tr><th></th><th>文</th></tr><tr><td><b>今</b></td><td>「経営って、苦手なんだよな」「まずは売上だよな」。そう思って毎日頑張っている方が、一人型の起業家には多いんですね。</td></tr><tr><td><b>案</b></td><td>「売れてはいる。こんなに頑張っているんだから、このぐらい残ればいいのに・・・なんか、お金が残らないんだよな」。月末に通帳を見て、そう思っている社長が、多いんですね。</td></tr><tr><td><b>画面</b></td><td>通帳を開いている手元。ひとり言を文字で</td></tr></table></div><h3>2. 人には言いにくい</h3><div class="hyou tt"><table><tr><th></th><th>文</th></tr><tr><td><b>今</b></td><td>売上は増えたのに、月末に通帳を見ると、思ったほどお金が残っていない。だから来月は、もっと集客を頑張ろう、と考えます。もしかして、あなたもそうですか？</td></tr><tr><td><b>案</b></td><td>こういうことは、恥ずかしくて、なかなか人には言えないものです。だから来月も、広告を増やそう、と考えます。もしかして、あなたもそうですか？</td></tr><tr><td><b>画面</b></td><td>ひとりで画面に向かう社長の後ろ姿</td></tr></table></div><h3>3. あなたのお仕事に置き換える</h3><div class="hyou tt"><table><tr><th></th><th>文</th></tr><tr><td><b>今</b></td><td>その前に、あなたのお仕事で、いちばん売上の大きいお客様を思い浮かべてみてください。レッスンの生徒さんでも、顧問先でも大丈夫です。</td></tr><tr><td><b>案</b></td><td>あなたのお仕事で、いちばん売上の大きい仕事を、1つ思い浮かべてみてください。工事の1件でも、お店のメニューでも、レッスンのコースでも大丈夫です。</td></tr><tr><td><b>画面</b></td><td>工事・お店・レッスンの3つの場面</td></tr></table></div><h3>4. 気づき</h3><div class="hyou tt"><table><tr><th></th><th>文</th></tr><tr><td><b>今</b></td><td>かけている時間で割ってみると、そこが、いちばん割に合わない仕事かもしれないんですね。</td></tr><tr><td><b>案</b></td><td>支払いを引いて、かけた時間で割ってみると、そこが、いちばん割に合わない仕事かもしれないんですね。</td></tr><tr><td><b>画面</b></td><td>A社〜E社の表（売上の順 → 1時間あたりの順）</td></tr></table></div><h3>5. 強い会社がしていること</h3><div class="hyou tt"><table><tr><th></th><th>文</th></tr><tr><td><b>今</b></td><td>変えるのは、頑張る量ではなく、頑張り方です。</td></tr><tr><td><b>案</b></td><td>強い会社は、攻める前に、負けている所を止めています。</td></tr><tr><td><b>画面</b></td><td>この1文だけを大きく</td></tr></table></div><h3>6. 名乗りと、本編で分かること</h3><div class="hyou tt"><table><tr><th></th><th>文</th></tr><tr><td><b>今</b></td><td>ども、西田です。ひとりで経営する方の相談を、20年以上お受けしてきました。無料の動画で、どこに時間をかければ、頑張ったぶんだけお金が残るのか、その見つけ方をお話しします。</td></tr><tr><td><b>案</b></td><td>ども、西田です。経営のご相談を、20年以上お受けしてきました。無料の動画で、どこを止めて、どこを攻めれば、お金が残るのか、その見つけ方をお話しします。</td></tr><tr><td><b>画面</b></td><td>西田さんの写真 → 勝ちパターンの設計図</td></tr></table></div><h3>7. いまのままで大丈夫</h3><div class="hyou tt"><table><tr><th></th><th>文</th></tr><tr><td><b>今</b></td><td>経営は、最初はだれでも初心者です。苦手だと思っていても、大丈夫です。</td></tr><tr><td><b>案</b></td><td>会計ソフトも、税理士さんも、いまのままで大丈夫です。入力してある数字を、今度は攻めるために使います。</td></tr><tr><td><b>画面</b></td><td>会計ソフトの公式トップページ → ダッシュボードの画面</td></tr></table></div><h3>8. 登録のご案内</h3><div class="hyou tt"><table><tr><th></th><th>文</th></tr><tr><td><b>今</b></td><td>下の「今すぐ動画を受け取る」から、メールアドレスをご登録ください。動画をお送りします。</td></tr><tr><td><b>案</b></td><td>下の「今すぐ動画を受け取る」から、メールアドレスをご登録ください。動画をお送りします。</td></tr><tr><td><b>画面</b></td><td>登録ページのボタンと同じ見た目（今と同じ）</td></tr></table></div>
+<h3>1分の動画で落ちる話</h3><div class="hyou tt"><table><tr><th>話</th><th>どうなるか</th></tr><tr><td>「経営って、苦手なんだよな」「まずは売上だよな」</td><td>外れる。攻めている社長の気持ちではないため</td></tr><tr><td>「経営は、最初はだれでも初心者です」</td><td>1分からは外れる。47分の 2:15 の前に残る</td></tr><tr><td>「変えるのは、頑張る量ではなく、頑張り方です」</td><td>1分からは外れ、「負けている所を止めています」に替わる。47分には冒頭と結びに残る</td></tr><tr><td>「レッスンの生徒さんでも、顧問先でも」</td><td>工事・お店・レッスンの3つに替わる</td></tr><tr><td>月末の通帳</td><td>残る（ひとり言の直後に移す）</td></tr></table></div>
+<h2>47分の動画で替える12か所</h2><p>1番は約62秒です（今は53秒）。</p><h3>1. 0:00</h3><div class="hyou tt"><table><tr><th></th><th>文</th></tr><tr><td><b>今</b></td><td>「経営って苦手なんだよな」「経営なんて、まだ早いよな。まずは売上だよな」。一人型の起業家には、そう思っている方が多いんですね。<br>売上が上がれば、お金は残る。そう信じて、集客も納品も、毎日がんばっています。マーケティングを学んで、販促も試しています。その一方で、ご自分の会社の数字は、つい後回しになります。人の相談にはのれるのに、税理士さんから試算表が届いても、開いて、そのまま閉じてしまうんですね。<br>もしかして、あなたもそうですか？もしも、あなたがそうだとしたら、この動画は、そういうあなたに向けて話しています。<br>こんなに頑張っているのに、なんでいつもお金のことで悩んでいるんだろう。そう思うこと、ありませんか？<br>足りないのは、頑張りではないかもしれません。変えるのは、頑張る量ではなく、頑張り方です。</td></tr><tr><td><b>案</b></td><td>「売れてはいる。こんなに頑張っているんだから、このぐらい残ればいいのに・・・なんか、お金が残らないんだよな」。月末に通帳を見て、心の中でそう思っている社長が、多いんですね。こういうことは、恥ずかしくて、なかなか人には言えないものです。<br>集客も、マーケティングも、頑張っています。広告を増やして、新しい商品も出して、売上は伸びています。その一方で、会計ソフトの数字を見るのは、申告の時だけになりがちです。<br>税理士さんは、数字を見てくれます。でも、売り方までは決めてくれません。コンサルタントは、売り方を教えてくれます。でも、決算書までは見ていません。社員がいても、いなくても、両方を見て最後に決めるのは、社長ひとりですよね。<br>もしかして、あなたもそうですか？もしも、あなたがそうだとしたら、この動画は、そういうあなたに向けて話しています。<br>足りないのは、頑張りではないかもしれません。変えるのは、頑張る量ではなく、頑張り方です。</td></tr></table></div><h3>2. 2:15</h3><div class="hyou tt"><table><tr><th></th><th>文</th></tr><tr><td><b>今</b></td><td>だから、経営に苦手意識があっても、今から始めて大丈夫なんですね。</td></tr><tr><td><b>案</b></td><td>（この1文を外します。前の「最初は、だれでも初心者です。」で切れます）</td></tr></table></div><h3>3. 2:25</h3><div class="hyou tt"><table><tr><th></th><th>文</th></tr><tr><td><b>今</b></td><td>二つ目は、AIの成長期に1人型起業家が手にすべき4つのC。</td></tr><tr><td><b>案</b></td><td>二つ目は、AIの成長期に、小さな会社の社長が手にすべき4つのC。</td></tr></table></div><h3>4. 11:46</h3><div class="hyou tt"><table><tr><th></th><th>文</th></tr><tr><td><b>今</b></td><td>僕がひとりで仕事をしているあなたに身につけてほしい「経営能力」は、こうやって自分の商売をつくり変えていく力なんです。</td></tr><tr><td><b>案</b></td><td>僕が、攻めている社長のあなたに身につけてほしい「経営能力」は、会計の数字を見て、自分の商売をつくり変えていく力なんです。</td></tr></table></div><h3>5. 19:32</h3><div class="hyou tt"><table><tr><th></th><th>文</th></tr><tr><td><b>今</b></td><td>この間に、1人型起業家が手にすべきものが4つあります。</td></tr><tr><td><b>案</b></td><td>この間に、小さな会社の社長が手にすべきものが4つあります。</td></tr></table></div><h3>6. 35:06</h3><div class="hyou tt"><table><tr><th></th><th>文</th></tr><tr><td><b>今</b></td><td>会計ソフトをまだ使っていなくても、始められます。</td></tr><tr><td><b>案</b></td><td>会計ソフトは、乗り換えなくて大丈夫です。つなぐ前でも、始められます。</td></tr></table></div><h3>7. 37:20</h3><div class="hyou tt"><table><tr><th></th><th>文</th></tr><tr><td><b>今</b></td><td>では、ここからは、頑張り方を変えるための経営アプリのご案内です。</td></tr><tr><td><b>案</b></td><td>では、ここからは、会計の数字で攻め方を決めるための、経営アプリのご案内です。</td></tr></table></div><h3>8. 40:22</h3><div class="hyou tt"><table><tr><th></th><th>文</th></tr><tr><td><b>今</b></td><td>小さな起業家、ひとり型の起業家の方ならばと、その約半額の、3万9,800円に決めました。</td></tr><tr><td><b>案</b></td><td>小さな会社の社長や、個人で事業をされている方ならばと、その約半額の、3万9,800円に決めました。</td></tr></table></div><h3>9. 41:43</h3><div class="hyou tt"><table><tr><th></th><th>文</th></tr><tr><td><b>今</b></td><td>マネーフォワードやfreeeをお使いでなくても大丈夫です。いまお使いの会計ソフトから月次決算をCSVで書き出せば、取り込むこともできます。</td></tr><tr><td><b>案</b></td><td>マネーフォワードとfreeeは、つないで取り込めます。弥生会計は、弥生で書き出したファイルを取り込む形です。1月から12月の年で、税込で付けている帳簿に対応しています。</td></tr></table></div><h3>10. 42:33</h3><div class="hyou tt"><table><tr><th></th><th>文</th></tr><tr><td><b>今</b></td><td>「頑張り方を変えるために、スタンダードプランの30日お試しを始める」というボタンを押してください。</td></tr><tr><td><b>案</b></td><td>「攻め方を数字で決めるために、スタンダードプランの30日お試しを始める」というボタンを押してください。</td></tr></table></div><h3>11. 45:31</h3><div class="hyou tt"><table><tr><th></th><th>文</th></tr><tr><td><b>今</b></td><td>最初に、「まずは売上」と思っている方が多い、というお話をしました。</td></tr><tr><td><b>案</b></td><td>最初に、売れてはいるのに、なんかお金が残らない、と心の中で思っている社長が多い、というお話をしました。</td></tr></table></div><h3>12. 47:16</h3><div class="hyou tt"><table><tr><th></th><th>文</th></tr><tr><td><b>今</b></td><td>まず30日、頑張り方を変えてみませんか。</td></tr><tr><td><b>案</b></td><td>まず30日、会計の数字で攻め方を決めてみませんか。</td></tr></table></div>
+<h3>47分の動画で落ちる話</h3><div class="hyou tt"><table><tr><th>話</th><th>どうなるか</th></tr><tr><td>人の相談にはのれるのに、自分の数字は後回し</td><td>外れる</td></tr><tr><td>試算表を開いて、そのまま閉じてしまう</td><td>冒頭からは外れる。同じ話が 25:25 に残る</td></tr><tr><td>「売上が上がれば、お金は残る」と信じている</td><td>冒頭からは外れる。4:36 の「いくら売上を上げても、お金は残りません」は残る</td></tr><tr><td>経営に苦手意識があっても大丈夫</td><td>外れる</td></tr><tr><td>会計ソフトを使っていない方の始め方</td><td>外れる。「つなぐ前でも始められます」は残る</td></tr></table></div>
+<h2>文の出どころ</h2><div class="hyou tt"><table><tr><th>文</th><th>どこから</th></tr><tr><td>こんなに頑張っているんだから、このぐらい残ればいいのに</td><td>3.8倍DVD の1本目（0:40〜1:02）</td></tr><tr><td>売れてはいる</td><td>コンサルの書き起こし「売れてるけど、思ったよりお金残ってないな」</td></tr><tr><td>恥ずかしくて、なかなか人には言えない</td><td>Mits様のお言葉（2026-12-31）</td></tr><tr><td>負けている所を止めています／攻めたぶんだけお金が残る／いまのままで大丈夫です</td><td>会計用のオプトイン</td></tr><tr><td>税理士さん・コンサルタント・社長ひとり、ボタンの名前、弥生会計、値段の前の呼びかけ</td><td>会計用の竹レター</td></tr></table></div>
+</main></body></html>
