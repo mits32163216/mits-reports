@@ -22,7 +22,7 @@ main{max-width:1080px;margin:0 auto;padding:14px 20px 60px}
 .x{position:absolute;right:14px;top:14px;width:28px;height:28px;border:0;background:none;color:#5b6170}
 .body{padding:16px 22px 8px;overflow:auto}
 .kigen{background:#eef3fb;border:1px solid #0b519f;border-radius:6px;padding:16px 18px;margin-bottom:14px}.kigen h2{font-size:20px;line-height:1.45;color:#021840;margin:0 0 6px}.kigen p{margin:0 0 12px;font-size:15px;line-height:1.7}
-.susumu{display:block;width:100%;background:#0b519f;color:#fff;border:0;border-radius:6px;padding:13px;font-size:16px;font-weight:700}.susumu:hover{background:#063c83}.kigen small{display:block;margin-top:8px;font-size:13px;color:#5b6170;text-align:center}
+.susumu{display:block;width:100%;background:#0b519f;color:#fff;border:0;border-radius:6px;padding:13px;font-size:16px;font-weight:700}.susumu:hover{background:#063c83}.mada{margin-top:14px;padding-top:12px;border-top:1px solid #b9c6d6}.mada p{margin:0 0 8px!important}.miru{display:block;width:100%;background:#fff;color:#0b519f;border:1px solid #0b519f;border-radius:6px;padding:10px;font-size:15px;font-weight:700}.miru:hover{background:#f7faff}.kigen small{display:block;margin-top:8px;font-size:13px;color:#5b6170;text-align:center}
 .grp{color:#5b6170;margin:0 0 8px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.c{border:1px solid #e6e6e3;border-radius:6px;padding:12px;color:#5b6170}.c b{display:block;color:#111d33;margin-bottom:4px}
 .foot{display:flex;justify-content:space-between;align-items:center;padding:12px 22px;border-top:1px solid #e6e6e3}.foot .m{border:0;background:none;color:#0b519f;padding:0}.foot .ok{background:#0b519f;color:#fff;border:0;border-radius:6px;padding:8px 22px;font-weight:700}.foot .ato{background:#fff;color:#0b519f;border:1px solid #0b519f;border-radius:6px;padding:8px 18px}
 /* ブラウザの画面 */
@@ -35,23 +35,25 @@ main{max-width:1080px;margin:0 auto;padding:14px 20px 60px}
 <main>
 <ul id="michi"></ul>
 <div class="kiri" id="kiri"><span>見る人：</span><button data-h="nashi">契約がない人</button><button data-h="ari">お試し中・契約中の人</button></div>
+<div class="kiri" id="michi2"><span>押したボタン：</span><button data-m="letter">お試しへ進む → 竹レター</button><button data-m="optin">動画で見てみる → オプトイン</button></div>
 <div id="setsu"></div>
 <div id="dai"></div>
 </main>
 <script>
-var OPT='https://change.7years.life/p/OlnGi1d0NjBg',i=0,h='nashi';
+var OPT='https://change.7years.life/p/OlnGi1d0NjBg',LET='https://change.7years.life/p/A8SLAUk0dhLx',i=0,h='nashi',m='letter';
+function url(u){return '絵は略した形です。本物はこちら：<br><a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>';}
 var side='<div class="hidari"><b>すごいダッシュボード</b><span>ホーム</span><span>お知らせ</span><span>設定</span>',bg='<img class="haikei" src="home.jpg" alt="アプリのホーム（見本のデータ）">';
 var row='<div class="grp">今回変わったこと</div><div class="cards"><div class="c"><b>（その版で変わったこと 1）</b>いつものお知らせが、ここに並びます。</div><div class="c"><b>（その版で変わったこと 2）</b>いつものお知らせが、ここに並びます。</div></div>';
-var kigen='<div class="kigen"><h2>この使い方は、1月31日で切れます</h2><p>先に触っていただき、ありがとうございます。<br>2月1日からも続けて使う時は、30日0円のお試しを始めてください。入れた数字は、そのまま残ります。</p><button class="susumu" data-go="2">30日0円のお試しへ進む</button><small>ブラウザが開きます。アプリと同じメールアドレスで登録してください。</small></div>';
+var kigen='<div class="kigen"><h2>この使い方は、1月31日で切れます</h2><p>先に触っていただき、ありがとうございます。<br>2月1日からも続けて使う時は、30日0円のお試しを始めてください。入れた数字は、そのまま残ります。</p><button class="susumu" data-m="letter">30日0円のお試しへ進む</button><div class="mada"><p>あまり触っていないので、何ができるか見てみませんか？</p><button class="miru" data-m="optin">動画で見てみる（無料）</button></div><small>どちらもブラウザが開きます。アプリと同じメールアドレスを入れてください。</small></div>';
 function pop(){var n=h==='nashi';return '<div class="ov"><div class="pop"><div class="head"><div class="mark"></div><div><div class="title">新しい版になりました<span class="ver">v2.1.xx</span></div><div class="sub">前にお使いの版から、次のことが変わりました。</div></div><button class="x" data-go="0" aria-label="閉じる">✕</button></div><div class="body">'+(n?kigen:'')+row+'</div><div class="foot"><button class="m">変わったことを全部見る ›</button><button class="'+(n?'ato':'ok')+'" data-go="0">'+(n?'あとで':'了解')+'</button></div></div></div>';}
 var S=[
 ['1 新しい版の知らせ','左下に、いつもの「新しい版があります」が出ます。押すと入れ替わります。<b>今のアプリにもう入っている作り</b>で、変えません。',function(){return '<div class="app">'+bg+side+'<div class="upd"><b>● 新しい版があります</b><button data-go="1">v2.1.xx に入れ替える</button></div></div></div>';}],
 ['2 ポップアップ','入れ替えて最初に開いた時に、1回出ます。青い囲みが<b>新しく足す所</b>で、契約がない人だけに出ます。「あとで」を押しても、次に版を上げた時にまた出ます。',function(){return '<div class="app">'+bg+side+'</div>'+pop()+'</div>';}],
-['3 オプトイン','ボタンを押すと、ブラウザで本物のオプトインが開きます。絵は略した形です。本物はこちら：<br><a href="'+OPT+'" target="_blank" rel="noopener">'+OPT+'</a>',function(){return '<div class="br"><div class="bar">change.7years.life</div><div class="pg"><h2>すごいダッシュボード</h2><img src="douga.jpg" alt="動画の表紙"><button class="susumu" data-go="3">登録して、動画を見る</button></div></div>';}],
-['4 お試しの申し込みまで','オプトインから先は、公開中のページをそのまま通ります。新しく作るページはありません。',function(){return '<div class="br"><div class="bar">change.7years.life</div><div class="pg"><ul class="nagare"><li><b>LINE登録の案内</b></li><li><b>動画</b></li><li><b>レター</b></li><li><b>申し込み</b>アプリと同じメールアドレスを入れる。前にパスワードを決めた人は、そのまま使える</li><li><b>手続き</b>30日0円のお試しを始める</li></ul><button class="susumu" data-go="4">お試しを始めた</button></div></div>';}],
+['3 ボタンの先のページ',function(){return m==='letter'?'青いボタンは、<b>竹レター</b>へ直接つなぎます。もう使っている人は、動画を見直さずに申し込めます。'+url(LET):'白いボタンは、<b>オプトイン</b>へつなぎます。あまり触っていない人が、動画で何ができるかを見てから決める道です。'+url(OPT);},function(){return '<div class="br"><div class="bar">change.7years.life</div><div class="pg">'+(m==='letter'?'<h2>竹レター</h2><ul class="nagare"><li>お金が残る頑張り方へ</li><li>できること・使っている様子</li><li>30日0円のお試しのご案内</li></ul><button class="susumu" data-go="3">申し込む</button>':'<h2>すごいダッシュボード</h2><img src="douga.jpg" alt="動画の表紙"><button class="susumu" data-go="3">登録して、動画を見る</button>')+'</div></div>';}],
+['4 お試しの申し込みまで','ここから先は、公開中のページをそのまま通ります。新しく作るページはありません。',function(){return '<div class="br"><div class="bar">change.7years.life</div><div class="pg"><ul class="nagare">'+(m==='optin'?'<li><b>LINE登録の案内</b></li><li><b>動画</b></li><li><b>竹レター</b></li>':'')+'<li><b>申し込み</b>アプリと同じメールアドレスを入れる。前にパスワードを決めた人は、そのまま使える</li><li><b>手続き</b>30日0円のお試しを始める</li></ul><button class="susumu" data-go="4">お試しを始めた</button></div></div>';}],
 ['5 アプリに戻る','お試しを始めた人は、2月1日からもそのまま使えます。次に版を上げた時、青い囲みは出ません。',function(){return '<div class="app">'+bg+side+'</div><div class="sumi"><b>そのまま続けて使える</b><br>入れた数字も、前のまま残っています。（この枠はモックの説明で、アプリには出ません）</div></div>';}]
 ];
-function draw(){document.getElementById('michi').innerHTML=S.map(function(s,k){return '<li><button data-go="'+k+'" class="'+(k===i?'on':'')+'">'+s[0]+'</button></li>';}).join('');document.getElementById('kiri').hidden=i!==1;document.querySelectorAll('[data-h]').forEach(function(b){b.className=b.dataset.h===h?'on':'';});document.getElementById('setsu').innerHTML=(i===1&&h==='ari')?'お試し中・契約中の人には、青い囲みは出ません。<b>今までと同じお知らせ</b>だけです。':S[i][1];document.getElementById('dai').innerHTML=S[i][2]();}
-document.addEventListener('click',function(e){var b=e.target.closest('[data-go],[data-h]');if(!b)return;if(b.dataset.h)h=b.dataset.h;else i=+b.dataset.go;draw();});
+function draw(){document.getElementById('michi').innerHTML=S.map(function(s,k){return '<li><button data-go="'+k+'" class="'+(k===i?'on':'')+'">'+s[0]+'</button></li>';}).join('');document.getElementById('kiri').hidden=i!==1;document.getElementById('michi2').hidden=i!==2&&i!==3;document.querySelectorAll('#michi2 [data-m]').forEach(function(b){b.className=b.dataset.m===m?'on':'';});document.querySelectorAll('[data-h]').forEach(function(b){b.className=b.dataset.h===h?'on':'';});document.getElementById('setsu').innerHTML=(i===1&&h==='ari')?'お試し中・契約中の人には、青い囲みは出ません。<b>今までと同じお知らせ</b>だけです。':(typeof S[i][1]==='function'?S[i][1]():S[i][1]);document.getElementById('dai').innerHTML=S[i][2]();}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-go],[data-h],[data-m]');if(!b)return;if(b.dataset.h)h=b.dataset.h;else if(b.dataset.m){m=b.dataset.m;if(i===1)i=2;}else i=+b.dataset.go;draw();});
 draw();
 </script></body></html>
