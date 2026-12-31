@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light"><title>見本の数字を3種類から選ぶ（案）</title><style>/* 資料ページの文字と色の正本（2026-12-29 Mits様「こうした資料ページを作る時のトンマナについて　フォントCSS、カラーの指定は今のトンマナを使って」）
+   直すのはこのファイルだけ。各ページへ写した物を個別に直さない */
+
+/* 1. 色 */
+:root{
+--sumi:#1d2733;   /* 文字 */
+--usui:#5b6876;   /* 添え書き */
+--ato:#1f5fa8;    /* 青。リンク、ボタン、一番言いたい一文の線。強調の色はこれ1つ */
+--ji:#fff;        /* 地。いつも白 */
+--awai:#f6f8fa;   /* 表の見出し、囲み */
+--sen:#dde3ea;    /* 区切り線 */
+--waku:#b9c6d6;   /* ボタンとカードの枠 */
+--kiso1:#eb6834;--kiso2:#1baf7a;--kiso3:#2a78d6 /* 図で3つを比べる時だけ。橙の丸、緑の四角、青のひし形 */
+}
+
+/* 2. 文字 */
+*{box-sizing:border-box}
+body{margin:0;background:var(--ji);color:var(--sumi);font:17px/1.85 "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;overflow-wrap:anywhere}
+main{max-width:780px;margin:0 auto;padding:20px 20px 80px}
+h1{font-size:28px;line-height:1.45;margin:8px 0 10px}
+h2{font-size:21px;line-height:1.5;margin:46px 0 12px}
+h2:first-of-type{margin-top:28px}
+h2[id]{scroll-margin-top:110px}
+h3{font-size:17px;line-height:1.6;margin:32px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:1.35em}
+li{margin:0 0 7px}
+a{color:var(--ato)}
+.usui{color:var(--usui);font-size:15px}
+a.url{word-break:break-all;font-size:14.5px}
+/* 一番言いたい一文。題のすぐ下に1つ */
+.shin{font-size:21px;line-height:1.75;font-weight:700;margin:22px 0;padding:4px 0 4px 18px;border-left:5px solid var(--ato)}
+/* 出どころの色の字：Mits様／事実／本／推論 */
+.s{font-size:13px;font-weight:700;white-space:nowrap;margin-left:5px}
+.s1{color:#9a3412}.s2{color:#166534}.s3{color:#1f5fa8}.s4{color:#6b7280}
+a.s{text-decoration:underline}
+
+/* 3. 囲みと表 */
+.an{background:var(--awai);padding:16px 18px;margin:16px 0 20px}
+.an p:last-child,.an ul:last-child,.an ol:last-child{margin-bottom:0}
+.hyou{overflow-x:auto;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--sen)}
+th{background:var(--awai)}
+td:first-child{min-width:6em}
+.hyou td b{white-space:nowrap}
+.hyou.tt td b{white-space:normal}
+
+/* 4. 上のボタンと、ページの切り替え */
+header{position:sticky;top:0;z-index:5;background:var(--ji);border-bottom:1px solid var(--sen)}
+header .n1,header .n2{display:flex;max-width:780px;margin:0 auto;padding:0 12px}
+header a{text-decoration:none;color:var(--usui);text-align:center;white-space:nowrap}
+header .n1 a{flex:1;font-size:15.5px;font-weight:700;padding:11px 2px 9px;border-bottom:3px solid transparent}
+header .n1 a.on{color:var(--ato);border-color:var(--ato)}
+header .n2{gap:6px;padding-top:7px;padding-bottom:8px}
+header .n2 a{flex:1;font-size:14.5px;padding:6px 2px;border-radius:6px;background:var(--awai)}
+header .n2 a.on{background:var(--ato);color:#fff;font-weight:700}
+.js .pg,.js .n2,.js .kp{display:none}
+.js .pg.on,.js .kp.on{display:block}
+.js .n2.on{display:flex}
+.pg{scroll-margin-top:100px}
+
+/* 5. ボタン */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cards a{display:block;border:1px solid var(--waku);border-radius:8px;padding:14px 16px;text-decoration:none;color:var(--sumi);background:var(--ji)}
+.cards a b{display:block;font-size:17.5px;color:var(--ato);margin-bottom:3px}
+.cards a span{font-size:15px;line-height:1.65;display:block}
+.cards .tsuyo{grid-column:1/-1;background:var(--ato);border-color:var(--ato);color:#fff}
+.cards .tsuyo b{color:#fff}
+.cards a:last-child:nth-child(odd){grid-column:1/-1}
+.ko{display:flex;gap:6px;margin:18px 0 6px}
+.ko a{flex:1;text-align:center;text-decoration:none;font-size:15px;font-weight:700;padding:10px 2px;border:1px solid var(--waku);border-radius:8px;white-space:nowrap}
+.ko a.on{background:var(--ato);border-color:var(--ato);color:#fff}
+.btn{display:inline-block;text-decoration:none;font-size:15px;font-weight:700;padding:7px 14px;border:1px solid var(--ato);border-radius:8px;margin:0 8px 6px 0}
+.tsugi{display:flex;justify-content:space-between;gap:12px;margin-top:56px;border-top:1px solid var(--sen);padding-top:18px}
+.tsugi a{text-decoration:none;font-weight:700;padding:10px 16px;border:1px solid var(--waku);border-radius:8px}
+.cards a:hover,.btn:hover,.tsugi a:hover,.ko a:hover{box-shadow:0 0 0 2px var(--ato)}
+a:focus-visible,summary:focus-visible{outline:3px solid #f0a020;outline-offset:2px}
+
+/* 6. 折りたたみ、手順、時刻つきの一覧 */
+summary{cursor:pointer;color:var(--ato);font-weight:700}
+.ku{margin:36px 0;border-top:1px solid var(--sen);border-bottom:1px solid var(--sen);padding:14px 0}
+.kk{margin:6px 0 4px}
+.kk summary{font-size:15px}
+.nagare{padding-left:1.5em}
+.nagare li{margin:0 0 16px;padding-left:4px}
+.nagare li>b{font-size:18px}
+.nagare p{margin:2px 0 6px}
+.dou{border-top:1px solid #d9dee5;padding:8px 0}
+.dou p{margin:4px 0}
+.dou ul{margin:4px 0 6px}
+.hi{border-left:5px solid var(--ato);padding:4px 0 4px 12px;font-weight:700;margin:12px 0}
+.dou .hi{margin:4px 0}
+.g{display:grid;grid-template-columns:5.4em 1fr;gap:4px 10px;margin:0 0 9px;font-size:16px}
+.g a{font-size:14px;white-space:nowrap}
+
+/* 7. 図：期間の横棒（.tl）と、3つを比べる年表（.nen） */
+.tl{margin:14px 0 18px}
+.tl p{margin:9px 0 3px;font-size:15px;line-height:1.5;font-weight:700}
+.tl small{font-weight:400;color:#5b6775;font-size:13.5px;margin-left:8px}
+.me{position:relative;height:20px;font-size:13px;color:#5b6775}
+.me span{position:absolute}
+.bo{position:relative;height:14px;background:#edf0f4}
+.bo i,.bo b{position:absolute;top:0;height:14px}
+.bo i{background:#9dbde0}
+.bo b{background:var(--ato)}
+.nen{margin:14px 0 8px}
+.nen .rei{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;margin:0 0 8px}
+.nen .rei span{display:flex;align-items:center;gap:7px}
+.ten{display:inline-block;width:13px;height:13px;flex:none}
+.t1{background:var(--kiso1);border-radius:50%}
+.t2{background:var(--kiso2)}
+.t3{background:var(--kiso3);transform:rotate(45deg) scale(.88)}
+.nen .me2,.nen .ue{position:relative;margin:0 16px 0 12px}
+.nen .me2{height:22px;font-size:12.5px;color:#5b6775}
+.nen .me2 span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.nen .gy{border-top:1px solid #e6eaef;padding:7px 0 3px}
+.nen .gy p{margin:0;font-size:15px;line-height:1.5;font-weight:700}
+.nen .ue{height:38px}
+.nen .ue i{position:absolute;top:0;bottom:0;width:1px;background:#e6eaef}
+.nen .ue u{position:absolute;top:12px;height:2px;background:#c3cad3}
+.nen .ue .ten{position:absolute;top:7px;margin-left:-6.5px;box-shadow:0 0 0 2px #fff}
+.nen .ue small{position:absolute;top:21px;transform:translateX(-50%);font-size:12.5px;line-height:1.3;color:var(--sumi)}
+.nen .omo{background:var(--awai)}
+
+/* 8. スマートフォン（幅600px以下）。横長の表は .tt を付け、style="--n:列の数-1" で縦に組み替える */
+@media(max-width:600px){
+main{padding:20px 16px 60px}
+h1{font-size:24px}
+h2{font-size:20px}
+.shin{font-size:19px}
+th,td{padding:8px 7px}
+.cards{grid-template-columns:1fr}
+header .n1 a{font-size:14.5px}
+header .n2{padding-left:8px;padding-right:8px;gap:5px}
+header .n2 a{font-size:13.5px}
+.ko a{font-size:13.5px}
+.tt table,.tt tbody{display:block}
+.tt tr{display:grid;grid-template-columns:repeat(var(--n),1fr);border-bottom:1px solid #d9dee5}
+.tt th:first-child{display:none}
+.tt td{border:0;padding:2px 7px 9px;min-width:0!important}
+.tt td:first-child{grid-column:1/-1;padding:9px 7px 2px}
+.tt th{border:0}
+}
+@media print{header,.tsugi,.ko{display:none}.js .pg,.js .kp{display:block}}
+
+main{max-width:920px}img{width:100%;height:auto;display:block;border:1px solid var(--waku)}
+.appbox{border:1px solid var(--waku);border-radius:8px;padding:18px;margin:14px 0 18px;background:#fff}
+.appbox .t{font-weight:700;margin:0 0 4px}.era{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.era button{font:inherit;text-align:left;background:#fff;color:var(--sumi);border:1px solid var(--waku);border-radius:8px;padding:12px 14px;cursor:pointer;line-height:1.55}
+.era button b{display:block}.era button span{font-size:14px;color:var(--usui);display:block}
+.era button[aria-pressed=true]{border:2px solid var(--ato);padding:11px 13px}.era button[aria-pressed=true] b{color:var(--ato)}
+.gb{display:flex;gap:8px;margin:14px 0 8px}.gb button{font:inherit;font-size:15px;background:#fff;border:1px solid var(--waku);border-radius:8px;padding:6px 14px;cursor:pointer}.gb button[aria-pressed=true]{background:var(--ato);color:#fff;border-color:var(--ato)}
+.mada{border:1px solid var(--waku);padding:22px;background:var(--awai)}@media(max-width:640px){.era{grid-template-columns:1fr}}</style></head><body><main><h1>見本の数字を3種類から選べるようにする（案）</h1><p class="usui">2026-12-31。アプリはまだ変えていません。</p>
+<p class="shin">できます。裏の設定で選ぶと、お金・会計・マーケティング・業務効率化の見本が、まるごと別の会社に替わります。</p>
+<h2>1. 押してみてください</h2><p>裏 › つなぐ › データ に、この3つを並べます。</p>
+<div class="appbox"><p class="t">見本のデータ</p><p class="usui" style="margin:0">近い会社を選んでください。あなたの数字は変わりません。</p>
+<div class="era" id="era"><button type="button" data-n="1"><b>これから伸ばす1人会社</b><span>＠704万円・余裕度 8.6ヶ月</span></button><button type="button" data-n="2"><b>＠2,000万円を達成した1人会社</b><span>＠2,010万円・余裕度 20.1ヶ月</span></button><button type="button" data-n="3"><b>4人の会社</b><span>＠881万円・売上 5,242万円</span></button></div>
+<div class="gb" id="gb"><button type="button" data-g="okane">お金</button><button type="button" data-g="kaikei">会計</button></div><div id="gamen"></div></div>
+<h2>2. 3つの会社</h2><div class="hyou tt"><table><tr><th>仮の名前</th><th>お客様に見せる名前（案）</th><th>数字</th><th>いまの状態</th></tr><tr><td>ビフォアの田中まこと</td><td>これから伸ばす1人会社</td><td>＠704万円。余裕度は11.1→8.6ヶ月に減る</td><td>いまアプリに入っている見本。月の売上と、お客様が買った額が合っていないので、そこを合わせる</td></tr><tr><td>アフターの＠2,000万円達成</td><td>＠2,000万円を達成した1人会社</td><td>＠2,010万円。余裕度は16.2→20.1ヶ月に増える</td><td>モックまでできている（#936）</td></tr><tr><td>法人攻めの社長</td><td>4人の会社</td><td>＠800万→881万円。営業利益は44万→369万円</td><td>24か月の数字は OK をいただいている。お客様と業務の数字は、これから作る</td></tr></table></div><p class="usui">「ビフォア」「田中まこと」「法人攻め」は、選ぶ方がご自分のこととして読む言葉ではないので、画面では会社の姿で書く案にしました。</p>
+<h2>3. 最初にどれを見せるか（案）</h2><p>裏の設定だけだと、選べることに気づかないまま、合わない見本を見て終わる方が出ます。そこで選ぶ所を2つにします。</p>
+<ol><li><b>はじめの設定の終わり</b>：同じ3つを出して、近い会社を選んでいただく</li><li><b>裏の設定</b>：いつでも選び直せる</li></ol>
+<p>選ばずに進んだ方には「＠2,000万円を達成した1人会社」を出します。ダウンロードした方が最初に思いを馳せる、憧れの姿だからです。</p>
+<h2>4. 切り替えた時に起きること</h2><ul><li>ご自分の数字を入れた所は、そのまま。まだ入れていない所の見本だけが替わる</li><li>AI-Mits の答えも、選んだ会社の数字になる</li><li>「見本」の表示は、これまでどおり出る</li></ul>
+<h2>5. 直す所</h2><div class="hyou tt"><table><tr><th>所</th><th>中身</th></tr><tr><td>見本のファイル</td><td>1つ → 3つ。アプリの大きさは、縮めた状態で1つあたり1MB弱ふえる</td></tr><tr><td>見本を読む所</td><td>3か所。画面の表示／最初に入れる見本／AI-Mits に渡す数字。いまはどれも同じ1つのファイルを読んでいるので、選んだ会社のファイルに替える</td></tr><tr><td>画面</td><td>はじめの設定の終わりと、裏 › つなぐ › データ</td></tr><tr><td>すでにお使いの方</td><td>アプリを新しくした時、見本だけの方は「＠2,000万円」に替わり、裏で選び直せる</td></tr></table></div><h3>確かめた事と、まだの事</h3><ul><li>確かめた：同じ画面のまま、見本のファイルを替えるだけで、1つ目と2つ目の会社に全部の画面が替わる（上の写真がそれです）</li><li>まだ：設定のボタンを押して替える動きと、AI-Mits の答えが替わる所は、作ってから確かめる</li></ul>
+<h2>6. 進める順</h2><ol><li>3つの会社の数字をそろえる（1つ目の直し・3つ目のお客様と業務）</li><li>選ぶ画面を作り、ブラウザで見ていただく</li><li>次に版を上げる時に、一緒に出す</li></ol>
+<h2>7. 言っていただく言葉</h2><p>この形でよければ「<b>#939 G</b>」。名前や最初に出す会社を変える時は「#939 〇〇を△△に」。</p>
+<script>(function(){var n=2,g='okane';var T={1:'これから伸ばす1人会社',2:'＠2,000万円を達成した1人会社',3:'4人の会社'};
+function f(){document.querySelectorAll('#era button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.n==n)});document.querySelectorAll('#gb button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.g==g)});
+document.getElementById('gamen').innerHTML=n==3?'<div class="mada"><b>4人の会社の画面は、これから作ります。</b><br>'+(g=='okane'?'余裕度 0.9 → 1.5ヶ月／手元資金 199万 → 313万円／現預金 328万 → 547万円（前の期末 → 今の期末）':'売上 5,334万 → 5,242万円／原価 2,133万 → 1,717万円／＠ 800万 → 881万円／営業利益 44万 → 369万円（前の期 → 今の期）')+'</div>':'<img src="'+n+'_'+g+'.jpg" alt="'+T[n]+'の画面">';}
+document.getElementById('era').onclick=function(e){var b=e.target.closest('button');if(b){n=+b.dataset.n;f()}};document.getElementById('gb').onclick=function(e){var b=e.target.closest('button');if(b){g=b.dataset.g;f()}};f()})()</script></main></body></html>
