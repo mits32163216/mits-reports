@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="light"><title>会計ペルソナの広告の前の準備</title><style>/* 資料ページの文字と色の正本（2026-12-29 Mits様「こうした資料ページを作る時のトンマナについて　フォントCSS、カラーの指定は今のトンマナを使って」）
+   直すのはこのファイルだけ。各ページへ写した物を個別に直さない */
+
+/* 1. 色 */
+:root{
+--sumi:#1d2733;   /* 文字 */
+--usui:#5b6876;   /* 添え書き */
+--ato:#1f5fa8;    /* 青。リンク、ボタン、一番言いたい一文の線。強調の色はこれ1つ */
+--ji:#fff;        /* 地。いつも白 */
+--awai:#f6f8fa;   /* 表の見出し、囲み */
+--sen:#dde3ea;    /* 区切り線 */
+--waku:#b9c6d6;   /* ボタンとカードの枠 */
+--kiso1:#eb6834;--kiso2:#1baf7a;--kiso3:#2a78d6 /* 図で3つを比べる時だけ。橙の丸、緑の四角、青のひし形 */
+}
+
+/* 2. 文字 */
+*{box-sizing:border-box}
+body{margin:0;background:var(--ji);color:var(--sumi);font:17px/1.85 "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;overflow-wrap:anywhere}
+main{max-width:780px;margin:0 auto;padding:20px 20px 80px}
+h1{font-size:28px;line-height:1.45;margin:8px 0 10px}
+h2{font-size:21px;line-height:1.5;margin:46px 0 12px}
+h2:first-of-type{margin-top:28px}
+h2[id]{scroll-margin-top:110px}
+h3{font-size:17px;line-height:1.6;margin:32px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:1.35em}
+li{margin:0 0 7px}
+a{color:var(--ato)}
+.usui{color:var(--usui);font-size:15px}
+a.url{word-break:break-all;font-size:14.5px}
+/* 一番言いたい一文。題のすぐ下に1つ */
+.shin{font-size:21px;line-height:1.75;font-weight:700;margin:22px 0;padding:4px 0 4px 18px;border-left:5px solid var(--ato)}
+/* 出どころの色の字：Mits様／事実／本／推論 */
+.s{font-size:13px;font-weight:700;white-space:nowrap;margin-left:5px}
+.s1{color:#9a3412}.s2{color:#166534}.s3{color:#1f5fa8}.s4{color:#6b7280}
+a.s{text-decoration:underline}
+
+/* 3. 囲みと表 */
+.an{background:var(--awai);padding:16px 18px;margin:16px 0 20px}
+.an p:last-child,.an ul:last-child,.an ol:last-child{margin-bottom:0}
+.hyou{overflow-x:auto;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--sen)}
+th{background:var(--awai)}
+td:first-child{min-width:6em}
+.hyou td b{white-space:nowrap}
+.hyou.tt td b{white-space:normal}
+
+/* 4. 上のボタンと、ページの切り替え */
+header{position:sticky;top:0;z-index:5;background:var(--ji);border-bottom:1px solid var(--sen)}
+header .n1,header .n2{display:flex;max-width:780px;margin:0 auto;padding:0 12px}
+header a{text-decoration:none;color:var(--usui);text-align:center;white-space:nowrap}
+header .n1 a{flex:1;font-size:15.5px;font-weight:700;padding:11px 2px 9px;border-bottom:3px solid transparent}
+header .n1 a.on{color:var(--ato);border-color:var(--ato)}
+header .n2{gap:6px;padding-top:7px;padding-bottom:8px}
+header .n2 a{flex:1;font-size:14.5px;padding:6px 2px;border-radius:6px;background:var(--awai)}
+header .n2 a.on{background:var(--ato);color:#fff;font-weight:700}
+.js .pg,.js .n2,.js .kp{display:none}
+.js .pg.on,.js .kp.on{display:block}
+.js .n2.on{display:flex}
+.pg{scroll-margin-top:100px}
+
+/* 5. ボタン */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cards a{display:block;border:1px solid var(--waku);border-radius:8px;padding:14px 16px;text-decoration:none;color:var(--sumi);background:var(--ji)}
+.cards a b{display:block;font-size:17.5px;color:var(--ato);margin-bottom:3px}
+.cards a span{font-size:15px;line-height:1.65;display:block}
+.cards .tsuyo{grid-column:1/-1;background:var(--ato);border-color:var(--ato);color:#fff}
+.cards .tsuyo b{color:#fff}
+.cards a:last-child:nth-child(odd){grid-column:1/-1}
+.ko{display:flex;gap:6px;margin:18px 0 6px}
+.ko a{flex:1;text-align:center;text-decoration:none;font-size:15px;font-weight:700;padding:10px 2px;border:1px solid var(--waku);border-radius:8px;white-space:nowrap}
+.ko a.on{background:var(--ato);border-color:var(--ato);color:#fff}
+.btn{display:inline-block;text-decoration:none;font-size:15px;font-weight:700;padding:7px 14px;border:1px solid var(--ato);border-radius:8px;margin:0 8px 6px 0}
+.tsugi{display:flex;justify-content:space-between;gap:12px;margin-top:56px;border-top:1px solid var(--sen);padding-top:18px}
+.tsugi a{text-decoration:none;font-weight:700;padding:10px 16px;border:1px solid var(--waku);border-radius:8px}
+.cards a:hover,.btn:hover,.tsugi a:hover,.ko a:hover{box-shadow:0 0 0 2px var(--ato)}
+a:focus-visible,summary:focus-visible{outline:3px solid #f0a020;outline-offset:2px}
+
+/* 6. 折りたたみ、手順、時刻つきの一覧 */
+summary{cursor:pointer;color:var(--ato);font-weight:700}
+.ku{margin:36px 0;border-top:1px solid var(--sen);border-bottom:1px solid var(--sen);padding:14px 0}
+.kk{margin:6px 0 4px}
+.kk summary{font-size:15px}
+.nagare{padding-left:1.5em}
+.nagare li{margin:0 0 16px;padding-left:4px}
+.nagare li>b{font-size:18px}
+.nagare p{margin:2px 0 6px}
+.dou{border-top:1px solid #d9dee5;padding:8px 0}
+.dou p{margin:4px 0}
+.dou ul{margin:4px 0 6px}
+.hi{border-left:5px solid var(--ato);padding:4px 0 4px 12px;font-weight:700;margin:12px 0}
+.dou .hi{margin:4px 0}
+.g{display:grid;grid-template-columns:5.4em 1fr;gap:4px 10px;margin:0 0 9px;font-size:16px}
+.g a{font-size:14px;white-space:nowrap}
+
+/* 7. 図：期間の横棒（.tl）と、3つを比べる年表（.nen） */
+.tl{margin:14px 0 18px}
+.tl p{margin:9px 0 3px;font-size:15px;line-height:1.5;font-weight:700}
+.tl small{font-weight:400;color:#5b6775;font-size:13.5px;margin-left:8px}
+.me{position:relative;height:20px;font-size:13px;color:#5b6775}
+.me span{position:absolute}
+.bo{position:relative;height:14px;background:#edf0f4}
+.bo i,.bo b{position:absolute;top:0;height:14px}
+.bo i{background:#9dbde0}
+.bo b{background:var(--ato)}
+.nen{margin:14px 0 8px}
+.nen .rei{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;margin:0 0 8px}
+.nen .rei span{display:flex;align-items:center;gap:7px}
+.ten{display:inline-block;width:13px;height:13px;flex:none}
+.t1{background:var(--kiso1);border-radius:50%}
+.t2{background:var(--kiso2)}
+.t3{background:var(--kiso3);transform:rotate(45deg) scale(.88)}
+.nen .me2,.nen .ue{position:relative;margin:0 16px 0 12px}
+.nen .me2{height:22px;font-size:12.5px;color:#5b6775}
+.nen .me2 span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.nen .gy{border-top:1px solid #e6eaef;padding:7px 0 3px}
+.nen .gy p{margin:0;font-size:15px;line-height:1.5;font-weight:700}
+.nen .ue{height:38px}
+.nen .ue i{position:absolute;top:0;bottom:0;width:1px;background:#e6eaef}
+.nen .ue u{position:absolute;top:12px;height:2px;background:#c3cad3}
+.nen .ue .ten{position:absolute;top:7px;margin-left:-6.5px;box-shadow:0 0 0 2px #fff}
+.nen .ue small{position:absolute;top:21px;transform:translateX(-50%);font-size:12.5px;line-height:1.3;color:var(--sumi)}
+.nen .omo{background:var(--awai)}
+
+/* 8. スマートフォン（幅600px以下）。横長の表は .tt を付け、style="--n:列の数-1" で縦に組み替える */
+@media(max-width:600px){
+main{padding:20px 16px 60px}
+h1{font-size:24px}
+h2{font-size:20px}
+.shin{font-size:19px}
+th,td{padding:8px 7px}
+.cards{grid-template-columns:1fr}
+header .n1 a{font-size:14.5px}
+header .n2{padding-left:8px;padding-right:8px;gap:5px}
+header .n2 a{font-size:13.5px}
+.ko a{font-size:13.5px}
+.tt table,.tt tbody{display:block}
+.tt tr{display:grid;grid-template-columns:repeat(var(--n),1fr);border-bottom:1px solid #d9dee5}
+.tt th:first-child{display:none}
+.tt td{border:0;padding:2px 7px 9px;min-width:0!important}
+.tt td:first-child{grid-column:1/-1;padding:9px 7px 2px}
+.tt th{border:0}
+}
+@media print{header,.tsugi,.ko{display:none}.js .pg,.js .kp{display:block}}
+</style></head><body><main>
+<p class="usui">親：<a href="../">会計ペルソナのファネルの手順書</a>（手順5・6・8・9）　2027年1月1日</p>
+<h1>会計ペルソナの広告の前の準備</h1><p class="shin">準備は4つともそろいました。本番には、まだ何も入れていません。</p>
+<h2>1　申し込みの行き先（手順5）</h2>
+<p>会計の竹レターの申し込みボタンが、会計の申し込みページに進むように直しました。いまの本番の版に、会計用の直しだけを足した物です。</p>
+<div class="hyou tt"><table><tr><th>確かめた事</th><th>結果</th></tr>
+<tr><td>試験の中継で、会計のボタン</td><td>会計の申し込みページに進んだ</td></tr><tr><td>試験の中継で、1人竹のボタン</td><td>いままでどおり、1人竹の申し込みページに進んだ</td></tr>
+<tr><td>会計用の試験 211件</td><td>全部合格</td></tr><tr><td>「先に触ってくれた人の期限」の試験 186件</td><td>全部合格</td></tr>
+<tr><td>前からの試験 28本</td><td>27本が合格。うち2本は、試験の中の日付が過ぎていたので、時計を戻して確かめた。残る1本は、古い版を調べる1か所だけ不合格で、直す前から同じ</td></tr></table></div>
+<p>1人竹の申し込みも通る所です。入れる前の版と設定は控えてあり、戻せます。</p>
+<div class="an"><p><b>【要確認】#981 本番に入れてよいか</b></p><p>言っていただく言葉：<b>「#981 G」</b></p></div>
+<h2>2　「名前を外す」約束と規約（手順6）</h2>
+<p>竹レターの約束は「お名前や会社名がわかる形で、ナレッジに入れることはありません」。同じ文は、広告が出ている1人竹のレターにも、もう載っています。</p>
+<ul><li><b>名前を外す決まりは、ありました。</b>書き起こしをナレッジにする手順書に「お客様の名前・会社名・お客様の取引先は伏せる」と書いてあります。</li><li><b>アプリの相談をナレッジにする時の手順は、見つかっていません。</b>アプリの相談を使い始める前に、同じ決まりを入れる必要があります。</li><li><b>規約は、ナレッジに使うことをもう書いています。</b>ただ「原則として」が付いていて、会社名の事は書いていません。</li></ul>
+<div class="hyou tt"><table><tr><th>場所</th><th>いまの文</th><th>直しの案</th></tr>
+<tr><td>利用規約 第6条（1人竹と共通の1枚）</td><td>この場合、原則として特定の個人を識別できないよう加工した上で利用します。</td><td>この場合、お名前や会社名など、特定の個人や会社がわかる部分を外した上で利用します。</td></tr>
+<tr><td>アプリのプライバシーポリシー「相談の本文」の目的</td><td>応答の生成（外部のAI基盤で処理されます）</td><td>応答の生成（外部のAI基盤で処理されます）と、AI-Mits のナレッジの作成・改善（お名前や会社名など、個人や会社がわかる部分を外して使います）</td></tr></table></div>
+<p>アプリの文は、#899 でお伺いしている一文と同じ所です。アプリの次の版で替わります。</p>
+<div class="an"><p><b>【要確認】#982 規約の直し</b></p><p>言っていただく言葉：<b>「#982 G」</b>／<b>「#982 〇〇を直して」</b></p></div>
+<h2>3　メールとLINE 41通の分け方（手順8）</h2>
+<p>いま1人竹で実際に送っている物と、同じ分け方にしました。送るのは23通、下書きに残すのは18通です。</p>
+<div class="hyou tt"><table><tr><th>まとまり</th><th>送る</th><th>下書きに残す</th></tr>
+<tr><td>登録した方</td><td>12通（LINE1〜7・メール1・メールB-3〜B-6）</td><td>1通（重なっているメールB-4）</td></tr>
+<tr><td>申し込みの途中の方</td><td>0通</td><td>1通（1人竹でも下書き）</td></tr>
+<tr><td>申し込んだ方</td><td>7通（LINE8〜12・メール9・メール10）</td><td>3通（LINE13）</td></tr>
+<tr><td>まとめ買いの方</td><td>4通（LINE8〜11）</td><td>3通（LINE13）</td></tr>
+<tr><td>続きの案内</td><td>0通</td><td>6通</td></tr><tr><td>経営パワー</td><td>0通</td><td>4通（松レターの住所などがまだ）</td></tr>
+<tr><td>合計</td><td>23通</td><td>18通</td></tr></table></div>
+<p>「送る」に替えたら、試験用の1人で登録して、届くのを確かめます。申し込みの行き先（#981）が入ったあとに行います。</p>
+<div class="an"><p><b>【要確認】#983 23通を「送る」に替えてよいか</b></p><p>言っていただく言葉：<b>「#983 G」</b>／<b>「#983 〇〇は残して」</b></p></div>
+<h2>4　広告の文と画像（手順9）</h2>
+<p>1人竹で OK をいただいた配置と同じです。3つの違いは、真ん中の言葉だけ。どの言葉から一番登録されるかを比べます。言葉は、会計のオプトインに載っている文から取りました。</p>
+<h3>1　お金が残らない</h3><img src="1.jpg" alt="広告の画像1" style="width:100%;max-width:460px;display:block;margin:0 0 12px"><div class="an"><p>【無料動画】会計ソフトを使って、経営している社長や事業家、起業家の方へ。<br>集客を頑張って、売上も増えたのに、思ったよりお金が残らない・・・<br><br>ご登録いただいたメールアドレスへ、動画のURLと関連情報をお送りします。</p></div><h3>2　意味あるの</h3><img src="2.jpg" alt="広告の画像2" style="width:100%;max-width:460px;display:block;margin:0 0 12px"><div class="an"><p>【無料動画】会計ソフトを使って、経営している社長や事業家、起業家の方へ。<br>「毎月入力しているけど、これ、なにか意味あるの？」<br><br>ご登録いただいたメールアドレスへ、動画のURLと関連情報をお送りします。</p></div><h3>3　自分ひとり</h3><img src="3.jpg" alt="広告の画像3" style="width:100%;max-width:460px;display:block;margin:0 0 12px"><div class="an"><p>【無料動画】会計ソフトを使って、経営している社長や事業家、起業家の方へ。<br>次の一手は、いつも自分ひとりで決めている・・・<br><br>ご登録いただいたメールアドレスへ、動画のURLと関連情報をお送りします。</p></div>
+<h3>3つとも同じ所</h3><div class="hyou tt"><table><tr><th>所</th><th>案</th><th>理由</th></tr>
+<tr><td>見出し</td><td>頑張ったぶんだけお金が残る、強い会社の作り方とは？</td><td>1月2日からの1人竹の広告の1番と同じ</td></tr>
+<tr><td>呼びかけ</td><td>会計ソフトを使って、経営している社長や事業家、起業家の方へ。</td><td>「必ず経営を入れる」は守った。「1人社長・1人型起業家」は使っていない。会計のページが、社員のいる会社の経営者にも向けた物なので</td></tr>
+<tr><td>予算</td><td>1日3,000円×3つ×3日＝27,000円</td><td>1人竹のテストと同じ条件</td></tr>
+<tr><td>始める日</td><td>1月5日 0:00 より後</td><td>1人竹のテストが 1月5日 0:00 に終わる。同じ相手に、同時に出さないため</td></tr>
+<tr><td>計測</td><td>1人竹と同じピクセルと「登録完了」を、会計のオプトインA・BとLINE登録の案内に入れ直す。広告の名前は「2701_会計_番号_言葉」</td><td>登録の数は広告ごとに出る。UTAGE の名簿も会計用に分かれているので、両方で突き合わせられる</td></tr></table></div>
+<div class="an"><p><b>【要確認】#984 広告の文・画像・予算</b></p><p>言っていただく言葉：<b>「#984 G」</b>／<b>「#984 〇番の〇〇を直して」</b></p></div>
+<p class="usui">#984 の G では、計測を入れて、広告を下書きまで作ります。広告を始めるのは、別のお言葉「広告 出して」のあとです。</p>
+</main></body></html>
