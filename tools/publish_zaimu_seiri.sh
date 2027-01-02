@@ -1,6 +1,6 @@
 #!/bin/bash
 # 財務整理 一式を social 用の非公開URL（reports.7years.life/private/zaimu-seiri/）に出す
-# 手順：ローカル正本 → コピー → 伏字（Akiya様→家族カード・PayPay 5914310→PayPay 14310）
+# 手順：ローカル正本 → コピー → 伏字（Akiya様→家族カード・PayPay 〔口座番号〕→PayPay 〔末尾5桁〕）
 #        → noindex 追加 → index.html 作成 → git add/commit/push
 # 元の正本は絶対に触らない（コピー先で処理する）
 #
@@ -56,11 +56,14 @@ for f in "${FILES[@]}"; do
 done
 
 # 4. 伏字件数を数えてから置換（報告用）
+# 口座番号は GitHub に書かない。この Mac だけにあるファイルから読む。読めなければ、番号が出たまま公開しないよう止まる（2027-01-02 Mits様 #1038）
+KOUZA=$(cat "$HOME/.config/mits-himitsu/paypay_kouza" 2>/dev/null || true)
+if ! [[ "$KOUZA" =~ ^[0-9]{7}$ ]]; then echo "止まった：口座番号のファイルが読めない（~/.config/mits-himitsu/paypay_kouza）" >&2; exit 1; fi
 AKIYA_COUNT=0
 PAYPAY_COUNT=0
 for f in "${FILES[@]}"; do
   a=$(grep -o "Akiya様" "$DST/$f" 2>/dev/null | wc -l | tr -d ' ')
-  p=$(grep -o "5914310" "$DST/$f" 2>/dev/null | wc -l | tr -d ' ')
+  p=$(grep -o "$KOUZA" "$DST/$f" 2>/dev/null | wc -l | tr -d ' ')
   AKIYA_COUNT=$((AKIYA_COUNT + a))
   PAYPAY_COUNT=$((PAYPAY_COUNT + p))
 done
@@ -71,10 +74,10 @@ for f in "${FILES[@]}"; do
   LC_ALL=C sed -i '' -e 's|Akiya様|家族カード|g' "$DST/$f"
   # 家族の名前（2026-09-19 追加・明細に出た振込先）
   sed -i '' -e 's|ニシダ イクコ|家族|g' -e 's|ニシダ セイジ|家族|g' -e 's|ﾆｼﾀﾞ|家族|g' "$DST/$f"
-  # 口座番号 5914310（7桁）→ 14310（末尾5桁）。前後に何が付いていても消す
-  # （2026-10-01：以前は「PayPay 5914310」の形でしか消していないため、表記が「PayPay 銀行 5914310」に
+  # 口座番号 〔口座番号〕（7桁）→ 〔末尾5桁〕（末尾5桁）。前後に何が付いていても消す
+  # （2026-10-01：以前は「PayPay 〔口座番号〕」の形でしか消していないため、表記が「PayPay 銀行 〔口座番号〕」に
   #   変わったあと 6箇所が公開ページに出たままになっていた。数字そのものを消す形に直した）
-  LC_ALL=C sed -i '' -e 's|5914310|14310|g' "$DST/$f"
+  LC_ALL=C sed -i '' -e "s|$KOUZA|${KOUZA: -5}|g" "$DST/$f"
 done
 
 # 6. noindex を全 HTML に入れる（既に入っていればスキップ）
@@ -113,7 +116,7 @@ echo "---"
 echo "html 総本数: $HTML_TOTAL"
 echo "noindex 本数: $NOINDEX_TOTAL"
 echo "Akiya様 → 家族カード: $AKIYA_COUNT 箇所"
-echo "PayPay 5914310 → PayPay 14310: $PAYPAY_COUNT 箇所"
+echo "PayPay 〔口座番号〕 → PayPay 〔末尾5桁〕: $PAYPAY_COUNT 箇所"
 
 if [ "$HTML_TOTAL" != "$NOINDEX_TOTAL" ]; then
   echo "ERROR: noindex 未反映の html がある" >&2
